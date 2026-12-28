@@ -1,0 +1,27 @@
+# VENDOR_PLAN.tsv (Daily_Build / downloads V1.0, LAYERS 31 Oct 2026): every file this home copies from the team's dev tree, exactly (no patch).
+# From the nightly's three download jobs (team/LAYERS/notes/build_day_v1/20261029/jobs dlinv, pull_g_m, pull_f: the files each pins by sha16)
+# and the home kit V1.1 (the roster home's exact copies: the kit's own source is being edited to V1.2 by STRATEGY). tree/ keeps the dev
+# layout (raw_roll_year_v5 reads STREAM_WINDOWS_V1 and BAD_RAW_V1 beside it; dvol_pull imports utc_time beside it). The small tables the
+# inventory reads are copies too (the owner 31 Oct 00:40 Berlin: small files can move). The curlrc is not in the dev tree: the release job
+# copies it into curlrc/.curlrc from JUDGE's fill lane on the WDBLACK (judge_scratch/work_JUDGE/fill/curlrc/.curlrc, sha16 2b1ad453f0c5172c).
+home_path	dev_path	role
+tree/team/LAYERS/scripts/dl_v1/inv_dl_v1.py	team/LAYERS/scripts/dl_v1/inv_dl_v1.py	LAYERS' inventory: the raw files the build day needs that are not on the drives (read only, exact paths)
+tree/team/LAYERS/scripts/dl_v1/test_inv_dl_v1.py	team/LAYERS/scripts/dl_v1/test_inv_dl_v1.py	its units on planted files (31 checks)
+tree/team/LAYERS/scripts/raw_v1/raw_roll_year_v5.py	team/LAYERS/scripts/raw_v1/raw_roll_year_v5.py	LAYERS' raw roll edition 5: windows(), groups(), names() the inventory loads by its pin 93700ef3
+tree/team/LAYERS/scripts/raw_v1/STREAM_WINDOWS_V1.tsv	team/LAYERS/scripts/raw_v1/STREAM_WINDOWS_V1.tsv	the raw roll's stream windows (pinned ea543dc7, read beside it)
+tree/team/LAYERS/scripts/raw_v1/BAD_RAW_V1.tsv	team/LAYERS/scripts/raw_v1/BAD_RAW_V1.tsv	the raw roll's bad raw list (pinned b9d378be, read beside it)
+tree/team/ARCH/tools/year_manifests_v1.py	team/ARCH/tools/year_manifests_v1.py	ARCH's year manifests: details() and ledger() the inventory loads by its pin 773122f6 (owner ARCH)
+tree/team/LAYERS/scripts/dl_v1/vision_fetch_v1.py	team/LAYERS/scripts/dl_v1/vision_fetch_v1.py	LAYERS' fetcher of Binance's daily aggTrades and metrics zips (data.binance.vision, CHECKSUM first)
+tree/team/LAYERS/scripts/dl_v1/test_vision_fetch_v1.py	team/LAYERS/scripts/dl_v1/test_vision_fetch_v1.py	its units, no network (VF_FAKE_DIR)
+tree/team/LAYERS/scripts/gate_v1/gate_wait_v1.py	team/LAYERS/scripts/gate_v1/gate_wait_v1.py	LAYERS' feed gate wait: blocks on file events of the gate's folder, no sleep loop
+tree/testbed/value_audit/code/extcheck_fetch_v1.py	testbed/value_audit/code/extcheck_fetch_v1.py	JUDGE's fetcher of the trades fill's Binance files (klines, trades zips, CHECKSUM); EXTCHECK_ROOT from the entry (owner JUDGE)
+tree/judge1_20260906/work/seller_lane_pack_20260930/dvol_pull.py	judge1_20260906/work/seller_lane_pack_20260930/dvol_pull.py	JUDGE's hourly BTC DVOL pull from Deribit, one file a day (owner JUDGE)
+tree/judge1_20260906/work/seller_lane_pack_20260930/utc_time.py	judge1_20260906/work/seller_lane_pack_20260930/utc_time.py	the pack's UTC clock, imported first by dvol_pull (owner JUDGE)
+tree/testbed/value_audit/registers/ROSTER_YEAR_V1.tsv	testbed/value_audit/registers/ROSTER_YEAR_V1.tsv	the year's 52 coins (UNV, the JUDGE lane): the inventory's --year-roster (a small table)
+tree/team/LAYERS/scripts/year_v1/KNOWN_NEWS_GAPS_V1.tsv	team/LAYERS/scripts/year_v1/KNOWN_NEWS_GAPS_V1.tsv	the known news gaps: the inventory's --known-news (a small table)
+tree/team/SRC/samples/run_V2/D_binance-futures.json	team/SRC/samples/run_V2/D_binance-futures.json	Seller' exchange details of binance-futures: year_manifests_v1.details() (owner SRC)
+tree/team/SRC/samples/run_V2/D_hyperliquid.json	team/SRC/samples/run_V2/D_hyperliquid.json	Seller' exchange details of hyperliquid: year_manifests_v1.details() (owner SRC)
+bin/home_v1.py	team/LAYERS/homes/roster/bin/home_v1.py	the home kit V1.1: vendor, check, release, install, current, github
+bin/path_scan_v1.py	team/LAYERS/homes/roster/bin/path_scan_v1.py	the home kit V1.1: no machine path in the code
+bin/isolation/sitecustomize.py	team/LAYERS/homes/roster/bin/isolation/sitecustomize.py	the home kit V1.1: every Python process logs a file opened under FORBID
+tests/test_home_kit_v1.py	team/LAYERS/homes/roster/tests/test_home_kit_v1.py	the home kit V1.1's tests

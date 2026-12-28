@@ -1,0 +1,60 @@
+# FILL_LV5: the card, edition 3 of the card (LYD, 7 Oct 2026, PAPER F258) = CARD_FILL_LV5_V2.md df62c2e0f4eb05dd with ONLY the part "THE FILL EDITIONS 4 TO 7 (LYD)" added at the end; the text of V2 follows unchanged.
+
+# FILL_LV5 (the fill of LEVELS's fires-base families): the card of edition 2 (member PREP_LVF_E1)
+
+**Edition 2 (DB2 for the JUDGE, 6 Oct 2026, OPT (a), the JUDGE work order 16:41Z: faster, the same bytes).** The fill is work_LV5/fill_LV5_v1.py
+(a05ce4b1e6c3fd00, LV5, LEVELS edition 5; its docstring is its card: each input producer's value at every engine CUSUM EXHAUSTION fire second
+and booked position second of a day, one pass per producer per day, its own point function; the check: the producer's own plain at(e) on 3 fire
+seconds). LEVELS (prod_LEVELS_v8.py) reads its pickle <out>/<P>_<key>/<D>.pkl.gz, key = the sha16 of the producer's files (unchanged here).
+Edition 2 is ${DATA_DRIVE}/judge_scratch/work_DB2/drivers_opt/fill_LV5_v2.py (c29ceb3f23a21fec) with two changes and nothing else:
+1. The check of E1: its plain E1.at(e) runs with the fill's inner workers (E1's own Pool over the coins, as the fill's _run already does).
+2. The pickle is written by gzip with mtime 0 (edition 1 wrote the clock into the gzip header): the same content gives the same file.
+Its driver is work_DB2/drivers_opt/prep_db2_lvfill_v2.py (aa329f93a5762cab) = drivers_v3/prep_db2_lvfill_v1.py (b307b1be9bb5fe9e) with
+edition 2 of the fill and an 8th argument, the inner workers (edition 1 passed 1). The register row (work_DB2/opt2/ROWS_OPT_V1.tsv) also
+links the packs of D-22 to D (edition 1: D-4 to D).
+
+## Where the time went (measured, 20260720, test roots work_DB2/opt2/e1_<job>)
+
+| Run | Wall | Memory | What |
+|---|---|---|---|
+| job 8447: edition 1 as in force (links D-4 to D, 1 worker), cProfile | 562.4 s | 833 MB (the process) | E1's _run 4 times (the fill 353.6 s, 3 checks 208.7 s); 1,079 Hyperliquid packs of D-22 to D-5 parsed again (264.5 s) though packs_l0b holds them byte for byte (BTC 20260627 0b3bea294440955d both); raw reads 195.3 s |
+| job 8448: edition 1, links D-22 to D, 1 worker, cProfile | 120.6 s | 944 MB | 198 packs parsed (those not in packs_l0b), the fill 76.1 s, checks 44.3 s |
+| job 8449: edition 1, links D-22 to D, 4 workers | 74.5 s | 805 MB (the process) | the checks still 1 worker |
+| job 8537 run c: EDITION 2, links D-22 to D, 4 workers | 19.6 s (run a 49.7 s cold) | 2,084 MB the process group | 3.5 cores |
+| job 8471: edition 1 as in force, 20260721 | 340.7 s | 802 MB (the process) | |
+| job 8484: EDITION 2, 20260721, twice | 25.5 s and 24.3 s | 687 MB the largest process | 3.2 cores |
+
+The day builds at edition 1: 492.6 s median, 609.6 s max, 1,027 MB median (work_DB2/v33/PRODUCER_TABLE_V1.tsv 704ab62e6885bdd8).
+
+## The same bytes
+
+| Day | Edition 1 | Edition 2 | Verdict |
+|---|---|---|---|
+| 20260720 (job 8537: edition 2, edition 1, edition 2 back to back, links D-22 to D) | decompressed 2b440130f38f1b07 (93,350 bytes) | 2b440130f38f1b07 both runs; the file effeac56ab7a09bb both runs | SAME |
+| 20260721 (jobs 8471 and 8484) | f2f27e0da0865268 (91,858 bytes) | f2f27e0da0865268 both runs; the file ae5668ca726039dd both runs | SAME |
+| edition 1 in force against edition 1 with links D-22 to D and 4 workers (jobs 8447, 8448, 8449, run together) | 9be6eaffc1ab10c4 | 9be6eaffc1ab10c4 | SAME: the links and the workers do not change the bytes |
+
+The pickle's manifest names every raw file the reader read: a Hyperliquid file that reaches the store between two runs adds its line (job 8483
+against 8447: +26 lines, LDO and OP 27 and 28 Jun, RENDER 29 Jun to 2 Jul, written by the download job 8467; rows, seconds, fires, positions
+and the check equal); so two runs are compared only back to back (job 8537). The finals' fills (job 7028 for 20 Jul, job 7030 for 21 Jul) were
+made before those files arrived: they differ from today's in the manifest only (7028 against 8448: 150 lines, rows equal).
+
+## T1 to T5
+E1's code (prod_E1_v1.py b9d01d805c0a25f0) and the fill's rules are unchanged: E1's T1 to T4 stand. The fill's own check: 3 of 3 seconds EQUAL in
+every run above. T5: edition 2 twice gives the same file (effeac56ab7a09bb, ae5668ca726039dd).
+
+## THE FILL EDITIONS 4 TO 7 (LYD, 7 Oct 2026, board spL and FOR LYD 12:09:17Z (2))
+
+The code in force before: code/fill_LV5_v3.py eafc582b4eef93a4 (driver work_E1R/drivers/prep_db2_lvfill_v4.py f75512f0dd7ae0d1). Each edition below is the one before with ONLY its change:
+- fill_LV5_v4.py 689b8e93d95ac96b: A4's A1 days D-1 and D read once per fill, given to A4's day() and to the check's at(e) by at()'s own a1 argument (A4's fill read A1's day 8 times, job 8869).
+- fill_LV5_v5.py e9a2a56f4912a926: the KEY also names the packs root of a producer's trades packs when it is not packs_l0b (only B1 reads trades); A1E's finding 11:50:05Z: B1's window fill of 6 to 19 Jul was made by INV2's job 8619 on work_LV5/farm, whose trades packs have no outage fill, and its key did not say so.
+- fill_LV5_v6.py 6e48e89cd71ef90d: A1's day() kept by its arguments in the process when A2's checks ask (the JUDGE 12:32:37Z (1) YES).
+- fill_LV5_v7.py 6790b8252bc7fe8b: the root of the KEY line is the folder the farm's link names (one link followed): packs_l0b_fill/trades_v1 links to packs_l0b on days without an outage, so v5's real paths gave a key that moved with the window (job 8932: 38ab005b46b7ecd9); v7 gives packs:trades_v1@packs_l0b_fill on the day build's 5-day farm and on a 19-day one, key B1_689bcd8551b8db6a.
+Driver work_LYD/speed/v7/prep_db2_lvfill_v7.py 253d4a88c6f505c3 = prep_db2_lvfill_v4 with ONLY: the fill program code/fill_LV5_v7.py and the window folder's key from the member's farm (key_of(P, farm)).
+
+What T1 to T5 mean for a fill: T1 the fill imports through the loader and runs the member's call (rc 0, no pack built in the farm); T2 the day's fill file is made with every second filled (missing 0); T3 the values against a recompute apart (B1: A1E's tools/b1_fill_vs_day_a1e_v2.py 61c58065760cdc48 against the built day files; A4: the fill's own 3 checks, the producer's at(e)); T4 the check bites (A4: one planted fault in A4's at(e) fails 3 of 3 checks, job 8936; B1: the same tool finds the old fill's S13 570 and S14 563 DIFF, job 8932); T5 the fill file's pickle bytes equal to the fill of the built day on 20 Jul (r7) and the window fill on 19 Jul (r6), or the new key's own 19-day refill run twice (B1: jobs 8932 and 8983, 15 of 15 SAME).
+
+B1 (PREP_LVF_B1), 6 to 20 Jul made on packs_l0b_fill (the trades WITH the outage fill, as the day builds read them), key B1_689bcd8551b8db6a: S13 EQUAL 2,215 DIFF 0, S14 EQUAL 2,215 DIFF 0 (job 8983, B1_FILL_VS_DAY.txt); 20 Jul = the r7 build's fill by pickle bytes; job 8983 against job 8932: 15 of 15 SAME; 3 workers 450 s for 15 days, max RSS 4,415 MB.
+A4 (PREP_LVF_A4), key A4_161e57beda4dc869 unchanged: 20 Jul (check 3) 122.6 s wall, 113.8 s cpu, 987 MB, = work_LV5/fill r7 by pickle bytes; 19 Jul (check 1) 101.6 s, = work_LV5/fill (job 8892, edition 4: A4's code in editions 5 to 7 is edition 4's); the planted fault caught by 3 of 3 checks (job 8936, edition 5).
+
+INSTALL PASS PREP_LVF_B1 fill_LV5_v7.py 6790b8252bc7fe8b T1 PASS T2 PASS T3 PASS T4 PASS T5 PASS jobs 8932,8983

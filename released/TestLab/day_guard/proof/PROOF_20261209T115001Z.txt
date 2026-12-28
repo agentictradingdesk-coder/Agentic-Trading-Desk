@@ -1,0 +1,21 @@
+day_guard DAY_GUARD_V9G_V1_0, proof 2026-12-09T11:50Z
+files byte-identical to ${DATA_DRIVE}/LAB_DATA/ONE_PLACE/checks/story_states_v0_1/picture_v1/cont_model_v1/plan_ab/MODEL1/tool_v4 (sha256 first 16):
+4b519b4e5449a9be  guard_v9g.py
+3364276f94ec4cae  guard_v8.py
+8e1dfb3b42cdd117  ALLOWED_DAYS.parquet
+
+$ python3 -B tests/test_same_as_model1.py <MODEL1 tool_v4> <edition src>
+SAME  allowed: 77c662d49f3d0cad
+SAME  allowed_n: 580
+SAME  meta_files: 2fe3608f203b5b76
+SAME  numbers: 1aa2c2ee83a39df8
+SAME  prices BTC: ['ab786798760eebd6', '987de19b2db63167']
+SAME  prices ETH: ['ab786798760eebd6', 'a809e7cd0974bfde']
+SAME  prices HYPE: ['ab786798760eebd6', '371837fe156a3928']
+SAME  refuse numbers day: REFUSED NotAllowedDay: REFUSED: a day that is not one of the 116 allowed days (numbers NUM_BTC_dim6_forced.parquet); caller guard_v9g.py:146 _g
+SAME  refuse raw numbers: REFUSED RawAllDays: REFUSED: a file of the numbers store or PX_ read without the guard; use guard_v9g.open_numbers / open_numbers_meta / prices
+SAME  refuse table day: REFUSED NotAllowedDay: REFUSED: a day that is not one of the 116 allowed days (SIZESPEED BTC); caller guard_v9g.py:146 _g
+SAME  table BTC: 0e049bd0aca288e9
+SAME  table ZEC: 084a37f84338e496
+log folder old ${DATA_DRIVE}/LAB_DATA/ONE_PLACE/guard_log/OPENLOG_V9 new ${DATA_DRIVE}/LAB_DATA/ONE_PLACE/guard_log/OPENLOG_V9
+PASS

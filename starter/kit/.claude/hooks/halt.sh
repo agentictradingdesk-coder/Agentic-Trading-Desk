@@ -1,0 +1,1 @@
+../../../../.claude/hooks/halt.sh

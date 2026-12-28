@@ -1,0 +1,10 @@
+2026-10-27T08:29:26Z
+Ran 19 tests in 0.489s
+
+OK
+MUTANTS trade 7/7 KILLED: no_gate no_known_col no_refuse no_window no_atomic no_sci sci_float
+MUTANTS aggTrade 6/6 KILLED: no_minus_filled swap_f_l no_gate no_sci no_checksum partial_not_done
+c71456c8fda4ea8b run_vision_refill_v1.py
+c1c59c8319fb1aea run_vision_aggrefill_v1.py
+f4c3722848e2495f tests/test_run_vision_refill_v1.py
+fd1d885990361a8c tests/test_run_vision_aggrefill_v1.py

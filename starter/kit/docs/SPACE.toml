@@ -1,0 +1,24 @@
+# Is there still room on the disk? (book chapters 24 and 30; tools/space_watch.py) Only the owner changes this page.
+#
+# The clock looks every ten minutes, with a plain program: an agent may be away just then. It deletes nothing. When there is too little room it
+# tells you, and every agent that starts is told to begin nothing big. What may go is another question: python3 tools/tidy.py report.
+#   python3 tools/space_watch.py look --dry         what it sees now, and what it would do
+#
+# How much can one bad night write? That much must be left, and a little more.
+stop_scratch_gb = 20                                # at or under this nobody begins anything big ...
+resume_scratch_gb = 30                              # ... until every drive is above this
+fall_gb = 20                                        # a drive that lost this much in one hour: one message
+
+sender = "keeper"
+alarm_to = ["owner"]
+inbox = "tools/inbox.py"
+state = "ops/space"                                 # its notebook, and one line for each look
+stop_file = "ops/space/STOP_SCRATCH.txt"            # tools/start_agent.sh reads it. The program takes it away again by itself
+
+# A job of yours that runs every hour and writes one line each time, with the hour in it (20270301T09)? Then an hour without a line is told too.
+#hours_log = "ops/my_job/hours.log"
+#hour_lock = "ops/my_job/HOUR.lock"                 # a folder that stands there while the hour runs
+
+[drives]                                            # a name, and any folder on that drive
+here = "."
+#backup = "/Volumes/BACKUP"                         # a drive that cannot be read is told as well: it may be unplugged

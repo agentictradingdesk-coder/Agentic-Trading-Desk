@@ -1,0 +1,20 @@
+473 companies, 2013-02-08 to 2018-02-07, 1,258 days. The chair: 10,000 become 19,732, worst fall 15.9 in 100
+   the coin, free: 10,000 become 14,037 in the middle. It made money in 99.1 of 100 tries, more than the chair in 0.80, worst fall 13.2
+   the coin, with costs: 10,000 become 10,245 in the middle. It made money in 56.9 of 100 tries, more than the chair in 0.00, worst fall 18.8
+      2013: the chair +26 in 100, coins that made money 85 of 100
+      2014: the chair +16 in 100, coins that made money 57 of 100
+      2015: the chair +1 in 100, coins that made money 22 of 100
+      2016: the chair +10 in 100, coins that made money 42 of 100
+      2017: the chair +21 in 100, coins that made money 80 of 100
+Bitcoin, 2017-08-17 to 2025-08-31, 2,936 days. The chair: 10,000 become 252,107, worst fall 83.2 in 100
+   the coin, free: 10,000 become 50,598 in the middle. It made money in 94.7 of 100 tries, more than the chair in 4.96, worst fall 72.2
+   the coin, with costs: 10,000 become 11,590 in the middle. It made money in 56.1 of 100 tries, more than the chair in 0.08, worst fall 80.2
+      2017: the chair +220 in 100, coins that made money 94 of 100
+      2018: the chair -73 in 100, coins that made money 2 of 100
+      2019: the chair +94 in 100, coins that made money 66 of 100
+      2020: the chair +302 in 100, coins that made money 89 of 100
+      2021: the chair +60 in 100, coins that made money 56 of 100
+      2022: the chair -64 in 100, coins that made money 2 of 100
+      2023: the chair +156 in 100, coins that made money 90 of 100
+      2024: the chair +121 in 100, coins that made money 79 of 100
+      2025: the chair +16 in 100, coins that made money 40 of 100

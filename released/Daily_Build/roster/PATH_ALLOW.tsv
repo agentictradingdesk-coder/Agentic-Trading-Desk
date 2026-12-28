@@ -1,0 +1,11 @@
+# PATH_ALLOW.tsv (Daily_Build / roster V1.0): the only machine paths bin/path_scan_v1.py accepts in this home's code and tables, each with its reason.
+# A line is allowed when it is in that file and holds that text. Each entry was read by hand (LAYERS, 30 Oct 2026).
+file	text	why
+tree/team/LAYERS/scripts/roster_v3/roster_week_v3.py	${DATA_DRIVE}/judge_scratch/work_EDGE1/rosters_y4/volat-agent/forensics/knowledge/roster	a default folder of the dev tool (copied exactly); roster.sh always passes --build-dir, --live-dir and --year-dir from the settings, so it is never read
+tree/team/LAYERS/scripts/roster_v3/roster_week_v3.py	${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/knowledge/roster	a default folder of the dev tool (copied exactly); roster.sh always passes --build-dir, --live-dir and --year-dir from the settings, so it is never read
+tree/team/LAYERS/scripts/roster_v3/roster_week_v3.py	${DATA_DRIVE}/judge_scratch/work_ARCH/roots/root_year52/volat-agent/forensics/knowledge/roster	a default folder of the dev tool (copied exactly); roster.sh always passes --build-dir, --live-dir and --year-dir from the settings, so it is never read
+tests/test_home_kit_v1.py	/Users/someone/data	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Users/someone/slots	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Users/x	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Volumes/ALLOWED/x	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Volumes/X	planted text for the home kit's own tests (path scan and vendor patch)

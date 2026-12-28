@@ -1,0 +1,4 @@
+{
+ "doc": "Daily_Build / downloads V1.0 (LAYERS 31 Oct 2026): the only changes made to copied files. None: every script takes its stores as arguments or from the environment downloads.sh sets from the settings (EXTCHECK_ROOT, CURL_HOME, TMPDIR); the default roots two copies name are never used (PATH_ALLOW.tsv). The nightly pins each of these files by sha16, so they stay exact.",
+ "patches": {}
+}

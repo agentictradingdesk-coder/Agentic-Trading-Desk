@@ -1,0 +1,105 @@
+{
+ "doc": "Metric_Production / layer0 V1.0 (LAYERS 30 Oct 2026): written by bin/make_layer0_patches_v1.py, never typed. The only changes made to copied files: a machine path in a code literal replaced by the value layer0.sh exports from the settings (L0_FX = this home's tree/, L0_FOR = FOR_ROOT, L0_BOARDS = the boards folder of RUNS, L0_SCRATCH = SCRATCH). Each old is found exactly once in its dev source.",
+ "manual": [],
+ "patches": {
+  "tree/team/LAYERS/scripts/onecmd_v1/run_day_v48.py": [
+   {
+    "new": "S = os.environ['L0_SCRATCH']",
+    "old": "S = '${DATA_DRIVE}/judge_scratch'",
+    "why": "the scratch root -> SCRATCH (L0_SCRATCH)"
+   },
+   {
+    "new": "R = os.environ['L0_FX']",
+    "old": "R = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics'",
+    "why": "the dev forensics root -> this home's tree/ (L0_FX)"
+   },
+   {
+    "new": "    real = os.environ['L0_FX'] + '/testbed/value_audit/registers/L0B_READER_MAP_V4.tsv'",
+    "old": "    real = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/registers/L0B_READER_MAP_V4.tsv'",
+    "why": "the dev forensics root -> this home's tree/ (L0_FX)"
+   },
+   {
+    "new": "ADDON_DAY = os.environ.get('ADDON_DAY_PATH', os.environ['L0_FX'] + '/team/BED/seats/EDGE1/proposals/addon/addon_day_v1.py')",
+    "old": "ADDON_DAY = os.environ.get('ADDON_DAY_PATH', '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/BED/seats/EDGE1/proposals/addon/addon_day_v1.py')",
+    "why": "the dev forensics root -> this home's tree/ (L0_FX)"
+   },
+   {
+    "new": "    return [(r[0], re.sub(r'(?:^|(?<=[\\s,=:;]))/[^\\s,=:;]*?(?=/testbed/value_audit/code/L0_y52f11(?:[/\\s,=:;]|$))', lambda m: os.environ['L0_FX'], r[1]) if os.environ.get('L0_FX') else r[1]) for r in ls[1:]]   # layer0 V1.0 (PATCHES_V1): the L0 home's paths as this home holds them",
+    "old": "    return [(r[0], r[1]) for r in ls[1:]]",
+    "why": "the L0 home's paths its register and ENV.tsv record (the dev tree's) -> this home's tree (L0_FX), where they are read"
+   }
+  ],
+  "tree/testbed/value_audit/code/L0_y52f11/value_audit/code/day_build_v58.py": [
+   {
+    "new": "CODE = os.environ['L0_FX'] + '/testbed/value_audit/code/L0_y52f11/value_audit/code'",
+    "old": "CODE = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code'",
+    "why": "the dev forensics root -> this home's tree/ (L0_FX)"
+   },
+   {
+    "new": "REG = os.environ['L0_FX'] + '/testbed/value_audit/code/L0_y52f11/value_audit/registers'",
+    "old": "REG = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/registers'",
+    "why": "the dev forensics root -> this home's tree/ (L0_FX)"
+   },
+   {
+    "new": "FOR = os.environ['L0_FOR']",
+    "old": "FOR = '${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics'",
+    "why": "the old forensics root -> its mirror, FOR_ROOT (L0_FOR)"
+   },
+   {
+    "new": "HB = os.environ['L0_BOARDS'] + '/DB2.txt'",
+    "old": "HB = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/hb/DB2.txt'",
+    "why": "a board of the dev tree -> the boards folder of the runs (L0_BOARDS)"
+   },
+   {
+    "new": "        pn = '%s/pn_%s_%s%s' % (W, P, J, r2); os.makedirs(pn); os.environ['VOLAT_PACKS'] = L(PACKS); links.append(pn)\n    elif style == 'driver_dir':\n        lk = os.path.join(os.path.dirname(drv).replace(os.path.join(os.environ['L0_HOME'], 'drivers'), os.environ['L0_SCRATCH']), 'packs_%s_%s%s' % (P, D, r2)); os.environ['VOLAT_PACKS'] = lk; links.append(lk)   # L0_v3: a driver_dir member's links stay on the WDBLACK (L0_HOME)",
+    "old": "        pn = '%s/pn_%s_%s%s' % (W, P, J, r2); os.makedirs(pn); os.environ['VOLAT_PACKS'] = L(PACKS); links.append(pn)\n    elif style == 'driver_dir':\n        lk = os.path.join(os.path.dirname(drv).replace(os.path.join(os.environ['L0_HOME'], 'drivers'), '${DATA_DRIVE}/judge_scratch'), 'packs_%s_%s%s' % (P, D, r2)); os.environ['VOLAT_PACKS'] = lk; links.append(lk)   # L0_v3: a driver_dir member's links stay on the WDBLACK (L0_HOME)",
+    "why": "the scratch root -> SCRATCH (L0_SCRATCH)"
+   },
+   {
+    "new": "    mf = os.path.join(root or L(L0B), D, 'parts', P + '.manifest.tsv') if not (root and style == 'driver_dir') else \\\n        os.path.join(os.path.dirname(drv).replace(os.path.join(os.environ['L0_HOME'], 'drivers'), os.environ['L0_SCRATCH']), 'r2_l0b', D, 'parts', P + '.manifest.tsv')   # L0_v3: data on the WDBLACK (L0_HOME)",
+    "old": "    mf = os.path.join(root or L(L0B), D, 'parts', P + '.manifest.tsv') if not (root and style == 'driver_dir') else \\\n        os.path.join(os.path.dirname(drv).replace(os.path.join(os.environ['L0_HOME'], 'drivers'), '${DATA_DRIVE}/judge_scratch'), 'r2_l0b', D, 'parts', P + '.manifest.tsv')   # L0_v3: data on the WDBLACK (L0_HOME)",
+    "why": "the scratch root -> SCRATCH (L0_SCRATCH)"
+   },
+   {
+    "new": "MKLINKS = os.environ['L0_FX'] + '/testbed/value_audit/code/L0_y52f11/drivers/work_AB1/mklinks_v1.py'",
+    "old": "MKLINKS = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/drivers/work_AB1/mklinks_v1.py'",
+    "why": "the dev forensics root -> this home's tree/ (L0_FX)"
+   },
+   {
+    "new": "        pn = '%s/pn_%s_%s%s' % (W, P, J, r2); os.makedirs(pn); os.environ['VOLAT_PACKS'] = member_packs(P); links.append(pn)\n    elif style == 'driver_dir':\n        lk = os.path.join(os.path.dirname(drv).replace(os.path.join(os.environ['L0_HOME'], 'drivers'), os.environ['L0_SCRATCH']), 'packs_%s_%s%s' % (P, D, r2)); os.environ['VOLAT_PACKS'] = lk; links.append(lk)   # L0_v3: a driver_dir member's links stay on the WDBLACK (L0_HOME)",
+    "old": "        pn = '%s/pn_%s_%s%s' % (W, P, J, r2); os.makedirs(pn); os.environ['VOLAT_PACKS'] = member_packs(P); links.append(pn)\n    elif style == 'driver_dir':\n        lk = os.path.join(os.path.dirname(drv).replace(os.path.join(os.environ['L0_HOME'], 'drivers'), '${DATA_DRIVE}/judge_scratch'), 'packs_%s_%s%s' % (P, D, r2)); os.environ['VOLAT_PACKS'] = lk; links.append(lk)   # L0_v3: a driver_dir member's links stay on the WDBLACK (L0_HOME)",
+    "why": "the scratch root -> SCRATCH (L0_SCRATCH)"
+   },
+   {
+    "new": "    mf = os.path.join(wr or L(L0B), D, 'parts', P + '.manifest.tsv') if not (root and not force and style == 'driver_dir') else \\\n        os.path.join(os.path.dirname(drv).replace(os.path.join(os.environ['L0_HOME'], 'drivers'), os.environ['L0_SCRATCH']), 'r2_l0b', D, 'parts', P + '.manifest.tsv')   # L0_v3: data on the WDBLACK (L0_HOME)",
+    "old": "    mf = os.path.join(wr or L(L0B), D, 'parts', P + '.manifest.tsv') if not (root and not force and style == 'driver_dir') else \\\n        os.path.join(os.path.dirname(drv).replace(os.path.join(os.environ['L0_HOME'], 'drivers'), '${DATA_DRIVE}/judge_scratch'), 'r2_l0b', D, 'parts', P + '.manifest.tsv')   # L0_v3: data on the WDBLACK (L0_HOME)",
+    "why": "the scratch root -> SCRATCH (L0_SCRATCH)"
+   },
+   {
+    "new": "    return envd('DB2_E1R_HB', os.environ['L0_BOARDS'] + '/E1R.txt')",
+    "old": "    return envd('DB2_E1R_HB', '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/hb/E1R.txt')",
+    "why": "a board of the dev tree -> the boards folder of the runs (L0_BOARDS)"
+   },
+   {
+    "new": "def _l0shim():\n    \"\"\"layer0 V1.0 (PATCHES_V1): the home's shim (bin/l0_shim_v1.py, L0_SHIM): dev-tree paths of the pinned copies read as this home's copies\"\"\"\n    s = os.environ.get('L0_SHIM')\n    if s:\n        exec(compile(open(s).read(), s, 'exec'), globals())\n\n\n_l0shim()\nif '_l0m' not in globals():\n    def _l0m(v):\n        return v\n_L0BOOT = (\"import os, sys, runpy; sys.argv = sys.argv[1:]; sys.path[0] = os.path.dirname(os.path.abspath(sys.argv[0])); \"\n           \"os.environ['PYTHONPATH'] = os.path.join(os.path.dirname(os.environ['L0_SHIM']), 'l0site') + os.pathsep + os.environ.get('PYTHONPATH', ''); \"\n           \"exec(compile(open(os.environ['L0_SHIM']).read(), os.environ['L0_SHIM'], 'exec')); runpy.run_path(sys.argv[0], run_name='__main__')\")\n\n\ndef L(p):\n    \"\"\"a Mac path as this machine sees it\"\"\"",
+    "old": "def L(p):\n    \"\"\"a Mac path as this machine sees it\"\"\"",
+    "why": "the L0 home's paths its register and ENV.tsv record (the dev tree's) -> this home's tree (L0_FX), where they are read"
+   },
+   {
+    "new": "        st.insert(j, ('day complete', [pyx] + (['-c', _L0BOOT] if os.environ.get('L0_SHIM') else []) + [dct, D, '--root', M(fr)] +",
+    "old": "        st.insert(j, ('day complete', [pyx, dct, D, '--root', M(fr)] +",
+    "why": "the L0 home's paths its register and ENV.tsv record (the dev tree's) -> this home's tree (L0_FX), where they are read"
+   },
+   {
+    "new": "    return {r['producer']: {k: _l0m(v) for k, v in r.items()} for r in table(EDITIONS)}",
+    "old": "    return {r['producer']: r for r in table(EDITIONS)}",
+    "why": "the L0 home's paths its register and ENV.tsv record (the dev tree's) -> this home's tree (L0_FX), where they are read"
+   },
+   {
+    "new": "    return {P: {k: _l0m(v) for k, v in r.items()} for P, r in (EL.newest(L(PE)) if os.path.exists(L(PE)) else {}).items()}",
+    "old": "    return EL.newest(L(PE)) if os.path.exists(L(PE)) else {}",
+    "why": "the L0 home's paths its register and ENV.tsv record (the dev tree's) -> this home's tree (L0_FX), where they are read"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+Should I skip this minute?
+Given an alarm or fall at minute 0 and no real move yet, will the real move START within the next k minutes?
+
+The offer research is already in [the prior plan](OFFER_SCORING_STANDARD.md). The portable implementation retains the registered numerical functions. The local D050 rule describes stable progress retrospectively; it cannot tell an operating model when to stop emitting forecasts.
+
+| Precedent | What transfers to these scorecards |
+|---|---|
+| Kong et al., intraday price jumps | Predicting arrival in the next five minutes fixes an information clock. Their equity jump definition differs from this project's cost-scaled bar. [Paper](https://doi.org/10.1002/for.2721) |
+| Winterhalder et al., seizure prediction characteristic | A warning must fall in a specified interval. Extending a warning indefinitely creates spurious sensitivity. Use a bounded validity interval and charge false alerts at the event level. The 3-minute useful lead and the 5% budget below are local design choices. [Paper](https://jeti.uni-freiburg.de/papers/winterhalder_printed.pdf) |
+| Gensheimer & Narasimhan, discrete-time survival | Conditional one-interval event probabilities have a survival likelihood, with one contribution per at-risk interval. The authors' surv_likelihood and make_surv_array use longer bins and a censoring convention; a short grid of fully observed minute cells only needs direct binary likelihood. No neural-network dependency or fitting is necessary. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6348952/) · [Author implementation](https://github.com/MGensheimer/nnet-survival/blob/master/nnet_survival.py) |
+| Dynamic landmark prediction | A probability at a new decision conditions on survival to that decision and only uses information then available. This differs from fabricating a multi-minute chance by multiplying predictions that will be issued tomorrow. [Worked study](https://doi.org/10.1007/s40840-022-01300-5) |
+| PhysioNet 2019 early-warning scorer | Its compute_prediction_utility worked example permits evaluation of early and late alerts and false positives. The source scores time steps with clinical weights. Borrow its distinction between forecasting and decision utility; use the first notification per market event and our own lead window. [Official reference scorer](https://github.com/physionetchallenges/evaluation-2019/blob/master/evaluate_sepsis_score.py) |
+| Molchan and Lerch et al. | Charge warning exposure; score probabilities on the whole eligible roster. Post-outcome subsets help with attribution but can mislead if used for probability selection. [Warning exposure](https://doi.org/10.1016/0040-1951(91)90336-Q) · [Forecast evaluation](https://arxiv.org/abs/1512.09244) |
+
+Implementation decision: reuse the registered anchor scorer and its planted controls unchanged. Build the missing event ledger, minute-risk scorer and common false-event operating point locally. The professional references justify the evaluation structure, not the market onset proxy or a model keep.

@@ -1,0 +1,10 @@
+1,846 days, 2020-08-12 to 2025-08-31
+the usual move of a day, in 100: Bitcoin 2.15, since 2024 1.85, Ether 2.92, since 2024 2.61, Solana 4.43, since 2024 3.37, Zcash 3.80, since 2024 3.53
+the same fear: when Bitcoin gets 1,000 dollars, Ether gets 710, Solana gets 550, Zcash gets 520
+how much they go together, 1 is always: Bitcoin and Ether 0.80, Bitcoin and Solana 0.55, Bitcoin and Zcash 0.61, Ether and Solana 0.62, Ether and Zcash 0.65, Solana and Zcash 0.50
+four coins are worth 1.39 separate ones
+on Bitcoin's 20 worst days: all four at least 5 in 100 lower on 17, the others -14.6 on average. The three worst, in the same order: 2022-06-13 -15.4, -15.7, -6.6, -16.9; 2021-05-19 -14.4, -27.7, -37.5, -42.6; 2022-11-09 -14.1, -17.4, -42.2, -16.6
+a day with 5 in 100 or more down: Bitcoin 4.4 of 100, Ether 8.0 of 100, Solana 13.6 of 100, Zcash 12.8 of 100. All four on the same day 2.71; if they were separate 0.0062
+470 companies: the one in the middle moves by 1.00 in 100 on a usual day
+five companies drawn by lot go together by 0.28. They are worth 2.34 separate ones
+on a usual day 47 of 100 fall. On the worst days: 2015-08-24 100 of 100, -4.1; 2016-06-24 92 of 100, -4.0; 2018-02-05 100 of 100, -3.7; 2015-09-01 100 of 100, -2.9; 2015-08-21 99 of 100, -2.8

@@ -1,0 +1,89 @@
+[[decision]]
+what = 'TEXT_TOO_SMALL line: visible text drawn under 9 px on screen, font size times its drawn scale'
+value = '9 px; SVG text and tspan: font size times svg.getScreenCTM().a; HTML: computed font size times drawn height over layout height when transformed'
+source = 'ask: | fault | text | - | WIDER_THAN_SCREEN: document scroll width > window width + 1; TEXT_TOO_SMALL: visible text drawn under 9 px, the SVG font size times its scale on screen; TABLE_NO_SLIDE: a table wider than its box whose box does not scroll sideways; OVERLAP: two visible chart labels whose boxes overlap by more than 30 %; JS_ERROR: a page error in the console; EMPTY: no element inside #main after wait_s |'
+
+[[decision]]
+what = 'WIDER_THAN_SCREEN line'
+value = 'document.documentElement.scrollWidth > innerWidth + 1'
+source = 'ask:       WIDER_THAN_SCREEN: document.documentElement.scrollWidth > innerWidth + 1;'
+
+[[decision]]
+what = 'TABLE_NO_SLIDE: which tables count'
+value = 'a table whose scrollWidth > its parent clientWidth + 1 and no ancestor up to the page has overflow-x auto or scroll'
+source = "ask:       TABLE_NO_SLIDE: a table whose scrollWidth > its parent's clientWidth + 1 and no ancestor up to the page has overflow-x auto or"
+
+[[decision]]
+what = 'OVERLAP line and base'
+value = 'two visible SVG text labels under the same nearest svg whose box intersection is over 30 percent of the smaller box'
+source = "ask: | overlap base | intersection area over the smaller box's area, over 30 % | request, OVERLAP |"
+
+[[decision]]
+what = 'which text counts as visible'
+value = 'drawn box width and height > 0, inside the page width, not display none, not visibility hidden, opacity > 0'
+source = "ask:       width and height > 0, inside the page's width, not display none, not visibility hidden, opacity > 0;"
+
+[[decision]]
+what = 'phone emulation'
+value = 'width < 768 sets mobile true and touch on, deviceScaleFactor 1, sizes in CSS px'
+source = 'ask: | phone emulation | width < 768 sets mobile true and touch on, deviceScaleFactor 1 | lab owner (sizes in CSS px as the request gives them) |'
+
+[[decision]]
+what = 'local only: which bases are refused'
+value = 'any host other than 127.0.0.1 or localhost, refused before Chromium starts, exit 2, nothing written to --out'
+source = 'ask: | local only | host 127.0.0.1 or localhost; any other host refused before Chromium starts | request Example 3 |'
+
+[[decision]]
+what = 'EMPTY line'
+value = '#main has no element child after load plus wait_s'
+source = 'ask:       box; JS_ERROR: each page error or console error; EMPTY: #main has no element child.'
+
+[[decision]]
+what = 'default sizes'
+value = '375x812,1600x1000 in CSS px'
+source = 'ask: | sizes | text | px | the screen sizes checked | 375x812,1600x1000 |'
+
+[[decision]]
+what = 'default wait after load before measuring'
+value = '8 s'
+source = 'ask: | wait_s | float64 | s | time after load before measuring (pages draw from data) | 8 |'
+
+[[decision]]
+what = 'default tabs'
+value = '/project/ /dashboard/ /live/ /day/ /news/ /trading/ /calendar/ /livemetrics/ /crew/'
+source = 'ask:    e. tabs default: /project/ /dashboard/ /live/ /day/ /news/ /trading/ /calendar/ /livemetrics/ /crew/.'
+
+[[decision]]
+what = 'an --out folder that already holds files'
+value = 'refused before Chromium starts, nothing written'
+source = 'ask:    a. refuse any base whose host is not 127.0.0.1 or localhost (message: checks local servers only), and an --out that holds files.'
+
+[[decision]]
+what = 'refusal of a non-local base: when, exit code, words'
+value = 'before Chromium starts, one line REFUSED: checks local servers only (127.0.0.1 or localhost), not HOST, exit 2; PASS exit 0, FAIL exit 1'
+source = 'ask: 2. Example 3: a base whose host is not 127.0.0.1 or localhost is refused before Chromium starts: one line'
+
+[[decision]]
+what = 'element path and value'
+value = 'short CSS path: tag, id or first class, nth-of-type, at most 4 levels; value the number measured'
+source = 'ask:       element = a short CSS path (tag, id or first class, nth-of-type, at most 4 levels); value = the number measured.'
+
+[[decision]]
+what = 'emulation set before navigating, errors collected from the start'
+value = 'Emulation.setDeviceMetricsOverride with width, height, deviceScaleFactor 1, mobile true when width under 768, before navigation'
+source = 'ask:       Emulation.setDeviceMetricsOverride (width, height, deviceScaleFactor 1, mobile true when width < 768) before navigating;'
+
+[[decision]]
+what = 'which browser and runtime'
+value = 'headless Chromium build 1255 from the Playwright cache, driven over the DevTools protocol from Node 26 built-ins, nothing downloaded'
+source = 'ask: | which browser | the headless Chromium already in the Playwright cache, driven by the DevTools protocol from Node 26; no package download | lab owner: the Playwright package is not on this Mac (checked 10 Dec), the browser build is |'
+
+[[decision]]
+what = 'one browser for the run'
+value = 'one Chromium process for all sizes and tabs, temp profile removed at the end'
+source = 'ask: - Shared work computed once: one Chromium for the whole run.'
+
+[[decision]]
+what = 'run time limit'
+value = '300 s for the whole run'
+source = "ask:   request's 2 minutes. Limit: 300 s."

@@ -1,0 +1,13 @@
+# VENDOR_PLAN.tsv (Daily_Build / hl_download V1.0, LAYERS 31 Oct 2026): every file this home copies from the team's dev tree.
+# From the nightly's HL step (team/LAYERS/jobs/daily_go_v6/HL_LIVE_DAY_V4.job.sh 56e9fd31: its sync part) and the home kit V1.1 (taken from the
+# roster home's exact copies: the kit's own source is being edited to V1.2 by STRATEGY). home_path: the copy here (tree/ keeps the dev layout).
+# dev_path: the source, relative to the forensics root. Only hl_download_v5.sh is patched (PATCHES_V1.json): its three machine paths come from the settings.
+home_path	dev_path	role
+tree/team/LIVE4/tools/hl_node_sync/hl_node_sync_v1.py	team/LIVE4/tools/hl_node_sync/hl_node_sync_v1.py	LIVE4's day sync: runs the downloader for one day, then writes MANIFEST_<D>.tsv whole (owner LIVE4; copied exactly)
+tree/team/LIVE4/tools/hl_node_sync/aws_s3_capped.cfg	team/LIVE4/tools/hl_node_sync/aws_s3_capped.cfg	LIVE4's aws settings: 10 MB/s, 2 requests, the classic client; no keys (owner LIVE4; copied exactly)
+tree/team/LIVE4/tools/hl_node_sync/tests/test_hl_node_sync_v1.py	team/LIVE4/tools/hl_node_sync/tests/test_hl_node_sync_v1.py	LIVE4's tests of the sync (owner LIVE4; copied exactly; units runs 6 of its 8)
+tree/team/LAYERS/tools/hl_sync_v1/hl_download_v5.sh	team/LAYERS/tools/hl_sync_v1/hl_download_v5.sh	LAYERS' downloader v5 (LIVE4's v4 + the owner's HL gate); patched: DEST, the gate folder and the aws settings from the settings
+bin/home_v1.py	team/LAYERS/homes/roster/bin/home_v1.py	the home kit V1.1: vendor, check, release, install, current, github
+bin/path_scan_v1.py	team/LAYERS/homes/roster/bin/path_scan_v1.py	the home kit V1.1: no machine path in the code
+bin/isolation/sitecustomize.py	team/LAYERS/homes/roster/bin/isolation/sitecustomize.py	the home kit V1.1: every Python process logs a file opened under FORBID
+tests/test_home_kit_v1.py	team/LAYERS/homes/roster/tests/test_home_kit_v1.py	the home kit V1.1's tests

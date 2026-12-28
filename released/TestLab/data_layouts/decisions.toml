@@ -1,0 +1,59 @@
+[[decision]]
+what = 'a part'
+value = 'an entry of a day folder whose name has no ".aside_"; entries with ".aside_" are counted in aside_dirs, never in parts or part_names. Cited: ASK.md Job 1 and design Meanings decided 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'a layout and a row'
+value = 'a layout is the sorted set of part names; layout_id = first 16 hex of sha256 of the sorted names each followed by ";"; a row joins calendar-consecutive day folders with the same layout_id, so a one-day layout is a row of its own, a layout that comes back later opens a new row, and a missing day folder splits a run. Cited: ASK.md Job 1, design Meanings decided 2, ruling 1 point 1 and point 2, ruling 5 point 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'open'
+value = 'each day is OPEN when first_open_day_reader <= day <= last_open_day from SETTINGS.json, unless the store reader has its own guard with FIRST and LAST, which then wins and is named in the note column; a row is OPEN or CLOSED when all its days agree, MIXED when it holds both; a store with neither rule gets NONE. Cited: design Meanings decided 3 and ruling 4 point 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'proof days and how codes are read'
+value = '20260719 (last day of the 24-part layout) and 20260721 (inside the 139-part layout), both closed: code names from the day index files only (BASE/index.json and the other parts index files through lab3.days.Days code_parts), no value file opened, guard not called, source "index names, day closed"; plus 20260531 (open, old layout) through the guard codes(day), to show index names and guard codes agree on an open day. Rows: the proof coin BTC and MARKET; counts and names only. Cited: ASK.md Job 3, ruling 1 point 3, ruling 4 points 1-2, ruling 5 point 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'coins and coverage'
+value = 'coins and coin_list (sorted, ";", MARKET when the store has a market row) counted on the row first and last day from the store own index or folder names; a coin present on only some days of the row is a DATA_COVERAGE.tsv row with its own first_day, last_day, days. Cited: ruling 1 point 4'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which stores'
+value = 'every store in DATA_STORES.tsv plus every caller --extra-root (the narrator tables); a store root on disk missing from DATA_STORES.tsv is a row with reader "NONE (not in the index)" and a DATA_GAPS.tsv row, never left out. Cited: ruling 1 point 5'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'refuse'
+value = 'exit 2, REFUSED, nothing printed, for --values or any value-asking flag, or a store not in DATA_STORES.tsv nor an --extra-root; exit 0 when done. Cited: ASK.md Example 3 and design Meanings decided 5'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'output format and sort'
+value = 'tsv files in --out beside DATA_INDEX.tsv as the ask Output names them; DATA_LAYOUTS sorted by store then first_day, DATA_COVERAGE by store, coin, first_day, DATA_GAPS by store, LAYOUT_CODES_PROOF by day, row, code; names sorted as plain strings. Cited: ASK.md Job 1 and Output, contract key_columns'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'missing day folders'
+value = 'each calendar gap inside a store first..last day folder is one DATA_GAPS.tsv row: store, root, first_day, last_day (the missing days), days (their count), note "no day folder"; DATA_GAPS columns are store, root, first_day, last_day, days, note (first_day and last_day 0 on a root row). Cited: ruling 5 point 1, ruling 6'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'what the builder writes and the data verb'
+value = 'only src: src/data_layouts.py is the entry, with the CLI (build, and layout STORE [DAY]) and the function layout_rows(store, day=None) returning the DATA_LAYOUTS rows of the store or the one row holding day; DATA/data.py layout verb and the data page layouts section are wired to it by the lab owner at install (lab_install), with its own test there, never written by the builder. Cited: ruling 5 point 2, ruling 6'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'refused or empty store root'
+value = 'a root the sandbox refuses, or a root with no day folder, is a DATA_GAPS.tsv row with days 0 and the reason in note (refused, missing, empty), no DATA_LAYOUTS row, run.json day_folders "unknown" for that store, and the store is left out of the Accepted 1 count (days_in_layouts equal day_folders). Cited: ruling 5 point 4, ruling 6'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'how the guard is asked'
+value = 'the open proof day codes(day) and the reader own FIRST and LAST are asked of the reader in a child process (subprocess, 60 s timeout, exit 3 on failure), never imported, and never for a closed day. Cited: ruling 4 points 2-3, design Speed budget'
+source = 'a rule of the owner'

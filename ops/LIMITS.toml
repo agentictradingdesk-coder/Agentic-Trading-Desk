@@ -1,0 +1,56 @@
+# The owner's limits for the paper account (book chapter 23). Set once by the owner; locked: agents read it, never
+# write it (the guard, the Bash guard and the sandbox refuse it). Changed only by the owner, through tools/change.py, and
+# its fingerprint is checked every morning (ops/MORNING.toml R11).
+# why: book chapter 23;
+#      the owner's limits of 3 Dec 2026, 14:22-14:29Z: book Part 8
+# tools/limits.py checks every order of the account's paper desk against this file BEFORE its line is written, counting
+# every order of every strategy of the account at once. An order that breaks a clause is refused with the clause's id.
+# Paper only: nothing in this lab places an order on an exchange or moves money.
+
+[account]
+paper_usd = 10000            # the paper account (the book's convention)
+ledgers = "night/paper/*/paper/LEDGER.jsonl"   # the account's ledgers, under the ops folder: one per strategy on paper
+
+[position]                   # the owner, 3 Dec 14:22Z and 14:29Z; the ladder and the base, 3 Dec 20:24Z
+max_open = 1                 # L5: one position open at a time, across every strategy of the account
+risk_pct = 1.0               # L4: the loss at the stop is at most this percent of the account for a strategy proven on the
+                             # ladder (its newest move in ops/LIFECYCLE.tsv went to paper-full or live-candidate)
+risk_new_pct = 0.5           # L4: and at most this percent for any other strategy (a new one: the owner, 3 Dec 20:24Z)
+risk_pct_allowed = [0.5, 1.0]
+                             # "the account" in L4 and L11 is what it holds now: paper_usd plus every trade settled by the
+                             # order's hour (the owner, 3 Dec 20:24Z), not the starting paper_usd
+stop_sigmas = 1.5            # L3: the stop sits this many of the coin's usual hourly moves below the entry, the usual move
+                             # measured on the months before (tools/trade.py). Size = risk / the worst known loss at the
+                             # stop (tools/size.py): a coin that moves more gets a smaller position.
+
+[peak]
+max_fall_pct = 10            # L8: a fall of 10 percent from the account's peak sets ops/HALT; the owner resets
+                             # (tools/limits.py reset); until then nothing new is decided
+# No daily loss limit.
+
+[coins] # the owner: trade 5;
+allowed = ["BTC", "ETH", "SOL", "HYPE", "ZEC"]   # L1: the coins traded (team.toml [question] subjects)
+# The market list: the coins the market readings are made from (book chapter 63: tools/world_feed.py and
+# tools/unattended.py read it here). Never traded: L1 reads only allowed, and every allowed coin must be in it (else L0).
+# The real lab's research list: its year roster of the week of 30 Nov 2026 (ROSTER_YEAR52_V1: the year's 52 coins less the
+# owner's drops of 29 Oct, BONK and OP), ROSTER_20261130.csv, sha256 420cb417251abaeb8d47edd38b9d4fde39a3795fdd4d44a2f0d644a5fd72d172,
+# in its order.
+market = ["BTC", "ETH", "BNB", "XRP", "SOL", "TRX", "DOGE", "HYPE", "ADA", "BCH",
+          "ZEC", "LINK", "XLM", "LTC", "AVAX", "SUI", "SHIB", "WLFI", "TAO", "UNI",
+          "NEAR", "DOT", "AAVE", "PEPE", "WLD", "PUMP", "ENA", "FIL", "ARB", "HBAR",
+          "APT", "TRUMP", "PENGU", "ASTER", "ONDO", "XMR", "ETC", "DASH", "FET", "VIRTUAL",
+          "ICP", "INJ", "CRV", "SEI", "TIA", "RENDER", "ATOM", "VVV", "LIT", "LDO"]
+
+[orders]                     # checks on each order the owner's list does not cover, kept from the plan (RTS 6 Art 15)
+collar_pct = 1.0             # L2: an order's price within this percent of the coin's last price in the feed
+max_order_pct = 100          # L11: an order's value at most this percent of the account as it stands (the owner, 3 Dec
+                             # 20:24Z: no order larger than the account itself); the desk sizes no order past it
+max_orders_hour = 5          # L6: orders one strategy may send in one hour (refused ones count: they are messages)
+max_orders_day = 60          # L7: ... in one UTC day
+throttle_after = 3           # three refusals for L6 or L7 within 24 hours throttle the strategy: ops/THROTTLED/<strategy>,
+                             # which only the owner removes
+
+[agents]
+night_budget_usd = 5         # what the crew may spend in one night, in dollars at list prices (the owner, 3 Dec 20:24Z).
+                             # The conductor holds a start when the night's spend plus the cap of each run it would start
+                             # (team.toml [usage] max_budget_usd) would pass it; "owner to set" holds every agent job

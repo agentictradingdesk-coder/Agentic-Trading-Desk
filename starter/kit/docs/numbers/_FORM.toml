@@ -1,0 +1,28 @@
+# The card of one number (book chapter 15). Save it as docs/numbers/<column>.toml, with the column's name exactly as in the tables.
+# Only the owner writes a card. An agent may ask you for one, number by number: it cannot know the answers.
+# Whoever asks for the number gets this card with it: python3 tools/number_card.py get <column> <subject> <when>
+
+version = 1
+table = ""             # the table that holds it: the name in front of _YYYY-MM.csv, for example "days"
+what = ""              # what was counted, in one plain sentence
+over = ""              # over what time: this one moment, the hour before, the whole day
+unit = ""              # percent, minutes, loaves; or "none, it is a share"
+range = ""             # the lowest and the highest that can be true, and what each of them means
+known = ""             # when it is known: at once, the next morning, a week later
+empty_means = ""       # what an empty field means; it is never "nothing happened" unless somebody looked
+never_read_as = []     # every wrong reading that somebody has really made
+
+# The example is worked out by a program every day, and so is every row of the table that has all its parts. When somebody
+# changes the formula and forgets the card, the check says so. Names, numbers, + - * / and brackets.
+[example]
+formula = ""           # for example "(baked - sold) / baked * 100"
+with = {}              # for example {baked = 120, sold = 90}
+gives = 0              # for example 25.0
+
+# Two lines that may stand above [example] when they help:
+#min = 0               # a value below this is wrong
+#max = 100             # a value above this is wrong
+# A column that holds words and no numbers needs no example, but each word needs its meaning:
+#[words]
+#sun = "no rain between 6 and 14 o'clock"
+#rain = "rain in at least one of these hours"

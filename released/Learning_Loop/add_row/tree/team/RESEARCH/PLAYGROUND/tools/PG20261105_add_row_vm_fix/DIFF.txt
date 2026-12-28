@@ -1,0 +1,24 @@
+--- orig/add_row.py	2026-11-05 14:32:00.820730548 +0000
++++ code/add_row.py	2026-11-05 14:32:00.860881956 +0000
+@@ -40,6 +40,12 @@
+         FAIL(f'a tool change: the quoted rule is not in {f}: copy it exactly')
+ 
+ 
++def _started(p):
++    # st_birthtime exists on macOS only; elsewhere (Linux, the Cowork VM) fall back to the last change time
++    st = os.stat(p)
++    return getattr(st, 'st_birthtime', None) or st.st_mtime
++
++
+ def check_tried(path, rec):
+     """the loop's own rules: every field answered, a failure names its stage and layer, a test that read outcomes names its ledger row"""
+     empty = [k for k, v in rec.items() if not v.strip()]
+@@ -76,7 +82,7 @@
+             FAIL(f'failed_stage must be one of {sorted(stages)}')
+     if rec['verdict'] == 'PLANNED' and rec['months_read'] != 'none':
+         FAIL('PLANNED means no outcome was read')
+-    print(f'minutes since the thought file was started: {(time.time() - os.stat(os.path.join(here, rec["thought_file"])).st_birthtime) / 60:.0f}')
++    print(f'minutes since the thought file was started: {(time.time() - _started(os.path.join(here, rec["thought_file"]))) / 60:.0f}')
+     if rec['verdict'] == 'INVALID_TEST' and rec['fail_layer'] == 'PREMISE':
+         FAIL('an invalid test says nothing about the premise: name the layer that broke')
+     if rec['months_read'] != 'none' and rec['ledger_row'] == 'none':

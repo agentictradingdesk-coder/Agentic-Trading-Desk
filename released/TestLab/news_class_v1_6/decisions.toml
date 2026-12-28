@@ -1,0 +1,39 @@
+[[decision]]
+what = 'replace or quote'
+value = "replace each '\\r' and each '\\n' in a text field by one space before writing, never quoting alone, QUOTE_ALL or a CRLF terminator"
+source = 'ruling: testlab/rulings/news_class_v1_6_2.md'
+
+[[decision]]
+what = "'\\r\\n' together"
+value = 'two spaces, one per character, no collapsing'
+source = 'ruling: testlab/rulings/news_class_v1_6_2.md'
+
+[[decision]]
+what = 'which fields'
+value = 'every field whose value is a str, in all 24 CLASS_COLUMNS and in the gold tables; non-str values never touched'
+source = 'ruling: testlab/rulings/news_class_v1_6_2.md'
+
+[[decision]]
+what = "rows without '\\r' or '\\n'"
+value = 'byte-identical to V1_5: the 108 clean days keep their class_csv_sha16'
+source = 'ruling: testlab/rulings/news_class_v1_6_2.md'
+
+[[decision]]
+what = 'the 4 quoted days'
+value = "20251107, 20251218, 20260223, 20260320: the title loses the '\\r' (a space), sha16 changes, csv rows = MANIFEST rows"
+source = 'ruling: testlab/rulings/news_class_v1_6_2.md'
+
+[[decision]]
+what = 'which Python the tests use'
+value = "the service's S_PYTHON (news_class.sh l.36); the planted test also passes under the lab's python3"
+source = 'ruling: testlab/rulings/news_class_v1_6_2.md'
+
+[[decision]]
+what = 'which inputs'
+value = "V1_5's modules loaded with importlib from --code, never copied; the day's rows as nc_l3_classify.run gives them through history_run_v1; the sealed store read only as the before"
+source = 'ruling: testlab/rulings/news_class_v1_6_2.md'
+
+[[decision]]
+what = 'where the output goes'
+value = 'OUT_DIR/sealed/day=D/class name/ only; --out inside the --code folder or the sealed store refused with exit 2 before any read'
+source = 'ruling: testlab/rulings/news_class_v1_6_2.md'

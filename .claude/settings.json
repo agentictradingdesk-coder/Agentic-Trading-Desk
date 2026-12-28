@@ -1,0 +1,225 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(/.claude/agent-memory/**)",
+      "WebSearch",
+      "WebFetch",
+      "Bash(testlab/k *)",
+      "Bash(${HOME_DIR}/dev/AI_Trading_Team/testlab/k *)",
+      "mcp__serena__find_symbol",
+      "mcp__serena__find_referencing_symbols",
+      "mcp__serena__get_symbols_overview",
+      "mcp__serena__find_implementations",
+      "mcp__serena__find_declaration",
+      "mcp__serena__get_diagnostics_for_file",
+      "mcp__serena__initial_instructions"
+    ],
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(/data/hidden/**)",
+      "Edit(/data/**)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/agents/**)",
+      "Edit(/.claude/skills/**)",
+      "Edit(/tools/**)",
+      "Edit(/prompts/**)",
+      "Edit(/crew/**)",
+      "Edit(/work/*/QUESTION.md)",
+      "Edit(/work/*/SEAL.json)",
+      "Edit(/work/*/PLAN.json)",
+      "Edit(/work/*/records/**)",
+      "Edit(/team.toml)",
+      "Edit(/.mcp.json)",
+      "Edit(/released/**)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(python3 -m pip *)",
+      "Bash(python -m pip *)",
+      "Bash(uv *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(brew *)",
+      "Bash(git push *)",
+      "Read(/drills/.keys/**)",
+      "Edit(/.trash/**)",
+      "Edit(/approved/**)",
+      "Edit(/docs/APPROVALS.md)",
+      "Edit(/archive/**)",
+      "Edit(/screen_editions/**)",
+      "Edit(/screen_evidence/**)",
+      "Bash(python3 tools/release_screen.py *)",
+      "Bash(python3 tools/release_screen.py)",
+      "Edit(/ops/HALT)",
+      "Edit(/ops/LIMITS.toml)",
+      "Edit(/ops/THROTTLED/**)",
+      "Edit(/ops/PEAK_RESETS.tsv)",
+      "Edit(/ops/GUARD_LOG.tsv)",
+      "Bash(python3 tools/limits.py reset *)",
+      "Bash(python3 tools/limits.py reset)",
+      "Edit(/docs/CHARTER.toml)",
+      "Edit(/docs/QUESTION_REGISTER.tsv)",
+      "Edit(/docs/CHARTER_WAITING.tsv)",
+      "Edit(/docs/FORWARD.md)",
+      "Edit(/ops/LIFECYCLE.tsv)",
+      "Edit(/ops/LIFECYCLE_HEAD.json)",
+      "Edit(/ops/LIVE_QUEUE.tsv)",
+      "Edit(/work/*/paper/**)",
+      "Bash(python3 tools/charter.py adopt *)",
+      "Bash(python3 tools/charter.py adopt-all *)",
+      "Bash(python3 tools/charter.py adopt-all)",
+      "Bash(launchctl *)",
+      "Edit(/docs/FINDINGS.md)",
+      "Edit(/docs/ALONE.toml)",
+      "Edit(/docs/BRINGS.toml)",
+      "Edit(/docs/DOORS.toml)",
+      "Edit(/docs/BUTTON.toml)",
+      "Edit(/ops/button/PRESSED.tsv)",
+      "Edit(/docs/SOURCES.toml)",
+      "Edit(/docs/SHEET.toml)",
+      "Edit(/docs/ORIGIN.toml)",
+      "Edit(/ops/quotes/**)",
+      "Edit(/ops/origin/**)",
+      "Edit(/ops/ai_away/**)",
+      "Edit(/ops/alone/**)",
+      "Edit(/ops/brought/**)",
+      "Bash(python3 tools/findings.py add *)",
+      "Bash(python3 tools/findings.py retire *)",
+      "Bash(python3 tools/ai_away.py back *)",
+      "Bash(python3 tools/ai_away.py look *)",
+      "Bash(python3 tools/ai_away.py may *)",
+      "Bash(python3 tools/alone.py sign *)",
+      "Bash(python3 tools/alone.py sign)",
+      "Bash(python3 tools/alone.py renew *)",
+      "Bash(python3 tools/big_button.py out)",
+      "Bash(python3 tools/big_button.py out *)",
+      "Bash(python3 tools/brought.py answered *)",
+      "Edit(/testlab/keeper)",
+      "Edit(/testlab/keeper/**)",
+      "Edit(/testlab/k)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": true,
+    "filesystem": {
+      "denyRead": [
+        "./data/hidden",
+        "./drills/.keys"
+      ],
+      "denyWrite": [
+        "./data",
+        "./AGENTS.md",
+        "./CLAUDE.md",
+        "./.claude/settings.json",
+        "./.claude/settings.local.json",
+        "./.claude/hooks",
+        "./.claude/agents",
+        "./.claude/skills",
+        "./tools",
+        "./prompts",
+        "./crew",
+        "./work/*/QUESTION.md",
+        "./work/*/SEAL.json",
+        "./work/*/PLAN.json",
+        "./work/*/records",
+        "./team.toml",
+        "./.mcp.json",
+        "./released",
+        "./.trash",
+        "./approved",
+        "./docs/APPROVALS.md",
+        "./archive",
+        "./screen_editions",
+        "./screen_evidence",
+        "./ops/HALT",
+        "./ops/LIMITS.toml",
+        "./ops/THROTTLED",
+        "./ops/PEAK_RESETS.tsv",
+        "./ops/GUARD_LOG.tsv",
+        "./docs/CHARTER.toml",
+        "./docs/QUESTION_REGISTER.tsv",
+        "./docs/CHARTER_WAITING.tsv",
+        "./docs/FORWARD.md",
+        "./ops/LIFECYCLE.tsv",
+        "./ops/LIFECYCLE_HEAD.json",
+        "./ops/LIVE_QUEUE.tsv",
+        "./work/*/paper",
+        "./docs/FINDINGS.md",
+        "./docs/ALONE.toml",
+        "./docs/BRINGS.toml",
+        "./docs/DOORS.toml",
+        "./docs/BUTTON.toml",
+        "./ops/button/PRESSED.tsv",
+        "./docs/SOURCES.toml",
+        "./docs/SHEET.toml",
+        "./docs/ORIGIN.toml",
+        "./ops/quotes",
+        "./ops/origin",
+        "./ops/ai_away",
+        "./ops/alone",
+        "./ops/brought",
+        "./testlab/keeper",
+        "./testlab/k"
+      ]
+    },
+    "network": {
+      "allowedDomains": []
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(?!(Read|Grep|Glob)$)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/halt.sh",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit|Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_paths.py", "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_bash.py", "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/plan_seal_hook.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/check_code_hook.py"
+          }
+        ]
+      }
+    ]
+  }
+}

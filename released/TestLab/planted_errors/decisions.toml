@@ -1,0 +1,64 @@
+[[decision]]
+what = 'wrong_value plant'
+value = 'a drawn cell of a column listed for the entry is set to a value of the same column, taken from another row, that differs from it: the wrong value keeps the column type, so only its being wrong is planted, and the plant list chooses the columns'
+source = 'ask: about. Input: a parquet table, a list of plants (kind, how many, which columns: a wrong value, a missing value, a'
+
+[[decision]]
+what = 'missing_value plant'
+value = 'a drawn cell of a column listed for the entry is set to null'
+source = 'ask: about. Input: a parquet table, a list of plants (kind, how many, which columns: a wrong value, a missing value, a'
+
+[[decision]]
+what = 'duplicated_row plant'
+value = 'a drawn row is written again right after itself, so the copy holds that row twice'
+source = 'ask: duplicated row, a removed row, a time out of order, a jump or bump in a series, an extra event), a random seed, and the'
+
+[[decision]]
+what = 'removed_row plant'
+value = 'a drawn row is left out of the copy; its key is the plant key, as in the input'
+source = 'ask: duplicated row, a removed row, a time out of order, a jump or bump in a series, an extra event), a random seed, and the'
+
+[[decision]]
+what = 'time_out_of_order plant'
+value = 'a drawn row is swapped with the row after it in the file, only where that next row has a later --time, so the file order breaks time order; the plant key is the drawn row'
+source = 'ask: duplicated row, a removed row, a time out of order, a jump or bump in a series, an extra event), a random seed, and the'
+
+[[decision]]
+what = 'jump plant and its size'
+value = 'the size given by the caller in the plant list entry is added to a drawn cell of a listed numeric column; planted_errors chooses no size, because the ask names a jump or bump but gives no size, and it refuses a jump entry without one'
+source = 'ask: duplicated row, a removed row, a time out of order, a jump or bump in a series, an extra event), a random seed, and the'
+
+[[decision]]
+what = 'extra_event plant'
+value = 'a new row, a copy of a drawn row with its --time set to the midpoint between its time and the next later time, is written right after it, so the event is new and its time still fits the series; the plant key is the new row'
+source = 'ask: duplicated row, a removed row, a time out of order, a jump or bump in a series, an extra event), a random seed, and the'
+
+[[decision]]
+what = 'which rows and columns are drawn'
+value = 'rows drawn without repeat with numpy default_rng(--seed), so no two plants share a row and each finding key names at most one plant; a value plant draws its column among the columns listed for it and never touches the --key columns (a changed key could not be matched); too few rows for the plants is refused'
+source = 'ask: about. Input: a parquet table, a list of plants (kind, how many, which columns: a wrong value, a missing value, a'
+
+[[decision]]
+what = 'when a finding matches a plant'
+value = 'a finding matches a plant when its --key columns equal the plant row key exactly; a plant with at least one matching finding is caught, else missed; a finding matching no plant is a false alarm'
+source = "ask: own file the check never sees, runs the check on the copy, and matches the check's findings to the plants. Output, in"
+
+[[decision]]
+what = 'the kind of a false alarm'
+value = 'a false alarm has no plant kind, so false alarms are counted in their own row with kind empty, in results.parquet and kinds.parquet'
+source = 'ask: parquet: one row per plant (kind, key, caught or missed) and one row per finding that matches no plant (a false alarm),'
+
+[[decision]]
+what = 'receipt counts (the receipt shape holds one n_pass and one n_fail, so the per-kind counts go to kinds.parquet)'
+value = 'n_cases = plants + false alarms, n_pass = caught, n_fail = missed + false alarms'
+source = "ask: and one receipt in the lab's receipt shape (testlab/tools/receipt) with caught, missed and false alarms per kind. The same"
+
+[[decision]]
+what = 'receipt result and pass line'
+value = "result PASS only when n_fail is 0, else FAIL; pass_line = 'every plant caught and no false alarm', pass_line_utc = started_utc. The ask's own test of trust: a check is trusted only when it catches the wrong input it was not told about, so one missed plant is not trusted; the caller chooses the plants, so a plant the check cannot see is the caller's choice, shown per kind in kinds.parquet"
+source = 'ask: Build the planted-errors check for the test lab. A check is trusted only when it catches wrong input it was not told'
+
+[[decision]]
+what = 'order of the output rows'
+value = 'one default_rng(--seed) draws in the order of the plant list rows, then each entry n draws; plants.parquet and the plant rows of results.parquet follow that draw order, then the false alarm rows sorted by key; kinds.parquet lists the kinds in plant list order, the false alarm row (kind empty) last'
+source = 'ask: seed gives the same plants. Generic: any table and any check that writes keyed findings. Keep it small.'

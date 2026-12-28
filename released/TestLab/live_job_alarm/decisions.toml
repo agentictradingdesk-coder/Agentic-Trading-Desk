@@ -1,0 +1,54 @@
+[[decision]]
+what = 'when a job is late'
+value = 'late = yes when age_s is over cadence_s + usual_publish_s + 10 s; an age equal to the limit is on time. Cited: ASK.md design step 3 and Meanings decided row 1 (older than one cadence plus its usual publish time plus 10 s)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'newest output time'
+value = 'the minute the output is about, never the write time when the output carries a minute; a tick is stamped with the START of its minute, so its time is the END of that minute; the last tick line of the log is the one used, as the stopgap live_alarm.py does; file_mtime only for a job whose output carries no minute. Cited: ruling 1 point 3 and ASK.md Meanings decided row 2'
+source = 'ruling: testlab/rulings/live_job_alarm_1.md'
+
+[[decision]]
+what = 'no output and not readable'
+value = 'both are late = yes with newest_output_time and age_s null. NO_OUTPUT: the file is missing from a folder that exists, or it was read and holds no output (for tick_log: no tick line in the last 1 MB). NOT_READABLE: the folder of the path does not exist, or the file is there and cannot be opened or parsed. Cited: ruling 1 points 1, 2 and 4; the folder test only tells apart the missing file of point 2 and the path that does not exist of point 4, and late is yes in both'
+source = 'ruling: testlab/rulings/live_job_alarm_1.md'
+
+[[decision]]
+what = 'which day of a dated path'
+value = 'the strftime marks of a path are filled with the UTC day of the check; when that file is missing or holds no row yet, the file of the day before is read, so midnight alone never makes a job late. Cited: ASK.md Data it reads (days allowed: today and yesterday) and the B5 contract, key input'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'how much of a log is read'
+value = 'the last 64 KB of a log or health file; only for a tick_log whose last 64 KB hold no tick line, the last 1 MB; of a health_parquet file the last row group, column t only. Cited: ruling 1 point 2 (no tick line in the last 1 MB) and ASK.md Speed budget (last 64 KB, last row group)'
+source = 'ruling: testlab/rulings/live_job_alarm_1.md'
+
+[[decision]]
+what = 'how often'
+value = 'one check each 20 s by default; --check-every may be less and is refused above 20. Cited: ASK.md Job (every 20 s or less), Input row check_every, Meanings decided row 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'when to send'
+value = 'on a change from on time to late (event late), from late to on time (event back), and each 600 s after the last send while still late (event still_late). One send to each receiver. A first check with no record counts a late job as a change and an on-time job as none. A send that failed was not sent, so it is still due to that receiver at the next check. Cited: ASK.md design step 4 (on a change of state only, and again each 10 minutes while late)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'send time limit'
+value = 'each send ends within 20 s of its check: the sends of a check run side by side, and one still running 15 s after the start of its check is cut and recorded as failed, which leaves 5 s to cut it and write the record. Cited: ruling 2 (each send within 20 s of the check)'
+source = 'ruling: testlab/rulings/live_job_alarm_2.md'
+
+[[decision]]
+what = 'who gets it'
+value = 'each member named in --to (inbox), the owner top line (STATE.json) and the macOS notification; no phone sender exists in the lab, so the top line is the phone notice. Cited: ASK.md Meanings decided row 4'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'warm-up'
+value = 'a job whose log shows a START line newer than its last tick is still late; the alarm only adds late, warming up since HH:MMZ; warmup_s never moves the limit. Cited: ASK.md Meanings decided row 5 (still late, never hidden)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'refusal of an alert log'
+value = 'a job whose file name holds the word alert (any case), or whose path lies in the tool own OUT_DIR, is REFUSED: exit 2, nothing read, sent or written. The message says that a job age is read from its OUTPUT and not from an alert log. Cited: ASK.md Example 3 and ruling 1 point 5'
+source = 'ruling: testlab/rulings/live_job_alarm_1.md'

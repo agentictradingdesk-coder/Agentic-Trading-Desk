@@ -1,0 +1,8 @@
+a week, 5 trades   the good rule loses money in  43 of 100, a coin in  50
+a month, 21        the good rule loses money in  36 of 100, a coin in  50
+a quarter, 63      the good rule loses money in  26 of 100, a coin in  50
+a year, 251        the good rule loses money in  10 of 100, a coin in  50
+both side by side,   5 trades: the good one is ahead in 43 of 100, level in 25, the coin is ahead in 33
+both side by side,  21 trades: the good one is ahead in 54 of 100, level in 12, the coin is ahead in 34
+both side by side, 251 trades: the good one is ahead in 80 of 100, level in 2, the coin is ahead in 17
+the good rule in a year of 52 weeks: 22.1 lost weeks, the longest row of them is 4 in the middle case, and at least 4 in 64 of 100 years

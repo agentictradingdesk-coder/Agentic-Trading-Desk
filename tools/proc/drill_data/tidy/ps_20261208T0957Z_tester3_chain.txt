@@ -1,0 +1,6 @@
+39241 39238 258560   0.1    02:05:19 ${HOME_DIR}/.local/bin/claude inbox-tester3-20261208T073748Z
+23856 39241   1008   0.0       28:25 zsh
+23940 23856  19776   0.0       28:23 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/keeper.py check
+95537 23940 292896   3.3       12:16 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py run 
+56491 95537 107584  22.7       00:15 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py run 
+57538 56491  68080  17.2       00:00 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools/receipt/src/receipt

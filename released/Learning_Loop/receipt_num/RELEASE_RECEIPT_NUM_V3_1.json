@@ -1,0 +1,20 @@
+{
+ "area": "Learning_Loop",
+ "edition": "RECEIPT_NUM_V3_1",
+ "files": {
+  "ARCHITECTURE.md": "1a29392cd663cdd3",
+  "README.md": "3e48e3f0138b3819",
+  "SCOPE.md": "b92fde6e42f4f217",
+  "TOOL_CARD.md": "4fda94a3bd3fc953",
+  "tree/team/SCOUT/pack_kit/receipt_num_v2/receipt_num_v2.py": "b0c2770f57addc2b",
+  "tree/team/SCOUT/pack_kit/receipt_num_v2/tests/test_receipt_num_v2.py": "cad7f28c2dcd748b",
+  "tree/team/SCOUT/pack_kit/receipt_num_v3/receipt_num_v3.py": "0949586abbcf6f4b",
+  "tree/team/SCOUT/pack_kit/receipt_num_v3/tests/test_receipt_num_v3.py": "c67a10280d1117b2"
+ },
+ "owner": "SCOUT",
+ "released_by": "SCO-A160",
+ "staged_by": "SCO-A160",
+ "tool": "receipt_num",
+ "utc": "2026-11-06T18:38:53Z",
+ "public_copy": "names and paths were made neutral, so the sums were made again; 2 files of the lab's own copy are not here"
+}

@@ -1,0 +1,74 @@
+{
+ "check": "after",
+ "made": "2026-12-24 09:07",
+ "rule": "76a7c91149fd",
+ "prices": "c55f9255ae78d909c2d75d105e3c6046671ff3c7df6c9a4a9611fe14dccc80f4",
+ "tries": 20,
+ "marks": {
+  "5": [
+   "holds",
+   "+2.00 percent on average after 5 days, in 1 of 10 cases 10.42 against you first"
+  ],
+  "6": [
+   "holds",
+   "+0.30 percent of the move is gone before the first price you can have"
+  ]
+ },
+ "says": [
+  "What follows, from the first price you can have (next open), before costs. Plus means it rises, as the rule wants.",
+  "days  cases  average  middle  ordinary days  could be off by",
+  "1       479    +0.36   -0.02          +0.06             1.27",
+  "2       478    +0.67   +1.11          +0.17             1.22",
+  "3       478    +1.37   +2.18          +0.28             2.03",
+  "5       478    +2.00   +2.60          +0.50             2.20",
+  "8       477    +1.18   +1.45          +0.85             2.11",
+  "10      476    +2.01   +2.25          +1.07             2.23",
+  "",
+  "Within 5 days the best point is +5.62 percent and the worst point -2.43 percent in the middle case (ordinary: +1.83 and -1.54). In 1 of 10 cases it first goes 10.42 percent or more against you.",
+  "Average until the same end, by the price you get: at the close of the event (nobody gets that one) +2.30, at the next open +2.00, at the next close +1.61."
+ ],
+ "result": {
+  "shown": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   10
+  ],
+  "average": {
+   "1": 0.358414,
+   "2": 0.671807,
+   "3": 1.373883,
+   "5": 1.997192,
+   "8": 1.184072,
+   "10": 2.012724
+  },
+  "ordinary": {
+   "1": 0.063295,
+   "2": 0.169086,
+   "3": 0.276301,
+   "5": 0.497216,
+   "8": 0.847126,
+   "10": 1.074855
+  },
+  "off": {
+   "1": 1.266147,
+   "2": 1.215347,
+   "3": 2.0286,
+   "5": 2.203618,
+   "8": 2.114078,
+   "10": 2.227674
+  },
+  "best": 5.615319,
+  "worst": -2.434708,
+  "worst_tenth": -10.418777,
+  "hold": 5,
+  "first_price": {
+   "close": 2.301483,
+   "next open": 1.997192,
+   "next close": 1.610506
+  },
+  "off_at_the_end": 2.203618
+ }
+}

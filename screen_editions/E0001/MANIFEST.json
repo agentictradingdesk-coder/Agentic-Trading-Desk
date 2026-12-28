@@ -1,0 +1,12 @@
+{
+ "edition": "E0001",
+ "fingerprint": "aa6341689137fc0f",
+ "files": {
+  "README.md": "1314eaac96b3866728046401cf1a8ca079d45ed52a018810fb417981e4fa80f3",
+  "live_helper.py": "7232c6d0e65f23e58e21b6a308f9c196b633ec288213817519bd8d511807f7d8",
+  "pages.py": "0da5c87326504818d4b4126b128be8236b76114bf35c2f042d17357bb5c5ca88",
+  "readers.py": "778627597254aef37cddaa84cd693596792a9c1e5b97005cbc9a26bc95d84d5e",
+  "server.py": "e16d6f87021e946c4a6b1c87f2315ef0acadace3c6de8748f21341b0b3b77385",
+  "static/style.css": "d1f832552f1c08cc04d8e5f956f48a9829cb5d6598fd4bc3b0c43e1bcbaee581"
+ }
+}

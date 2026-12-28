@@ -1,0 +1,17 @@
+# TOOLS_R1.tsv (Daily_Build / daily_chain V1.0, LAYERS 31 Oct 2026): every install the chain's release calls, read once from its current
+# (the owner's release law: services run only from current). = TOOLS_V2.tsv 442cec056b00d1be (the 7 producers + the register) and the four
+# Daily_Build tools the release's step texts call (steps '-': their texts are this home's, code/daily_day_r1.py). Checked by
+# installs_v1.py --check --tools (daily_chain.sh check and supervise); a current that is not the proven release is said on hb and followed.
+tool	area	entry	settings	steps	proven_release	proven_sha16
+layer0	Metric_Production	layer0.sh	settings/SETTINGS_MAC_MINI.env	l0	LAYER0_V1_2	9f4d12267cbd529b
+price	Metric_Production	price.sh	settings/SETTINGS_MAC_MINI.env	price	PRICE_V1_1	f6af01e9de237d88
+pct	Metric_Production	pct.sh	settings/SETTINGS_MAC_MINI.env	pct_stage,pct_write	PCT_V1_1	bd7ae7c0a3f671e4
+x1_chains	Metric_Production	x1_chains.sh	settings/SETTINGS_MAC_MINI.env	x1	X1_CHAINS_V1_0	6cc9a33c354c45b6
+lab	Metric_Production	lab.sh	settings/SETTINGS_MAC_MINI.env	lab	LAB_V1_0	a783fd6724c622cd
+hl_live_day_tool	Metric_Production	hl.sh	settings/SETTINGS_MAC_MINI.env	hl	HL_LIVE_DAY_TOOL_V1_0	41bffd9752b6a64b
+intel_day_tool	Metric_Production	intel.sh	settings/SETTINGS_MAC_MINI.env	intel	INTEL_DAY_TOOL_V1_0	6d7010e8e57debce
+register	Metric_Register	register.sh	settings/SETTINGS_MAC_MINI.env	-	REGISTER_V2_3	bbaa3e2d9f797305
+roster	Daily_Build	roster.sh	settings/SETTINGS_MAC_MINI.env	-	ROSTER_V1_0	ff6710ec50c1f23e
+hl_download	Daily_Build	hl_download.sh	settings/SETTINGS_MAC_MINI.env	-	HL_DOWNLOAD_V1_0	a60d060b7fa2b554
+feed_day	Daily_Build	feed_day.sh	settings/SETTINGS_MAC_MINI.env	-	FEED_DAY_V1_0	3a4daa66de158cb5
+downloads	Daily_Build	downloads.sh	settings/SETTINGS_MAC_MINI.env	-	DOWNLOADS_V1_0_2	d6c43425924bf24c

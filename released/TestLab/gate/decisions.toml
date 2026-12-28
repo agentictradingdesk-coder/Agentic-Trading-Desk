@@ -1,0 +1,34 @@
+[[decision]]
+what = 'which rows of the checks table are needed checks'
+value = 'the distinct check values of the rows whose tool equals --tool and whose required is true; rows for another tool, and rows with required false or empty, are not needed checks'
+source = 'ask: tool name and its version fingerprint, and the list of checks that tool needs (a parquet table: tool, check, required).'
+
+[[decision]]
+what = 'which receipts count for a needed check, and which one is the newest'
+value = 'the receipt files receipt_*.parquet in --receipts whose tool equals --tool, tool_fp equals --tool-fp and check equals the needed check; the newest is the one with the latest written_utc, then the latest started_utc; when two receipts tie on both, the check passes only if every tied receipt would pass, so a tie never hides a failed receipt'
+source = 'ask: For each needed check the gate finds the newest receipt for that tool version and check, and says pass only when every'
+
+[[decision]]
+what = 'when a needed check passes'
+value = 'its newest receipt has result PASS and pass_line_utc strictly earlier than started_utc (a pass line fixed in the same second as the start is not before the run); an older passed receipt never makes up for a newer one that fails; a receipt for another version fingerprint never counts'
+source = "ask: needed check has a receipt that passed, whose pass line was written before its run (from the receipt's own fields), for"
+
+[[decision]]
+what = 'the why text of a check row'
+value = 'the first reason that applies, in this order: no receipt for this tool and check; no receipt for this version fingerprint (receipts exist for other fingerprints); the newest receipt failed; the pass line was written at T, not before the run at T; pass. Each names the receipt file it judged, when there is one'
+source = 'ask: passed or not, why), and one row with the verdict; exit 0 on pass, 1 on fail. It writes its own receipt in the same shape.'
+
+[[decision]]
+what = 'the verdict when the checks table lists no needed check for the tool'
+value = 'fail, with why saying no needed check is listed: a tool with no listed check has no lab check that passed with a saved receipt'
+source = 'ask: Build the gate for the test lab. No tool may run on real days until its lab checks have passed with a saved receipt. The'
+
+[[decision]]
+what = 'row order of gate.parquet and the exit code when the gate cannot judge'
+value = 'check rows sorted by check name, the verdict row last; a run that cannot judge (bad arguments, missing columns, an unreadable file) exits 2 with nothing written, since it is neither a pass nor a fail'
+source = 'ask: passed or not, why), and one row with the verdict; exit 0 on pass, 1 on fail. It writes its own receipt in the same shape.'
+
+[[decision]]
+what = 'the gate own receipt: counts, result and pass line'
+value = "tool = 'gate', check = 'gate', n_cases = needed checks, n_pass = needed checks whose row passed, n_fail = the others, result PASS only when the verdict is pass; pass_line = 'every needed check has a newest receipt for this tool version that passed with its pass line before its run', pass_line_utc = the modification time of src/gate.py in whole seconds, since the pass rule is written there before any run"
+source = 'ask: passed or not, why), and one row with the verdict; exit 0 on pass, 1 on fail. It writes its own receipt in the same shape.'

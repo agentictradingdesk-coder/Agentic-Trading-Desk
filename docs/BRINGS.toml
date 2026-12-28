@@ -1,0 +1,80 @@
+# What does each job of this lab bring, and how often at the least? (book chapter 63; tools/brought.py). Only the owner changes this page.
+#
+# FIRST DRAFT of 24 December 2026, written for the public copy. Our Lab owner has not corrected it yet. The files that it looks for stay on our
+# own computer, so on a download nearly every line is red and says "never": that is what a page of this kind has to say when nothing comes.
+#   python3 tools/brought.py          the page
+#   python3 tools/brought.py check    for the keeper, every morning
+#   python3 tools/brought.py home     the page for the owner's first hour back
+time_zone = "Europe/Berlin"
+
+# ---- the jobs that come by the clock ----
+[[job]]
+who = "baker"
+brings = "last night's day of data, built and checked"
+every_hours = 26
+made = "ops/baker/*_build.md"
+used_in = ["reports/evening/*.md", "ops/inbox/LEDGER.tsv"]
+
+[[job]]
+who = "scribe"
+brings = "a look at everything that runs live"
+every_hours = 2
+made = "ops/scribe/*.md"            # nobody has to answer it, so the page can only say that it was made
+
+[[job]]
+who = "tidy"
+brings = "room on the disks, and who takes it"
+every_hours = 2
+made = "ops/tidy/*.md"
+
+[[job]]
+who = "maestro"
+brings = "the goals of the day, and in the evening which of them were met"
+every_hours = 26
+made = "reports/*_inbox.md"
+used_in = "reports/evening/*.md"    # the evening page names the morning page whose goals it marks
+
+[[job]]
+who = "archie"
+brings = "a lesson that held, or a no with its reason"
+every_hours = 26
+made = "lessons/JOURNAL/*.md"
+used_in = "reports/evening/*.md"    # the evening page reads the journal of the day
+
+# ---- the jobs that come when there is a question ----
+[[job]]
+who = "doc"
+brings = "an answer from the data; a no counts too"
+every_hours = 170
+made = "work/*/REPORT.md"
+used_in = "work/*/checks/*.md"      # Tally's page names the report that it has counted again
+
+[[job]]
+who = "tally"
+brings = "the same numbers, counted again from nothing"
+every_hours = 170
+made = "work/*/checks/*tally*.md"
+used_in = "work/*/CLOSE.md"         # the last page of a study names the check that it stands on
+
+[[job]]
+who = "nitpick"
+brings = "the mistake that everybody else missed, or none"
+every_hours = 170
+made = "work/*/checks/*nitpick*.md"
+used_in = "work/*/CLOSE.md"
+
+[[job]]
+who = "builder"
+brings = "a tool that somebody opens again"
+every_hours = 170
+made = "tools/*.py"
+used_in = ["work/*/results/*.cmd", "work/*/PROGRESS.md", "work/*/TRIES.md"]   # a study that has started it
+
+# ---- what the house did by itself, for the page of the first hour back ----
+[[did]]
+file = "ops/proc/log.tsv"
+only = "FIX|CASE"
+
+[[did]]
+file = "ops/inbox/LEDGER.tsv"
+only = "failed|held|missed"

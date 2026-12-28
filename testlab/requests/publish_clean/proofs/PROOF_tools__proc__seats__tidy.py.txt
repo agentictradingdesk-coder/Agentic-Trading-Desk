@@ -1,0 +1,31 @@
+live file: tools/proc/seats/tidy.py
+change: comments, docstrings and text only
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/seats/tidy.py	2026-12-09 02:34:44
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__seats__tidy.py	2026-12-09 14:39:42
+@@ -1,7 +1,6 @@
+ """Tidy's checks for the procedure keeper (lab owner, TESTLAB seat, 8 Dec 2026).
+ 
+-. Tidy is the requester and the user; the lab owner builds (Tidy's word through
++Tidy is the requester and the user; the lab owner builds (Tidy's word through
+ the coordinator, 09:01Z). The meaning of each check is docs/procedures/TIDY_PROCEDURES.md.
+ 
+ The keeper runs outside Tidy's sandbox, so it measures what the sandbox refuses Tidy (top, sysctl vm.swapusage: Tidy's
+@@ -62,8 +61,7 @@
+ ROUND_DUE_MIN = 30         # the hourly round's note is due this long after its slot
+ YES_DUE_H = 2              # a yes not held within this: YES_NOT_HELD
+ HOLD_SPARE_H = 2           # a hold still there hold_hours + this after it was made: HOLD_OVERDUE
+-# P3, the memory alarm (every minute). At 09:35Z a test run took 25 GB: swap 2 -> 25 GB, memory free 59-64 %
++# P3, the memory alarm (every minute). At 09:35Z a test run took 25 GB: swap 2 -> 25 GB, memory free 59-64 %
+ # normal on 8 Dec: swap about 2 GB, memory free 84-88 %. Interim lines, checked against a week of minute readings.
+ ALARM_FREE_PCT = 70        # memory free under this ...
+ ALARM_SWAP_GB = 8          # ... and swap used above this, at this minute's reading and the one before: MEMORY_ALARM
+@@ -299,7 +297,7 @@
+ 
+ 
+ def m3_heavy(c):
+-    """the owner's rule: one heavy job at a time. Two seats running heavy jobs now and the hour before: HEAVY_TWO."""
++    """the owner's rule: one heavy job at a time. Two seats running heavy jobs now and the hour before: HEAVY_TWO."""
+     m = measure(c)
+     nm = norms(c)
+     now = heavy(m["seats"], nm)

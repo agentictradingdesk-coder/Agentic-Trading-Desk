@@ -1,0 +1,29 @@
+[[decision]]
+what = 'how the growth of time with the input is fitted, and how the full run time is estimated'
+value = 'a power law: numpy polyfit of log wall_s on log size, degree 1; the slope is time_exponent (1 is a straight line, above 1 is worse) and the estimate is the fitted line at --full-size'
+source = 'ask: time grows with the input (straight line, or worse), and from that estimates the time and memory of the full run it is'
+
+[[decision]]
+what = 'how the full run memory is estimated'
+value = 'the same power law fitted on log peak_mem_bytes on log size, read at --full-size; its slope is mem_exponent'
+source = 'ask: time grows with the input (straight line, or worse), and from that estimates the time and memory of the full run it is'
+
+[[decision]]
+what = 'when the check refuses'
+value = 'FAIL when the estimated wall time of the full run is greater than --limit-s; equal to the limit is not passing it'
+source = "ask: told about. It refuses (fails) when the estimate passes the limit, and names the step that grew fastest when the command"
+
+[[decision]]
+what = 'receipt pass_line text (the receipt tool refuses empty text)'
+value = "pass_line = 'estimated wall_s <= limit_s', pass_line_utc = started_utc"
+source = "ask: told about. It refuses (fails) when the estimate passes the limit, and names the step that grew fastest when the command"
+
+[[decision]]
+what = 'which step grew fastest'
+value = 'when the command holds {steps}, each run writes there a parquet table with columns step and seconds; the step whose log seconds on log size has the largest slope is named in fastest_step; empty when the command writes no step times'
+source = "ask: told about. It refuses (fails) when the estimate passes the limit, and names the step that grew fastest when the command"
+
+[[decision]]
+what = 'order of the runs and of the run rows'
+value = 'the inputs are run, and their rows written, in the order given in --inputs; --sizes must grow, else the command is refused before any output'
+source = 'ask: inputs of growing size (for example 1, 2 and 4 coin-days, or 1,000 / 10,000 / 100,000 rows), and a time limit for the'

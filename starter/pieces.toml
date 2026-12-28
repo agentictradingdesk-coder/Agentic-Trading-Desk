@@ -1,0 +1,431 @@
+# The pieces of the starter kit that can be taken into a project on their own (import_piece.py; GUIDE.md part 3).
+# files: paths in kit/, with * for several. needs: other pieces that come along. settings: the sections of team.toml the
+# piece reads. ignore: lines it needs in .gitignore. fit: what has to be changed for the project. check: a command that must
+# end with exit 0 once the piece is in place (or one of check_exit). The page kit/docs/PROGRAMS.md is made from this list:
+# python3 import_piece.py page --write.
+
+# the pieces in six groups, for everybody who chooses: `import_piece.py list` and the website read them here. Each piece stands in one group
+[groups]
+"Keep it running" = ["doors", "mail", "clock", "keeper", "night", "disk", "button", "ai-away", "alone"]
+"Help an agent think" = ["needs", "origin", "numbers", "state", "questions", "sheet"]
+"Who does the work" = ["crew", "who", "reviewer"]
+"Learn from it" = ["ledger", "index", "known", "sources", "calls", "lessons", "fair-test"]
+"Change it safely" = ["releases", "exam", "keys"]
+"When money is at stake" = ["money"]
+
+# what comes with a whole project only (tools/new_team.py)
+[whole]
+what = "start a project, and check that it still follows its rules"
+chapters = "19, 25"
+files = ["tools/new_team.py", "tools/team_design.py", "tools/check_setup.py", "tools/check_drift.py", "tools/new_bench.py", "tools/drill.py"]
+
+[[piece]]
+name = "doors"
+what = "one door every agent starts through: a clean start, only its own tools, read-only data, a spend limit, one run at a time"
+chapters = "2, 13, 22"
+files = ["tools/start_agent.sh", "tools/team.py", "tools/lines.py", "tools/mcp_config.py", "tools/session_rules.py", "tools/read_reach.py",
+         "tools/run_lock.py", "tools/run_watchdog.py", "tools/keep_record.py", "tools/check_question.py", "tools/soft_words.txt",
+         "tools/soft_words_project.txt", ".claude/settings.json", ".claude/hooks/*.py", ".claude/hooks/halt.sh", "tools/check_code.py", "tools/plan.py",
+         "tools/scan_text.py", "tools/with_answer.py", "docs/WITH_ANSWER.tsv", "tools/cards/run_lock.md", "tools/cards/read_reach.md",
+         "docs/CODING.md", "tools/knock.py", "docs/DOORS.toml"]
+needs = []
+settings = ["project", "data", "question", "results", "crew", "connectors", "read_reach", "models", "usage", "budget"]
+ignore = [".claude/settings.local.json", "__pycache__/", "*.pyc", "ops/run_locks/"]
+fit = ["team.toml [crew.writes]: one line for each agent, where it may write", "team.toml [crew.forbidden_tools]",
+       "a role file in .claude/agents/ and a start message prompts/start_<name>.md for each agent",
+       "if .claude/settings.json was there already: join the two by hand, and keep the stricter line each time",
+       "docs/DOORS.toml: strike out what this project does not have, and add what must never be opened, changed or sent here; then python3 tools/knock.py"]
+check = ["{python}", "tools/mcp_config.py", "--check"]
+
+[[piece]]
+name = "mail"
+what = "agents write to each other, and a program starts the one the message is for; duties at fixed times; the owner's page"
+chapters = "21, 29"
+files = ["tools/inbox.py", "tools/owner_ask_check.py", "tools/board.py", "tools/flow_check.py", "tools/learning_check.py", "tools/session_record.py",
+         "tools/scratch_check.py", "tools/api_credit.py", "prompts/start_inbox.md", "tools/cards/inbox.md", "tools/cards/board.md",
+         "tools/cards/flow_check.md", "tools/cards/learning_check.md", "tools/cards/session_record.md", "tools/cards/api_credit.md"]
+needs = ["doors"]
+settings = ["inbox"]
+ignore = ["ops/inbox/", "ops/board/", "ops/api_credit/", "ops/live/", "ops/owner_asks/", "work/inbox-*/"]
+fit = ["team.toml [inbox] members: the agents that have a role file, and flow_to: the one that takes what is stuck",
+       "one [[inbox.duty]] block for each job at a fixed time",
+       "team.toml [inbox] owner_is_asked_about: which questions may reach the owner at all, for example MONEY and SAFETY; ask the owner",
+       "prompts/start_inbox.md, step 3: where each member writes its answer"]
+check = ["{python}", "tools/inbox.py", "list"]
+
+[[piece]]
+name = "keeper"
+what = "a program that checks each step on a clock, repairs what it knows, and sends one case for the rest; you write settings, no code"
+chapters = "9, 53, 54"
+files = ["tools/proc/proc_keeper.py", "tools/proc/proc_drill_caretaker.py", "tools/proc/seats/caretaker.py", "tools/proc/procedures/caretaker.toml",
+         "docs/procedures/CARETAKER_PROCEDURES.md", ".claude/agents/caretaker.md", ".claude/agent-memory/caretaker/MEMORY.md",
+         "prompts/start_caretaker.md", "tools/key_check.py", "tools/cards/key_check.md"]
+needs = ["mail"]
+settings = []
+ignore = ["ops/proc/"]
+fit = ["tools/proc/procedures/caretaker.toml: one procedure for each step that must happen; take out the checks 'setup' (it needs the whole kit) and 'cards' (it needs the piece numbers) when those programs are not there",
+       "team.toml: caretaker in [inbox] members, [crew.writes] and [crew.forbidden_tools]"]
+check = ["{python}", "-B", "tools/proc/proc_drill_caretaker.py"]
+
+[[piece]]
+name = "clock"
+what = "this computer runs the mail and the keeper every minute, and a second line tells you when that stops"
+chapters = "29, 54"
+files = ["tools/clock.py", "tools/team.py"]
+needs = ["mail"]
+settings = ["alarm"]
+ignore = ["ops/clock/"]
+fit = ["team.toml [alarm] command: how a line of text reaches you", "then, by the owner: python3 tools/clock.py install"]
+check = ["{python}", "tools/clock.py", "show"]
+
+[[piece]]
+name = "button"
+what = "one button that stops everything at the same moment, then looks whether it really stands still, and names what does not"
+chapters = "23, 25, 62"
+files = ["tools/big_button.py", "docs/BUTTON.toml", "ops/button/README.md"]
+needs = []
+settings = []
+ignore = ["ops/HALT", "ops/button/*", "!ops/button/README.md"]
+fit = ["docs/BUTTON.toml: what has to stand still, what goes on and why, and where the owner goes by hand; python3 tools/big_button.py check names what the page forgets",
+       "each program of yours that sends, pays, prints or publishes asks before every step whether the file ops/HALT is there",
+       "if you did not take the piece doors: the first hook of kit/.claude/settings.json and .claude/hooks/halt.sh, or an agent that is started some other way goes on",
+       "the owner presses it once with everything running, reads the table, and pulls it out again; then a second one on another disk: python3 tools/big_button.py copy <folder>"]
+check = ["{python}", "tools/big_button.py", "check"]
+check_exit = [0, 1]
+
+[[piece]]
+name = "ai-away"
+what = "for the hours in which the AI is used up or does not answer: nobody is started and nobody has failed, the programs go on, you are told once, and afterwards one starts after the other"
+chapters = "3, 24"
+files = ["tools/ai_away.py", "ops/ai_away/README.md"]
+needs = ["mail"]
+settings = ["ai_away"]
+ignore = ["ops/ai_away/*", "!ops/ai_away/README.md"]
+fit = ["team.toml [ai_away] first: who starts first when it is back; by_hand: what does not start again by itself, such as a session that you have open",
+       "the sentence your AI says when it is used up: python3 tools/ai_away.py read \"<the sentence>\"; if the program does not know it, its beginning goes under used_up",
+       "how_full, if you have a command that prints how much is used: then the last part is kept for those in first, or for you"]
+check = ["{python}", "tools/ai_away.py", "now"]
+
+[[piece]]
+name = "alone"
+what = "for weeks without you: a page that says why it may run alone, a door that looks at it before anything leaves, one line for each job with the last thing somebody used, and a page for your first hour back"
+chapters = "62, 63"
+files = ["tools/alone.py", "tools/brought.py", "docs/ALONE.toml", "docs/BRINGS.toml", "ops/alone/README.md"]
+needs = []
+settings = []
+ignore = ["ops/alone/*", "!ops/alone/README.md", "ops/brought/"]
+fit = ["docs/ALONE.toml: the sentence on top, each reason with its proof and its 'unless', and the three lists; then the owner signs: python3 tools/alone.py sign",
+       "each program of yours that sends, pays, prints or publishes goes through the door: python3 tools/alone.py do <what> -- <the command>",
+       "docs/BRINGS.toml: one block for each job, with what it brings and how a program can see that somebody used it",
+       "a clock: tools/alone.py prove in the first minutes of the day, tools/brought.py check in the morning (the piece keeper has both steps ready)",
+       "keep both pages and ops/alone/ out of the agents' reach (the deny lines are in kit/.claude/settings.json, the piece doors)"]
+check = ["{python}", "tools/brought.py", "check"]
+
+[[piece]]
+name = "needs"
+what = "the fifteen questions every agent has and where your project answers them; and a line that comes with a program's answer"
+chapters = "14, 16"
+files = ["tools/agent_needs.py", "docs/AGENT_NEEDS.tsv", "tools/with_answer.py", "docs/WITH_ANSWER.tsv"]
+needs = []
+settings = []
+ignore = []
+fit = ["docs/AGENT_NEEDS.tsv: go through the fifteen questions and write where your project answers each; leave empty what has no answer",
+       "docs/WITH_ANSWER.tsv: take off the lines of programs you do not have",
+       "if you did not take the piece doors: add the PostToolUse hook for Bash from kit/.claude/settings.json (tools/with_answer.py hook)"]
+check = ["{python}", "tools/agent_needs.py", "check"]
+check_exit = [0, 1]
+
+[[piece]]
+name = "origin"
+what = "a card for every source: who has written it down, what is missing in it, what you may do with it. It comes beside the first number, a day mixed from two sources is found, and so is a name that means something else now"
+chapters = "27"
+files = ["tools/origin.py", "docs/ORIGIN.toml", "ops/origin/README.md", "tools/with_answer.py", "docs/WITH_ANSWER.tsv"]
+needs = []
+settings = []
+ignore = ["ops/origin/shown/"]
+fit = ["docs/ORIGIN.toml: where files come in (look_in), and one card for each source; the owner has read what is allowed, the agent has not",
+       "keep docs/ORIGIN.toml and ops/origin/ out of the agents' own hands (the deny lines are in kit/.claude/settings.json, the piece doors)",
+       "if you did not take the piece doors: add the PostToolUse hook for Bash and Read from kit/.claude/settings.json (tools/with_answer.py hook), and the card comes by itself",
+       "the night's work (the piece night): python3 tools/origin.py day {day} is the check of a table that is made from outside"]
+check = ["{python}", "tools/origin.py", "check"]
+check_exit = [0, 1]
+
+[[piece]]
+name = "numbers"
+what = "a card for every number, shown together with it: what was counted, what empty means, how not to read it, and whether it is a lot"
+chapters = "15"
+files = ["tools/number_card.py", "tools/team.py", "docs/numbers/_FORM.toml"]
+needs = []
+settings = ["project", "data", "question", "results", "crew"]
+ignore = []
+fit = ["docs/numbers/<column>.toml: one card for each column of your tables; the owner knows the answers, the agent asks for them"]
+check = ["{python}", "tools/number_card.py", "check"]
+check_exit = [0, 1]
+
+[[piece]]
+name = "state"
+what = "where a job stands and whether it gets closer: the last result is made again before a run, what is missing is counted after it, and a run that goes nowhere does not start"
+chapters = "17, 18"
+files = ["tools/job_state.py", "tools/fence.py", "tools/check_progress.py", "tools/lines.py", "tools/team.py", "work/_template/PROGRESS.md",
+         "work/_template/YARDSTICK.toml"]
+needs = []
+settings = ["project", "data", "question", "results", "crew", "state"]
+ignore = []
+fit = ["team.toml [state] members: who carries a job over several runs",
+       "YARDSTICK.toml in each job's folder: what is still missing, as a number that a program of yours can count",
+       "tools/start_agent.sh (the piece doors) calls it; a start script of your own calls 'open' before a run and 'count' after it"]
+check = ["{python}", "tools/job_state.py"]
+check_exit = [2]
+
+[[piece]]
+name = "questions"
+what = "a question that can be read one way only, a report where every number names its file, and a program that counts it again"
+chapters = "3, 4, 5, 10"
+files = ["work/_template/QUESTION.md", "work/_template/PROGRESS.md", "work/_template/REPORT.md", "work/_template/checks/.gitkeep",
+         "tools/new_study.py", "tools/check_question.py", "tools/check_progress.py", "tools/check_report.py", "tools/check_results.py",
+         "tools/recount.py", "tools/lines.py", "tools/team.py", "tools/soft_words.txt", "tools/soft_words_project.txt", "docs/CONVENTIONS.md",
+         "prompts/start_interview.md", "prompts/start_nitpick_question.md"]
+needs = []
+settings = ["project", "data", "question", "results", "crew"]
+ignore = ["work/*/scratch/"]
+fit = ["team.toml [question]: what a study is about, the units, the ways to split a result",
+       "docs/CONVENTIONS.md: the meanings that hold in every question"]
+check = ["{python}", "tools/new_study.py"]
+check_exit = [0, 1, 2]
+
+[[piece]]
+name = "crew"
+what = "a starting crew: one who coordinates, one who does the work, one who reads the question cold, one who counts again, one who looks outside"
+chapters = "10, 20"
+files = ["AGENTS.md", "CLAUDE.md", "crew/README.md", ".claude/agents/maestro.md", ".claude/agents/doc.md", ".claude/agents/nitpick.md",
+         ".claude/agents/tally.md", ".claude/agents/scout.md", ".claude/agent-memory/maestro/MEMORY.md", ".claude/agent-memory/doc/MEMORY.md",
+         ".claude/agent-memory/nitpick/MEMORY.md", ".claude/agent-memory/tally/MEMORY.md", ".claude/agent-memory/scout/MEMORY.md",
+         "prompts/start_maestro.md", "prompts/start_doc.md", "prompts/start_nitpick.md", "prompts/start_nitpick_question.md",
+         "prompts/start_tally.md", "prompts/start_scout.md"]
+needs = ["doors", "questions"]
+settings = []
+ignore = []
+fit = ["the role files: keep the roles your work needs, and give each one place to write",
+       "AGENTS.md: take out the parts about programs you did not take; if you have rules already, join them there and let CLAUDE.md hold one line, @AGENTS.md"]
+check = ["{python}", "tools/mcp_config.py", "--check"]
+
+[[piece]]
+name = "who"
+what = "who is in your crew, and why: eleven lines for each agent and what keeps each of them, how few would do, and the keys of those who have left"
+chapters = "20"
+files = ["tools/who.py", "crew/WHO.toml"]
+needs = []
+settings = []
+ignore = []
+fit = ["crew/WHO.toml: it describes the crew of the kit. Write your own there, in this order: the jobs, the pairs that must not be in one hand, eleven lines for each agent",
+       "then python3 tools/who.py check: it names every agent in .claude/agents/ that nobody has described, and every line that nothing keeps",
+       "once a week by a program (ops/proc or your own clock): python3 tools/who.py check"]
+check = ["{python}", "tools/who.py", "smallest"]
+
+[[piece]]
+name = "reviewer"
+what = "a reviewer from another family of AI models, who reads and never builds"
+chapters = "10"
+files = ["tools/run_skeptic.sh", "crew/skeptic.md", "prompts/start_skeptic.md", "tools/tests/skeptic_lock_tests.sh", ".claude/hooks/guard_paths.py"]
+needs = []
+settings = []
+ignore = []
+fit = ["it runs in OpenAI's Codex: install it and sign in yourself, then run tools/tests/skeptic_lock_tests.sh once"]
+check = []
+
+[[piece]]
+name = "ledger"
+what = "one line for every try, every fact and every decision: an older try comes back before the new one begins, a wrong line shows what stands on it, and no line can be changed"
+chapters = "6"
+files = ["tools/ledger.py", "tools/search.py", "docs/SEARCH.toml"]
+needs = []
+settings = []
+ignore = []
+fit = ["docs/SEARCH.toml: the words that mean the same in your work, and the pages you have already on which tries, lessons or decisions stand",
+       "the rules page (AGENTS.md): 'no try without a line, written before it starts', and 'what others build on is a fact, and somebody else checks it'",
+       "keep ops/ledger/ out of the agents' own hands (the deny lines are in kit/.claude/settings.json, the piece doors): only the program writes there",
+       "a clock: tools/ledger.py check every morning (the piece keeper has the step ready)"]
+check = ["{python}", "tools/ledger.py", "check"]
+
+[[piece]]
+name = "index"
+what = "one line for everything you have: what it is, how many there should be, which are missing and why; no file gets its place without its line; and one search finds it"
+chapters = "7, 31"
+files = ["tools/index.py", "tools/search.py", "docs/SEARCH.toml", "docs/things/_FORM.toml"]
+needs = []
+settings = []
+ignore = []
+fit = ["docs/things/<name>.toml: one page for each thing you have. Begin with the folder that everybody uses: python3 tools/index.py new <name> --where \"<folder>/{day}.csv\" --by <you>",
+       "docs/SEARCH.toml: the folders in which every file needs a line (watch), and the words that mean the same in your work",
+       "the rules page (AGENTS.md): 'ask first, then open: python3 tools/search.py <words>'",
+       "a clock: tools/index.py stock every night (the piece keeper has the step ready)"]
+check = ["{python}", "tools/index.py", "stock"]
+check_exit = [0, 1]
+
+[[piece]]
+name = "night"
+what = "the work of every night: each piece is whole or not there, a day gets a stamp when all of its pieces are there, a fault stops the line, and a power cut does no harm"
+chapters = "29, 31, 33"
+files = ["tools/night.py", "docs/NIGHT.toml"]
+needs = []
+settings = []
+ignore = ["ops/night/"]
+fit = ["docs/NIGHT.toml: one block for each piece of a day, and the few faults that a day may pass with",
+       "each program that makes a piece writes to {out}, ends with exit 0 when it is good and says in its last line why not; exit 75 means: not there yet",
+       "the rules page (AGENTS.md): 'ask for a day before you open it: python3 tools/night.py need <day>'",
+       "keep docs/NIGHT.toml and ops/night/ out of the agents' own hands (the deny lines are in kit/.claude/settings.json, the piece doors)",
+       "a clock: python3 tools/night.py tick every hour (the piece clock adds it by itself; else one line in your crontab, it stands on top of docs/NIGHT.toml), and check in the morning (the piece keeper has the step ready)"]
+check = ["{python}", "tools/night.py", "check"]
+check_exit = [0, 1]
+
+[[piece]]
+name = "calls"
+what = "what somebody says beforehand, with a number that says how sure: written down before it is decided, looked up by a program, every single one, and held against a mug that only knows how often it usually happens"
+chapters = "35"
+files = ["tools/calls.py", "docs/CALLS.toml"]
+needs = []
+settings = []
+ignore = ["ops/calls/lock"]
+fit = ["docs/CALLS.toml: one question that somebody in your project answers every day by feeling: what exactly, by when, what counts when it is equal",
+       "a small program of yours that looks the answer up: its last line is yes, no, void or a number; exit 75 means: nobody can know it yet",
+       "the start message of the agent that makes the calls: 'python3 tools/calls.py card <question> <day> --by <you>, then say it with a number'",
+       "keep docs/CALLS.toml and ops/calls/ out of the agents' own hands (the deny lines are in kit/.claude/settings.json, the piece doors); the two books in ops/calls/ belong into git",
+       "a clock: python3 tools/calls.py look every hour (the piece clock adds it by itself; else one line in your crontab, it stands on top of docs/CALLS.toml), and check in the morning (the piece keeper has the step ready)"]
+check = ["{python}", "tools/calls.py", "check"]
+
+[[piece]]
+name = "known"
+what = "many tries about one thing, and what they come to: a program calls each idea a guess, supported, confirmed or refuted, from the counted numbers alone; and one page that an agent reads before its next try"
+chapters = "12, 18, 41"
+files = ["tools/known.py", "docs/KNOWN.toml", ".claude/skills/next-round/SKILL.md", ".claude/skills/next-round/STUCK.md"]
+needs = []
+settings = []
+ignore = ["ops/known/lock"]
+fit = ["docs/KNOWN.toml, before the first try: what is counted, against which yardstick, how much is worth having, and which part of your cases lies in the locked drawer",
+       "each program of yours that tries something ends with three numbers: how much more than the yardstick, how much luck alone moves it, and on how many cases",
+       "the start message of the agent that tries: 'your way of working is .claude/skills/next-round/SKILL.md'; who writes what a number means, and who has the key to the drawer: two others",
+       "keep docs/KNOWN.toml and ops/known/ out of the agents' own hands (the deny lines are in kit/.claude/settings.json, the piece doors); the book in ops/known/ belongs into git",
+       "a clock: python3 tools/known.py check in the morning (the piece keeper has the step ready)"]
+check = ["{python}", "tools/known.py", "check"]
+
+[[piece]]
+name = "sources"
+what = "a source counts only when a program has opened it and has found in it the quoted sentence, word for word"
+chapters = "41"
+files = ["tools/quotes.py", "docs/SOURCES.toml", "ops/quotes/README.md"]
+needs = []
+settings = []
+ignore = []
+fit = ["docs/SOURCES.toml: the machines that a program may ask without you, and the pages whose sources are looked up",
+       "the rules of your agents, one line: a source from outside is its address, and what it says: <address> says \"the sentence, word for word\"",
+       "keep docs/SOURCES.toml and ops/quotes/ out of the agents' own hands (the deny lines are in kit/.claude/settings.json, the piece doors)",
+       "a clock: python3 tools/quotes.py open every hour (the piece clock adds it by itself as soon as the page names a machine; else one line in your crontab)"]
+check = ["{python}", "tools/quotes.py", "check"]
+
+[[piece]]
+name = "sheet"
+what = "the whole project on one sheet: the rooms, what each hands on, what must never happen. A program says what really stands, and finds what is connected and nobody has drawn"
+chapters = "26"
+files = ["tools/sheet.py", "docs/SHEET.toml"]
+needs = []
+settings = ["project"]
+ignore = []
+fit = ["docs/SHEET.toml: the rooms of this project, from what comes in to what goes out; then the programs of each room, and a command that shows that it stands",
+       "the two lines on the back name programs of the pieces doors and keys: write your own, one for each room, each with a program that can say no",
+       "docs/SHEET.toml is the owner's page: keep it out of the agents' own hands (the deny lines are in kit/.claude/settings.json, the piece doors)",
+       "then python3 tools/sheet.py build, and python3 tools/sheet.py check every night (the piece keeper: procedure P10)"]
+check = ["{python}", "tools/sheet.py"]
+
+[[piece]]
+name = "lessons"
+what = "each finished job leaves its lessons, one line each with its evidence; a lesson becomes a rule only after a fair trial"
+chapters = "6, 12"
+files = ["tools/check_close.py", "tools/lessons.py", "tools/lines.py", "tools/trial.py", "tools/decisions.py", "work/_template/CLOSE.md",
+         "docs/trials/_TEMPLATE.md", ".claude/agents/archie.md", ".claude/agent-memory/archie/MEMORY.md", "prompts/start_archie.md"]
+needs = []
+settings = []
+ignore = []
+fit = ["the rules page (AGENTS.md): 'before a job, read the brief: python3 tools/lessons.py brief <words>'"]
+check = ["{python}", "tools/lessons.py", "check"]
+
+[[piece]]
+name = "fair-test"
+what = "a bar sealed before the first try, data nobody has seen, every try counted, and a referee that opens the answer once"
+chapters = "10, 36, 37, 38, 39, 40, 42"
+files = ["tools/seal.py", "tools/check_seal.py", "tools/final_test.py", "tools/plan.py", "tools/measures.py", "tools/referee.py", "tools/luck.py",
+         "tools/score.py", "tools/check_score.py", "tools/walk_forward.py", "tools/model_io.py", "tools/check_leaks.py", "tools/check_readings.py",
+         "tools/make_world.py", "tools/simulator.py", "tools/spread.py", "tools/blind.py", "tools/autopsy.py", "tools/desk.py",
+         "tools/check_thread.py", "tools/session_record.py", "tools/findings.py", "tools/charter.py", "tools/hope_words.txt",
+         "work/_template/PLAN.md", "work/_template/PROPOSAL.md", "work/_template/THREAD.md", "tools/cards/referee.md",
+         "tools/cards/walk_forward.md", "tools/cards/charter.md"]
+needs = ["questions"]
+settings = ["world", "referee", "forecast"]
+ignore = ["drills/.keys/"]
+fit = ["team.toml [data]: which months the work may read; the months after them go to data/hidden/",
+       "tools/measures.py: the referee's own count of your measure, written by the owner and not by the agent it judges"]
+check = ["{python}", "tools/check_readings.py", "--help"]
+check_exit = [0, 1, 2]
+
+[[piece]]
+name = "disk"
+what = "a look every ten minutes whether there is still room, rules for what may be thrown away and when, a trash that keeps it a week, and a budget for heavy programs"
+chapters = "24, 30, 55"
+files = ["tools/space_watch.py", "docs/SPACE.toml", "ops/space/README.md", "tools/tidy.py", "tools/run_budget.py", "tools/team.py", ".claude/agents/tidy.md", ".claude/agent-memory/tidy/MEMORY.md", "prompts/start_tidy.md"]
+needs = []
+settings = ["project", "data", "question", "results", "crew", "tidy", "budget"]
+ignore = [".trash/", "scratch/", "work/*/scratch/", "ops/space/*", "!ops/space/README.md"]
+fit = ["docs/SPACE.toml: the drives, and how much must be left on them; who is told (alarm_to; the piece mail carries it, without it the line stands in ops/space/space_watch.log)",
+       "a clock: python3 tools/space_watch.py look every ten minutes (the piece clock adds it by itself; else one line in your crontab)",
+       "docs/SPACE.toml and ops/space/ are not for the agents' own hands (the deny lines are in kit/.claude/settings.json, the piece doors)",
+       "team.toml: one [[tidy.area]] for each kind of leftover, with who owns it and how it is made again"]
+check = ["{python}", "tools/tidy.py", "report"]
+check_exit = [0, 1]            # 1: it rings, for example because this disk is nearly full. That is an answer too
+
+[[piece]]
+name = "releases"
+what = "a tool gets a card before code, tests that carry the card's names, and a version that never changes"
+chapters = "8"
+files = ["tools/release.py", "tools/check_released.py", "tools/check_trace.py", "tools/lines.py", "tools/cards/_TEMPLATE.md", "docs/BUILDING_TOOLS.md",
+         "released/README.md"]
+needs = []
+settings = []
+ignore = []
+fit = ["docs/BUILDING_TOOLS.md: the levels, and which of your tools need which"]
+check = ["{python}", "tools/check_released.py"]
+
+[[piece]]
+name = "money"
+what = "for a trading desk only: paper trades with every cost, the owner's limits before every order, how much, and when to stop"
+chapters = "43, 44, 45, 46, 47"
+files = ["tools/trade.py", "tools/paper.py", "tools/limits.py", "tools/size.py", "tools/stop_rule.py", "tools/cards/trade.md", "tools/cards/paper.md",
+         "tools/cards/stop_rule.md", "tools/cards/limits.md"]
+needs = ["fair-test"]
+settings = []
+ignore = []
+fit = ["the costs, the stop and the limits: they are the owner's numbers (the settings each program names in its first lines)"]
+check = ["{python}", "tools/size.py", "--help"]
+check_exit = [0, 1, 2]
+
+[[piece]]
+name = "exam"
+what = "small jobs with a known answer, run before and after every change of the model; the same for an ability, with it and without it; and what each run cost"
+chapters = "11, 13, 56"
+files = ["tools/canary.py", "tools/canary/*", "tools/versions.py", "tools/session_record.py", "tools/cost.py", "tools/context_report.py", "tools/tool_audit.py",
+         "tools/evals/README.md", "tools/evals/run_arm.py", "docs/CHANGES.md", "tools/team.py"]
+needs = ["doors"]
+settings = ["models", "usage"]
+ignore = []
+fit = ["team.toml [models] claude_code_checked: the version the jobs last passed on"]
+check = ["{python}", "tools/cost.py"]
+check_exit = [0, 1]
+
+[[piece]]
+name = "keys"
+what = "finds a password, a key or an order address left in any file"
+chapters = "22, 23"
+files = ["tools/key_check.py"]
+needs = []
+settings = []
+ignore = []
+fit = []
+check = ["{python}", "tools/key_check.py"]

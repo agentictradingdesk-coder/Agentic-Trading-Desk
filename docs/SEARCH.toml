@@ -1,0 +1,49 @@
+# What python3 tools/search.py looks through in this repository. In a project of your own the page comes with the starter kit
+# (starter/kit/docs/SEARCH.toml) and names your own places. why: book chapter 7
+
+same = [["Bitcoin", "BTC"], ["Ether", "ETH", "Ethereum"], ["open interest", "OI"], ["liquidation", "liquidated", "forced selling"], ["order book", "book depth", "depth"],
+        ["agent", "intern"], ["ability", "abilities", "skill"], ["test", "exam"]]
+
+watch = []                 # the lab's data is not in this repository, so there is nothing to take stock of
+no_line_needed = []
+
+[[also]]
+kind = "chapter"
+files = ["docs/BOOK_MAP.tsv"]
+one_line_is = "a line"
+
+[[also]]
+kind = "tool"
+files = ["released/*/*/README.md", "strategy_guide/README.md", "starter/README.md"]
+one_line_is = "a file"
+
+[[also]]
+kind = "program"
+files = ["tools/*.py", "tools/*.sh"]
+one_line_is = "a file"
+
+[[also]]
+kind = "page"
+files = ["docs/*.md", "docs/system/*.md", "docs/procedures/*.md", "ops/runbooks/*.md", "starter/GUIDE.md", "starter/examples/*/README.md",
+         "strategy_guide/QUESTIONS.md"]
+one_line_is = "a file"
+
+[[also]]
+kind = "reading"
+files = ["docs/readings/READINGS.tsv"]
+one_line_is = "a line"
+
+[[also]]
+kind = "role"
+files = [".claude/agents/*.md"]
+one_line_is = "a file"
+
+[[also]]
+kind = "ability"
+files = [".claude/skills/*/SKILL.md", "released/Skills/*/SKILL.md", "starter/skills/*/SKILL.md", "strategy_guide/skills/*/SKILL.md"]
+one_line_is = "a file"
+
+[[also]]
+kind = "lesson"
+files = ["lessons/LESSONS.md"]
+one_line_is = "a line"

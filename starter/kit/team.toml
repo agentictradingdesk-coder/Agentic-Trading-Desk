@@ -1,0 +1,170 @@
+# The one settings page of this project. Every program in tools/ and every fence in .claude/hooks/ reads it; nothing that
+# belongs to one project is written anywhere else. Only the owner changes it (book chapter 9).
+#
+# The sections marked FIT are the ones you fit to your project. The others work as they are.
+
+# ---------- FIT: what this project is ----------
+[project]
+name = "XX"
+goal = "one sentence: what must be true when this project has done its job"
+
+[data]
+working_first = "2026-01"   # the months the agents may work on
+working_last = "2026-06"    # the months after it are held back in data/hidden/, for the one final test (book chapter 42)
+
+[question]
+subject_field = "subjects"                 # the line in QUESTION.md that says what a study is about (products, shops, coins ...)
+subjects = ["ONE", "TWO"]
+splits = ["per subject and month", "per subject", "per month", "all together"]
+units = ["pct", "ratio", "count", "minutes", "hours", "days", "money"]
+soft_words_extra = "tools/soft_words_project.txt"   # this project's own soft words, on top of tools/soft_words.txt
+
+[results]
+subject_column = "subject"                 # the results table's column for the subject ("ALL" for every subject)
+
+# ---------- FIT: who writes where, and what each may not use ----------
+[crew.writes]           # besides its own notebook, each member writes only here (paths from the project's folder)
+maestro = ["reports/*", "work/*/PROGRESS.md"]
+doc = ["work/*"]
+tally = ["work/*/checks/tally_*.md"]
+nitpick = ["work/*/checks/nitpick_*.md", "work/*/THREAD.md"]
+scout = ["notes/scout/*"]
+caretaker = ["ops/incidents/*", "ops/caretaker/*"]
+archie = ["lessons/JOURNAL/*"]      # the lessons themselves only through tools/lessons.py
+tidy = ["ops/tidy/*"]
+
+[crew.forbidden_tools]  # refused on the start line (tools/start_agent.sh) and checked in the role files (tools/check_setup.py)
+scout = ["Bash", "Edit", "Grep", "Glob", "Agent"]
+tally = ["Edit", "WebFetch", "WebSearch", "Agent"]
+nitpick = ["Edit", "WebFetch", "WebSearch", "Agent"]
+doc = ["WebFetch", "WebSearch", "Agent"]
+caretaker = ["Edit", "WebFetch", "WebSearch", "Agent"]
+archie = ["Edit", "WebFetch", "WebSearch", "Agent"]
+tidy = ["Edit", "WebFetch", "WebSearch", "Agent"]
+
+# ---------- FIT: the clock and the mail (tools/inbox.py; book chapters 21 and 29) ----------
+# Every minute one program looks at the mail and the clock: it sends each duty at its time, starts the member that has mail,
+# and gives a failed run's messages back. No agent waits for another, and none of them needs to be awake.
+[inbox]
+members = ["maestro", "doc", "tally", "nitpick", "scout", "caretaker", "archie", "tidy"]
+readers = ["owner", "desk", "keeper"]      # they have a box and are never started; "keeper" is the program that holds the steps
+outbox = {scout = "notes/scout/outbox"}    # a member with no shell answers through files that the clock sends in its name
+max_hops = 3                 # a chain of answers stops at its third: past that, write to maestro
+max_starts_per_hour = 4      # for each member; past it the messages wait
+max_tries = 2                # a message whose run fails twice goes to maestro as not delivered
+grace_minutes = 30           # a duty found later than this is not sent late: it is written down as missed
+dead_minutes = 10            # a run with no end line and no live lock counts as failed after this
+max_turns = 40
+time_zone = "UTC"            # the owner's page shows times and "today" in this zone, for example "Europe/London"
+flow_every_minutes = 15      # how often tools/flow_check.py looks whether anything is stuck; 0 turns it off
+flow_waiting_minutes = 30    # a message that waits longer than this is told to maestro
+flow_to = "maestro"
+owner_is_asked_about = []    # FIT: with ["MONEY", "SAFETY"] only questions that begin with one of these words reach you. Everything else the
+                             # agents decide, do, and tell you afterwards (tools/owner_ask_check.py). Empty: they may ask you anything
+learning_check_at = ""       # for example "19:30": who worked today and wrote no lesson? (tools/learning_check.py)
+learning_members = []
+
+# A duty is one job at one time. Copy this block for each: daily_at = "HH:MM" or every_hour_at = <minute> (UTC).
+#[[inbox.duty]]
+#name = "morning_page"
+#title = "the morning page"      # what the owner's page calls it
+#member = "maestro"
+#daily_at = "06:45"
+#text = """What to do, which file to write, and what a finished job looks like."""
+
+# ---------- FIT: when the AI is away (tools/ai_away.py; book chapters 3 and 24) ----------
+# All members drink from one glass, and the AI runs on somebody else's computers. When it is used up, or does not answer, every run ends at once.
+# Then nobody is started and nobody has failed, the messages wait, the programs go on, and you are told once. Afterwards one starts after the other.
+[ai_away]
+first = ["caretaker", "maestro"]   # who starts first when it is back. The others follow in the order of [inbox] members
+pause_minutes = 5            # between two of them, so that they do not drink the glass empty again in the same minute
+look_again_minutes = 60      # it is used up: one member asks again so often, alone, also before the time that it names. That time is not always true
+silent_minutes = 10          # it does not answer: one member tries again after so long
+tell_after_minutes = 30      # a shorter time without it is not worth a message to you
+by_hand = []                 # what does not start again by itself, for example "my own open session: go there and write a word"
+used_up = []                 # how a line begins when your AI is used up (regular expressions). The sentences of Claude Code are known already:
+silent = []                  # python3 tools/ai_away.py read "<the sentence>" shows what the program makes of one
+# If you have a command that prints how much is used, the last part can be kept: from so many percent on only those in first start, and with nobody in
+# first all the rest is yours. Try the command by hand before you write it here. It is asked every 15 minutes, and the largest percentage counts.
+how_full = []
+keep_for_first = 80
+
+# ---------- FIT: where a job stands, and whether it gets closer (tools/job_state.py; book chapters 17 and 18) ----------
+# Before a run of one of these members on a job (a folder in work/) a program looks at the job's page, gets the last result again, and
+# reads the yardstick the owner set (YARDSTICK.toml in that folder). When the result has moved, or the number of what is still
+# missing has not, the run does not start and you are told.
+[state]
+members = ["doc"]        # the members who carry a job over several runs
+page_words = 350         # NOW, the first part of a job's PROGRESS.md, is no longer than this: one page
+again_minutes = 15       # getting the last result again may take this long; a longer one is not tried
+
+# How an alarm reaches you when you are not looking (tools/clock.py). The alarm's text is added as the last word.
+# macOS: ["osascript", "-e", "on run argv", "-e", "display notification (item 1 of argv)", "-e", "end run"]
+# Linux desktop: ["notify-send", "AI team"]. A phone: any small script of yours that sends one line.
+[alarm]
+command = []
+silent_minutes = 10         # no tick that ended well for this long: you are told
+
+# ---------- FIT, only when it applies ----------
+# Folders outside the project that a member may read and never write, for example where a service keeps its logs:
+#   caretaker = ["/var/log/my-service"]
+[read_reach]
+
+# Outside tool servers (MCP: mail, files, a till, a notice board) the crew may use. None by default. A server in .mcp.json
+# reaches an agent only when it is named here (tools/mcp_config.py; book chapter 22):
+#   [connectors.notes]
+#   access = "read"          # "read": it only looks things up; "write": it can change, delete or send something
+#   roles = ["doc"]          # the members that may use it; every other one starts without it
+#   why = "the notice board: messages Doc needs for tonight's plan"
+[connectors]
+
+# ---------- what a run may cost, and on which model ----------
+# The exact model of each member is in its role file (model: claude-...), never an alias, which moves to a new model on the
+# day one is released. Before and after a change: python3 tools/canary.py, and both results in docs/CHANGES.md.
+[models]
+effort = "medium"
+claude_code_checked = "0.0.0"   # the Claude Code version the canary jobs last passed on
+
+[usage]
+max_budget_usd = 5          # one unattended run stops at this many dollars (list prices)
+
+[budget]                    # one program that reads data, started through tools/run_budget.py
+mem_mb = 4000
+minutes = 60
+max_runs = 2
+
+# ---------- the research desk (book chapters 35 to 42) ----------
+[world]
+kind = "shop"               # made-up worlds with a known answer (tools/make_world.py): shop, market, forecast
+held_back_months = 6
+
+[referee]
+chance = 0.05               # besides the sealed bar: a difference this large comes by chance less often than this
+settled_readings = []       # readings tools/check_readings.py flags that the owner has checked
+
+[forecast]
+warm_up_months = 2
+plan_first = true           # no try before the study's plan is sealed (tools/plan.py)
+
+# ---------- what may be thrown away, and when (tools/tidy.py) ----------
+# A rule names a kind of leftover, who owns it, how long it stays after its newest file changed, and how it is made again.
+# Tracked files, the data, released tools, records, questions, seals, reports and lessons are never deleted, whatever a rule
+# says. Everything goes to .trash/ first; only the owner moves it there and empties it.
+[tidy]
+trash_days = 7
+free_alarm_gb = 20
+full_alarm_days = 14
+
+[[tidy.area]]
+path = "work/*/scratch"
+what = "a job's in-between files, which no report reads"
+owner = "doc"
+keep_days = 14
+remake = "run the job's saved commands again"
+
+[[tidy.area]]
+path = "scratch/*"
+what = "shared caches and test copies"
+owner = "whoever's program wrote it"
+keep_days = 7
+remake = "the program that wrote it makes it again"

@@ -1,0 +1,2 @@
+# VENDOR.tsv: written by bin/home_v1.py vendor from VENDOR_PLAN.tsv 0b8b5951c5ed0a6c and PATCHES_V1.json fb5861d66649808e at 20261104T084540Z
+home_path	dev_path	dev_sha16	home_sha16	bytes	change	role

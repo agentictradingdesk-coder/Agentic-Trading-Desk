@@ -1,0 +1,6 @@
+doors and exits hold: a usual three weeks 25.34 dollars, the worst 50.85, from 2020-08-18 on
+   the worst day 20.40 dollars, 2025-04-07: ZEC was 40.6 in 100 lower when the exit was filled
+   if every exit were filled at its own price: 12.60 dollars
+the exits do not hold: a usual three weeks 31.24 dollars, the worst 134.46, from 2021-05-03 on. More than 100 dollars in 1.4 of 100
+the size does not hold, only five orders a day: 19.14 dollars of 200 are left in the middle, 3.66 at the least, 44.80 at the most
+no door at all, a loop that buys and sells everything once a second: from the costs alone half is gone after 12 minutes, nine tenths after 38

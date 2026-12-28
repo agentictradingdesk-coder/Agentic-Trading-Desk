@@ -1,0 +1,33 @@
+kind	name	value	unit	seat	detail
+memory	free_pct	89	%	-	memory_pressure -Q
+swap	used_gb	4.56	GB	-	sysctl vm.swapusage
+fseventsd	rss_gb	0.01	GB	system	line 5 GB
+load	load1	6.5	-	-	15 cores
+load	load5	6.36	-	-	15 cores
+load	load15	6.6	-	-	15 cores
+drive	mac	230.6	GB free	-	line 250.0 GB
+drive	wdblack	205.0	GB free	-	line 500.0 GB
+seat	system	10.7	GB	system	cpu 45% in 700 processes
+seat	live	7.56	GB	live	cpu 221% in 14 processes
+seat	sessions	5.9	GB	sessions	cpu 176% in 23 processes
+seat	build	5.1	GB	build	cpu 5% in 79 processes
+seat	apps	3.53	GB	apps	cpu 1% in 48 processes
+seat	crew	0.12	GB	crew	cpu 23% in 6 processes
+seat	testlab	0.1	GB	testlab	cpu 0% in 1 processes
+seat	dsk	0.03	GB	dsk	cpu 0% in 2 processes
+seat	bakery	0.02	GB	bakery	cpu 0% in 2 processes
+process	75979	4.65	GB	build	cpu 0% program8
+process	4499	2.78	GB	sessions	cpu 87% ${HOME_DIR}/.local/bin/claude
+process	97922	1.67	GB	live	cpu 138% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_12/tree/team/
+process	683	1.61	GB	apps	cpu 0% /Applications/App1.app/Contents/MacOS/App1
+process	9690	1.44	GB	live	cpu 11% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_6
+process	32429	1.43	GB	live	cpu 1% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	4498	1.15	GB	sessions	cpu 87% ${HOME_DIR}/.local/bin/claude
+process	36059	1.0	GB	live	cpu 0% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	31431	0.63	GB	system	cpu 0% program8
+process	89960	0.62	GB	system	cpu 0% /System/Library/service214
+process	46223	0.62	GB	sessions	cpu 0% ${HOME_DIR}/.local/bin/claude
+process	45248	0.61	GB	sessions	cpu 0% ${HOME_DIR}/.local/bin/claude
+process	90132	0.48	GB	sessions	cpu 1% ${HOME_DIR}/.local/bin/claude
+process	528	0.43	GB	apps	cpu 0% /Applications/App1.app/Contents/MacOS/App1
+process	83515	0.4	GB	apps	cpu 1% /Applications/App1.app/Contents/MacOS/App1

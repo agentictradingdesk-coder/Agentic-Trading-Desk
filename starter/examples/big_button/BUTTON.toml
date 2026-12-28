@@ -1,0 +1,24 @@
+# What has to stand still at the flower stall when somebody presses the big button. The empty page: starter/kit/docs/BUTTON.toml
+[[still]]
+what = "the orders to the grower"
+words = "stall.py orders"
+quiet = "ops/orders.txt"            # and nothing new may stand in the list of orders
+seconds = 6
+by_hand = "ring the grower: nothing more today"
+
+[[still]]
+what = "the agent that talks about the price"
+words = "stall.py haggler"
+seconds = 4
+by_hand = "close its window"
+
+[[still]]
+what = "the newsletter"
+words = "stall.py newsletter"
+seconds = 4
+by_hand = "the page of the post office, button Pause"
+
+[[goes_on]]
+what = "the thermometer in the cold room"
+words = "stall.py thermometer"
+because = "it sends nothing out, and an hour that nobody has written down is gone for ever"

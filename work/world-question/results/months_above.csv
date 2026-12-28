@@ -1,0 +1,5 @@
+study,coin,month,measure,value,unit,n_events,source
+world-question,ALL,ALL,months_above_0_run_001,0,count,6,work/world-question/results/run_001.csv
+world-question,ALL,ALL,months_above_0_run_002,3,count,6,work/world-question/results/run_002.csv
+world-question,ALL,ALL,months_above_0_run_003,3,count,6,work/world-question/results/run_003.csv
+world-question,ALL,ALL,months_above_0_run_004,5,count,6,work/world-question/results/run_004.csv

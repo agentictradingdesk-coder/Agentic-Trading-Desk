@@ -1,0 +1,127 @@
+# What lies here and was not released in this project: <folder>/<folder> -> <its release at home>. Git keeps it, so tools/check_released.py asks for no manifest.
+Daily_Build/daily_chain -> DAILY_CHAIN_V1_0_2
+Daily_Build/downloads -> DOWNLOADS_V1_0_5
+Daily_Build/feed_day -> FEED_DAY_V1_1
+Daily_Build/hl_download -> HL_DOWNLOAD_V1_0_3
+Daily_Build/roster -> ROSTER_V1_0_3
+Lab/scoring_kit -> SCORING_KIT_V0_3
+Learning_Loop/add_row -> ADD_ROW_V2
+Learning_Loop/classify_line -> CLASSIFY_LINE_V2_1
+Learning_Loop/learning_loop -> LEARNING_LOOP_V1_1
+Learning_Loop/ops_jobs -> OPS_JOBS_V2_1
+Learning_Loop/read_once -> READ_ONCE_V2_1
+Learning_Loop/receipt_num -> RECEIPT_NUM_V3_1
+Live/feed -> LIVE_FEED_V1_10_6
+Live/feed_refill -> LIVE_FEED_REFILL_V1_3_1
+Live/input_health -> LIVE_INPUT_HEALTH_V0_3
+Live/live_inputs -> LIVE_LIVE_INPUTS_V0_14_15
+Live/live_layer -> LIVE_LIVE_LAYER_V1_6_4
+Live/live_watch -> LIVE_LIVE_WATCH_V1_2_5
+Live/news_class -> LIVE_NEWS_CLASS_V1_6
+Live/news_feed -> LIVE_NEWS_FEED_V1_3_1
+Live/paper_trading -> LIVE_PAPER_TRADING_V2_1
+Metric_Production/hl_live_day_tool -> HL_LIVE_DAY_TOOL_V1_0_3
+Metric_Production/intel_day_tool -> INTEL_DAY_TOOL_V1_0_3
+Metric_Production/lab -> LAB_V1_0_3
+Metric_Production/layer0 -> LAYER0_V1_2_4
+Metric_Production/pct -> PCT_V1_5
+Metric_Production/price -> PRICE_V1_1_3
+Metric_Production/x1_chains -> X1_CHAINS_V1_0_6
+Skills/building-skills -> an ability of the lab, read from its SKILL.md
+Skills/disk-archive -> an ability of the lab, read from its SKILL.md
+Skills/find-what-is-wrong -> an ability of the lab, read from its SKILL.md
+Skills/lessons-learned -> an ability of the lab, read from its SKILL.md
+Skills/producer-design -> an ability of the lab, read from its SKILL.md
+Skills/research-tool-testing -> an ability of the lab, read from its SKILL.md
+Skills/seat-handover -> an ability of the lab, read from its SKILL.md
+Skills/team-coordinator -> an ability of the lab, read from its SKILL.md
+Skills/tool-review-checklist -> an ability of the lab, read from its SKILL.md
+Skills/volat-fast-work -> an ability of the lab, read from its SKILL.md
+Skills/volat-release -> an ability of the lab, read from its SKILL.md
+TestLab/approval_checks -> APPROVAL_CHECKS_V1_0
+TestLab/blind_sheet -> BLIND_SHEET_V1_0
+TestLab/btc_catch_rate -> BTC_CATCH_RATE_V1_0
+TestLab/build_fill_step -> BUILD_FILL_STEP_V1_0
+TestLab/cache_every_coin_zip -> CACHE_EVERY_COIN_ZIP_V1_1
+TestLab/chance_stability -> CHANCE_STABILITY_V1_0
+TestLab/change_points -> CHANGE_POINTS_V1_1
+TestLab/compare -> COMPARE_V1_0
+TestLab/context_place_fix -> CONTEXT_PLACE_FIX_V1_0
+TestLab/cost_model -> COST_MODEL_V1_1
+TestLab/cutoff -> CUTOFF_V1_0
+TestLab/data_layouts -> DATA_LAYOUTS_V1_0
+TestLab/day_guard -> DAY_GUARD_V9G_V1_1
+TestLab/day_recount -> DAY_RECOUNT_V1_0
+TestLab/doc_check -> DOC_CHECK_V1_0
+TestLab/echo_share -> ECHO_SHARE_V1_1
+TestLab/explain_model -> EXPLAIN_MODEL_V1_1
+TestLab/feed_avail_from_archive -> FEED_AVAIL_FROM_ARCHIVE_V1_0
+TestLab/feed_cycle_packed_hours -> FEED_CYCLE_PACKED_HOURS_V1_0
+TestLab/feed_day_move -> FEED_DAY_MOVE_V1_0
+TestLab/feed_fill_before_build_v1_1 -> FEED_FILL_BEFORE_BUILD_V1_1_V1_0
+TestLab/feed_fill_per_coin -> FEED_FILL_PER_COIN_V1_0
+TestLab/feed_hour_copy_parts_only -> FEED_HOUR_COPY_PARTS_ONLY_V1_0
+TestLab/feedbook_depth5_gaps -> FEEDBOOK_DEPTH5_GAPS_V1_0
+TestLab/flush_list_check -> FLUSH_LIST_CHECK_V1_1
+TestLab/gate -> GATE_V1_0
+TestLab/guard_compact_log -> GUARD_COMPACT_LOG_V1_0
+TestLab/hl_book_merge -> HL_BOOK_MERGE_V1_0
+TestLab/hl_into_lab_days -> HL_INTO_LAB_DAYS_V1_0
+TestLab/idea_pool -> IDEA_POOL_V1_1
+TestLab/job_slow_check -> JOB_SLOW_CHECK_V1_0
+TestLab/layer0_selftest_events -> LAYER0_SELFTEST_EVENTS_V1_0
+TestLab/lead_lag -> LEAD_LAG_V1_1
+TestLab/ledger -> LEDGER_V1_1
+TestLab/line_census -> LINE_CENSUS_V1_0
+TestLab/live_inputs_backlog_jump -> LIVE_INPUTS_BACKLOG_JUMP_V1_0
+TestLab/live_job_alarm -> LIVE_JOB_ALARM_V1_0
+TestLab/live_watch_v1_2_6 -> LIVE_WATCH_V1_2_6_V1_0
+TestLab/luck_fdr -> LUCK_FDR_V1_1
+TestLab/mac_watchdog -> MAC_WATCHDOG_V1_0
+TestLab/metrics_complete_check -> METRICS_COMPLETE_CHECK_V1_0
+TestLab/midnight_gap_check -> MIDNIGHT_GAP_CHECK_V1_0
+TestLab/news_class_v1_6 -> NEWS_CLASS_V1_6_V1_0
+TestLab/news_drift -> NEWS_DRIFT_V1_1
+TestLab/news_drift_v1_1 -> NEWS_DRIFT_V1_1_V1_0
+TestLab/news_watch -> NEWS_WATCH_V1_1
+TestLab/old_day_part_swap -> OLD_DAY_PART_SWAP_V1_0
+TestLab/old_day_part_swap_v1_1 -> OLD_DAY_PART_SWAP_V1_1_V1_0
+TestLab/open_log -> OPEN_LOG_V1_0
+TestLab/openlog_pack -> OPENLOG_PACK_V1_0
+TestLab/openlog_pack_v1_2 -> OPENLOG_PACK_V1_2_V1_0
+TestLab/part_census -> PART_CENSUS_V1_0
+TestLab/passline_ledger -> PASSLINE_LEDGER_V1_0
+TestLab/perf_report -> PERF_REPORT_V1_1
+TestLab/planted_errors -> PLANTED_ERRORS_V1_0
+TestLab/predict_check -> PREDICT_CHECK_V1_1
+TestLab/provenance -> PROVENANCE_V1_0
+TestLab/public_gate_leak_check -> PUBLIC_GATE_LEAK_CHECK_V1_0
+TestLab/reading_finder -> READING_FINDER_V1_0
+TestLab/reading_lookup -> READING_LOOKUP_V1_0
+TestLab/receipt -> RECEIPT_V1_1
+TestLab/release_name_8digits -> RELEASE_NAME_8DIGITS_V1_0
+TestLab/repair_wait_met -> REPAIR_WAIT_MET_V1_0
+TestLab/row_count -> ROW_COUNT_V1_0
+TestLab/row_count_print -> ROW_COUNT_PRINT_V1_0
+TestLab/rule_sweep -> RULE_SWEEP_V1_1
+TestLab/same_readings -> SAME_READINGS_V1_1
+TestLab/screens_phone_check -> SCREENS_PHONE_CHECK_V1_0
+TestLab/sequence_reader_v0_19 -> SEQUENCE_READER_V0_19_V1_1
+TestLab/sequence_reader_v0_20 -> SEQUENCE_READER_V0_20_V1_0
+TestLab/speed_check -> SPEED_CHECK_V1_0
+TestLab/swings_order_fix -> SWINGS_ORDER_FIX_V1_0
+TestLab/tidy_drive_holes -> TIDY_DRIVE_HOLES_V1_0
+TestLab/tidy_drive_notes_only -> TIDY_DRIVE_NOTES_ONLY_V1_0
+TestLab/tidy_drive_paths -> TIDY_DRIVE_PATHS_V1_0
+TestLab/tidy_drive_readers_v1_1 -> TIDY_DRIVE_READERS_V1_1_V1_0
+TestLab/tidy_drive_receipts -> TIDY_DRIVE_RECEIPTS_V1_0
+TestLab/tidy_drive_release_keep -> TIDY_DRIVE_RELEASE_KEEP_V1_0
+TestLab/together_check -> TOGETHER_CHECK_V1_1
+TestLab/ui_live_hist_keep_days -> UI_LIVE_HIST_KEEP_DAYS_V1_0
+TestLab/volx_dvol_store -> VOLX_DVOL_STORE_V1_0
+TestLab/what_matters -> WHAT_MATTERS_V1_1
+TestLab/yday_high_fix -> YDAY_HIGH_FIX_V1_0
+UI/UI2 -> UI2_V2_116
+UI/UI_CHAT -> UI_CHAT_V1_3
+day_files/1.0.0 -> a stand-in for Daily_Build/feed_day
+recorder/1.0.0 -> a stand-in for Live/feed

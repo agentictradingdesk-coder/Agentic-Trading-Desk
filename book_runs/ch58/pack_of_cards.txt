@@ -1,0 +1,10 @@
+a die,  8 drills: a page was never practised in 97 of 100 cases, 2.06 pages are missing on average, no drill was empty in 10.0 of 100
+a die, 12 drills: a page was never practised in 80 of 100 cases, 1.21 pages are missing on average, no drill was empty in 3.2 of 100
+a die, 24 drills: a page was never practised in 23 of 100 cases, 0.24 pages are missing on average, no drill was empty in 0.1 of 100
+a die: all six pages have come up after 18 drills in the middle case, after 31 in nine of ten
+a pack: all six after 8 drills at the latest, after 7.71 on average, and 2 of 8 are empty
+a die and no empty drill (exact): in so many of 100 cases a page is still missing after 8, 9, 12 and 24 drills
+   5 pages:   68   57   32    2
+   6 pages:   89   81   56    7
+   8 pages:  100   99   91   30
+   6 pages: all have come up after 14.7 drills on average

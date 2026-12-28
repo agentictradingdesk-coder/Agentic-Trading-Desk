@@ -1,0 +1,18 @@
+{
+ "area": "Learning_Loop",
+ "edition": "READ_ONCE_V2_1",
+ "files": {
+  "ARCHITECTURE.md": "f18417ad94642faf",
+  "README.md": "ca2a62c310227da7",
+  "SCOPE.md": "44ee6b800b67fac2",
+  "TOOL_CARD.md": "6a44f84de1016417",
+  "tree/team/SCOUT/pack_kit/read_once_v2/read_once_v2.py": "a385a59b02ee735c",
+  "tree/team/SCOUT/pack_kit/read_once_v2/tests/test_read_once_v2.py": "38061efc31099051"
+ },
+ "owner": "SCOUT",
+ "released_by": "SCO-A160",
+ "staged_by": "SCO-A160",
+ "tool": "read_once",
+ "utc": "2026-11-06T18:38:53Z",
+ "public_copy": "names and paths were made neutral, so the sums were made again"
+}

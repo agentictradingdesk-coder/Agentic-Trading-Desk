@@ -1,0 +1,299 @@
+{
+ "tool": "feed",
+ "version": "V1.10.6",
+ "status": "TEST, in the making (V1.9, 6 Nov 2026: every input LIVE, RELEASE or OWN: the coin roster a release table settings/data/roster, the gatekeeper reads no old recorder's journal, the lane's TMPDIR in its live logs folder; ARCHITECTURE.md 5.5. V1.7: FEED-A, the Binance recorder, by layer in code/fa_* and the ONE stream registry code/fa_l0_streams.py that health, the gate and render read; every service now runs from code/; the signed recorder library stays an exact copy in tree/). Agent files written 31 Oct 2026 for LIVE4's review.",
+ "owner_seat": "LIVE4",
+ "answers": "Is the market data being recorded now, and may batch jobs run without hurting it? The five services record Binance USD-M futures (FEED-A, with Deribit DVOL) and Hyperliquid (FEED-HL) into FEED_ROOT, judge both recorders every 5 s (health), say RUN or PAUSE to batch jobs every minute (gatekeeper) and write availability side files for research every 15 minutes (the lane). ARCHITECTURE.md 2.1.",
+ "use_when": [
+  "you need to know if the recording is healthy, or why the gate says PAUSE (REGISTER.tsv F13, F14)",
+  "you read recorded market data: sealed hours and their availability clock (REGISTER.tsv F12)",
+  "you add a stream, an exchange, a health rule, a gate rule, a disk, or change the lane (read the Live area's PLAYBOOK.md, then REGISTER.tsv)"
+ ],
+ "not_for": {
+  "refilling holes from Binance's daily files": "feed_refill (its own home in Live/)",
+  "the live minute values (PRICE, C0, A1, A01, A02, ...)": "live_layer (its own home in Live/)",
+  "copying sealed days to the archive disks": "DSK's tools",
+  "stopping or killing a job": "nobody: jobs wait on the gate themselves (labcore gate_wait)",
+  "installing or restarting a service by hand": "the release job (no root) or the owner (FEED-A, root): PROTOCOL_LIVE_V1.md"
+ },
+ "paths": {
+  "note": "~ is the Mac user's home folder. Machine paths live only in settings/ (bin/path_scan_v1.py); the Mac's values are in settings/SETTINGS_MAC_MINI.env. Data folders are named by their settings key.",
+  "release": "~/volat_release/Live/feed/current",
+  "release_named": "~/volat_release/Live/feed/<RELEASE> (the services run from this exact folder; current only records what is installed)",
+  "github": "~/Documents/GitHub/Trading/Live/feed",
+  "dev": "the dev tree's team/LIVE4/homes/feed (the Live area's AGENTS.md names the dev tree; it is never written in this home's agent files)",
+  "area": "the Live folder above the tool homes: ~/volat_release/Live and ~/Documents/GitHub/Trading/Live (AGENTS.md, PLAYBOOK.md, README.md, PROTOCOL_LIVE_V1.md)",
+  "settings": {
+   "file": "settings/SETTINGS_MAC_MINI.env",
+   "every_key": "settings/SETTINGS_EXAMPLE.env",
+   "rule": "KEY=VALUE lines, read as text; feed.sh refuses an unknown key"
+  },
+  "feed_root": {
+   "setting": "FEED_ROOT",
+   "holds": "live/hour=<H>/ (live parts), sealed/day=<D>/ (sealed hours, MANIFEST.tsv, SEALED_<H>.ok), health/ (the recorders' health rows, pulses, RECV parts), marks/, state/, spill/, logs/"
+  },
+  "health_out": {
+   "setting": "HEALTH_OUT",
+   "holds": "HEALTH_NOW.json, alerts_<D>.tsv, RECV_P99_<H>.tsv and .ok, the health's logs"
+  },
+  "gate_dir": {
+   "setting": "GATE_DIR",
+   "holds": "BACKFILL_GATE.txt, RECORDER_STATE.txt, gate_log.tsv, gate_machine_v4.tsv, the flags RESEARCH_ALWAYS_RUN and IGNORE_RECV_LAG, gatekeeper.out.log and .err.log"
+  },
+  "avail_out": {
+   "setting": "AVAIL_OUT",
+   "holds": "day=<D>/AVAIL.tsv and day=<D>/<stream>/hour=<HH>.avail.parquet (the side files); the lane's OWN store (it alone writes it; it reads back only its own AVAIL.tsv, _spill, _tmp_*): ARCHITECTURE.md 5.5, D-IN3"
+  },
+  "render_dir": {
+   "setting": "RENDER_DIR",
+   "holds": "<stamp>/settings_prod.json, <stamp>/launchd/<label>.plist, <stamp>/START.txt (the installed recorders read their settings json from here)"
+  },
+  "out": {
+   "setting": "OUT",
+   "holds": "feed_<command>_<stamp>/ (RESULT.txt, INPUTS.txt, ISOLATION.log, units/), FEED_HOME_LEDGER_V1.tsv"
+  },
+  "roster": {
+   "setting": "ROSTER_DIR",
+   "holds": "ROSTER_<monday>.csv, the coin list the recorders take (the newest dated on or before today; a missing week keeps last week's list); V1.9: the release table settings/data/roster (a home-relative value: feed.sh makes it <release>/settings/data/roster), listed with sha16 and source in settings/data/DATA_MANIFEST.tsv; a new week is a new release"
+  }
+ },
+ "launch": "Services run from the exact release folder through launchd plists made by `feed.sh render`. A service without root is switched by its release job, the way back written first (rule book V19 0.20 (5)); FEED-A is a LaunchDaemon: the owner installs it, in the switch window (PROTOCOL_LIVE_V1.md section 6). check, units and equal run as runner jobs (feed.sh submit, or a release job).",
+ "commands": {
+  "check": {
+   "usage": "bash <release>/feed.sh check <settings>",
+   "does": "python with numpy, pyarrow and pytest; every data folder of the settings; the rosters; RECORDER_STATE; each disk of DISKS; OUT and RENDER_DIR; LZ4_BIN; FORBID; the home's fingerprints (bin/home_v1.py check) and the machine-path scan",
+   "writes": "nothing (prints; ends CHECK OK or CHECK FAILED)"
+  },
+  "units": {
+   "usage": "bash <release>/feed.sh units <settings>",
+   "does": "every suite from this home on planted data: the home kit, the copied recorder suites (tests_v17, tests/test_feed_v2_*), FEED-HL's (tests/hl, V1.6), FEED-A's (tests/fa, V1.7: the stream registry guard S10, the moved suites run on code/fa_*, gap tests, mutants, the replay twice byte-identical), the gatekeeper's, the health's and the lane's tests, guards S01-S08, the mutants, each planted scenario twice byte-identical, the anchor tests; isolation proven when FORBID is set",
+   "writes": "<OUT>/feed_units_<stamp>/ (RESULT.txt ends UNITS PASS or UNITS FAIL; ISOLATION OK or FAILED)"
+  },
+  "equal": {
+   "usage": "bash <release>/feed.sh equal <settings> <old edition folder>",
+   "does": "the change gates, the old edition's code against this home's code/: the gatekeeper's and the health's scenarios (planted + the recorders' health of 27-30 Oct + 3 hours of 30 Oct's RECV parts), the lane's (planted + one real sealed hour, its 3 small streams, new side files EXACT by check_avail_exact_v1.py); byte for byte but the health's code identity and the real hour's written_utc; FEED-A's replay (V1.7: the old edition's tree/team/FEED/release_v17_2 entry against code/ on a scripted Binance websocket, planted REST answers and one planted clock, with the hourly seal child; byte for byte but the process id and memory) and its teeth",
+   "writes": "<OUT>/feed_equal_<stamp>/ (RESULT.txt ends EQUAL PASS or EQUAL FAIL)"
+  },
+  "render": {
+   "usage": "bash <release>/feed.sh render <settings>",
+   "does": "this machine's recorder settings json and the 5 launchd plists (every key as installed, only machine paths mapped), pointing at this home; nothing is installed",
+   "writes": "<RENDER_DIR>/<stamp>/ and a log in <OUT>/feed_render_<stamp>/"
+  },
+  "read": {
+   "usage": "bash <release>/feed.sh read <settings> <run folder>",
+   "does": "prints the RESULT.txt of a finished run folder",
+   "writes": "nothing"
+  },
+  "release": {
+   "usage": "bash <dev home>/feed.sh release <settings> <NAME>",
+   "does": "units with FORBID required; only on UNITS PASS and ISOLATION OK: bin/home_v1.py release <NAME> (every file of the home with its sha16)",
+   "writes": "RELEASE_<NAME>.json in the home (older ones move to .twins/); the units run folder in <OUT>"
+  },
+  "submit": {
+   "usage": "bash <release>/feed.sh submit <settings> units <claim>",
+   "does": "the same units as a runner job; <claim> = 8 digits from python3 tools/job_alloc.py claim LIVE4 1; the job checks feed.sh's sha16 first",
+   "writes": "<QUEUE>/IN/<claim>_judge_LIVE4_feed_units.job.sh"
+  }
+ },
+ "services": [
+  {
+   "label": "com.volat.feed_v2_v17_2d18",
+   "name": "FEED-A recorder: Binance USD-M futures (websocket and REST) and Deribit DVOL; spawns the hourly seal child (the signed feed_v2_main.py seal); its streams are rows of code/fa_l0_streams.py",
+   "script": "code/feed_v17_2_main.py",
+   "args": "record --settings <RENDER_DIR>/<stamp>/settings_prod.json --fill-ceil 1800",
+   "kind": "KeepAlive",
+   "root_needed": true,
+   "launchd": "LaunchDaemon (UserName user)",
+   "switch": "the owner installs it (root), in the switch window; about 5-10 s gap (PROTOCOL_LIVE_V1.md section 5 case A)"
+  },
+  {
+   "label": "com.volat.feed_hl_v17",
+   "name": "FEED-HL recorder: Hyperliquid (trades, activeAssetCtx, l2Book per coin)",
+   "script": "code/feed_v17_hl_main.py",
+   "args": "--settings <RENDER_DIR>/<stamp>/settings_prod.json",
+   "kind": "KeepAlive",
+   "root_needed": false,
+   "launchd": "LaunchAgent",
+   "switch": "the release job, with its way back"
+  },
+  {
+   "label": "com.volat.feed_health_v17_1",
+   "name": "health: judges both recorders every 5 s",
+   "script": "code/feed_v17_1_health_main.py",
+   "args": "--settings <RENDER_DIR>/<stamp>/settings_prod.json --out <HEALTH_OUT>; env FEED_DISKS",
+   "kind": "KeepAlive",
+   "root_needed": false,
+   "launchd": "LaunchAgent",
+   "switch": "the release job, with its way back (V1.4 did so)"
+  },
+  {
+   "label": "com.volat.feed_gatekeeper",
+   "name": "gatekeeper: RUN or PAUSE for batch jobs, once a minute",
+   "script": "code/feed_gatekeeper_v4.py",
+   "args": "--gate <GATE_DIR>/BACKFILL_GATE.txt --once; env FEED_V2_HEALTH = <FEED_ROOT>/health (V1.9: no --health-dir, the old recorder's journal is not read)",
+   "kind": "StartInterval",
+   "root_needed": false,
+   "launchd": "LaunchAgent, every 60 s",
+   "switch": "the release job, with its way back"
+  },
+  {
+   "label": "com.volat.feed_avail_v17_3_5",
+   "name": "availability lane: side files for sealed hours",
+   "script": "code/feed_v17_3_avail.py",
+   "args": "--root <FEED_ROOT> --out <AVAIL_OUT> --auto --streams trade,bookTicker,forceOrder,markPrice,openInterest --max-load 40 --code-sha16 RELEASE_V1_7_3_2; env TMPDIR = <AVAIL_TMP> (V1.9: <AVAIL_LOGS>/tmp)",
+   "kind": "StartInterval",
+   "root_needed": false,
+   "launchd": "LaunchAgent, every 900 s, Nice 10",
+   "switch": "the release job, with its way back"
+  }
+ ],
+ "outputs": [
+  {
+   "file": "<GATE_DIR>/BACKFILL_GATE.txt",
+   "is": "line 1 RUN or PAUSE: may batch jobs run now; line 2 a comment with the time and the reason; written whole, only on a change",
+   "read_by": [
+    "every seat's batch jobs (labcore gate_wait)",
+    "feed_refill"
+   ],
+   "source": "code/gk_l4_store.py:write_gate;tree/team/RESEARCH/tools/labcore/jobgate.py:gate_wait"
+  },
+  {
+   "file": "<GATE_DIR>/RECORDER_STATE.txt",
+   "is": "the same format: the gatekeeper's real reading of the recorder, written while RESEARCH_ALWAYS_RUN holds the gate file at RUN",
+   "read_by": [
+    "downloads",
+    "LIVE4's 5-minute checks"
+   ],
+   "source": "code/gk_l5_tick.py:tick_v4"
+  },
+  {
+   "file": "<GATE_DIR>/gate_log.tsv",
+   "is": "utc, state, reason: one line per write of either gate file",
+   "read_by": [
+    "people",
+    "LIVE4's checks"
+   ],
+   "source": "code/gk_l4_store.py:write_gate"
+  },
+  {
+   "file": "<HEALTH_OUT>/HEALTH_NOW.json",
+   "is": "the health of both recorders now, rewritten whole every 5 s",
+   "read_by": [
+    "LIVE4's checks",
+    "people"
+   ],
+   "source": "code/hc_l5_process.py:Health.cycle;code/hc_l4_store.py:write_now"
+  },
+  {
+   "file": "<HEALTH_OUT>/alerts_<D>.tsv",
+   "is": "one START or END line each time an alert row changes level",
+   "read_by": [
+    "LIVE4"
+   ],
+   "source": "code/hc_l4_store.py:write_alert"
+  },
+  {
+   "file": "<HEALTH_OUT>/RECV_P99_<H>.tsv and RECV_P99_<H>.ok",
+   "is": "the receive delay p99 of each stream for receipt hour H, published once; the .ok holds sha16, parts, missing, code identity, committed_at_ns",
+   "read_by": [
+    "BUILD's team/BUILD/build_v1/build_clock.py (through build_feed_adapter)"
+   ],
+   "source": "code/fd_recvp99.py:write_recv_p99;code/hc_l5_process.py:Health._recv_p99"
+  },
+  {
+   "file": "<FEED_ROOT>/live/hour=<H>/<stream>.r<k>.arrow and .fsync.tsv",
+   "is": "the live parts: Arrow IPC batches per stream and receive hour; the fsync log says what is on disk",
+   "read_by": [
+    "the live layer",
+    "the seal child",
+    "the lane"
+   ],
+   "source": "tree/team/FEED/code/feed_v2_segment.py:SegmentWriter;tree/team/FEED/code/feed_v2_read.py:follow_declared"
+  },
+  {
+   "file": "<FEED_ROOT>/sealed/day=<D>/<stream>/hour=<HH>.parquet, hour=<HH>.late_by_<H>.parquet, MANIFEST.tsv, SEALED_<H>.ok",
+   "is": "the sealed record, one file per stream and exchange hour, every file listed with its sha16",
+   "read_by": [
+    "research (read_hour)",
+    "the lane",
+    "the health (SEAL row)",
+    "DSK's nightly copy"
+   ],
+   "source": "tree/team/FEED/code/feed_v2_seal.py:seal_hour;tree/team/FEED/code/feed_v2_main.py:cmd_seal"
+  },
+  {
+   "file": "<FEED_ROOT>/health/health_<D>.jsonl and hl_health_<D>.jsonl",
+   "is": "the recorders' own health rows, one a minute",
+   "read_by": [
+    "the health",
+    "the gatekeeper (FEED-A's only)"
+   ],
+   "source": "tree/team/FEED/code/feed_v2_main.py:Recorder.health;code/fa_l5_recorder.py:RecorderV172.health;code/hl_l4_store.py:append_health"
+  },
+  {
+   "file": "<FEED_ROOT>/health/PULSE_FEED-A.json, RECV_EPOCH_<H>.<process>.<epoch>.start, RECV_HIST_<H>.<process>.<epoch>.bin",
+   "is": "FEED-A's 5 s pulse and its receive-delay histogram parts",
+   "read_by": [
+    "the health"
+   ],
+   "source": "code/fd_pulse.py:write_pulse;code/fa_l5_recorder.py:RecorderV172.pulse_loop;code/fa_l4_store.py:RecvHook;code/fd_recvp99.py:write_part;code/fd_recvp99.py:write_epoch_start"
+  },
+  {
+   "file": "<FEED_ROOT>/marks/marks_<D>.tsv and hl_marks_<D>.tsv",
+   "is": "one line per event the record must explain (GAP, FILLED, RECONNECT, DOWNTIME, ...)",
+   "read_by": [
+    "feed_refill",
+    "read_marks"
+   ],
+   "source": "tree/team/FEED/code/feed_v2_marks.py:Marks.add;code/hl_l4_store.py:write_mark"
+  },
+  {
+   "file": "<AVAIL_OUT>/day=<D>/AVAIL.tsv and day=<D>/<stream>/hour=<HH>.avail.parquet",
+   "is": "the availability side files: the clock columns per block key of a sealed file, and their index",
+   "read_by": [
+    "research readers (feed_v17_3_1_read.read_hour with avail_dir)"
+   ],
+   "source": "code/av_l5_process.py:avail_hour;code/av_l4_store.py:append_index;code/av_l4_store.py:write_avail"
+  },
+  {
+   "file": "<OUT>/feed_<command>_<stamp>/RESULT.txt and <OUT>/FEED_HOME_LEDGER_V1.tsv",
+   "is": "a check, units, equal or render run's result; one ledger line per run start and end",
+   "read_by": [
+    "LIVE4",
+    "release jobs"
+   ],
+   "source": "feed.sh:start_run;feed.sh:ledger"
+  },
+  {
+   "file": "<RENDER_DIR>/<stamp>/settings_prod.json, launchd/<label>.plist, START.txt",
+   "is": "this machine's recorder settings and the 5 plists, every key as installed",
+   "read_by": [
+    "the owner (installs)",
+    "the release jobs",
+    "the installed recorders (settings_prod.json)"
+   ],
+   "source": "bin/render_v1.py:main"
+  }
+ ],
+ "exit_codes": {
+  "0": "done",
+  "2": "refused before any output (settings, arguments, inputs)",
+  "3": "a check or a suite failed: RESULT.txt says which"
+ },
+ "good_run": "check prints CHECK OK; RESULT.txt ends UNITS PASS | <run folder>, EQUAL PASS | <run folder> or RENDER DONE | ..., and says ISOLATION OK",
+ "dictionaries": {
+  "files_and_fields": "DATA_DICTIONARY.tsv",
+  "extend": "REGISTER.tsv",
+  "card": "TOOL_CARD.md",
+  "steps": "the Live area's PLAYBOOK.md (Live/PLAYBOOK.md)",
+  "guard": "tests/test_register_v1.py",
+  "streams": "code/fa_l0_streams.py"
+ },
+ "related": {
+  "live_layer (LIVE4)": "reads FEED_ROOT's live parts; its checkpoints feed UI2's Live cache",
+  "feed_refill (LIVE4)": "reads FEED_ROOT marks and waits on the gate",
+  "BUILD": "reads RECV_P99 (build_clock.py)",
+  "every seat's batch jobs": "labcore gate_wait reads BACKFILL_GATE.txt",
+  "DSK": "copies sealed days to SEAGATE8 and frees them on the Mac"
+ }
+}

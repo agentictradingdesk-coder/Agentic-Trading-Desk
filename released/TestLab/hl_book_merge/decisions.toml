@@ -1,0 +1,42 @@
+# Meaning decisions of hl_book_merge (B5). All come from the lab owner's design in ASK.md, "Meanings decided", and ruling 1;
+# the design lines carry the owner's standing word that the lab owner defines (cmsg below, cited by ruling 1).
+
+[[decision]]
+what = 'known minute'
+value = 'spread_bp is a finite number and book_age_s is a finite number from 0 to 60 s, MAX_AGE 60.0 of p06_dim7_book.py. Cites: ASK.md design, Meanings decided, row What is a known minute; ruling 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which rows are the given days'
+value = 'the rows whose t equals a t of the day files of those days, t the minute end on both sides, matched by equal value; day D holds t in d0, d0+86400 with d0 excluded. Cites: ASK.md design, Meanings decided, row Which rows are the 16 days'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'minute rule'
+value = 'the stored row stays when it knows the minute, also when the day file knows it with other values; else the day file row is taken whole when the day file knows it; else the stored row stays. A row never mixes two sources. Cites: ASK.md design, Meanings decided, rows A minute both sources know and A minute neither source knows; ruling 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'receipt counts are per coin'
+value = 'every count of the receipt is for one coin and one day, as ruling 1 reads the 13 Dec counts. Cites: testlab/rulings/hl_book_merge_1.md'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'verdict rules'
+value = 'OK unless, in this order: ROWS, an HLBOOK file not 380160 rows or a day not 1440 rows; OUTSIDE_CHANGED, a row outside the days not equal value by value to the stored row, or a HYPE file outside the days not byte equal; MIXED_ROW, a row equal to neither source whole; KNOWN_LOST, known_after below known_before. Cites: ASK.md design, Steps inside the tool, step 5, and the Output table'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'HYPE minute pilot files'
+value = 'the same minute rule on the 22 book columns of each line whose as_of_utc meets a t of the day files; the other columns and the first line stay as written, a books none first line too; values from the day file written with %.6g, a missing value written as the old files write it; every other pinned file copied byte for byte; pin file HLMIN_INPUTS.tsv file and sha16. Cites: ASK.md design, Meanings decided, rows Form of the HYPE output, How a value is written in a changed HYPE line, A HYPE file whose first line says books none, HYPE rows of the receipt'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'refusals before writing'
+value = 'out exists; a stored or minute pilot file not equal to its pin; a day file missing for a coin and day; a day file whose columns or types differ from the stored file; a day file t not 1440 steps of 60 s. Nothing is written then. Cites: ASK.md design, Steps inside the tool, step 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'chance_line'
+value = 'N/A: the tool copies and fills rows by a fixed rule and claims no edge, so there is no pass line against chance (lesson TA013)'
+source = 'a rule of the owner'

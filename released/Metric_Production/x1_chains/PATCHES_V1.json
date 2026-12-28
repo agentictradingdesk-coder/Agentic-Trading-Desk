@@ -1,0 +1,119 @@
+{
+ "doc": "x1_chains V1.0 (LAYERS 30 Oct 2026): the only changes made to copied files, all in LAYERS' own chains_v10.py and addon_day_v3.py (no pinned module is changed: the readers and paths_v1 take their roots from the environment x1_env.sh sets). Each 'old' occurs exactly once in the dev source. Every change replaces a machine path or machine value (python, runner, lanes, stores, receipts) by the settings file's value; with the nightly's values the jobs it files run the same commands.",
+ "patches": {
+  "tree/team/LAYERS/scripts/producers_v6/chains_v10.py": [
+   {
+    "old": "TARDIS = '/Volumes/Expansion/volat_archive/pulled_20260910_eramap/tardis'",
+    "new": "TARDIS = os.environ['X1T_TARDIS']  # x1_chains copy: the default Tardis root from the settings (TARDIS)",
+    "why": "machine path -> settings TARDIS"
+   },
+   {
+    "old": "FX = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics'",
+    "new": "FX = os.environ['X1T_TREE']; ENVLINE = '. %s %s\\n' % (os.environ['X1T_ENV'], os.environ['X1T_SETTINGS'])  # x1_chains copy: the code root is this tool's tree/ (its install); every job filed sources the tool's x1_env.sh with the settings first",
+    "why": "the dev-tree root -> the tool home tree/; the jobs read the machine values from the settings"
+   },
+   {
+    "old": "AGG = 'export VOLAT_AGGTRADES=${DATA_DRIVE}/feed_union_y26/aggtrades_um:/Volumes/Expansion/volat_archive/aggtrades_um:/Volumes/SEAGATE8/volat_archive/aggtrades_um_dl_20261020\\n'",
+    "new": "AGG = 'export VOLAT_AGGTRADES=%s\\n' % os.environ['X1T_AGGTRADES']",
+    "why": "machine paths -> settings AGGTRADES (the same three roots, in order)"
+   },
+   {
+    "old": "return ('PY=${HOME_DIR}/dev/venvs/analyst/bin/python3\\nFX=%(FX)s\\nH=%(code)s\\n",
+    "new": "return ENVLINE + ('FX=%(FX)s\\nH=%(code)s\\n",
+    "why": "the job python -> the settings (x1_env.sh exports PY)"
+   },
+   {
+    "old": "'CH=${DATA_DRIVE}/judge_scratch/work_P1/X1_%(P)s\\n'",
+    "new": "'CH=$X1T_WORK/X1_%(P)s\\n'",
+    "why": "machine path -> settings WORK"
+   },
+   {
+    "old": "'R6=${DATA_DRIVE}/volat_addon_run6/X1\\nROS=${DATA_DRIVE}/judge_scratch/work_ARCH/roots/root_year52/volat-agent/forensics\\n'",
+    "new": "'R6=$X1T_R6\\nROS=$X1T_ROSTERS\\n'",
+    "why": "machine paths -> settings R6, ROSTERS"
+   },
+   {
+    "old": "'LD=${HOME_DIR}/volat_store/lab_days\\nexport PYTHONDONTWRITEBYTECODE=1",
+    "new": "'LD=$X1T_LAB_DAYS\\nexport PYTHONDONTWRITEBYTECODE=1",
+    "why": "machine path -> settings LAB_DAYS"
+   },
+   {
+    "old": "RUNNER = '${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner'",
+    "new": "RUNNER = os.environ['X1T_RUNNER']  # x1_chains copy: from the settings (RUNNER)",
+    "why": "machine path -> settings RUNNER"
+   },
+   {
+    "old": "POOL = ['Q_V8', 'Q_V9', 'Q_V10', 'Q_V11', 'Q_V13', 'Q_V15', 'Q_V17', 'Q_V19', 'Q_V20', 'Q_V1', 'Q_V2', 'Q_V5', 'Q_V7']",
+    "new": "POOL = [x for x in os.environ['X1T_POOL'].split(',') if x]  # x1_chains copy: the a-stage lanes from the settings (POOL; the nightly's 13 in its order)",
+    "why": "runner lanes (machine values, H4) -> settings POOL"
+   },
+   {
+    "old": "POSX1_TARDIS = '${HOME_DIR}/volat_store/tardis_union_y26'",
+    "new": "POSX1_TARDIS = os.environ['X1T_TARDIS_UNION']  # x1_chains copy: from the settings (TARDIS_UNION)",
+    "why": "machine path -> settings TARDIS_UNION"
+   },
+   {
+    "old": "LD = '${HOME_DIR}/volat_store/lab_days'",
+    "new": "LD = os.environ['X1T_LAB_DAYS']  # x1_chains copy: from the settings (LAB_DAYS)",
+    "why": "machine path -> settings LAB_DAYS"
+   },
+   {
+    "old": "return '${DATA_DRIVE}/judge_scratch/work_P1/X1_%s' % P",
+    "new": "return os.path.join(os.environ['X1T_WORK'], 'X1_%s' % P)",
+    "why": "machine path -> settings WORK"
+   },
+   {
+    "old": "return ('PY=${HOME_DIR}/dev/venvs/analyst/bin/python3\\nFX=%s\\nH=$FX/team/PRODUCERS/code\\n",
+    "new": "return ENVLINE + ('FX=%s\\nH=$FX/team/PRODUCERS/code\\n",
+    "why": "the job python -> the settings (x1_env.sh exports PY)"
+   },
+   {
+    "old": "'ROS=${DATA_DRIVE}/judge_scratch/work_ARCH/roots/root_year52/volat-agent/forensics\\nLD=%s\\n'",
+    "new": "'ROS=$X1T_ROSTERS\\nLD=%s\\n'",
+    "why": "machine path -> settings ROSTERS"
+   },
+   {
+    "old": "'/Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -B %s %s%s >> \"$RC/next.log\" 2>&1'",
+    "new": "'\"$PYM\" -B %s %s%s >> \"$RC/next.log\" 2>&1'",
+    "why": "the trap python -> settings PYTHON_MAIN (x1_env.sh exports PYM)"
+   },
+   {
+    "old": "RC = FX + RECEIPTS + '/q_%d' % n",
+    "new": "RC = os.environ['X1T_RECEIPTS'] + '/q_%d' % n  # x1_chains copy: receipts in the settings' RECEIPTS, never inside the install",
+    "why": "receipts out of the code tree -> settings RECEIPTS"
+   },
+   {
+    "old": "d = '${DATA_DRIVE}/judge_scratch/work_P1/claims'",
+    "new": "d = os.path.join(os.environ['X1T_WORK'], 'claims')",
+    "why": "machine path -> settings WORK"
+   },
+   {
+    "old": "SEED = ('R6=${DATA_DRIVE}/volat_addon_run6/X1\\n'",
+    "new": "SEED = ('R6=$X1T_R6\\n'",
+    "why": "machine path -> settings R6"
+   },
+   {
+    "old": "os.path.isfile('${DATA_DRIVE}/judge_scratch/work_P1/%s/day=%d/SEAL_X1_%d_%s.tsv' % (SRC[g], S1, S1, g))",
+    "new": "os.path.isfile(os.environ['X1T_WORK'] + '/%s/day=%d/SEAL_X1_%d_%s.tsv' % (SRC[g], S1, S1, g))",
+    "why": "machine path -> settings WORK"
+   },
+   {
+    "old": "'[ -f ${DATA_DRIVE}/judge_scratch/work_P1/%s/day=%d/SEAL_X1_%d_%s.tsv ] ||",
+    "new": "'[ -f $X1T_WORK/%s/day=%d/SEAL_X1_%d_%s.tsv ] ||",
+    "why": "machine path -> settings WORK"
+   },
+   {
+    "old": "'R=${DATA_DRIVE}/judge_scratch/work_P1/%s; cp -n",
+    "new": "'R=$X1T_WORK/%s; cp -n",
+    "why": "machine path -> settings WORK"
+   }
+  ],
+  "tree/team/LAYERS/scripts/producers_v6/addon_day_v3.py": [
+   {
+    "old": "'${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code']))",
+    "new": "os.environ.get('X1T_VA_CODE', '')]))  # x1_chains copy: the layer-0 code folder of the tool's tree (x1_env.sh)",
+    "why": "the dev-tree code folder -> the tool tree (x1_env.sh exports X1T_VA_CODE)"
+   }
+  ]
+ }
+}

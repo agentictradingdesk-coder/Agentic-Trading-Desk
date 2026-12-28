@@ -1,0 +1,29 @@
+[[decision]]
+what = 'late files of the hour'
+value = 'not read by default (late=no); --late adds every hour=HH.late_by_STAMP.parquet of that hour to both sides before the de-duplication (late=yes); the line always gives late_files=K, the count of late files in aggTrade/ for that hour'
+source = '''ask: | 1. Late files (hour=<HH>.late_by_<stamp>.parquet) | Not read by default (late=no). `--late` adds every late file of that hour to both sides before the de-duplication (late=yes). The line always gives `late_files=<k>`, the number of late files present for that hour, so Scribe can see that a late file exists even when it is not read | Requester: "the tool must say in its line whether late files were included", and the acceptance line (made=702,565 on 20261207 16Z) uses hour=16.parquet alone. Reading the late files by default would move the accepted number. Leaving out the count would hide that a late file exists | ruling: testlab/rulings/btc_catch_rate_2.md'''
+
+[[decision]]
+what = 'which trade ids count as caught'
+value = 'each unique t of the trade hour (symbol rows) that falls inside some kept aggregate [f, l]; a t outside every aggregate is not counted'
+source = '''ask: | 2. Which trade ids count as caught | Only the trade ids that the made side counts: each unique t in the trade hour that falls in some kept aggregate's [f, l] | Standard: Binance USDⓈ-M Futures, "Compressed/Aggregate Trades List" aggregates market trades only (https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api). The trade stream also carries non-market rows (X = "NA": 28 on 7 Dec 16Z, ruling meaning 1 of price_from_aggtrade). Counting them would let caught exceed made, so pct could pass 100 and hide a loss | ruling: testlab/rulings/btc_catch_rate_2.md'''
+
+[[decision]]
+what = 'the hour on each side'
+value = 'aggTrade: the rows of its hour file; trade: the rows of its hour file; the next hour is never read, so a trade of the hour that sits in the next hour file counts as missed'
+source = '''ask: | 3. The hour on each side | aggTrade: the rows of its hour file (stamped by T). trade: the rows of its hour file. A trade of an aggregate stamped in the last 100 ms of hour H may sit in H+1's trade file. It is then counted as missed. The tester measures this on a lossless hour, and it must be at most a handful of ids | Requester's data table ("hour of the trade time T, UTC"). Reading the next hour would need H+1 to be sealed, which delays Scribe's line by one hour | ruling: testlab/rulings/btc_catch_rate_2.md'''
+
+[[decision]]
+what = 'rounding and missed'
+value = 'pct = 100 * caught / made rounded to one decimal; missed = made - caught printed exactly'
+source = '''ask: | 4. Rounding | pct has one decimal, as asked. `missed` (an exact count) is added to the line | Requester: "a hour below 100% is reported, never called fine". With one decimal, 99.96% would print as 100.0. `missed` > 0 keeps the loss visible | ruling: testlab/rulings/btc_catch_rate_2.md'''
+
+[[decision]]
+what = 'which rows count for made'
+value = 'aggTrade rows of the asked symbol, each aggregate id a kept once; made = sum of l - f + 1; an a repeated with a different f or l gives no number and exit 3'
+source = '''ask: 3. Read aggTrade: columns symbol, a, f, l only, with rows kept where symbol == SYMBOL. If one `a` appears twice with different ruling: testlab/rulings/btc_catch_rate_2.md'''
+
+[[decision]]
+what = 'an hour that gives no number'
+value = 'no SEALED_DAYHH.ok mark: unknown: hour not sealed, exit 2; a missing hour file: unknown: missing FILE, exit 2; a bad day or hour: unknown: bad argument WHAT, exit 2; made = 0: unknown: no SYMBOL aggregates in the hour, exit 2'
+source = '''ask: 2. Gate: if SEALED_<D><HH>.ok is missing, print `unknown: hour not sealed` and exit 2. If either hour file is missing, print ruling: testlab/rulings/btc_catch_rate_2.md'''

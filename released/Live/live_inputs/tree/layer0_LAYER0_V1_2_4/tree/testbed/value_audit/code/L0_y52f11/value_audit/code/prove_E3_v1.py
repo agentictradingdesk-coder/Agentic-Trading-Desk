@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""prove_E3_v1.py (the JUDGE lane, 5 Oct 2026). PAPER F258. STEP 3 (test) of E3 basis, made from prove_E2_v1.py (affdfdde01a1a49d: plant
+every case first, one after the other, then only the producer in parallel; plant_E_v2.py, prod_E3_v1.py (no Hyperliquid store), the
+variant names and breaks of E3).
+  T1      python3 prove_E3_v1.py --root <new folder> [--workers 4] [--case E7]: every case of the newest registers/EDGES_E3_V<n>.tsv planted as
+          real files (plant_E_v2.py) and run through prod_E3_v1.py: read at m through day() (the row of minute m), at a fire through at();
+          a changed file must stop it (REFUSED). For every target setting, the producer's value, flags, stated stamps (known_at in seconds
+          from m, stale) and stated variants must equal the hand answers (which edges_check_v14.py has matched with oracle_E3_v1.py).
+          Prints one line per difference and "T1 E3: ... PASS".
+  BREAK   the same with --break <name>: one rule of the producer changed in memory before the run; the break must FAIL.
+  REAL    python3 prove_E3_v1.py --real 20260917 --coins BTC,PEPE,HYPE --packs <folder> [--workers 4]: T3 (every value of the coins
+          and the market at the 1,440 minute ends against oracle_E3_v2.real_day(), the independent reading on the day's raw rows, parsed
+          apart from the readers), T4 (every row of every setting stamped; empty never 0; known_at never after as_of), T5 (day() run twice,
+          the same hash) and the time of one day() run.
+Writes nothing in the registers."""
+import argparse, glob, hashlib, os, re, sys, time
+from decimal import Decimal
+from multiprocessing import Pool
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import plant_E_v2 as PL
+import prod_E3_v1 as A
+REG = os.path.join(HERE, '..', 'registers')
+VAR = {'V-FIRE': '.fire_second_off', 'V-ANY_AGE': '.any_age_off', 'V-COV': '.coverage'}
+MARKET_SET = {s['setting'] for s in A.SET if s['scope'] == 'market'}
+
+
+def pairs(cell):
+    out = {}
+    for x in [y.strip() for y in (cell or '').split(';') if y.strip()]:
+        k, _, v = x.partition('='); out[k.strip()] = v.strip()
+    return out
+
+
+def sub(cell):
+    out = {}
+    for x in [y.strip() for y in (cell or '').split(';') if y.strip()]:
+        sid, _, rest = x.partition(':')
+        for kv in (rest.split(',') if not rest.startswith('V-') else [rest]):
+            k, _, v = kv.partition('='); out[(sid.strip(), k.strip())] = v.strip()
+    return out
+
+
+def canon(x):
+    if isinstance(x, Decimal):
+        s = format(x.normalize(), 'f')
+        return '0' if s in ('-0', '0') else s
+    return str(x)
+
+
+def shown(row):
+    return 'EMPTY:%s' % row[5] if row[2] is None else canon(row[2])
+
+
+def one(job):
+    case, pl, packs = job; cid = case['case']; F = []
+    S = [s['setting'] for s in A.SET]
+    tg = S if case['targets'].strip() == 'ALL' else [t.strip() for t in case['targets'].split(';') if t.strip()]
+    ans, fl, st, va = pairs(case['answers']), pairs(case['flags']), sub(case['stamps']), sub(case['variants'])
+    m, D = pl['m'], pl['D']; coin = case['coin'].strip() or (pl['roster'][0] if pl['roster'] else 'BTC')
+    kw = dict(store=pl['store'], packs=packs, forensics=pl['forensics'], workers=1, expected=pl['expected'])
+    try:
+        if pl['fire'] is None:
+            out, man = A.day(D, **kw)
+            pick = lambda name, who: next((r for r in out.get(name, []) if r[0] == who and r[1] == m), None)
+            count = lambda name, who: sum(1 for r in out.get(name, []) if r[0] == who)
+        else:
+            got, man = A.at(pl['fire'], coin=coin, **kw)
+            pick = lambda name, who: got.get(name)
+            count = lambda name, who: 1
+    except A.CHECKSUM:
+        return cid, ['%s %s: the answer is %s, the producer REFUSED' % (cid, t, ans.get(t)) for t in tg if ans.get(t) != 'REFUSED']
+    except Exception as e:
+        return cid, ['%s: the producer crashed: %s: %s' % (cid, type(e).__name__, e)]
+    for t in tg:
+        who = 'MARKET' if t in MARKET_SET else coin; a = ans.get(t, '')
+        if a.startswith('rows='):
+            n = count(t, who)
+            if str(n) != a[5:]:
+                F.append('%s %s: %s, the producer wrote %d rows' % (cid, t, a, n))
+            continue
+        row = pick(t, who)
+        g = shown(row) if row else ('EMPTY:NO_ROSTER' if not pl['roster'] else 'NO ROW')
+        if g != a:
+            F.append('%s %s: the answer is %s, the producer gives %s' % (cid, t, a, g))
+        if row:
+            want = sorted(x for x in fl.get(t, '').split(',') if x); have = sorted(x for x in row[6].split(',') if x)
+            if want != have:
+                F.append('%s %s: the flags are %s, the producer gives %s' % (cid, t, want, have))
+            for (sid, k), v in st.items():
+                if sid != t:
+                    continue
+                h = ('%g' % ((row[3] - m) / 1e6)) if k == 'known_at' else str(bool(row[4])).lower()
+                if h != v.lower() and not (k == 'known_at' and float(h) == float(v)):
+                    F.append('%s %s: %s is %s, the producer gives %s' % (cid, t, k, v, h))
+        for (sid, k), v in va.items():
+            if sid == t:
+                vr = pick(t + VAR[k], who)
+                if vr is None or shown(vr) != v:
+                    F.append('%s %s: the variant %s is %s, the producer gives %s' % (cid, t, k, v, shown(vr) if vr else 'NO ROW'))
+    return cid, F
+
+
+BREAKS = {'level62': 'rule 5: the level 62 s, not 61.0 s', 'index_row': 'rule 1: the basis read from the last row carrying the index alone',
+          'rounded_first': 'rule 9: the median of the coins rounded first', 'window299': 'rule 8: the 300 s window read as 299 s',
+          'lookahead5': 'rule 1: the row received by 5 s after the moment'}
+
+
+def apply_break(name):
+    if name == 'level62':
+        A.LEVEL_US = 62 * A.US
+    elif name == 'index_row':
+        def lookup(self, d):
+            if d not in self._ix:
+                pk = self.rd.pack(d); ix = np.where(pk['has_index'])[0]; a = pk['arr'][ix]; o = np.argsort(a, kind='stable'); self._ix[d] = (ix[o], a[o])
+            return self._ix[d]
+        A.Pair.lookup = lookup
+    elif name == 'rounded_first':
+        A.median = lambda xs: (lambda s: s[len(s) // 2] if len(s) % 2 else (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2)(sorted(A.Fraction(A.rnd4(x)) for x in xs))
+    elif name == 'window299':
+        A.WIN['S03'] = 299 * A.US
+    elif name == 'lookahead5':
+        orig = A.Pair.read
+        A.Pair.read = lambda self, taus: orig(self, np.asarray(taus, dtype=np.int64) + 5 * A.US)
+    else:
+        raise SystemExit('no such break %s' % name)
+
+
+def t1(a):
+    t0 = time.time()
+    f = max(glob.glob(os.path.join(REG, 'EDGES_E3_V*.tsv')), key=lambda p: int(re.search(r'_V(\d+)\.tsv$', p).group(1)))
+    cases = [c for c in PL.cases(f) if not a.case or c['case'] in a.case.split(',')]
+    os.makedirs(a.root, exist_ok=False)
+    plants = [PL.plant(c, a.root, cache=os.path.join(a.root, '_cache')) for c in cases]
+    packs = os.path.join(a.root, '_packs'); t1_ = time.time()
+    if a.brk:
+        apply_break(a.brk)
+    jobs = [(c, p, packs) for c, p in zip(cases, plants)]
+    res = [one(jobs[0])] if jobs else []                     # the background packs built once, before the workers share them
+    with Pool(a.workers) as p:
+        res += p.map(one, jobs[1:], chunksize=1)
+    bad = [x for cid, F in res for x in F]; nc = len({cid for cid, F in res if F})
+    for x in bad:
+        print(x)
+    if a.brk:
+        print('BREAK %s (%s): %s (%d differences in %d cases of %d; %.1f s)' % (a.brk, BREAKS[a.brk], 'FAIL, caught' if bad else 'PASS, NOT CAUGHT', len(bad), nc, len(cases), time.time() - t0))
+    else:
+        print('T1 E3: %d cases planted (%.1f s) and run through prod_E3_v1 from %s: %s (%.1f s)' % (len(cases), t1_ - t0, os.path.basename(f), 'PASS' if not bad else 'FAIL (%d)' % len(bad), time.time() - t0))
+    return 0 if (bool(bad) == bool(a.brk)) else 1
+
+
+def digest(out, man):
+    h = hashlib.sha256(man.encode())
+    for name in sorted(out):
+        for r in out[name]:
+            h.update(repr((name, r[0], r[1], canon(r[2]) if r[2] is not None else None, r[3], r[4], r[5], r[6])).encode())
+    return h.hexdigest()[:16]
+
+
+def real(a):
+    import oracle_E3_v2 as O
+    D = a.real; coins = a.coins.split(','); t0 = time.time()
+    out, man = A.day(D, packs=a.packs, workers=a.workers); td = time.time() - t0
+    print('DAY E3 %s: %d rows, %d names, in %.1f s with %d workers' % (D, sum(len(v) for v in out.values()), len(out), td, a.workers))
+    t5 = time.time(); out2, man2 = A.day(D, packs=a.packs, workers=a.workers); h1, h2 = digest(out, man), digest(out2, man2)
+    print('T5 E3 %s: day() twice: %s and %s: %s (%.1f s)' % (D, h1, h2, 'PASS' if h1 == h2 else 'FAIL', time.time() - t5))
+    n, faults = 0, []
+    for name, rs in sorted(out.items()):
+        try:
+            st = A.stamp_rows(name, rs, man, D)
+        except ValueError as e:
+            faults.append('%s: the stamper refused: %s' % (name, e)); continue
+        for r, s in zip(rs, st):
+            n += 1
+            if (r[2] is None) != (r[5] is not None) or (r[2] is None and s['value'] is not None) or r[3] > r[1] or \
+                    any(s[k] is None for k in ('producer', 'source', 'as_of', 'known_at', 'max_staleness', 'stale')):
+                faults.append('%s %s %s: %r' % (name, r[0], r[1], s))
+    for x in faults[:20]:
+        print(x)
+    print('T4 E3 %s: %d rows stamped through stamp_rows, %d faults: %s' % (D, n, len(faults), 'PASS' if not faults else 'FAIL'))
+    t3 = time.time(); ref = O.real_day(D, coins); diffs = {}
+    for sid, per in ref.items():
+        for who, vals in per.items():
+            mine = {r[1]: r for r in out.get(sid, []) if r[0] == who}
+            for P, (v, rs, ka) in vals.items():
+                r = mine.get(P); g = (shown(r), r[5], r[3] if r[2] is not None else None) if r else ('NO ROW', None, None)
+                if g != (v, rs, ka):
+                    diffs.setdefault((sid, who), []).append((P, g, (v, rs, ka)))
+    tot = sum(len(per[w]) for per in ref.values() for w in per)
+    for (sid, who), L in sorted(diffs.items()):
+        print('T3 DIFF %s %s: %d minutes, the first: %s' % (sid, who, len(L), L[:3]))
+    print('T3 E3 %s: %d values of %s and the market against oracle_E3_v2.real_day: %d differ (%.1f s): %s' % (D, tot, ','.join(coins), sum(len(L) for L in diffs.values()), time.time() - t3, 'EQUAL' if not diffs else 'DIFFERENCES TO EXPLAIN'))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--root'); ap.add_argument('--workers', type=int, default=4); ap.add_argument('--case')
+    ap.add_argument('--break', dest='brk'); ap.add_argument('--real'); ap.add_argument('--coins', default='BTC,PEPE,HYPE'); ap.add_argument('--packs')
+    a = ap.parse_args()
+    sys.exit(real(a) if a.real else t1(a))
+
+
+if __name__ == '__main__':
+    main()

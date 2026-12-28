@@ -1,0 +1,186 @@
+# The test lab's build queue (owner, 7 Dec 2026, 14:14Z: build ALL test-lab tools today). The keeper opens the next tool
+# here whenever no open tool waits on the builder; a tool already in tools/ is skipped. Order = what the others reuse first.
+# STRATEGY 7 Dec 18:45Z: moved to the front on the owner's word:
+# 7 Dec 2026 18:44Z: STRATEGY's tools first.
+# STRATEGY 7 Dec 20:27Z: front, the owner go 20:24:43Z; priority per 18:43:47Z
+[[tool]]
+name = "flush_list_check"
+ask = "asks/flush_list_check.md"
+handed_at = "2026-12-07T20:25:06Z"
+[[tool]]
+name = "trade_sim"
+ask = "asks/trade_sim.md"
+handed_at = "2026-12-07T17:41:11Z"
+[[tool]]
+name = "flush_entry"
+ask = "asks/flush_entry.md"
+handed_at = "2026-12-07T18:43:07Z"
+[[tool]]
+name = "row_count"   # first: the tiny tool of the enforcer proof (try 8), 7 Dec 14:55Z
+ask = "asks/row_count.md"
+[[tool]]
+name = "doc_check"
+ask = "asks/doc_check.md"
+[[tool]]
+name = "passline_ledger"
+ask = "asks/passline_ledger.md"
+[[tool]]
+name = "speed_check"
+ask = "asks/speed_check.md"
+[[tool]]
+name = "cutoff"
+ask = "asks/cutoff.md"
+[[tool]]
+name = "planted_errors"
+ask = "asks/planted_errors.md"
+[[tool]]
+name = "line_census"
+ask = "asks/line_census.md"
+[[tool]]
+name = "open_log"
+ask = "asks/open_log.md"
+[[tool]]
+name = "provenance"
+ask = "asks/provenance.md"
+[[tool]]
+name = "blind_sheet"
+ask = "asks/blind_sheet.md"
+[[tool]]
+name = "chance_stability"
+ask = "asks/chance_stability.md"
+[[tool]]
+name = "gate"
+ask = "asks/gate.md"
+# 7 Dec 2026 20:55Z: the desk analysis shelf; after STRATEGY's tools.
+[[tool]]
+name = "predict_check"
+ask = "asks/predict_check.md"
+env = "analysis"
+[[tool]]
+name = "luck_fdr"
+ask = "asks/luck_fdr.md"
+env = "analysis"
+[[tool]]
+name = "same_readings"
+ask = "asks/same_readings.md"
+env = "analysis"
+[[tool]]
+name = "what_matters"
+ask = "asks/what_matters.md"
+env = "analysis"
+[[tool]]
+name = "change_points"
+ask = "asks/change_points.md"
+env = "analysis"
+[[tool]]
+name = "echo_share"
+ask = "asks/echo_share.md"
+env = "analysis"
+[[tool]]
+name = "together_check"
+ask = "asks/together_check.md"
+env = "analysis"
+[[tool]]
+name = "rule_sweep"
+ask = "asks/rule_sweep.md"
+env = "analysis"
+[[tool]]
+name = "cost_model"
+ask = "asks/cost_model.md"
+env = "analysis"
+[[tool]]
+name = "perf_report"
+ask = "asks/perf_report.md"
+env = "analysis"
+[[tool]]
+name = "explain_model"
+ask = "asks/explain_model.md"
+env = "analysis"
+[[tool]]
+name = "lead_lag"
+ask = "asks/lead_lag.md"
+env = "analysis"
+[[tool]]
+name = "feed_day_move"
+ask = "asks/feed_day_move.md"
+handed_at = "2026-12-08T07:20:01Z"
+[[tool]]
+name = "midnight_gap_check"
+ask = "asks/midnight_gap_check.md"
+handed_at = "2026-12-08T08:28:22Z"
+[[tool]]
+name = "part_census"
+ask = "asks/part_census.md"
+handed_at = "2026-12-08T08:32:32Z"
+[[tool]]
+name = "day_recount"
+ask = "asks/day_recount.md"
+handed_at = "2026-12-08T08:33:10Z"
+[[tool]]
+name = "job_slow_check"
+ask = "asks/job_slow_check.md"
+handed_at = "2026-12-08T09:03:29Z"
+[[tool]]
+name = "tick_step_lines"
+ask = "asks/tick_step_lines.md"
+handed_at = "2026-12-08T09:04:46Z"
+[[tool]]
+name = "news_watch"
+ask = "asks/news_watch.md"
+handed_at = "2026-12-08T12:44:13Z"
+[[tool]]
+name = "price_from_aggtrade"
+ask = "asks/price_from_aggtrade.md"
+handed_at = "2026-12-08T13:19:46Z"
+[[tool]]
+name = "old_day_part_swap"
+ask = "asks/old_day_part_swap.md"
+handed_at = "2026-12-08T13:57:11Z"
+[[tool]]
+name = "btc_catch_rate"
+ask = "asks/btc_catch_rate.md"
+handed_at = "2026-12-08T13:57:23Z"
+[[tool]]
+name = "feed_fill_before_build"
+ask = "asks/feed_fill_before_build.md"
+handed_at = "2026-12-08T14:20:12Z"
+[[tool]]
+name = "news_drift"
+ask = "asks/news_drift.md"
+handed_at = "2026-12-08T22:26:04Z"
+[[tool]]
+name = "news_class_v1_6"
+ask = "asks/news_class_v1_6.md"
+handed_at = "2026-12-09T02:37:46Z"
+[[tool]]
+name = "sequence_reader_v0_18"
+ask = "asks/sequence_reader_v0_18.md"
+handed_at = "2026-12-09T03:31:41Z"
+[[tool]]
+name = "sequence_reader_v0_19"
+ask = "asks/sequence_reader_v0_19.md"
+handed_at = "2026-12-09T04:11:04Z"
+[[tool]]
+name = "news_drift_v1_1"
+ask = "asks/news_drift_v1_1.md"
+handed_at = "2026-12-09T05:07:10Z"
+[[tool]]
+name = "openlog_pack"
+ask = "asks/openlog_pack.md"
+handed_at = "2026-12-09T10:44:24Z"
+[[tool]]
+name = "cache_every_coin_zip"
+ask = "asks/cache_every_coin_zip.md"
+handed_at = "2026-12-09T11:21:50Z"
+[[tool]]
+name = "context_place_fix"
+ask = "asks/context_place_fix.md"
+handed_at = "2026-12-09T13:02:59Z"
+[[tool]]
+name = "swings_order_fix"
+ask = "asks/swings_order_fix.md"
+handed_at = "2026-12-09T13:02:59Z"
+[[tool]]
+name = "yday_high_fix"
+ask = "asks/yday_high_fix.md"
+handed_at = "2026-12-09T13:03:00Z"

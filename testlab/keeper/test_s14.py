@@ -1,0 +1,28 @@
+import importlib.util, sys, os, tempfile, datetime
+spec = importlib.util.spec_from_file_location('fg', sys.argv[1]); fg = importlib.util.module_from_spec(spec); sys.argv=['x']; spec.loader.exec_module(fg)
+ok = []
+def check(n, c): ok.append(bool(c)); print(("PASS " if c else "FAIL ") + n)
+L = tempfile.mkdtemp(dir=os.path.dirname(spec.origin)); fg.LAB = L
+os.makedirs(f"{L}/ops/inbox"); os.makedirs(f"{L}/ops/run_locks")
+open(f"{L}/team.toml", "w").write('[inbox]\nmembers = ["archie", "maestro", "labowner"]\n')
+open(f"{L}/ops/inbox/LEDGER.tsv", "w").write("2026-12-08T16:06:20Z\theld\tarchie\t-\t-\t4 starts in the last hour: its messages wait\n")
+now = datetime.datetime(2026, 12, 8, 16, 30, tzinfo=datetime.timezone.utc)
+def msg(box, sent, name):
+    os.makedirs(f"{L}/ops/inbox/{box}", exist_ok=True)
+    open(f"{L}/ops/inbox/{box}/{name}.md", "w").write(f"From: x\nTo: {box}\nSent: {sent}\nSubject: s\n\nbody\n")
+msg("archie", "2026-12-08T16:06:03Z", "a1"); msg("archie", "2026-12-08T16:25:16Z", "a2")
+msg("owner", "2026-12-08T10:00:00Z", "o1"); msg("labowner", "2026-12-08T10:00:00Z", "l1"); msg("strategy", "2026-12-08T10:00:00Z", "s1")
+msg("maestro", "2026-12-08T16:20:00Z", "m1")
+r = fg.waiting_messages(now)
+check("archie, 24 min and no run: a case", list(r) == ["messages wait: archie"])
+check("the case says 2 messages, the oldest, and the ledger's held line", "2 message(s)" in r["messages wait: archie"] and "16:06:03Z" in r["messages wait: archie"] and "held" in r["messages wait: archie"])
+check("maestro at 10 min: no case yet", "messages wait: maestro" not in r)
+check("owner, labowner and seats are left out", not any(k.endswith(("owner", "strategy")) for k in r))
+os.makedirs(f"{L}/ops/run_locks/archie.lock"); open(f"{L}/ops/run_locks/archie.lock/pid", "w").write(str(os.getpid()))
+check("archie running: no case", "messages wait: archie" not in fg.waiting_messages(now))
+open(f"{L}/ops/run_locks/archie.lock/pid", "w").write("999999")
+check("a dead run's lock: the case again", "messages wait: archie" in fg.waiting_messages(now))
+r = fg.waiting_messages(now + datetime.timedelta(minutes=10))
+check("maestro at 20 min: a case", "messages wait: maestro" in r)
+import shutil; shutil.rmtree(L)
+print("ALL PASS" if all(ok) else "FAILED", f"{sum(ok)}/{len(ok)}"); sys.exit(0 if all(ok) else 1)

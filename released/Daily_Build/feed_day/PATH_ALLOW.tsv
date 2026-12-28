@@ -1,0 +1,20 @@
+# PATH_ALLOW.tsv (Daily_Build / feed_day V1.0): the only machine paths bin/path_scan_v1.py accepts in this home's code and tables, each with its reason.
+# A line is allowed when it is in that file and holds that text. Each entry was read by hand (LAYERS, 31 Oct 2026).
+file	text	why
+tree/team/LAYERS/tools/feedunion_v1/test_feedunion_v2.py	${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code	the tests' default L0_HOME_CODE (copied exactly); feed_day.sh always sets L0_HOME_CODE to this home's copy, so it is never read
+tree/team/LAYERS/tools/feedpack_v1/test_feedpack_hl_v1.py	${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code	the tests' default L0_HOME_CODE (copied exactly); feed_day.sh always sets L0_HOME_CODE to this home's copy, so it is never read
+tree/team/LAYERS/tools/feedpack_v1/test_feedpack_derivative_ticker_v1.py	${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code	the tests' default L0_HOME_CODE (copied exactly); feed_day.sh always sets L0_HOME_CODE to this home's copy, so it is never read
+tree/team/LAYERS/tools/feedbook_v1/test_feedbook_v1.py	${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code	the tests' default home code, the Mac's (copied exactly); feed_day.sh always sets L0_HOME_CODE, so it is never read
+tree/team/LAYERS/tools/feedbook_v1/test_feedbook_v1.py	/mnt/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code	the tests' default home code, the VM's (copied exactly); never read here
+tree/team/LAYERS/tools/converter_v2_1/converter_v2_1.py	${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/release_v17_3_1	the converter's default feed reader folder (copied exactly); its reader() is never called here (only rows_derivative_ticker, oi_rows, num) and feed_day.sh sets CONV2_READER_DIR inside this home
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py	/Volumes/Expansion/volat_archive/pulled_20260910_eramap/seller/binance-futures	the readers' default store (copied exactly); feed_day.sh sets VOLAT_STORE to the run folder and every tool passes its store
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py	/mnt/Expansion/volat_archive/pulled_20260910_eramap/seller/binance-futures	the same default, the VM's (copied exactly); never reached here
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py	${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics	the default forensics root (copied exactly); feed_day.sh sets VOLAT_FOR to this home's tree
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py	/mnt/dev/TradingPlatform/volat-agent/forensics	the same default, the VM's; feed_day.sh sets VOLAT_FOR and VOLAT_REPO_FOR to this home's tree
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py	${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics	the default repo root (copied exactly); feed_day.sh sets VOLAT_REPO_FOR to this home's tree
+tree/team/PRODUCERS/code/readers/prod_reader_agg_trades_v3.py	/Volumes/Expansion/volat_archive/aggtrades_um	the agg reader's default store (copied exactly); its selftest use (feedagg_v2 A9) passes its own store
+tests/test_home_kit_v1.py	/Users/someone/data	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Users/someone/slots	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Users/x	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Volumes/ALLOWED/x	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Volumes/X	planted text for the home kit's own tests (path scan and vendor patch)

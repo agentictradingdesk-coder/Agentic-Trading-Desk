@@ -1,0 +1,4 @@
+{"agent": "pixel", "max_turns": 40, "alert": {
+ "1": "add the daily range (range_pct) to the Day tab, between Change and Hours recorded.",
+ "2": "on the Day tab, add one line under the table with the average change of all coins that day.",
+ "3": "on the Live tab, make the LATE readings stand out in red."}}

@@ -1,0 +1,1 @@
+Build the receipt tool for the test lab. Every check in the lab writes one receipt, always in the same shape, in parquet: which tool was checked and its version fingerprint, which check it was, the fingerprint of the input, the pass line and when it was written, the result with its counts, and how long the run took. A gate will later read only receipts. Keep it small.

@@ -1,0 +1,33 @@
+kind	name	value	unit	seat	detail
+memory	free_pct	89	%	-	memory_pressure -Q
+swap	used_gb	5.44	GB	-	sysctl vm.swapusage
+fseventsd	rss_gb	0.01	GB	system	line 5 GB
+load	load1	16.9	-	-	15 cores
+load	load5	15.19	-	-	15 cores
+load	load15	20.36	-	-	15 cores
+drive	mac	233.4	GB free	-	line 250.0 GB
+drive	wdblack	206.9	GB free	-	line 500.0 GB
+seat	build	39.89	GB	build	cpu 271% in 94 processes; HEAVY
+seat	live	6.11	GB	live	cpu 203% in 14 processes
+seat	system	6.1	GB	system	cpu 47% in 571 processes
+seat	sessions	2.28	GB	sessions	cpu 2% in 21 processes
+seat	apps	2.19	GB	apps	cpu 20% in 45 processes
+seat	testlab	0.39	GB	testlab	cpu 46% in 3 processes
+seat	crew	0.11	GB	crew	cpu 13% in 31 processes
+seat	dsk	0.1	GB	dsk	cpu 102% in 4 processes
+seat	bakery	0.04	GB	bakery	cpu 0% in 4 processes
+process	89576	13.33	GB	build	cpu 40% program8
+process	89577	11.99	GB	build	cpu 39% program8
+process	89593	6.29	GB	build	cpu 38% program8
+process	89581	2.42	GB	build	cpu 24% program8
+process	81813	1.42	GB	live	cpu 130% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_11_2/tree/tea
+process	89578	1.41	GB	build	cpu 31% program8
+process	683	1.26	GB	apps	cpu 10% /Applications/App1.app/Contents/MacOS/App1
+process	9690	1.19	GB	live	cpu 18% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_6
+process	89583	1.19	GB	build	cpu 18% program8
+process	89580	1.12	GB	build	cpu 32% program8
+process	89591	1.08	GB	build	cpu 20% program8
+process	36059	0.96	GB	live	cpu 0% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	78335	0.93	GB	live	cpu 24% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	88376	0.68	GB	build	cpu 7% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python ${HOME_DIR}/volat_release/Metric_Production/layer0/LAYER0_V1_2_4/
+process	41013	0.52	GB	live	cpu 0% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE

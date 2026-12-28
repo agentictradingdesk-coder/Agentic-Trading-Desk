@@ -1,0 +1,9 @@
+code	scope_kind	kind	cadence_s	max_stale_s	carry_max_s	recover	limit_source	notes	upstream	window_s	publisher
+ALARMS	market	event	60	71	0	fresh_samples:1	CODE_NEED	heartbeat = export_alarms TICKS minute rows (minute m written at about m+7 s); due every 60 s, an alarm must be in by t+11 s (E:230,267): 60+11	-	0	live_inputs (alarm detector)
+PX3S	market	periodic	1	6	0	fresh_samples:2	CODE_NEED	the trade stream watermark that finalizes 3 s bins (ll_px3s_live_v1); a bin ending t is final by t+6 s (card K:19); market-wide: a quiet coin has no bin and is not a hole	-	0	feed trade stream (ll_px3s_live_v1)
+SLOW_LEVEL	market	periodic	60	120	3600	fresh_samples:1	RULING	the slow level one row a minute; may be carried for an hour; the fresh limit of 120 s is not measured yet	-	3600	live_inputs
+MARKET_READING	market	periodic	30	90	0	fresh_samples:1	UNMEASURED	a reading of the whole market, every 30 s; observed only	-	21600	live_inputs
+COIN_READING_1	coin	periodic	60	150	0	fresh_samples:1	UNMEASURED	a reading of the coin, every minute; observed only	-	600	live_inputs
+COIN_READING_2	coin	periodic	5	15	0	fresh_samples:1	UNMEASURED	a reading of the coin, every 5 s; observed only; window_s 0 = not stated in the card	-	0	live_inputs
+COIN_READING_3	coin	periodic	5	15	0	fresh_samples:1	UNMEASURED	a reading of the coin over 60 s, every 5 s; observed only	-	60	live_inputs
+COIN_READING_4	coin	periodic	5	15	0	fresh_samples:1	UNMEASURED	a reading of the coin over 30 s, every 5 s; observed only	-	30	live_inputs

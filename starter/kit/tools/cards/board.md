@@ -1,0 +1,1 @@
+../../../../tools/cards/board.md

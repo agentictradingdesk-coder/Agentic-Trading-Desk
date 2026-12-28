@@ -1,0 +1,24 @@
+live file: tools/proc/proc_drill_crew.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/proc_drill_crew.py	2026-12-09 08:33:23
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__proc_drill_crew.py	2026-12-09 14:20:30
+@@ -2,8 +2,7 @@
+ """The procedure keeper's drill for the crew members with the shared checks: scribe, tally, nitpick, archie, doc, scout,
+ pixel (lab owner, TESTLAB seat, 8 Dec 2026).
+ 
+-.
++.
+ 
+ Each case builds a temp world seeded from REAL files of 6-8 Dec 2026 (tools/proc/drill_data/crew/): the 271 ledger
+ lines of these seven members (6 Dec 11:50Z to 8 Dec 12:00Z), their duty rows of team.toml, the names of Scribe's 64
+@@ -373,7 +372,7 @@
+ 
+ 
+ def c16_archie_sweep():
+- """9 Dec 2026 (every new learning, not at night). No notebook read: SWEEP_INCOMPLETE. Two new entries:
++    """9 Dec 2026 (every new learning, not at night). No notebook read: SWEEP_INCOMPLETE. Two new entries:
+     a batch, NOT_CURATED, the batch sent to Archie 4 times (no case); all curated: NOT_TESTED, finish.py started on its own
+     (no case); batch closed: a new sweep finds nothing new: ok; a new entry later: a new batch."""
+     SW = os.path.join(LAB, "tools", "archie", "sweep.py")

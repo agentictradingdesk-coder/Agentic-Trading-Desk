@@ -1,0 +1,25 @@
+command = '''testlab/.venv/bin/python -B testlab/tools/repair_wait_met/src/repair_wait_met.py check --list LIST_TOML --now UTC_ISO --tools-root TOOLS_ROOT (all three required, no path or time in src: design Steps 1, R7/R13; P6 passes --tools-root ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools and its slot time). Exit 0: no wait met (check line "ok no item waits for a tool" or "ok N items wait, none met"); exit 1: at least one wait met (check line "REPAIR_WAIT_MET (N items)"); exit 2: REFUSED with the reason on stdout (unreadable or non-TOML list, a waits_for_tool that is not one folder name, an item with waits_for_tool but no id or a bad updated, a time after now)'''
+
+input = '''Not parquet: the ask reads two kinds of the keeper's and Baker's own text files (ask Data table; design R15/R15b note). (1) LIST_TOML: a TOML repair list as ops/baker/repairs.toml, read once with tomllib in binary mode; array of tables [[item]]; fields used: id (TOML integer, kept as int64), waits_for_tool (string, one folder name; items without it or with it empty are skipped), updated (string, UTC ISO 8601 "YYYY-MM-DDTHH:MM:SSZ", the time of the item's last step); step is read by nobody else's rule and not needed. (2) TOOLS_ROOT/<waits_for_tool>/STATUS.md: text, first 3 lines only, read with readline() on a file opened with newline="" (CA024): line 1 "# <name>: status (<UTC ISO>)" gives status_time (the UTC second the keeper wrote it), line 3 containing "All steps passed" means out. Clock: UTC ISO strings to the second, compared as aware UTC datetimes. --now is a UTC ISO string, the check's clock'''
+
+output_row = '''No file: tab-separated lines on stdout (ask Output, design Meanings 7; the tool writes nothing). One line per item that has waits_for_tool, in list order: id (int), tool (text, waits_for_tool), out ("yes" when STATUS.md line 3 contains "All steps passed", "no" otherwise, "missing" when STATUS.md is not there), status_time (STATUS.md line 1 UTC ISO time, or "-"), result ("REPAIR_WAIT_MET <id> <tool> out since <status_time>" when out is yes, status_time is a time and updated is strictly before it; else "ok"). Then one check line: "ok no item waits for a tool", "ok N items wait, none met" or "REPAIR_WAIT_MET (N items)". An empty run (no item with waits_for_tool) prints only the check line'''
+
+key_columns = 'id (one line per item of the list; two items may name the same tool, and each STATUS.md is read once per tool)'
+
+receipt_fields = '''none written to disk (design Steps 6: writes nothing, deletes nothing); the run's record is stdout itself, logged by P6 (proc_keeper.py log): the item lines, the check line and the exit code 0, 1 or 2'''
+
+real_days = '''no: it reads no market data day (design Meanings 9, ask Data table); its real inputs are the live list ${HOME_DIR}/dev/AI_Trading_Team/ops/baker/repairs.toml, the drill copy ${HOME_DIR}/dev/AI_Trading_Team/ops/baker/requests/repair_wait_met/repairs_before_20261212.toml and the real STATUS.md files under ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools (feed_fill_before_build, old_day_part_swap)'''
+
+real_sample = '${HOME_DIR}/dev/AI_Trading_Team/ops/baker/requests/repair_wait_met/repairs_before_20261212.toml, ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools/feed_fill_before_build/STATUS.md, ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools/old_day_part_swap/STATUS.md'
+
+claims = 'For each repair item that names the tool it waits for (waits_for_tool), it prints one line with id, tool, out, status_time and result, and reads only the new field waits_for_tool, never next // out is yes when the tool STATUS.md line 3 says All steps passed, no otherwise, missing when STATUS.md is not there, and status_time is the STATUS.md line 1 time or - // result is REPAIR_WAIT_MET with id, tool and out since status_time when out is yes and the item updated is before status_time, else ok, and the check line says REPAIR_WAIT_MET with the number of items // on the 11 Dec drill copy at 2026-12-11T10:15:00Z it writes REPAIR_WAIT_MET for items 6 (feed_fill_before_build, 2026-12-10T17:11:10Z) and 2 (old_day_part_swap, 2026-12-08T17:34:45Z), and on the live list with no waits_for_tool it writes ok no item waits for a tool // a waits_for_tool that is not one folder name under testlab/tools/ (with / or ..) is refused // it only reports: it does not change repairs.toml, move a step, run a fill or file any job'
+
+measure = 'exact match of the printed item lines (id, tool, out, status_time, result) and the check line against a separate recount from the list and the STATUS.md files, counted as lines matching out of lines expected'
+
+chance_line = 'N/A: the tool reports facts read from two text files, an exact recount with no score, so shuffled input has no chance level'
+
+halves = 'N/A: B5 says real_days no, the tool reads no market data day'
+
+target_source = 'ask'
+
+judge = 'tests'

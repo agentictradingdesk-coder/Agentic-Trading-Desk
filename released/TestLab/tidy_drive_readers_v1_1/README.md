@@ -1,0 +1,16 @@
+# tidy_drive_readers_v1_1 (TIDY_DRIVE_READERS_V1_1_V1_0)
+
+Edition TIDY_DRIVE_READERS_V1_1_V1_0, released 2026-12-12T10:42:11Z by the TESTLAB seat. Every step of the test lab's fixed path (flow_one: scope, rules,
+research, contract, architecture, judge, tests before code, owner's yes, build, every test level, verdict, a fresh
+agent's trial, register) passed with an independent review; STATUS.md lists each step and its receipt.
+
+What it does: A new version of the released tidy_drive_readers whose reader search does what the ask says, "leave out DSK's records" (ASK.md, Job), so that "a path named only there is not read by anyone" (ASK.md, Job), while "a program (.py, .sh), settings file or seat page naming the path still counts as a reader" (ASK.md, Job).
+
+Run: `python3 src/tidy_drive.py ask <owner> --why <text> [--keep notes] <path ...> | hold <yes_file> [--dry] (the same commands and arguments as the released tidy_drive_readers, nothing new to type, ASK.md Input: the path asked, as now; settings from team.toml [tidy_drive], which gains one list, reader_skip_records, the DSK record paths, as ASK.md Generic says: a list in settings, not code)` from this folder, with `${HOME_DIR}/dev/AI_Trading_Team/testlab/.venv/bin/python`.
+Input: Not parquet, as the released version: this lab program reads and writes TSV and text (ASK.md Data it reads: the trees the released tidy_drive_readers already searches, as now). Inputs as the released contract: the asked paths or approved/tidy/YES_*.tsv (path, owner, said_utc, said_by, source, optional keep), the text of code files under code_roots with code_ext, code_skip, code_search_seconds (seconds), and the watch_files and named_in texts. New: team.toml [tidy_drive] reader_skip_records, a list of absolute path patterns (text, fnmatch style, a folder entry covering every file under it), filled with the record paths ASK.md Job names under ${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK: inventory/INV_*.tsv, trees_daily, trees_hourly, FOLDER_LEDGER_V1.tsv, notes, hourly_watch, disk_manager. Only file paths are read from that list (ASK.md Data it reads: file paths only, to exclude).
+Output: As the released version (ASK.md Output: As now): READERS file ops/tidy/checks/READERS_<UTC>.tsv, columns path and reader (text), one row per searched path and file that reads it, a path with no reader one row '-', an UNKNOWN path one row 'UNKNOWN: <reason>'; ASK file one row per asked path with the same nine columns; HOLD receipt as today. The one change: a reader file under a reader_skip_records entry is never a row and never counted, so a path named only in DSK records gets '-' and keep = notes allows its hold (ASK.md Example 1), and a .py, .sh, settings file or seat page naming it, DSK/tools/*.py included, still gives a row and a refused hold (ASK.md Examples 2 and 3).
+Real days: no: it reads no market day. It reads the owner's yes files, team.toml and the text of programs, registers and the DSK folder paths; its tests work on planted copies of those trees, never a real drive.
+
+## How to change
+A change is a new edition, never an edit here: ask the test lab (testlab/k ask tidy_drive_readers_v1_1 <ask file>), the keeper takes the
+tool through every step again, then `python3 -B testlab/keeper/release_testlab.py tidy_drive_readers_v1_1 --version <next>` releases it.

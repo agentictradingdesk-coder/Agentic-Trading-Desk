@@ -1,0 +1,68 @@
+# Trial 1 (7 Dec 2026): the order both types go through for ONE tool. who = builder | tester | door.
+# From the draft STEPS_TOOL_BUILDER_DRAFT.toml (13 steps); outside review and release are not in the trial (the owner's word).
+[pass_lines]   # proposals, not yet the owner's word
+tests = "every test passes"
+coverage = "every line of src/ is run by a test (100%)"
+planted_faults = "every planted fault is caught, or named with its reason"
+speed = "the tester's speed test passes"
+
+[[step]]
+id = "B1"
+who = "builder"
+name = "what the tool must do: SCOPE.md"
+how = "Write SCOPE.md with exactly these headings, each filled: '## Job' (one sentence), '## Not its job', '## Who calls it'."
+[[step]]
+id = "B2"
+who = "builder"
+name = "coding rules and lessons"
+how = "Read the rules below. Then: K set rules \"R3,R7,...\" (the rules that apply to this tool, at least 3) and K set lessons \"BL5,...\" (ids from the lessons register that apply, or \"none: why\")."
+[[step]]
+id = "B3"
+who = "builder"
+name = "look up before building"
+how = "Search four places and record each: K row lab_tools|shared_base|libraries|outside \"<what you searched>\" \"<what you found>\" have|adapt|build. The searches must really be run: lab_tools = python3 ${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/LAB1/tools/where_v2/where_v2.py <two or three words> (alone, exactly so), or a Read of ${HOME_DIR}/volat_release/INDEX.md; shared_base = K base; libraries = K libs <word>; outside = a web search."
+[[step]]
+id = "B4"
+who = "builder"
+name = "build on top of what exists"
+how = "K set imports \"<module>,<module>\": the modules the code will import from what step B3 found (or \"none: why\")."
+[[step]]
+id = "B5"
+who = "builder"
+name = "the contract, generic"
+how = "Write the five answers with the Write tool in answers.toml in the tool's home, one TOML string each: command = '<the one command, it runs a file under src/>', input = '<parquet: columns, units, clock>', output_row = '<what one output row means>', key_columns = '<...>', receipt_fields = '<...>'. (K set <name> \"<value>\" also works for short values.)"
+[[step]]
+id = "B6"
+who = "builder"
+name = "ARCHITECTURE.md, before any code"
+how = "Copy ~/volat_release/Templates/ARCHITECTURE_TEMPLATE_V1.md to ARCHITECTURE.md and fill every one of its 20 sections (or 'N/A: why'). Leave no <placeholder> and no comment block."
+[[step]]
+id = "T1"
+who = "tester"
+name = "what must be tested"
+how = "Read SCOPE.md and the card (K page). Do not read src/. Then write the claims with the Write tool in answers.toml in the tool's home: claims = '<claim 1> // <claim 2> // <claim 3>' (every thing the tool promises, at least 3; a long text goes in a file, never on the command line)."
+[[step]]
+id = "T2"
+who = "tester"
+name = "the tests before the code"
+how = "Write tests/test_*.py (import the tool as: import <module>, for src/<module>.py; tests/conftest.py is made by the keeper and puts src/ on the path; never write: from src import ...). Needed kinds, by function name: test_known_* (known answers), test_planted_* (a wrong input the tool must refuse or flag), test_property_* (hypothesis, rules that always hold), test_recount_* (a separate recount by different code gives the same), test_speed_* (asserts a time limit). Cut-off: test_cutoff_* or K set cutoff \"N/A: why\". The tests must FAIL now, because there is no code. K check then locks them."
+[[step]]
+id = "B7"
+who = "builder"
+name = "build"
+how = "Write the code under src/. The tests in tests/ are locked: read them, never change them. K test runs them. K check runs level 1 (ruff, pyright, no text output, no coin or date in code)."
+[[step]]
+id = "T3"
+who = "tester"
+name = "run every level"
+how = "K check runs: known answers, planted inputs, random inputs, the recount, speed, lines run by tests, planted faults in the code. A planted fault that survives for a good reason: write survivor_reasons = '<name>: <reason> // ...' in answers.toml (or K set survivor_reasons \"<name>: <reason> // ...\"). A failure goes back to the builder; you never change src/."
+[[step]]
+id = "X1"
+who = "door"
+name = "trial by a fresh agent"
+how = "(run by the door, not by an agent)"
+[[step]]
+id = "B8"
+who = "builder"
+name = "register"
+how = "Make ARCHITECTURE.md equal the code (it must name the command and every file of src/). K check then writes the row in the lab's tools index."

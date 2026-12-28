@@ -1,0 +1,4 @@
+due 22,949, ran 22,671: 98.79 of 100. Missing: 278
+jobs that never ran: Archie, Maestro, Doc's desk. They make up 275 of the missing ones
+the two watchmen alone: 17,532 starts, 76.4 of 100 of all
+11 jobs come once a day. If all of them had been dead, 95.6 of 100 would still have run

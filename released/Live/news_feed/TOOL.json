@@ -1,0 +1,144 @@
+{
+  "tool": "news_feed",
+  "area": "Live",
+  "version": "V1.3",
+  "owner": "LIVE4",
+  "answers": "what each trusted free source published, and the second we first saw it",
+  "service": {
+    "label": "com.volat.news_feed",
+    "domain": "gui",
+    "entry": "code/news_feed.py",
+    "args": [
+      "--root",
+      "<NEWS_ROOT>",
+      "--agg",
+      "<home>/tree/_runtime/tools/news_pull/aggregator.py",
+      "--agg-sha",
+      "41bc350b2e766a8e",
+      "--stop-file",
+      "<NEWS_ROOT>/STOP",
+      "--gate",
+      "<GATE_FILE>"
+    ],
+    "exit_codes": {
+      "0": "clean stop",
+      "3": "refused start (a pin moved, the lock held, a source without a collector)"
+    }
+  },
+  "command": "news_feed.sh",
+  "subcommands": {
+    "check": {
+      "args": [
+        "<settings>"
+      ],
+      "writes": [],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "units": {
+      "args": [
+        "<settings>"
+      ],
+      "writes": [
+        "OUT/news_feed_units_<stamp>/"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "equal": {
+      "args": [
+        "<settings>",
+        "<old edition folder>"
+      ],
+      "writes": [
+        "OUT/news_feed_equal_<stamp>/"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "render": {
+      "args": [
+        "<settings>"
+      ],
+      "writes": [
+        "OUT/news_feed_render_<stamp>/launchd/com.volat.news_feed.plist"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "read": {
+      "args": [
+        "<settings>",
+        "<run folder>"
+      ],
+      "writes": [],
+      "exit": [
+        0,
+        2
+      ]
+    },
+    "release": {
+      "args": [
+        "<settings>",
+        "<NAME: [A-Z0-9_]+>"
+      ],
+      "writes": [
+        "RELEASE_<NAME>.json"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "submit": {
+      "args": [
+        "<settings>",
+        "units",
+        "<claim: 8 digits>"
+      ],
+      "writes": [
+        "QUEUE/IN/<claim>_judge_LIVE4_news_feed_units.job.sh"
+      ],
+      "exit": [
+        0,
+        2
+      ]
+    }
+  },
+  "outputs": {
+    "live": "NEWS_ROOT/live/day=<D>/seg_<HHMMSS>[_k].jsonl",
+    "sealed": "NEWS_ROOT/sealed/day=<D>/items.csv, MANIFEST.json",
+    "lists": "NEWS_ROOT/state/lists/<source>.json",
+    "health": "NEWS_ROOT/health/now.json, health/day=<D>/health_<HH>.json",
+    "raw": "NEWS_ROOT/raw/calendars/<name>/<D>_<sha16>.html"
+  },
+  "data_dictionary": "code/CATALOG_V1.tsv",
+  "exit_note": "every subcommand exits 2 when the settings file is refused (news_feed.sh reads it before any subcommand)",
+  "dictionaries": {
+    "files_and_fields": "DATA_DICTIONARY.tsv",
+    "extend": "REGISTER.tsv",
+    "card": "TOOL_CARD.md",
+    "guard": "tests/test_register_v1.py",
+    "steps": "the rows of REGISTER.tsv (the Live area's PLAYBOOK.md covers the feed only today)"
+  },
+  "reader": {
+    "module": "code/news_feed_read.py",
+    "functions": {
+      "follow": "(root, since_us=0) -> rows",
+      "day": "(root, D) -> rows"
+    }
+  }
+}

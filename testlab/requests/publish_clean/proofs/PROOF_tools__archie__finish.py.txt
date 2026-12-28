@@ -1,0 +1,15 @@
+live file: tools/archie/finish.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/archie/finish.py	2026-12-09 08:03:33
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__archie__finish.py	2026-12-09 14:38:01
+@@ -2,7 +2,7 @@
+ that judges its rows (its sandbox refuses the claude program), and it must not judge its own rows anyway; so once
+ D/CURATED.tsv covers every candidate, the procedure keeper (archie C5, fix finish_sweep) starts this program on its own,
+ outside Archie's run: curate_check check, file, sweep commit, curate_check inform, in that order, stopping at the first
+-that fails. Log: D/FINISH.log; one at a time: D/FINISH.lock (the pid).
++that fails. Log: D/FINISH.log; one at a time: D/FINISH.lock (the pid).
+ 
+   python3 tools/archie/finish.py <work/archie/YYYYMMDD>
+ """

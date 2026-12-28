@@ -1,0 +1,39 @@
+Bitcoin, 2,810 falls: from the fall to 15 minutes later +0.203 in 100, of that in the first minute +0.089. Bought one minute later +0.108
+     year   falls   trades in that minute   it had jumped up the minute before, of 100   to 15 minutes   in the first minute
+     2017   1,383                       8                                          28          +0.360                +0.201
+     2018     490                     660                                          26          +0.160                +0.022
+     2019     248                   3,158                                           5          +0.005                -0.019
+     2020     265                   4,736                                          14          -0.190                -0.045
+     2021     252                   8,981                                          12          +0.119                -0.077
+     2022     109                  19,919                                           9          +0.047                +0.006
+     2023      63                  24,075                                           5          +0.144                -0.083
+     without 2017: 1,427 falls, higher after 15 minutes 51.4 of 100, bought one minute later +0.079
+Ether, 4,098 falls: from the fall to 15 minutes later +0.216 in 100, of that in the first minute +0.138. Bought one minute later +0.075
+     year   falls   trades in that minute   it had jumped up the minute before, of 100   to 15 minutes   in the first minute
+     2017   1,706                       8                                          31          +0.390                +0.295
+     2018     712                     484                                          24          +0.162                +0.038
+     2019     302                   1,133                                           8          -0.099                -0.019
+     2020     365                   1,897                                          10          +0.043                +0.043
+     2021     469                   4,905                                          16          +0.144                +0.006
+     2022     242                   7,027                                          12          -0.065                -0.048
+     2023      83                  11,035                                           5          +0.195                +0.006
+     2024      99                  15,276                                           6          +0.435                +0.238
+     2025     120                  23,885                                           8          +0.082                +0.080
+     without 2017: 2,392 falls, higher after 15 minutes 55.4 of 100, bought one minute later +0.059
+Solana, 4,381 falls: from the fall to 15 minutes later +0.076 in 100, of that in the first minute +0.005. Bought one minute later +0.087
+     year   falls   trades in that minute   it had jumped up the minute before, of 100   to 15 minutes   in the first minute
+     2020   1,034                      74                                          17          +0.034                +0.027
+     2021   1,980                     773                                          16          +0.145                +0.011
+     2022     691                   1,684                                          20          -0.140                -0.057
+     2023     323                   2,811                                          12          +0.154                -0.063
+     2024     197                   7,485                                          10          +0.204                +0.095
+     2025     156                  16,759                                          17          +0.098                +0.090
+Zcash, 3,979 falls: from the fall to 15 minutes later +0.109 in 100, of that in the first minute +0.020. Bought one minute later +0.091
+     year   falls   trades in that minute   it had jumped up the minute before, of 100   to 15 minutes   in the first minute
+     2019     473                      41                                          16          +0.173                +0.065
+     2020     668                     237                                          15          +0.149                +0.065
+     2021   1,264                     473                                          19          +0.055                -0.036
+     2022     549                     246                                          14          +0.081                +0.048
+     2023     215                     165                                           8          +0.034                -0.065
+     2024     500                     367                                          12          +0.203                +0.061
+     2025     310                     313                                          13          +0.098                +0.020

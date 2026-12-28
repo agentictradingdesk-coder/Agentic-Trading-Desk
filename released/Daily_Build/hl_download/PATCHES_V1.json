@@ -1,0 +1,22 @@
+{
+ "doc": "Daily_Build / hl_download V1.0 (LAYERS 31 Oct 2026): the only changes made to copied files. hl_download_v5.sh named three machine paths (the archive, the owner's gate folder in the dev tree, LIVE4's aws settings in the dev tree); each now comes from the environment hl_download.sh sets from the settings, and the downloader stops before any download when one is unset (tests T2).",
+ "patches": {
+  "tree/team/LAYERS/tools/hl_sync_v1/hl_download_v5.sh": [
+   {
+    "new": "DEST=${HL_DEST:?HL_DEST unset: hl_download.sh sets it from the settings}",
+    "old": "DEST=/Volumes/SEAGATE8/volat_archive/hl_node_data",
+    "why": "the archive folder -> the settings (DEST, as HL_DEST)"
+   },
+   {
+    "new": "STOPS=${HL_STOPS:?HL_STOPS unset: hl_download.sh sets it from the settings}",
+    "old": "STOPS=${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/stops",
+    "why": "the owner's gate folder -> the settings (STOPS, as HL_STOPS)"
+   },
+   {
+    "new": "export AWS_CONFIG_FILE=${HL_AWS_CONFIG:?HL_AWS_CONFIG unset: hl_download.sh sets it to this home copy}",
+    "old": "export AWS_CONFIG_FILE=${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LIVE4/tools/hl_node_sync/aws_s3_capped.cfg",
+    "why": "LIVE4's aws settings in the dev tree -> this home's copy (HL_AWS_CONFIG)"
+   }
+  ]
+ }
+}

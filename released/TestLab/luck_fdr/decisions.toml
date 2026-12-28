@@ -1,0 +1,14 @@
+[[decision]]
+what = 'which N, and every try counted'
+value = 'N = n_tries of the passline_ledger count row for the caller --check and --question, read by running passline_ledger as its own command, never an argument; N smaller than the rows of the table is refused, because then not every result is a counted try. How the N minus rows tries not in the table enter the correction is not decided here: it is open for the judge (ARCHITECTURE.md section 19)'
+source = "ask: Build the beyond-luck check across many tries. Question: which of N results survive once every try is counted? Input: a table of results with their p-values or t-statistics; N read from the pass-line ledger (testlab/tools/passline_ledger), never typed by hand. It applies Benjamini-Yekutieli (safe under dependence) and Benjamini-Hochberg at the caller's rate with statsmodels multipletests, and marks the t > 3 bar (Harvey, Liu, Zhu 2016). Output: one row per result with raw p, corrected p, kept by each rule."
+
+[[decision]]
+what = 'the t > 3 bar'
+value = 'kept_t3 = t strictly greater than 3, as the ask writes it; null when the caller gives no --t'
+source = "ask: Build the beyond-luck check across many tries. Question: which of N results survive once every try is counted? Input: a table of results with their p-values or t-statistics; N read from the pass-line ledger (testlab/tools/passline_ledger), never typed by hand. It applies Benjamini-Yekutieli (safe under dependence) and Benjamini-Hochberg at the caller's rate with statsmodels multipletests, and marks the t > 3 bar (Harvey, Liu, Zhu 2016). Output: one row per result with raw p, corrected p, kept by each rule."
+
+[[decision]]
+what = 'which corrections and their outputs'
+value = 'p_by and kept_by from multipletests method fdr_by, p_bh and kept_bh from method fdr_bh, both at alpha = the caller --rate, as statsmodels returns them; one row per result'
+source = "ask: Build the beyond-luck check across many tries. Question: which of N results survive once every try is counted? Input: a table of results with their p-values or t-statistics; N read from the pass-line ledger (testlab/tools/passline_ledger), never typed by hand. It applies Benjamini-Yekutieli (safe under dependence) and Benjamini-Hochberg at the caller's rate with statsmodels multipletests, and marks the t > 3 bar (Harvey, Liu, Zhu 2016). Output: one row per result with raw p, corrected p, kept by each rule."

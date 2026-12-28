@@ -1,0 +1,56 @@
+live file: docs/procedures/BAKER_PROCEDURES.md
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/docs/procedures/BAKER_PROCEDURES.md	2026-12-08 13:55:41
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/docs__procedures__BAKER_PROCEDURES.md	2026-12-09 14:39:02
+@@ -1,11 +1,8 @@
+ # Baker's procedures (V1.1, 8 Dec 2026)
+ 
+-:
+-- 
+-- 
+-- 07:52Z:
+-- His "yes" at 07:46Z answers "May Baker's keeper restart a day itself, through the build's own command?".
++Why (8 Dec 2026): Baker first. It gets enough freedom to find new failures, fix them, learn from them and improve its own
++procedures; every protocol it follows and every job it does is listed first. Baker's keeper may restart a day itself, through
++the build's own command.
+ 
+ **Baker owns the daily build.** Every finished UTC day is built, built right, and fixed when it is not, at any hour,
+ whoever is awake.
+@@ -30,7 +27,7 @@
+ 
+ ## Rules every procedure keeps (already written, not new)
+ 
+-- **the owner's build rules:**
++- **the owner's build rules:**
+   - One big build at night; no part-day steps.
+   - A layer is built only by the build's own commands, never by hand.
+   - The held-back months are never listed or named.
+@@ -67,8 +64,7 @@
+ | B4 holes | `LAY/notes/holes/FILED_<D>.txt` | HOLES_MISSING |
+ | B5 HL and news days | the tick's newest `hl <D>` and `intel <D>` lines (last 3 tick logs) say DONE; before 08:00Z, or while an HL job for the day is in a queue's IN or RUN, or the hl line is older than the build, or intel `waits until` a time not yet passed, it is WAIT (logged ok, "WAIT, not a case") | HL_OR_INTEL_MISSING (only when no job, no wait, no DONE) |
+ 
+-**A late day is Baker's to finish, every hour.** On 8 Dec the 7 Dec day was late. Baker got one DAY_LATE case at 10:30Z, answered
++**A late day is Baker's to finish, every hour.** On 8 Dec the 7 Dec day was late. Baker got one DAY_LATE case at 10:30Z, answered
+ "late, not failed, nothing to do", and was not asked again for 6 hours. Meanwhile the supervisor stopped at its time budget
+ at 11:19Z ("RESUME LATER") with every part made by 11:24Z, and waited for the 12:12Z tick. The lab owner ran the tick at
+ 11:54Z: the marker came at 11:54:27Z. So now:
+@@ -102,7 +98,7 @@
+ 
+ | Failure | Fix | What it does |
+ |---|---|---|
+-| DAY_FAILED | restart_day (2 a day) | **restart D** (the owner's yes 07:46Z): sets aside `build_day_v1/<D>` and `daily_go_v3/GO_<D>.txt` as `*.aside_BAKER_<failure>_<UTC>` (NB20); the next tick files a new go. Refused while D's job is in any lane, or when D is built |
++| DAY_FAILED | restart_day (2 a day) | **restart D** (the owner's yes 07:46Z): sets aside `build_day_v1/<D>` and `daily_go_v3/GO_<D>.txt` as `*.aside_BAKER_<failure>_<UTC>` (NB20); the next tick files a new go. Refused while D's job is in any lane, or when D is built |
+ | DAY_STALLED | unstick_day (2) | no go marker and no job: runs the tick once (it files the go); a state quiet for 3 h with no job: restart_day |
+ | GO_LEFT_AFTER_ASIDE | set_go_aside (2) | sets the go marker aside too |
+ | TICK_SILENT, ROSTER_MISSING | run_tick_once (2) | starts the build's own tick once, detached (log in `ops/proc/fix_logs/`); a tick already running is left to finish |
+@@ -138,7 +134,7 @@
+ 1. HL book merge: held for STRATEGY.
+ 2. ZEC positions, late days: the job was run in a test root; compare, then swap the parts.
+ 3. ZEC flow, Sep-Oct 2025.
+-4. SOL book tick rule: waits for the owner since 6 Dec.
++4. SOL book tick rule: waits for the owner since 6 Dec.
+ 5. Context hours: a tool change.
+ 
+ Each item:

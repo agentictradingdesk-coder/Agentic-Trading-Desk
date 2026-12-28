@@ -1,0 +1,59 @@
+[[decision]]
+what = 'the case key that links an output row to its raw lines'
+value = 'the columns the caller gives as --case-key, present in both the output table and the raw table; blind_sheet chooses no key'
+source = 'ask: tool output with a case key. Keep it small.'
+
+[[decision]]
+what = 'which raw table lines are around a case'
+value = 'the raw table sorted by the caller --order column; the line whose --case-key values equal the case, and --around K lines before and K after it (fewer at the table ends); the caller gives K, since the ask gives no number'
+source = "ask: draws the cases, writes the sheet: for each case the raw table lines around it, without the tool's answer or any column"
+
+[[decision]]
+what = 'which columns are left off the sheet'
+value = 'the --answer column and every column the caller names in --hide, wherever a column of that name is (output or raw table); blind_sheet does not guess answer columns by their name'
+source = "ask: named as an answer, in a random order with its own case number; and writes the key (case number to the tool's answer and"
+
+[[decision]]
+what = 'what a forced stratum is and how cases are drawn'
+value = '--strata COL=N,... means N cases for each distinct value of output column COL (all rows of that value when fewer), drawn in the order given, values in text order, each from rows not yet drawn, with the generator seeded by --seed; the rest up to --n are drawn at random from the rows left, stratum rest. Each case belongs to the one stratum it was drawn for. Forced cases above --n are refused (exit non-zero, nothing written)'
+source = 'ask: example so many from each answer and from each coin, and so many near the decision line), and a random seed. The tool'
+
+[[decision]]
+what = 'the key fingerprint and when it is recorded'
+value = 'the sha256 of the key.parquet file bytes, written to key_fp.parquet after key.parquet and before sheet.parquet; score recomputes it and refuses a key whose sha256 differs'
+source = "ask: row) to a separate file whose fingerprint it records before the sheet goes out. Command 2 reads a filled sheet (case"
+
+[[decision]]
+what = 'what counts as agreement, per stratum'
+value = 'a case agrees when the checker answer, as text, equals the key answer, as text; an empty or missing checker answer is unanswered and does not agree. Per stratum (the stratum the case was drawn for) and for ALL: n_cases, n_answered, n_agree, agreement = n_agree / n_cases'
+source = "ask: number, the checker's answer) and the key, checks the key's fingerprint, and scores agreement per stratum. Output, in"
+
+[[decision]]
+what = 'the chance-corrected agreement beside percent agreement, per stratum'
+value = 'per stratum and for ALL, kappa = (p_o - p_e) / (1 - p_e), Cohen kappa between the key answer and the checker answer over the n_cases of that stratum: p_o = agreement, p_e = the sum over every answer value (unanswered as its own value) of (key count / n_cases) * (checker count / n_cases); kappa is null when p_e = 1. Kept because the research proof row asks for percent agreement beside a chance-corrected value per stratum (third-bit.com/rstx/agreement, Artstein and Poesio), so an all-easy sheet where chance alone agrees does not read as a good check'
+source = "ask: number, the checker's answer) and the key, checks the key's fingerprint, and scores agreement per stratum. Output, in"
+
+[[decision]]
+what = 'an unanswered case counts in n_cases and as not agreeing'
+value = 'a case of the key with no row or an empty answer in the filled sheet stays in n_cases of its stratum, adds nothing to n_answered or n_agree, and in kappa is its own answer value; so a checker cannot raise agreement by leaving hard cases blank'
+source = "ask: number, the checker's answer) and the key, checks the key's fingerprint, and scores agreement per stratum. Output, in"
+
+[[decision]]
+what = 'how cases get their numbers'
+value = 'after the draw, one shuffle of the drawn rows with the same --seed generator; case = 1..n in the shuffled order, so the case number and the row order give no stratum'
+source = "ask: named as an answer, in a random order with its own case number; and writes the key (case number to the tool's answer and"
+
+[[decision]]
+what = 'row order of the written files'
+value = 'key.parquet by case; sheet.parquet by case, then line from -K to +K; scores.parquet by stratum text with ALL last'
+source = "ask: named as an answer, in a random order with its own case number; and writes the key (case number to the tool's answer and"
+
+[[decision]]
+what = 'exit codes'
+value = '2 for a refusal before any output (bad arguments, unreadable input, missing column, strata or --n not met: nothing written); 3 for a refusal after reading (an output file already there, a key fingerprint that differs or a filled case not in the key: empty scores and a FAIL receipt, a receipt tool that fails); 0 when the receipt is written, PASS or FAIL on agreement'
+source = "ask: number, the checker's answer) and the key, checks the key's fingerprint, and scores agreement per stratum. Output, in"
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'one receipt, written by score: n_cases = cases in the key, n_pass = cases that agree, n_fail = n_cases - n_pass; PASS only when the key fingerprint matches and the ALL agreement is at or above the caller --pass-line A, else FAIL; pass_line = agreement >= A, pass_line_utc = started_utc. The ask gives no agreement bar, so the caller gives it; draw writes no receipt'
+source = "ask: parquet: the sheet, the key, the scores, and one receipt in the lab's receipt shape (testlab/tools/receipt). Generic: any"

@@ -1,0 +1,96 @@
+{
+ "check": "doubts",
+ "made": "2026-12-24 09:07",
+ "rule": "10cec9fc8ccc",
+ "prices": "c55f9255ae78d909c2d75d105e3c6046671ff3c7df6c9a4a9611fe14dccc80f4",
+ "tries": 20,
+ "marks": {
+  "10": [
+   "holds",
+   "8 doubts, all of them hold"
+  ]
+ },
+ "says": [
+  "The average is +2.53 percent. What is left of it when you doubt it:",
+  "                                              average",
+  "without the best 8 trades (2 of 100)          +2.12    holds",
+  "without the best day                          +1.56    holds",
+  "without the best name                         +2.49    holds",
+  "without the best year                         +1.92    holds",
+  "one step later than planned                   +1.22    holds",
+  "costs twice as high                           +2.33    holds",
+  "every number of the rule a fifth up and down  4 of 4   holds  keep more than half of the win. The worst: event: gap() >= 2.4 gives +1.84",
+  "2 numbers in the rule for 103 separate times  52 each  holds  10 separate times for each number are the least",
+  "So: 8 doubts, all of them hold."
+ ],
+ "result": {
+  "rows": [
+   [
+    "without the best 8 trades (2 of 100)",
+    "+2.12",
+    "holds",
+    ""
+   ],
+   [
+    "without the best day",
+    "+1.56",
+    "holds",
+    ""
+   ],
+   [
+    "without the best name",
+    "+2.49",
+    "holds",
+    ""
+   ],
+   [
+    "without the best year",
+    "+1.92",
+    "holds",
+    ""
+   ],
+   [
+    "one step later than planned",
+    "+1.22",
+    "holds",
+    ""
+   ],
+   [
+    "costs twice as high",
+    "+2.33",
+    "holds",
+    ""
+   ],
+   [
+    "every number of the rule a fifth up and down",
+    "4 of 4",
+    "holds",
+    "keep more than half of the win. The worst: event: gap() >= 2.4 gives +1.84"
+   ],
+   [
+    "2 numbers in the rule for 103 separate times",
+    "52 each",
+    "holds",
+    "10 separate times for each number are the least"
+   ]
+  ],
+  "changed": [
+   [
+    "event: gap() >= 2.4",
+    1.842581
+   ],
+   [
+    "event: gap() >= 3.6",
+    2.531323
+   ],
+   [
+    "out after 4",
+    2.796823
+   ],
+   [
+    "out after 6",
+    1.936076
+   ]
+  ]
+ }
+}

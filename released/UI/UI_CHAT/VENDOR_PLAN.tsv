@@ -1,0 +1,2 @@
+# VENDOR_PLAN.tsv (UI_CHAT V1.3, UI seat 4 Nov 2026): this home copies no file from the dev tree. Everything it runs is Python stdlib plus its own code/. bin/home_v1.py is the kit copy.
+home_path	dev_path	role

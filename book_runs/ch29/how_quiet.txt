@@ -1,0 +1,11 @@
+21,081,600 seconds, 1,086,846 of them without a trade
+quiet for  1 seconds or more: 957,080 times,  3922.46 a day
+quiet for  2 seconds or more: 109,237 times,   447.69 a day
+quiet for  3 seconds or more:  16,594 times,    68.01 a day
+quiet for  5 seconds or more:     635 times,     2.60 a day
+quiet for 10 seconds or more:       0 times,     0.00 a day
+quiet for 15 seconds or more:       0 times,     0.00 a day
+quiet for 20 seconds or more:       0 times,     0.00 a day
+quiet for 30 seconds or more:       0 times,     0.00 a day
+quiet for 60 seconds or more:       0 times,     0.00 a day
+the longest silence: 9 seconds

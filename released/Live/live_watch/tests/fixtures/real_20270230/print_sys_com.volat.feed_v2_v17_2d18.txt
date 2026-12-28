@@ -1,0 +1,83 @@
+system/com.volat.feed_v2_v17_2d18 = {
+	active count = 1
+	path = /Library/LaunchDaemons/com.volat.feed_v2_v17_2d18.plist
+	type = LaunchDaemon
+	state = running
+
+	program = /Library/Frameworks/Python.framework/Versions/3.11/bin/python3
+	arguments = {
+		/Library/Frameworks/Python.framework/Versions/3.11/bin/python3
+		-B
+		${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_8_2/code/feed_v17_2_main.py
+		record
+		--settings
+		${HOME_DIR}/volat_release/Live/feed/rendered/20261030T140008Z/settings_prod.json
+		--fill-ceil
+		1800
+	}
+
+	working directory = ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_8_2/code
+
+	stdout path = ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2/logs/feed_v2.out.log
+	stderr path = ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2/logs/feed_v2.err.log
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		PYTHONDONTWRITEBYTECODE => 1
+		HOME => ${HOME_DIR}
+		XPC_SERVICE_NAME => com.volat.feed_v2_v17_2d18
+	}
+
+	domain = system
+	username = user
+	group = staff
+
+	umask = 22
+	minimum runtime = 5
+	exit timeout = 5
+	nice = -10
+	runs = 2
+	pid = 77879
+	immediate reason = inefficient
+	forks = 16235
+	execs = 2
+	initialized = 1
+	trampolined = 1
+	started suspended = 0
+	proxy started suspended = 0
+	checked allocations = 0 (queried = 1)
+	checked allocations reason = no host
+	checked allocations flags = 0x0
+	last exit code = 0
+
+	resource coalition = {
+		ID = 341089
+		type = resource
+		state = active
+		active count = 1
+		name = com.volat.feed_v2_v17_2d18
+	}
+
+	jetsam coalition = {
+		ID = 341090
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.volat.feed_v2_v17_2d18
+	}
+
+	spawn type = interactive (4)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	job state = running
+	sanitizer flags = 0x0
+
+	properties = keepalive | runatload | inferred program
+}

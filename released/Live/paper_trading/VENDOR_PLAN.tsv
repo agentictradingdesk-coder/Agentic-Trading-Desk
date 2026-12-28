@@ -1,0 +1,16 @@
+# VENDOR_PLAN.tsv (Live/paper_trading V1.0, a LIVE4 helper, 1 Nov 2026): every file this home copies. dev_path: relative to the dev tree's forensics root.
+# Copied from the exact copies in the Live/feed V1.7 home (the kit) and the Live/live_layer V1.2.2 home (lab3); their sha16 equal those homes' VENDOR.tsv dev_sha16.
+home_path	dev_path	role
+bin/home_v1.py	team/RESEARCH/tools/home_kit/home_v1.py	home kit: vendor, check, release, publish
+bin/isolation/sitecustomize.py	team/RESEARCH/tools/home_kit/isolation/sitecustomize.py	home kit: the isolation hook loaded by every Python process of a run
+bin/path_scan_v1.py	team/RESEARCH/tools/home_kit/path_scan_v1.py	home kit: the machine-path scan of this home
+tests/test_home_kit_v1.py	team/RESEARCH/tools/home_kit/test_home_kit_v1.py	home kit: its tests, run by units
+tree/team/LAB3/code/lab3/__init__.py	team/LAB3/code/lab3/__init__.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/asof.py	team/LAB3/code/lab3/asof.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/binfmt.py	team/LAB3/code/lab3/binfmt.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/bins.py	team/LAB3/code/lab3/bins.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/days.py	team/LAB3/code/lab3/days.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/labgroups.py	team/LAB3/code/lab3/labgroups.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/law.py	team/LAB3/code/lab3/law.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/rows.py	team/LAB3/code/lab3/rows.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/write.py	team/LAB3/code/lab3/write.py	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units

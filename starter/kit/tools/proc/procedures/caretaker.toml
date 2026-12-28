@@ -1,0 +1,216 @@
+# The steps the keeper checks for this project, on a clock (tools/proc/proc_keeper.py). Settings only: the four kinds of
+# check and the one kind of repair are in tools/proc/seats/caretaker.py. All times are UTC. Only the owner changes this page.
+# After a change: python3 -B tools/proc/seats/caretaker.py              are the settings well formed?
+#                 python3 -B tools/proc/proc_keeper.py check caretaker P1   run one procedure's checks now, change nothing
+#                 python3 -B tools/proc/proc_drill_caretaker.py             the planted faults
+seat = "caretaker"
+cases_to = "caretaker"      # who looks into a failure with no known repair
+
+# ---------- three steps every project has ----------
+[[procedure]]
+id = "P1"
+name = "the project still follows its rules"
+every = "day"
+at = "05:30"
+checks = ["setup", "doors", "keys", "cards", "ledger", "stock"]
+
+[[procedure]]
+id = "P2"
+name = "the disk has room"
+every = "hour"
+at_minute = 5
+checks = ["disk"]
+
+[[check]]
+id = "setup"
+kind = "command_ok"
+command = ["{python}", "tools/check_setup.py"]
+say = "SETUP_BROKEN"
+to = "owner"                # the rules are the owner's: no agent can put them back
+
+[[check]]
+id = "doors"
+kind = "command_ok"
+command = ["{python}", "tools/knock.py"]
+say = "A_DOOR_IS_OPEN"      # or one is shut that has to be open: python3 tools/knock.py says which one, and for whom
+to = "owner"
+
+[[check]]
+id = "keys"
+kind = "command_ok"
+command = ["{python}", "tools/key_check.py"]
+say = "KEY_IN_A_FILE"
+to = "owner"
+
+[[check]]
+id = "cards"
+kind = "command_ok"
+command = ["{python}", "tools/number_card.py", "check"]
+say = "CARD_WRONG"
+to = "owner"                # a number's meaning is the owner's to say
+
+[[check]]
+id = "ledger"
+kind = "command_ok"
+command = ["{python}", "tools/ledger.py", "check"]
+say = "LEDGER_IN_DOUBT"     # an old line was changed, or something stands on a line that turned out to be wrong
+to = "maestro"
+
+[[check]]
+id = "stock"
+kind = "command_ok"
+command = ["{python}", "tools/index.py", "stock"]
+say = "SHELF_AND_LIST_DIFFER"     # a file without a line, a line without a file, or something is missing and nobody has said why
+to = "maestro"
+
+[[check]]
+id = "disk"
+kind = "disk_free"
+min_gb = 20
+say = "DISK_LOW"
+to = "tidy"
+
+# ---------- before you go away (book chapters 62 and 63) ----------
+# Take the "#" away when docs/ALONE.toml is signed and docs/BRINGS.toml names your jobs. "at" is in UTC: choose the first minutes of your
+# own day, because a proof that is good for one day is no longer good after midnight. A proof that takes longer than a minute needs a clock of its own.
+#[[procedure]]
+#id = "P4"
+#name = "every proof holds this morning"
+#every = "day"
+#at = "00:10"
+#checks = ["proofs"]
+#
+#[[procedure]]
+#id = "P5"
+#name = "every job has brought something in its time"
+#every = "day"
+#at = "07:00"
+#checks = ["brought"]
+#
+#[[check]]
+#id = "proofs"
+#kind = "command_ok"
+#command = ["{python}", "tools/alone.py", "prove"]
+#say = "PROOF_DOES_NOT_HOLD"
+#to = "owner"
+#
+#[[check]]
+#id = "brought"
+#kind = "command_ok"
+#command = ["{python}", "tools/brought.py", "check"]
+#say = "A_JOB_BRINGS_NOTHING"
+#to = "owner"
+
+# ---------- the work of every night (book chapter 33) ----------
+# Take the "#" away when docs/NIGHT.toml names your pieces. "at" is in UTC: a little later than done_by on that page.
+#[[procedure]]
+#id = "P6"
+#name = "yesterday has its stamp"
+#every = "day"
+#at = "06:10"
+#checks = ["night"]
+#
+#[[check]]
+#id = "night"
+#kind = "command_ok"
+#command = ["{python}", "tools/night.py", "check"]
+#say = "NIGHT_NOT_FINISHED"         # the cord was pulled, a file was changed after its stamp, or nobody came to do the work
+#to = "caretaker"                   # it finds out why, and writes to you when it needs your yes
+
+# ---------- every call is looked up (book chapter 35) ----------
+# Take the "#" away when docs/CALLS.toml has its first question. "at" is in UTC.
+#[[procedure]]
+#id = "P7"
+#name = "every call whose time has come has its answer"
+#every = "day"
+#at = "07:15"
+#checks = ["calls"]
+#
+#[[check]]
+#id = "calls"
+#kind = "command_ok"
+#command = ["{python}", "tools/calls.py", "check"]
+#say = "A_CALL_HAS_NO_ANSWER"       # the program that looks it up fails, there is no answer after patience_hours, or a book was changed
+#to = "caretaker"
+
+# ---------- who is in the crew (book chapter 20) ----------
+# Take the "#" away when crew/WHO.toml describes your own crew.
+#[[procedure]]
+#id = "P8"
+#name = "everybody in the crew has a page, and nobody who has left has a key"
+#every = "week"
+#weekday = 0
+#at = "07:20"
+#checks = ["who"]
+#
+#[[check]]
+#id = "who"
+#kind = "command_ok"
+#command = ["{python}", "tools/who.py", "check"]
+#say = "THE_CREW_IS_NOT_AS_ITS_PAGE_SAYS"       # an agent without a page, a line that nothing keeps, a day that is over, or a key that was left behind
+#to = "owner"
+
+# ---------- what many tries together tell (book chapters 12, 18 and 41) ----------
+# Take the "#" away when docs/KNOWN.toml has its bars. "at" is in UTC.
+#[[procedure]]
+#id = "P9"
+#name = "every number stands under a sentence, and nobody has changed the book"
+#every = "day"
+#at = "07:25"
+#checks = ["known"]
+#
+#[[check]]
+#id = "known"
+#kind = "command_ok"
+#command = ["{python}", "tools/known.py", "check"]
+#say = "WHAT_WE_KNOW_IS_IN_DOUBT"    # a number that nobody has said the meaning of, a result that was changed afterwards, or bars that were moved
+#to = "caretaker"
+
+# ---------- the house and its sheet (book chapter 26) ----------
+# Take the "#" away when docs/SHEET.toml is drawn and python3 tools/sheet.py build has written docs/SHEET.md. "at" is in UTC.
+# Every proof on the sheet is really run, and the keeper waits 60 seconds for all of them together. A longer proof runs by itself at night, and
+# the sheet's proof then looks at what it left behind.
+#[[procedure]]
+#id = "P10"
+#name = "the house looks as it is drawn, and what is said to stand does"
+#every = "day"
+#at = "05:40"
+#checks = ["sheet"]
+#
+#[[check]]
+#id = "sheet"
+#kind = "command_ok"
+#command = ["{python}", "tools/sheet.py", "check"]
+#say = "THE_HOUSE_IS_NOT_AS_IT_IS_DRAWN"    # a room that no longer stands, a connection that nobody has drawn, or a program without a room
+#to = "owner"
+
+# ---------- FIT: your own steps ----------
+# One block per step that must happen, with the repair a program can do. Example: a table that a program of yours brings in
+# every night. Checked every hour from 06:05 until it is there; a missing one is fetched again, twice at most; then a case.
+#[[procedure]]
+#id = "P3"
+#name = "yesterday's sales are in"
+#every = "hour"
+#at_minute = 5
+#from_hour = 6
+#to_hour = 12
+#until_pass = true
+#checks = ["sales"]
+#
+#[[check]]
+#id = "sales"
+#kind = "rows"
+#path = "data/tables/sales_{yesterday}.csv"
+#min_rows = 10
+#filled = ["shop", "sold"]
+#say = "SALES_MISSING"
+#
+#[[fix]]
+#failure = "SALES_MISSING"
+#action = "fetch_sales"
+#max_per_day = 2
+#
+#[[action]]
+#id = "fetch_sales"
+#command = ["{python}", "tools/fetch_sales.py", "{yesterday}"]
+#background = true          # it may take longer than a minute

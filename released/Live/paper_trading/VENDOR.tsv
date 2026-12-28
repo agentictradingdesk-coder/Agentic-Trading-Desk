@@ -1,0 +1,15 @@
+# VENDOR.tsv (Live/paper_trading V1.0): written by hand from VENDOR_PLAN.tsv ff1408b6492773c1 on 1 Nov 2026 (copies byte for byte; no patch: PATCHES_V1.json is empty)
+home_path	dev_path	dev_sha16	home_sha16	bytes	change	role
+bin/home_v1.py	team/RESEARCH/tools/home_kit/home_v1.py	d3301ab21712c791	d3301ab21712c791	16253	exact	home kit: vendor, check, release, publish
+bin/isolation/sitecustomize.py	team/RESEARCH/tools/home_kit/isolation/sitecustomize.py	149fea87f9109bef	149fea87f9109bef	2281	exact	home kit: the isolation hook loaded by every Python process of a run
+bin/path_scan_v1.py	team/RESEARCH/tools/home_kit/path_scan_v1.py	86096d88af352d8c	86096d88af352d8c	3116	exact	home kit: the machine-path scan of this home
+tests/test_home_kit_v1.py	team/RESEARCH/tools/home_kit/test_home_kit_v1.py	997d6a7379c90ceb	997d6a7379c90ceb	12363	exact	home kit: its tests, run by units
+tree/team/LAB3/code/lab3/__init__.py	team/LAB3/code/lab3/__init__.py	e3b0c44298fc1c14	e3b0c44298fc1c14	0	exact	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/asof.py	team/LAB3/code/lab3/asof.py	d511d6af57eb9d3a	d511d6af57eb9d3a	6296	exact	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/binfmt.py	team/LAB3/code/lab3/binfmt.py	ebc5f60e969069e9	ebc5f60e969069e9	11969	exact	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/bins.py	team/LAB3/code/lab3/bins.py	f5c0f9a5f9cb8537	f5c0f9a5f9cb8537	13092	exact	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/days.py	team/LAB3/code/lab3/days.py	d394a80cc0c896db	d394a80cc0c896db	19178	exact	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/labgroups.py	team/LAB3/code/lab3/labgroups.py	6d59a8d98274ef2f	6d59a8d98274ef2f	1150	exact	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/law.py	team/LAB3/code/lab3/law.py	c54e24bdd9b0debe	a217084bd77e9030	5466	public copy	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/rows.py	team/LAB3/code/lab3/rows.py	747414c711bbd499	747414c711bbd499	6871	exact	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units
+tree/team/LAB3/code/lab3/write.py	team/LAB3/code/lab3/write.py	99e43dc0bc01f55a	99e43dc0bc01f55a	28273	exact	code: the live layer's lab_days writer (write_part, write_bins) and its imports; used only by the round-trip test and the planted day of units

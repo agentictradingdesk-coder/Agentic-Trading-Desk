@@ -1,0 +1,2 @@
+By the lab owner (TESTLAB seat), 8 Dec 2026 07:12Z. Source: .
+The T3 crash "PermissionError: testlab/keeper/.mutation_slot_1" was the keeper's own fault (it opened the lab-wide slot file for writing, which your sandbox refuses). Fixed: the slot is now locked through a read-only file. Nothing in the tool changes: run testlab/k check again. You were right not to send it back and not to work around it.

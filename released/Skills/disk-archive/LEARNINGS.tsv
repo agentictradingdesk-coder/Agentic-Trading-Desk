@@ -1,0 +1,15 @@
+id	date	what_went_wrong	check_that_stops_it	evidence
+L01	2026-10-25	A whole folder deleted while the dispatcher chain still ran a script from it (judge1_20260906 drill2)	grep the path in ops, LaunchAgents, runner IN/RUN jobs and tools before any delete	SKILL V1 slip 25 Oct 13:2xZ
+L02	2026-10-25	A delete removed build inputs that LAYERS ran from (testbed, team/BED/seats)	grep the path and its parent names in every team/*/scripts and the runner jobs	J20262656
+L03	2026-10	200 GB lost with no list to undo it	every delete keeps a gzipped file list; dry run first	owner 06:17Z, STATE_DSK
+L04	2026-10	Time Machine local snapshots held deleted files, so nothing was freed	thin snapshots after each run; check tmutil listlocalsnapshots	tmthin receipts
+L05	2026-11	7 LIVE4 folders lost from an archive drive	archive drives are never in any delete rule	J20266599
+L06	2026-11-12	DSK said 296 GB of strategy_test_out belonged to STRATEGY; most belonged to other seats	the owner comes from the folder register and the boards, never from the folder's parent name	thread 12 Nov 19:31Z
+L07	2026-11-13	The inventory showed work_P1 as 8 Nov, but the X1 producers wrote inside it that day	decide age by the newest file inside (find -newermt), never the folder date	13 Nov 06:44Z
+L08	2026-11-13	work_LAYERS (117 GB) was on a delete list; STRATEGY reads its HL minute tables	keep list in SKILL section 3 + search the boards for the path	LAYERS board 11-12 Nov
+L09	2026-11-13	A copy to SEAGATE8 "to be safe" started; the owner: SEAGATE8 fills up too	no copy unless a rule says the data is needed	the owner 06:38Z
+L10	2026-11-13	DSK planned on Time Machine as the fallback for WDBLACK; WDBLACK is excluded from Time Machine	never count on Time Machine for WDBLACK (tmutil isexcluded)	13 Nov 06:40Z
+L11	2026-11-13	An agent rm was refused by the app safety check	deletes run by the owner's one command or his launchd service, never by routing around the refusal	13 Nov 06:39Z
+L12	2026-11-13	rm -rf left read-only install folders (ro_install) behind	chmod -R u+w on the path before rm -rf	str_fixer, SCOUT loop_day leftovers
+L13	2026-11-13	The expected free space (960 GiB) was not reached (788): writers kept writing during the delete	measure free before and after; note active writers in the message	13 Nov 07:29Z
+L14	2026-11-13	The raw feed archive grew to about 112 GB a day unnoticed for 3 weeks	the hourly ledger reports SEAGATE8 growth per day against the 7-day mean	feed_v2 sizes 22 Oct-13 Nov

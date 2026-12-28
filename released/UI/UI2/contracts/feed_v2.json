@@ -1,0 +1,43 @@
+{
+ "contract_version": 2,
+ "status": "V2 1 Nov 2026: LIVE4 ruling (hb/LIVE4.txt 2026-11-01T08:59:13Z 2: PASS)",
+ "store": "feed_v2",
+ "owner": "LIVE4",
+ "setting": "U2_FEED_ROOT",
+ "producer": "FEED-A, the Binance recorder (LIVE_FEED_V1_x)",
+ "owner_doc": "team/FEED/README.md; team/FEED/INTERFACE_FEED_V2.md",
+ "ui_readers": [
+  "team/UI2/code/u2_faces/dashboard.py recorder()",
+  "team/UI2/code/u2_livefast.py (through tree/team/FEED/code)"
+ ],
+ "jsonl_tail": [
+  {
+   "glob": "health/health_*.jsonl",
+   "utc_key": "utc",
+   "max_age_s": 300,
+   "require": [
+    "utc",
+    "symbols",
+    "cpu_pct",
+    "rss_mb",
+    "disk_free_bytes",
+    "disk_stopped",
+    "exits_today",
+    "marks",
+    "seal_failed",
+    "seal_queue",
+    "streams",
+    "streams.*.frames_s",
+    "streams.*.lag_ms",
+    "streams.*.write_lag_ms",
+    "streams.*.shed",
+    "streams.*.spooled",
+    "streams.*.queued"
+   ]
+  }
+ ],
+ "notes": [
+  "health_<YYYY-MM-DD>.jsonl: one line every few seconds; the UI reads the last line only.",
+  "A value may be null on a good day (cpu_pct on the first row, disk_free_bytes on a disk read error, a stream's lag_ms and write_lag_ms before its first frame): presence is the contract (LIVE4 2). 300 s covers a FEED-A switch."
+ ]
+}

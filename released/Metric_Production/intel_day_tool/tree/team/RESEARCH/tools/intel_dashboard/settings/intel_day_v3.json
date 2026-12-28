@@ -1,0 +1,953 @@
+{
+ "about": "intel_day V3 settings (QUANT 2026-10-28): V2's readings + what the V4 market and coin pages need. Read only; every code, rule, threshold and word is here. INTEL_V4_REVIEW_AND_DESIGN.md, ARCHITECTURE_INTEL_DAY_V3.md.",
+ "lab_root": "@LAB_DAYS@",
+ "out_dir": "@INTEL_OUT@",
+ "out_dir_status": "Mac mini. New folder so the live V3 page on intel_days keeps working until UI moves to the V4 pages.",
+ "purpose": "live",
+ "coins_part": "PRICE",
+ "max_age_min": 60,
+ "locked_ranges": [
+  [
+   20260301,
+   20260531,
+   "Mar to May 2026 LOCKED"
+  ]
+ ],
+ "readings": {
+  "RET": {
+   "code": "C13.S01",
+   "how": "change_first_last",
+   "band": false,
+   "unit": "ratio"
+  },
+  "PRICE": {
+   "code": "C13.S01",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "VOL": {
+   "code": "C4.S03",
+   "how": "last",
+   "band": true,
+   "unit": "pct"
+  },
+  "FUND_BN": {
+   "code": "X1.POSX.S01",
+   "how": "last",
+   "band": true,
+   "unit": "ratio_per_hour"
+  },
+  "FUND_HL": {
+   "code": "X1.POSX.S02",
+   "how": "last",
+   "band": false,
+   "unit": "ratio_per_hour"
+  },
+  "FUND_Z": {
+   "code": "X1.POSX.S03",
+   "how": "last",
+   "band": false,
+   "unit": "z"
+  },
+  "OI_CHG": {
+   "code": "E2.S01",
+   "how": "change_first_last",
+   "band": false,
+   "unit": "ratio"
+  },
+  "OI_LAST": {
+   "code": "E2.S01",
+   "how": "last",
+   "band": false,
+   "unit": "coins"
+  },
+  "COST": {
+   "code": "X1.COST.S04",
+   "how": "last",
+   "band": true,
+   "unit": "bps"
+  },
+  "TRADES": {
+   "code": "B3.S01",
+   "how": "sum",
+   "band": false,
+   "unit": "trades_per_min_summed"
+  },
+  "DIST_HIGH": {
+   "code": "C11.S01",
+   "how": "last",
+   "band": false,
+   "unit": "pct"
+  },
+  "DIST_LOW": {
+   "code": "C11.S02",
+   "how": "last",
+   "band": false,
+   "unit": "pct"
+  },
+  "LIQ_LONG": {
+   "code": "A1.S03",
+   "how": "sum",
+   "band": false,
+   "unit": "usd"
+  },
+  "LIQ_SHORT": {
+   "code": "A1.S04",
+   "how": "sum",
+   "band": false,
+   "unit": "usd"
+  },
+  "LIQ_LONG_H": {
+   "code": "A1.S03",
+   "how": "hour_sums",
+   "band": false,
+   "unit": "usd"
+  },
+  "LIQ_SHORT_H": {
+   "code": "A1.S04",
+   "how": "hour_sums",
+   "band": false,
+   "unit": "usd"
+  },
+  "BUY_USD": {
+   "code": "B1.S01",
+   "how": "sum",
+   "band": false,
+   "unit": "usd"
+  },
+  "SELL_USD": {
+   "code": "B1.S02",
+   "how": "sum",
+   "band": false,
+   "unit": "usd"
+  },
+  "BUY_H": {
+   "code": "B1.S01",
+   "how": "hour_sums",
+   "band": false,
+   "unit": "usd"
+  },
+  "SELL_H": {
+   "code": "B1.S02",
+   "how": "hour_sums",
+   "band": false,
+   "unit": "usd"
+  },
+  "PREMIUM": {
+   "code": "E3.S01",
+   "how": "last",
+   "band": true,
+   "unit": "bps"
+  },
+  "FUND_RANK": {
+   "code": "X1.POSX.S04",
+   "how": "last",
+   "band": false,
+   "unit": "share"
+  },
+  "FUND_GAP": {
+   "code": "X1.POSX.S05",
+   "how": "last",
+   "band": false,
+   "unit": "ratio_per_hour"
+  },
+  "DEPTH_TOP": {
+   "code": "D3.S01",
+   "how": "last",
+   "band": true,
+   "unit": "usd"
+  },
+  "BOOK_IMB5": {
+   "code": "D3.S03",
+   "how": "last",
+   "band": false,
+   "unit": "ratio"
+  },
+  "BOOK_IMB30": {
+   "code": "D3.S05",
+   "how": "last",
+   "band": false,
+   "unit": "ratio"
+  },
+  "PRIOR_HIGH_DIST": {
+   "code": "C11.S06",
+   "how": "last",
+   "band": false,
+   "unit": "pct"
+  },
+  "PRIOR_LOW_DIST": {
+   "code": "C11.S07",
+   "how": "last",
+   "band": false,
+   "unit": "pct"
+  }
+ },
+ "market": {
+  "median_of": [
+   "RET",
+   "VOL",
+   "FUND_BN",
+   "FUND_Z",
+   "OI_CHG",
+   "COST"
+  ],
+  "sum_of": [
+   "LIQ_LONG",
+   "LIQ_SHORT"
+  ],
+  "hour_sum_of": [
+   "LIQ_LONG_H",
+   "LIQ_SHORT_H"
+  ],
+  "share_up": "RET"
+ },
+ "sentence": "Last 24 h: median coin {RET}, {UP} of coins up; volatility {VOL}; funding {FUND_BN}; long liquidations {LIQ_LONG}, short {LIQ_SHORT}.",
+ "limits": [
+  "Liquidations: Binance only, sampled.",
+  "Funding is the live estimate for the next settlement, not the settled rate; a year = 24 x 365 hours at the rate at the day's close.",
+  "Cost: cost to buy 10,000 USD at the day end (Binance book walk).",
+  "Bands compare with the coin's own last 14 days.",
+  "Who drives the move (new longs, short covering, new shorts, long unwind) reads only the signs of price and open interest; it is not a position count.",
+  "News: machine-classified headlines (P1 most important); a coin tag can be wrong.",
+  "Calendar: the snapshot of scheduled events at build time; events that already happened drop out.",
+  "Hyperliquid: positions and flows of all accounts, from public Hyperliquid data; accounts grouped by position size (whale = over 1M USD); the day is 00:00 to 23:59 UTC.",
+  "Book: the 25 best levels a side we record; imbalance = (bid - ask) / (bid + ask) dollars; on big coins 25 levels are a thin slice of the book.",
+  "Premium: the perpetual's mark over its spot index (bp); negative = futures below spot.",
+  "Sessions in UTC: Asia 00-08, Europe 08-14, US 14-21, late US 21-24.",
+  "VWAP here = the dollar-weighted average of the minute prices (an approximation from minute data).",
+  "Funding paid = estimate: the live funding rate per hour x open interest x price, summed over the 24 hours.",
+  "Whale vs retail (Binance) = net taker dollars in fills of 25,000 USD or more vs under 25,000 USD.",
+  "Usual move = the median absolute daily change of the coin's last 30 days."
+ ],
+ "grades": "NOT_GRADED",
+ "v3": {
+  "hour_readings": {
+   "PRICE_H": {
+    "code": "C13.S01",
+    "unit": "usd"
+   },
+   "PREMIUM_H": {
+    "code": "E3.S01",
+    "unit": "bps"
+   },
+   "BOOK_IMB30_H": {
+    "code": "D3.S05",
+    "unit": "ratio"
+   },
+   "DEPTH_TOP_H": {
+    "code": "D3.S01",
+    "unit": "usd"
+   },
+   "FUND_H": {
+    "code": "X1.POSX.S01",
+    "unit": "ratio_per_hour"
+   },
+   "OI_H": {
+    "code": "E2.S01",
+    "unit": "coins"
+   }
+  },
+  "quadrant": {
+   "ret_dead": 0.005,
+   "oi_dead": 0.01,
+   "words": {
+    "FLAT": "NO_CLEAR_DRIVER",
+    "UP_OI_UP": "NEW_LONGS",
+    "UP_OI_DOWN": "SHORT_COVERING",
+    "DOWN_OI_UP": "NEW_SHORTS",
+    "DOWN_OI_DOWN": "LONG_UNWIND"
+   }
+  },
+  "funding": {
+   "base_per_hour": 1.25e-05,
+   "tol_per_hour": 2.5e-06,
+   "about": "Binance base rate 0.01% per 8 h = 1.25e-5 per hour (11% a year); within +-20% of it is BASE",
+   "words": {
+    "ABOVE": "LONGS_PAY_MORE",
+    "BELOW": "BELOW_BASE",
+    "BASE": "BASE"
+   }
+  },
+  "activity_reading": "TRADES",
+  "activity_days": 14,
+  "activity_min_days": 5,
+  "cost_flag_bps": 5,
+  "lists_n": 5,
+  "news": {
+   "levels": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "trust_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "top": 6,
+   "exclude_sources": [
+    "fedreg"
+   ],
+   "exclude_about": "Federal Register notices get coin tags from words like 'Canton' (CC); left out",
+   "market_panel": {
+    "coins": [
+     "MARKET"
+    ],
+    "levels": [
+     "P1",
+     "P2",
+     "P3"
+    ],
+    "streams": [
+     "CRYPTO"
+    ],
+    "use_trust": false,
+    "sources": [
+     "coindesk",
+     "theblock",
+     "cointelegraph",
+     "decrypt",
+     "beincrypto",
+     "cryptoslate",
+     "bitcoinmag",
+     "newsbtc",
+     "ambcrypto",
+     "utoday",
+     "bitcoinist",
+     "protos",
+     "reuters_proxy",
+     "bloomberg",
+     "cnbc",
+     "investing",
+     "marketwatch"
+    ],
+    "about": "Crypto market news: editorial sources only (exchange notices, listings and status flips are trust A but not the story of the day; seekingalpha is mostly fund dividend notices)"
+   },
+   "macro_panel": {
+    "coins": [
+     "MARKET"
+    ],
+    "levels": [
+     "P1",
+     "P2",
+     "P3"
+    ],
+    "streams": [
+     "TRADFI",
+     "POLITICAL"
+    ],
+    "use_trust": false,
+    "sources": [
+     "bloomberg",
+     "reuters_proxy",
+     "cnbc",
+     "marketwatch",
+     "investing",
+     "zerohedge"
+    ],
+    "about": "Macro and politics news that can move crypto: the large editorial sources only"
+   },
+   "notice_sources": [
+    "kraken_status",
+    "upbit_notice",
+    "bybit_announce",
+    "binance_announce",
+    "binance_cms",
+    "binance_futures",
+    "binance_funding",
+    "okx_announce",
+    "kucoin",
+    "coinbase_products",
+    "coinbase_status",
+    "bitget_announce"
+   ],
+   "notice_about": "Exchange notices (maintenance, deposit pauses, listings, status flips) go to coins[C].notices, not coins[C].news"
+  },
+  "news_root": "@NEWS_ROOT@",
+  "calendar_n": 6,
+  "calendar_horizon_days": 7,
+  "verdict": {
+   "up": "Up",
+   "down": "Down",
+   "flat": "Flat",
+   "flat_abs": 0.005,
+   "broad": "broad",
+   "narrow": "mixed",
+   "broad_share": 0.7,
+   "activity_hot": 1.5,
+   "activity_cold": 0.6,
+   "big_move": 2.0
+  },
+  "cost_reading": "COST",
+  "liq_top_per_hour": 3,
+  "window_sums": {
+   "HL_LIQ_LONG": {
+    "code": "X1.HLLIQX.S01",
+    "window_s": 5,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_LIQ_SHORT": {
+    "code": "X1.HLLIQX.S02",
+    "window_s": 5,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_BUY": {
+    "code": "X1.HLFLOWX.S01",
+    "window_s": 5,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_SELL": {
+    "code": "X1.HLFLOWX.S02",
+    "window_s": 5,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_RETAIL_NET": {
+    "code": "X1.HLFLOWX.S03",
+    "window_s": 60,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_SMALL_NET": {
+    "code": "X1.HLFLOWX.S04",
+    "window_s": 60,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_LARGE_NET": {
+    "code": "X1.HLFLOWX.S05",
+    "window_s": 60,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_WHALE_NET": {
+    "code": "X1.HLFLOWX.S06",
+    "window_s": 60,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_OPEN_LONG": {
+    "code": "X1.HLFLOWX.S07",
+    "window_s": 60,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_OPEN_SHORT": {
+    "code": "X1.HLFLOWX.S08",
+    "window_s": 60,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_CLOSE_LONG": {
+    "code": "X1.HLFLOWX.S09",
+    "window_s": 60,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_CLOSE_SHORT": {
+    "code": "X1.HLFLOWX.S10",
+    "window_s": 60,
+    "step_s": 5,
+    "unit": "usd",
+    "optional": true
+   },
+   "BN_WHALE_NET": {
+    "code": "B1.S04",
+    "window_s": 300,
+    "step_s": 60,
+    "unit": "usd"
+   },
+   "BN_RETAIL_NET": {
+    "code": "B1.S05",
+    "window_s": 300,
+    "step_s": 60,
+    "unit": "usd"
+   }
+  },
+  "window_sums_about": "Hyperliquid account readings (cleared for use; cards unsigned: NOT REVIEWED). Size groups by the account's position: RETAIL under 10k USD, SMALL 10k-100k, LARGE 100k-1M, WHALE over 1M (net taker USD, + = net buying).",
+  "hl": {
+   "sum_of": [
+    "HL_LIQ_LONG",
+    "HL_LIQ_SHORT",
+    "HL_BUY",
+    "HL_SELL",
+    "HL_RETAIL_NET",
+    "HL_SMALL_NET",
+    "HL_LARGE_NET",
+    "HL_WHALE_NET",
+    "HL_OPEN_LONG",
+    "HL_OPEN_SHORT",
+    "HL_CLOSE_LONG",
+    "HL_CLOSE_SHORT",
+    "HL_OI_USD"
+   ],
+   "median_of": [
+    "HL_ACCTS_LONG_SHARE",
+    "HL_WHALES_VS_CROWD"
+   ]
+  },
+  "flow": {
+   "buy": "BUY_USD",
+   "sell": "SELL_USD",
+   "buy_h": "BUY_H",
+   "sell_h": "SELL_H",
+   "about": "Binance takers (aggressive orders), every coin's own trades"
+  },
+  "premium": "PREMIUM",
+  "optional_last": {
+   "HL_OI_USD": {
+    "code": "X1.HLPOSX.S03",
+    "unit": "usd",
+    "optional": true
+   },
+   "HL_LONG_ACCTS": {
+    "code": "X1.HLPOSX.S05",
+    "unit": "accounts",
+    "optional": true
+   },
+   "HL_SHORT_ACCTS": {
+    "code": "X1.HLPOSX.S06",
+    "unit": "accounts",
+    "optional": true
+   },
+   "HL_TOP100_LONG": {
+    "code": "X1.HLPOSX.S07",
+    "unit": "share",
+    "optional": true
+   }
+  },
+  "optional_about": "Hyperliquid has no daily source yet (one paid bulk pull to 24 Oct 06:18Z; LAYERS 08:46:27Z): when its parts are not built the HL cells say Unavailable, optional_missing lists them, and the day stays COMPLETE.",
+  "context": {
+   "price": "C13.S01",
+   "high": "C13.S02",
+   "low": "C13.S03",
+   "buy": "B1.S01",
+   "sell": "B1.S02",
+   "liq_long_min": "A1.S08",
+   "liq_short_min": "A1.S09",
+   "days_back": 30,
+   "min_days": 10,
+   "sessions": [
+    {
+     "name": "Asia",
+     "from_h": 0,
+     "to_h": 8
+    },
+    {
+     "name": "Europe",
+     "from_h": 8,
+     "to_h": 14
+    },
+    {
+     "name": "US",
+     "from_h": 14,
+     "to_h": 21
+    },
+    {
+     "name": "Late US",
+     "from_h": 21,
+     "to_h": 24
+    }
+   ],
+   "words": {
+    "ABOVE": "ABOVE_YESTERDAYS_HIGH",
+    "BELOW": "BELOW_YESTERDAYS_LOW",
+    "INSIDE": "INSIDE_YESTERDAYS_RANGE"
+   },
+   "sectors": {
+    "BTC": "Majors",
+    "ETH": "Majors",
+    "SOL": "Layer 1",
+    "ADA": "Layer 1",
+    "AVAX": "Layer 1",
+    "DOT": "Layer 1",
+    "ATOM": "Layer 1",
+    "NEAR": "Layer 1",
+    "APT": "Layer 1",
+    "SUI": "Layer 1",
+    "SEI": "Layer 1",
+    "ICP": "Layer 1",
+    "TRX": "Layer 1",
+    "BNB": "Layer 1",
+    "HBAR": "Layer 1",
+    "TIA": "Layer 1",
+    "XRP": "Payments and old coins",
+    "XLM": "Payments and old coins",
+    "LTC": "Payments and old coins",
+    "BCH": "Payments and old coins",
+    "ETC": "Payments and old coins",
+    "ARB": "Layer 2",
+    "OP": "Layer 2",
+    "AAVE": "DeFi",
+    "UNI": "DeFi",
+    "CRV": "DeFi",
+    "LDO": "DeFi",
+    "ENA": "DeFi",
+    "INJ": "DeFi",
+    "ONDO": "DeFi",
+    "WLFI": "DeFi",
+    "HYPE": "Perp exchanges",
+    "ASTER": "Perp exchanges",
+    "LIT": "Perp exchanges",
+    "LINK": "Infrastructure",
+    "FIL": "Infrastructure",
+    "FET": "AI",
+    "TAO": "AI",
+    "RENDER": "AI",
+    "VIRTUAL": "AI",
+    "WLD": "AI",
+    "VVV": "AI",
+    "XMR": "Privacy",
+    "ZEC": "Privacy",
+    "DASH": "Privacy",
+    "DOGE": "Memes",
+    "SHIB": "Memes",
+    "PEPE": "Memes",
+    "BONK": "Memes",
+    "PENGU": "Memes",
+    "TRUMP": "Memes",
+    "PUMP": "Memes"
+   },
+   "sector_other": "Other",
+   "sectors_about": "QUANT's sector list (28 Oct, NOT REVIEWED); a new coin goes to Other until added here",
+   "liq_long_day": "A1.S03",
+   "liq_short_day": "A1.S04",
+   "liq_days_back": 14,
+   "flow_edge_how": "takers net minus (whales + retail): the size split uses 5-minute windows ending 00:05..23:55 UTC, so the last minutes of the day (and the minute at 00:00) are not split; whales + retail + edge = takers net"
+  },
+  "unusual": {
+   "max": 5,
+   "move_x": 2.0,
+   "range_x": 2.0,
+   "liq_x": 2.0,
+   "activity_x": 2.0,
+   "funding_ann_abs": 0.3,
+   "funding_weight": 2.0,
+   "band_readings": [
+    "VOL",
+    "PREMIUM",
+    "DEPTH_TOP",
+    "COST"
+   ],
+   "band_sections": {
+    "VOL": "move",
+    "PREMIUM": "positioning",
+    "DEPTH_TOP": "flows",
+    "COST": "flows"
+   },
+   "names": {
+    "VOL": "volatility",
+    "PREMIUM": "futures vs spot",
+    "DEPTH_TOP": "book depth",
+    "COST": "cost to trade"
+   },
+   "band_scores": {
+    "top 0.1%": 3.0,
+    "bottom 0.1%": 3.0,
+    "99 to 99.9%": 2.5,
+    "0.1 to 1%": 2.5,
+    "95 to 99%": 2.0,
+    "1 to 5%": 2.0
+   },
+   "ladder_share": 0.3,
+   "ladder_weight": 2.0,
+   "prior_day_score": 1.5,
+   "p1_news_score": 2.5,
+   "breadth_share": 0.8,
+   "breadth_score": 2.5,
+   "big_movers_n": 5,
+   "big_movers_score": 2.0,
+   "sector_spread": 0.05,
+   "sector_weight": 2.0,
+   "event_hours": 24,
+   "event_score": 2.2,
+   "about": "QUANT's first rules for the 'unusual today' strip (28 Oct, NOT REVIEWED; the owner's yes to the 8-section layout): a flag when a reading is far from the coin's own 14/30 days; score = how far; top 5 shown",
+   "quiet_weight": 1.5,
+   "vol_share": 0.5,
+   "funding_share": 0.5,
+   "hl_whale_usd": 50000000.0,
+   "hl_weight": 1.5,
+   "about_r17": "28 Oct ~16:40Z (blind test V2): market flags = what happened on the day (quiet liquidations, broad low/high volatility, broad funding below/above base, large Hyperliquid whale flow); the scheduled event left the strip (it is in Into the next day)."
+  },
+  "live_overlay": {
+   "root": "@LIVE_HL@",
+   "part_prefixes": [
+    "X1.HL"
+   ],
+   "about": "HL live edition (tools/hl_live_day, QUANT 28 Oct; the owner: never blind): X1.HL* parts are read from this store when it holds the day, else from lab_days. The receipt names each live part (live:<part> with its index sha16)."
+  },
+  "report": {
+   "about": "'it is a daily report. It is different from a live thing they can act on immediately'. market.HEADLINES = the closed day in up to 5 findings (past tense, numbers in each); market.RETURN_BUCKETS = coins counted by day return (Velo-style histogram, COMPETITOR_UI_STUDY_V1).",
+   "return_edges": [
+    -0.05,
+    -0.02,
+    -0.01,
+    0.0,
+    0.01,
+    0.02,
+    0.05
+   ],
+   "headlines_max": 5,
+   "headline_words": {
+    "move": "Median coin %s, %s of coins up",
+    "move_btc": "; BTC %s to %s",
+    "leverage": "Open interest %s (median coin); among coins with a clear driver, most: %s (%d)",
+    "drivers": {
+     "NEW_LONGS": "new longs",
+     "NEW_SHORTS": "new shorts",
+     "SHORT_COVERING": "short covering",
+     "LONG_UNWIND": "longs closing"
+    },
+    "forced": "%s forced out on Binance (sampled), %s of it longs",
+    "forced_usual": ", %.1fx a usual day",
+    "forced_worst": "; worst minute %s UTC, %s (%s)",
+    "flow": "Binance takers %s %s net",
+    "flow_size": "; large fills %s, small fills %s",
+    "flow_hl": "; Hyperliquid whales %s",
+    "when_where": "Best session %s (%s), worst %s (%s); best sector %s (%s), worst %s (%s)",
+    "forced_hl": "; Hyperliquid (all) %s, %s longs",
+    "flow_edge": ", last minutes not split %s"
+   }
+  },
+  "changes": {
+   "about": "'more emphasis on what changed in the last 24 hours'. Each rule compares the day with the day before (the previous INTEL file of this tool). kind: diff (absolute change >= threshold), ratio (today / yesterday >= threshold or <= 1/threshold), flip (sign change, both sides at least min_abs), word (a word changed). score = size / threshold x weight; top 'max' kept.",
+   "max": 5,
+   "market_rules": [
+    {
+     "key": "RET",
+     "label": "median coin",
+     "unit": "pct",
+     "kind": "diff",
+     "threshold": 0.01,
+     "weight": 1.0,
+     "section": "move"
+    },
+    {
+     "key": "UP",
+     "label": "share of coins up",
+     "unit": "share",
+     "kind": "diff",
+     "threshold": 0.25,
+     "weight": 1.0,
+     "section": "move"
+    },
+    {
+     "key": "OI_CHG",
+     "label": "open interest change (median coin)",
+     "unit": "pct",
+     "kind": "diff",
+     "threshold": 0.015,
+     "weight": 1.0,
+     "section": "positioning"
+    },
+    {
+     "key": "LIQ_TOTAL",
+     "label": "liquidations (Binance, sampled)",
+     "unit": "usd",
+     "kind": "ratio",
+     "threshold": 1.5,
+     "weight": 1.2,
+     "section": "forced"
+    },
+    {
+     "key": "NET_TAKER",
+     "label": "Binance takers",
+     "unit": "susd",
+     "kind": "flip",
+     "pos": "net buyers",
+     "neg": "net sellers",
+     "min_abs": 20000000.0,
+     "weight": 1.5,
+     "section": "flows"
+    },
+    {
+     "key": "HL_WHALE_NET",
+     "label": "Hyperliquid whales",
+     "unit": "susd",
+     "kind": "flip",
+     "pos": "net buyers",
+     "neg": "net sellers",
+     "min_abs": 10000000.0,
+     "weight": 1.5,
+     "section": "flows"
+    },
+    {
+     "key": "FUND_STATE_COUNTS.BELOW_BASE",
+     "label": "coins with funding below base",
+     "unit": "n",
+     "kind": "diff",
+     "threshold": 8,
+     "weight": 1.2,
+     "section": "positioning"
+    },
+    {
+     "key": "HL_ACCTS_LONG_SHARE",
+     "label": "Hyperliquid accounts long (median coin)",
+     "unit": "share",
+     "kind": "diff",
+     "threshold": 0.04,
+     "weight": 1.0,
+     "section": "positioning"
+    },
+    {
+     "key": "VOL",
+     "label": "volatility (median coin)",
+     "unit": "num",
+     "kind": "ratio",
+     "threshold": 1.5,
+     "weight": 1.0,
+     "section": "move"
+    }
+   ],
+   "coin_rules": [
+    {
+     "key": "RET",
+     "label": "day move",
+     "unit": "pct",
+     "kind": "diff",
+     "threshold": 0.04,
+     "weight": 1.0,
+     "section": "move"
+    },
+    {
+     "key": "QUADRANT",
+     "label": "driver",
+     "unit": "word",
+     "kind": "word",
+     "weight": 1.0,
+     "section": "positioning"
+    },
+    {
+     "key": "OI_CHG",
+     "label": "open interest change",
+     "unit": "pct",
+     "kind": "diff",
+     "threshold": 0.05,
+     "weight": 1.0,
+     "section": "positioning"
+    },
+    {
+     "key": "FUND_STATE",
+     "label": "funding",
+     "unit": "word",
+     "kind": "word",
+     "weight": 1.0,
+     "section": "positioning"
+    },
+    {
+     "key": "LIQ_TOTAL",
+     "label": "liquidations (Binance, sampled)",
+     "unit": "usd",
+     "kind": "ratio",
+     "threshold": 3.0,
+     "weight": 1.0,
+     "section": "forced"
+    },
+    {
+     "key": "NET_TAKER",
+     "label": "Binance takers",
+     "unit": "susd",
+     "kind": "flip",
+     "pos": "net buyers",
+     "neg": "net sellers",
+     "min_abs": 2000000.0,
+     "weight": 1.2,
+     "section": "flows"
+    },
+    {
+     "key": "HL_WHALE_NET",
+     "label": "Hyperliquid whales",
+     "unit": "susd",
+     "kind": "flip",
+     "pos": "net buyers",
+     "neg": "net sellers",
+     "min_abs": 1000000.0,
+     "weight": 1.5,
+     "section": "flows"
+    },
+    {
+     "key": "HL_ACCTS_LONG_SHARE",
+     "label": "Hyperliquid accounts long",
+     "unit": "share",
+     "kind": "diff",
+     "threshold": 0.05,
+     "weight": 1.0,
+     "section": "positioning"
+    },
+    {
+     "key": "HL_TOP100_LONG",
+     "label": "Hyperliquid top 100 long",
+     "unit": "share",
+     "kind": "diff",
+     "threshold": 0.08,
+     "weight": 1.2,
+     "section": "positioning"
+    }
+   ]
+  },
+  "watch": {
+   "about": "'what is worth watching and why'. A coin is listed when at least min_signals facts of the closed day line up (no forecast, not advice); score = sum of weights; why = the plain reasons of its two strongest signals. QUANT's first rules, NOT REVIEWED.",
+   "max": 5,
+   "move_x": 2.0,
+   "oi_build": 0.05,
+   "crowd_gap": 0.2,
+   "ladder_share": 0.3,
+   "fund_z": 2.0,
+   "flow_min_move": 0.02,
+   "flow_share": 0.03,
+   "change_keys": [
+    "HL_WHALE_NET",
+    "NET_TAKER"
+   ],
+   "weights": {
+    "BIG_MOVE": 2.0,
+    "LEVERAGE_BUILT": 2.0,
+    "CROWD_VS_WHALES": 1.5,
+    "FORCED_UP": 1.5,
+    "FORCED_DOWN": 1.5,
+    "FUNDING_EXTREME": 1.5,
+    "FLOW_AGAINST_MOVE": 1.5,
+    "CHANGED_HL_WHALE_NET": 1.2,
+    "CHANGED_NET_TAKER": 1.0,
+    "NEWS_P1": 1.0
+   },
+   "why": {
+    "BIG_MOVE": "The move was far outside its normal day.",
+    "LEVERAGE_BUILT": "New leveraged positions were opened into the move; they can be forced out if price turns.",
+    "CROWD_VS_WHALES": "Small accounts and the largest positions lean opposite ways.",
+    "FORCED_UP": "Many short positions sit close above the close (estimate).",
+    "FORCED_DOWN": "Many long positions sit close below the close (estimate).",
+    "FUNDING_EXTREME": "Funding is far from its own normal: positioning is one-sided.",
+    "FLOW_AGAINST_MOVE": "Aggressive orders went against the price move.",
+    "CHANGED_HL_WHALE_NET": "The largest Hyperliquid accounts switched side from the day before.",
+    "CHANGED_NET_TAKER": "Aggressive flow switched side from the day before.",
+    "NEWS_P1": "There was top-level news."
+   },
+   "min_score": 3.5,
+   "move_min_abs": 0.02,
+   "move_cap": 4.0,
+   "about_r20": "28 Oct ~18:45Z blind test V3: a coin is listed when the weights of its facts add up to min_score (one very large move can be enough: BIG_MOVE weight grows with the move, capped at move_cap x); a big move must also be at least move_min_abs in price; driver and funding-state changes stay in CHANGES only (testers: filler); every signal carries its own why."
+  },
+  "dropped_families": [
+   "A6",
+   "COIN_C1",
+   "COIN_C1B"
+  ],
+  "dropped_families_about": "R24 (QUANT 30 Oct 2026; the owner 30 Oct 12:21-12:29 Berlin via LAYERS hb 11:32:44Z, his 21 Oct ruling: the A6 ladder model is wrong, dropped with COIN_C1/COIN_C1B): no reading of these families may be in the settings; main refuses (exit 2) when one is"
+ }
+}

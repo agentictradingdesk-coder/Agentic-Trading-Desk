@@ -1,0 +1,15 @@
+Bitcoin: you look every    looks   lower in 100   the same   higher   a usual step in 100
+                 minute 4,031,999          49.0        1.9     49.0                 0.03
+             15 minutes   268,799          49.6        0.2     50.2                 0.13
+                   hour    67,199          49.2        0.2     50.6                 0.25
+                    day     2,799          48.8        0.0     51.2                 1.47
+                   week       399          46.4        0.0     53.6                 4.40
+                30 days        93          44.1        0.0     55.9                11.32
+                quarter        30          43.3        0.0     56.7                20.63
+from any day to the same time 30 days later: lower in 45.3 of 100 cases, a year later in 28.0
+the companies: lower in 100 cases
+            a day later                    47.0   (618,535 cases)
+                 a week                    44.9   (616,515 cases)
+                a month                    41.4   (608,435 cases)
+              a quarter                    36.6   (587,244 cases)
+                 a year                    29.2   (492,377 cases)

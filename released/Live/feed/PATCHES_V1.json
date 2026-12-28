@@ -1,0 +1,19 @@
+{
+  "doc": "Live/feed V1.0 (LIVE4 30 Oct 2026): the only changes made to copied files. Each 'old' must occur exactly once in the dev source; bin/home_v1.py vendor refuses otherwise. Every change replaces a machine path by a value from the settings file (feed.sh exports it; render_v1.py writes it into the service's plist). Nothing else is changed. A missing FEED_V2_HEALTH or FEED_DISKS REFUSES the start (QUANT 11:24:07Z); DISKS=NONE watches no disk on purpose. V1.3 (LIVE4 31 Oct 2026): the gatekeeper's patch left with its copy: the gatekeeper's code is this home's own (code/; FEED_V2_HEALTH from the environment is code/gk_l1_settings.py, the same line). V1.4 (LIVE4 31 Oct 2026): the health entry's DISKS patch left with its copy: the health's code is this home's own (code/; FEED_DISKS from the environment is code/hc_l1_settings.py, the same lines).",
+  "patches": {
+    "tree/team/FEED/release_v17_3_2/check_avail_exact_v1.py": [
+      {
+        "old": "sys.path.insert(0, '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/code')",
+        "new": "sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'code'))",
+        "why": "the signed feed code inside this home (tree/team/FEED/code, the same files), not the dev tree's folder"
+      }
+    ],
+    "tree/team/RESEARCH/tools/labcore/jobgate.py": [
+      {
+        "old": "GATE = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/stops/BACKFILL_GATE.txt'",
+        "new": "GATE = os.environ.get('LABCORE_GATE', '')",
+        "why": "the run gate file from the settings (GATE_DIR/BACKFILL_GATE.txt, exported by feed.sh), not the Mac path; empty = no gate file = PAUSE by jobgate's own rule (a missing gate never lets a job run)"
+      }
+    ]
+  }
+}

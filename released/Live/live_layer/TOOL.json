@@ -1,0 +1,483 @@
+{
+ "tool": "live_layer",
+ "version": "V1.6.4",
+ "status": "TEST, NOT REVIEWED. V1.4.1 (LIVE4_LL 6 Nov 2026, on V1.4; LIVE4 judge): the own band table rolls from the first night on the release seed DAYS (history/days/: research BASE.A1/B1/B2/B3 of the 30 days before the install, the 28 codes the live layer bands, copied once by bin/seed_days_v1.py); a code's day is the own one when an own part holds rows of it, else the seed day; the table and its STATUS seed list hold only live codes. TEST, NOT REVIEWED. V1.4 (LIVE4_LL 6 Nov 2026, a behaviour edition on the owner's word): every input LIVE, RELEASE or OWN (an OUTSIDE settings path refuses the start: code/ll_l1_inputs.py); the rosters are release tables (settings/data/); the flow rows and the bands are sealed (FLOW_LIVE, BAND_LIVE); the band table is the live layer's own, made each day by a child from lab_days_live, seeded once from history/. TEST. V1.2: the live layer's own code in code/ by layer; V1.2.1 (a gate rule) live on the Mac since 31 Oct 15:47Z; V1.2.2 adds these agent files and their guard, no code change (stopped at units J20265366: paths.dev named the dev repo, M2); V1.2.3 = V1.2.2 with paths.dev by name only. Agent files written 31 Oct 2026 by a helper for LIVE4's review. R1 (REVIEW_V1_4_R1 HOLD) fixed in the same edition: carry after a hole, band_table_day = oldest data day used (+ band_newest_day), hourly ALARM BANDS, strict start on the live kit (LIVE_ROOTS, OWN_ROOTS), kit children, pins, seal guard, exact_k, SwitchRoster, follower cols, G1 fixture.",
+ "owner_seat": "LIVE4",
+ "answers": "What were the live values at each step, as used? One launchd service (the shadow) follows the feed's live parts and computes PRICE (3 s), A1.S01/A1.S02 (5 s), the alarms C0, A01, A02, the indicators NAUTILUS.S01/S02/S09 (60 s), flow B1-B3 and bands (V1.4: against the live layer's own band table) every 0.25 s; it checkpoints every 60 s (a restart is WARM from there) and seals each day into live lab days at D+1 00:05 UTC. README.md, ARCHITECTURE.md, code/livelayer_v1_shadow_v21.py (docstring).",
+ "use_when": [
+  "you read the live values of a sealed day: OUT_ROOT/day=<D>/<PART>/ (REGISTER.tsv LL-R12 for which code sealed it)",
+  "you read the live state between seals: the checkpoint slots and spill hours (UI2's Live cache does; REGISTER.tsv LL-R13)",
+  "you need to know if the shadow is healthy: the STATUS lines of LOG_DIR/shadow.out.log (DATA_DICTIONARY.tsv)",
+  "you add a block, an alarm, a coin, a feed stream, a setting or a module (REGISTER.tsv LL-R1 to LL-R15)"
+ ],
+ "not_for": {
+  "recording market data, the gate RUN or PAUSE": "feed (its own home in Live/)",
+  "the built lab days (lab_days) or a value's daily build": "LAB1's build; the live layer never writes lab_days (code/livelayer_v1_seal_v9.py:seal_day refuses it)",
+  "showing the live values in a browser": "UI2 (it reads the checkpoints and spill hours through its u2_livesnap)",
+  "changing an alarm threshold by hand": "nobody: only a new card edition (REGISTER.tsv LL-R8)",
+  "installing or restarting the service by hand": "the release job, with its way back (PROTOCOL_LIVE_V1.md section 6)"
+ },
+ "paths": {
+  "note": "~ is the Mac user's home folder. Machine paths live only in settings/ (bin/path_scan_v1.py); the Mac's values are in settings/SETTINGS_MAC_MINI.env. Data folders are named by their settings key.",
+  "release": "~/volat_release/Live/live_layer/current",
+  "release_named": "~/volat_release/Live/live_layer/<RELEASE> (the service runs from this exact folder; current only records what is installed)",
+  "github": "~/Documents/GitHub/Trading/Live/live_layer",
+  "dev": "LIVE4's dev home homes/live_layer in the dev tree (its full path is in the area AGENTS.md); change there, then release",
+  "area": "the Live folder above the tool homes: ~/volat_release/Live and ~/Documents/GitHub/Trading/Live (AGENTS.md, PLAYBOOK.md, README.md, PROTOCOL_LIVE_V1.md)",
+  "settings": {
+   "file": "settings/SETTINGS_MAC_MINI.env",
+   "every_key": "settings/SETTINGS_EXAMPLE.env",
+   "rule": "KEY=VALUE lines, read as text; live_layer.sh refuses an unknown key (load_settings)"
+  },
+  "feed_root": {
+   "setting": "FEED_ROOT",
+   "holds": "read only: the recorder's live/ and sealed/ the follower reads (code/livelayer_v1_feed_v5.py)"
+  },
+  "roster_csv": {
+   "release_file": "settings/data/coin_roster/ROSTER_20261019.csv",
+   "holds": "V1.4: a RELEASE table (copied once, settings/data/DATA_MANIFEST.tsv): the feed's coin list (coin, binance_symbol); PRICE and C0 run on every coin of it; render names it"
+  },
+  "a1_roster_dir": {
+   "release_folder": "settings/data/a1_roster",
+   "file": "settings/data/DATA_MANIFEST.tsv",
+   "holds": "V1.4: RELEASE tables, the A1 producer's ROSTER_<monday>.csv (64 weeks, copied once); A1, A01, A02 run on roster(D); a week with no file: the newest earlier week (code/livelayer_v1_a1_v3.py:Roster.coins)"
+  },
+  "out_root": {
+   "setting": "OUT_ROOT",
+   "holds": "the live lab days the seal writes: FORMAT.json, day=<D>/<PART>/ (FLOW_LIVE, BAND_LIVE (V1.4), PRICE, A1, LATE, METRICS_LIVE, ALARM_LIVE, IND_LIVE); V1.4: also read by the band table child (own days), <PART>.aside_<UTC>/"
+  },
+  "state_dir": {
+   "setting": "STATE_DIR",
+   "holds": "shadow_ckpt_A.pkl, shadow_ckpt_B.pkl (the checkpoint slots), tx/ (transport frames), seal/ (seal snapshots and the seal child's logs), warm_up/, downtime/"
+  },
+  "spill_dir": {
+   "setting": "SPILL_DIR",
+   "holds": "METRICS_ALARMS_<h>.npz (each closed hour of the alarms' metric rows), _aside/ (cut files moved aside)"
+  },
+  "bands_cache": {
+   "setting": "BANDS_CACHE",
+   "holds": "V1.4: PCT_OWN_<key>_PCT24_<T>.pkl (+ .json, .log): the own band table of day T, made by the table child (code/ll_l4_bandtable.py:OwnBands.prefetch, build); V1_3_6's PCT_ROWS_* files are no longer read"
+  },
+  "log_dir": {
+   "setting": "LOG_DIR",
+   "holds": "shadow.out.log (the service's stdout: START, STATUS, SEAL lines), shadow.err.log"
+  },
+  "render_dir": {
+   "setting": "RENDER_DIR",
+   "holds": "<stamp>/settings_shadow.json, <stamp>/launchd/com.volat.livelayer_shadow.plist, <stamp>/START.txt (the installed service reads its settings json from here)"
+  },
+  "out": {
+   "setting": "OUT",
+   "holds": "live_layer_<command>_<stamp>/ (RESULT.txt, INPUTS.txt, ISOLATION.log, units/), LIVE_LAYER_HOME_LEDGER_V1.tsv"
+  },
+  "queue": {
+   "setting": "QUEUE",
+   "holds": "IN/<claim>_judge_LIVE4_live_layer_units.job.sh (submit)"
+  },
+  "export_dir": {
+   "setting": "EXPORT_DIR",
+   "holds": "day=<D>/export_<HH>.tsv: the live export; empty = off"
+  },
+  "bands_seed": {
+   "file": "history/HISTORY_MANIFEST.tsv",
+   "holds": "V1.4: RELEASE history/PCT24_SEED_20261105.arrow: the research PCT24 rows of the band codes, copied ONCE (history to load the state); the own table uses a metric's seed rows until it has 14 own days (code/ll_l4_bandtable.py:merge) V1.4.1: the seed DAYS are an OWN store (seed_days), their manifest history/SEED_DAYS_MANIFEST.tsv is in the release."
+  },
+  "outside_roots": {
+   "setting": "OUTSIDE_ROOTS",
+   "holds": "V1.4: the folders no input of the service may be under (research stores, the BUILT lab_days, dev trees, work folders); the start refuses (code/ll_l1_inputs.py:check)"
+  },
+  "live_roots": {
+   "setting": "LIVE_ROOTS",
+   "holds": "V1.4.1 (R1 A1b): the ALLOW list of LIVE paths (the recorder); a LIVE path in no such root refuses the start (code/ll_l1_inputs.py:check)"
+  },
+  "own_roots": {
+   "setting": "OWN_ROOTS",
+   "holds": "V1.4.1 (R1 A1b): the ALLOW list of this tool's own stores (OUT_ROOT, STATE_DIR, SPILL_DIR, BANDS_CACHE, EXPORT_DIR); an OWN path in no such root refuses the start"
+  },
+  "seed_days": {
+   "setting": "SEED_DAYS",
+   "holds": "V1.4.1: the OWN store of the seed DAYS (31 days of research BASE.A1/B1/B2/B3, the 28 live codes), copied once by bin/seed_days_v1.py; a strict start refuses it unless it matches history/SEED_DAYS_MANIFEST.tsv"
+  },
+  "test_fixtures": {
+   "setting": "TEST_FIXTURES",
+   "holds": "V1.4.1: the units TEST store (g1/: the band lookup suite fixture, bin/g1_fixture_v1.py, manifest tests/ll/G1_FIXTURE_MANIFEST.tsv); units refuses when it is missing or changed"
+  }
+ },
+ "launch": "The service runs from the exact release folder through the launchd plist made by `live_layer.sh render` (a LaunchAgent: no root). It is switched by its release job, the way back written first, never 23:50-00:40 UTC (PROTOCOL_LIVE_V1.md section 6; ARCHITECTURE.md 19 R3). check, units and equal run as runner jobs (live_layer.sh submit, or a release job).",
+ "commands": {
+  "check": {
+   "usage": "bash <release>/live_layer.sh check <settings>",
+   "args": [
+    "<settings>"
+   ],
+   "does": "python with numpy and pyarrow; every data folder of the settings; V1.4: the release tables (settings/data/coin_roster, history/ seed) and OUTSIDE_ROOTS; the newest checkpoint slot; OUT writable; FORBID; the home's fingerprints (bin/home_v1.py check) and the machine-path scan",
+   "writes": "nothing (prints; ends CHECK OK or CHECK FAILED)",
+   "exit": [
+    0,
+    2,
+    3
+   ]
+  },
+  "units": {
+   "usage": "bash <release>/live_layer.sh units <settings>",
+   "args": [
+    "<settings>"
+   ],
+   "does": "every suite from this home on planted data: fingerprints, path scan, the home's own and kit tests, the agent files' guard (tests/test_register_v1.py), copies, structure S01-S10, modules, gaps, the feed test, 27 mutants, the gate's teeth, the planted scenario twice byte-equal, the tree/ suites and TEST2's L-T suites on code/'s engine; isolation proven when FORBID is set",
+   "writes": "<OUT>/live_layer_units_<stamp>/ (RESULT.txt ends UNITS PASS or UNITS FAIL; ISOLATION OK or FAILED)",
+   "exit": [
+    0,
+    2,
+    3
+   ]
+  },
+  "equal": {
+   "usage": "bash <release>/live_layer.sh equal <settings> <old edition>",
+   "args": [
+    "<settings>",
+    "<old edition>"
+   ],
+   "does": "the change gate: the planted scenario through the old edition and this home, EQUAL, the cross-edition WARM both ways, the gate's code teeth, verbatim (when the old edition is V1.0-V1.1)",
+   "writes": "<OUT>/live_layer_equal_<stamp>/ (RESULT.txt ends EQUAL PASS or EQUAL FAIL)",
+   "exit": [
+    0,
+    2,
+    3
+   ]
+  },
+  "render": {
+   "usage": "bash <release>/live_layer.sh render <settings>",
+   "args": [
+    "<settings>"
+   ],
+   "does": "this machine's settings_shadow.json (the template tree/team/LIVELAYER/launchd/settings_shadow_v8.json with every path mapped) and the one plist (the installed one's keys, this home's script), pointing at this home; nothing installed or started",
+   "writes": "<RENDER_DIR>/<stamp>/ and a log in <OUT>/live_layer_render_<stamp>/",
+   "exit": [
+    0,
+    2,
+    3
+   ]
+  },
+  "read": {
+   "usage": "bash <release>/live_layer.sh read <settings> <run folder>",
+   "args": [
+    "<settings>",
+    "<run folder>"
+   ],
+   "does": "prints the RESULT.txt of a finished run folder",
+   "writes": "nothing",
+   "exit": [
+    0,
+    2
+   ]
+  },
+  "release": {
+   "usage": "bash <dev home>/live_layer.sh release <settings> <NAME>",
+   "args": [
+    "<settings>",
+    "<NAME>"
+   ],
+   "does": "units with FORBID required; only on UNITS PASS and ISOLATION OK: bin/home_v1.py release <NAME> (every file of the home with its sha16)",
+   "writes": "RELEASE_<NAME>.json in the home; the units run folder in <OUT>",
+   "exit": [
+    0,
+    2,
+    3
+   ]
+  },
+  "submit": {
+   "usage": "bash <release>/live_layer.sh submit <settings> units <claim>",
+   "args": [
+    "<settings>",
+    "units",
+    "<claim>"
+   ],
+   "does": "the same units as a runner job; <claim> = 8 digits from python3 tools/job_alloc.py claim LIVE4 1; the job checks live_layer.sh's sha16 first; it declares 30 minutes and MEM_MB 4000",
+   "writes": "<QUEUE>/IN/<claim>_judge_LIVE4_live_layer_units.job.sh",
+   "exit": [
+    0,
+    2
+   ]
+  }
+ },
+ "services": [
+  {
+   "label": "com.volat.livelayer_shadow",
+   "name": "the live layer's shadow: the engine fed from the feed's live parts on the wall clock; checkpoints every 60 s; the day's seal in a child at D+1 00:00 + 300 s",
+   "script": "code/livelayer_v1_shadow_v21.py",
+   "args": "--settings <RENDER_DIR>/<stamp>/settings_shadow.json",
+   "working_dir": "code/",
+   "kind": "KeepAlive",
+   "root_needed": false,
+   "launchd": "LaunchAgent (RunAtLoad, ThrottleInterval 10, ProcessType Interactive: the installed plist's keys)",
+   "start": "WARM from the newer checkpoint slot when it is at most max_gap_s 120 s old (planned_max_gap_s 7200 s after a --downtime note), else COLD (code/livelayer_v1_shadow_v21.py:Shadow._newest_slot)",
+   "exit_codes": {
+    "0": "run_s reached (tests only; the live settings set no run_s)",
+    "2": "refused at start: bad arguments or SETTINGS ERROR (code/ll_l1_settings.py:load_settings)",
+    "other": "an exception: launchd starts it again (KeepAlive), WARM when the slot is fresh"
+   },
+   "switch": "the release job, with its way back (PROTOCOL_LIVE_V1.md section 6)"
+  }
+ ],
+ "outputs": [
+  {
+   "file": "<EXPORT_DIR>/day=<D>/export_<HH>.tsv",
+   "fields_in": [
+    "<EXPORT_DIR>/day=<D>/export_<HH>.tsv"
+   ],
+   "is": "the live export: every reading as it is computed, append only, plain text (off unless export_dir is set)",
+   "read_by": [
+    "Nautilus paper node",
+    "paper_trading S1",
+    "UI Live tab"
+   ],
+   "source": "code/ll_l4_export.py:Exporter"
+  },
+  {
+   "file": "<OUT_ROOT>/day=<D>/PRICE/ (BIN.<field>.lz4, index.json)",
+   "fields_in": [
+    "<OUT_ROOT>/day=<D>/PRICE/BIN.<field>.lz4"
+   ],
+   "is": "the PRICE bins as used of day D (te in (D 00:00, D+1 00:00]), kept trades only, one lz4 frame a coin per field",
+   "read_by": [
+    "the live-vs-build ties (LAB4)",
+    "lab3 readers (lab3.bins.read_bins)"
+   ],
+   "source": "code/livelayer_v1_seal_v9.py:seal_day;code/livelayer_v1_seal_v9.py:_px_coin;tree/team/LAB3/code/lab3/bins.py:write_bins"
+  },
+  {
+   "file": "<OUT_ROOT>/day=<D>/A1/, IND_LIVE/ (<code>.<field>.lz4, REASONS.txt, index.json)",
+   "fields_in": [
+    "<OUT_ROOT>/day=<D>/A1/<code>.<field>.lz4",
+    "<OUT_ROOT>/day=<D>/<CLOCK part>/<code>.<field>.lz4",
+    "<OUT_ROOT>/day=<D>/IND_LIVE/<code>.<field>.lz4",
+    "<OUT_ROOT>/day=<D>/<PART>/REASONS.txt"
+   ],
+   "is": "CLOCK parts: A1.S01, A1.S02 every 5 s; NAUTILUS.S01, S02, S09 every 60 s (only when the indicators ran); one cell per coin and step end, the C1 as-of answer",
+   "read_by": [
+    "the live-vs-build ties (LAB4)",
+    "lab3 readers (lab3.days.Days)"
+   ],
+   "source": "code/livelayer_v1_seal_v9.py:seal_day;tree/team/LAB3/code/lab3/write.py:write_part;tree/team/LAB3/code/lab3/write.py:code_arrays"
+  },
+  {
+   "file": "<OUT_ROOT>/day=<D>/FLOW_LIVE/, BAND_LIVE/ (<code>.<field>.lz4, REASONS.txt, index.json)",
+   "fields_in": [
+    "<OUT_ROOT>/day=<D>/FLOW_LIVE/<code>.<field>.lz4",
+    "<OUT_ROOT>/day=<D>/BAND_LIVE/<code>.<field>.lz4"
+   ],
+   "is": "V1.4: the flow rows B1-B3 as used (CLOCK 60 s) and the bands as used (BAND.<code>: p, -128 NO_BAND an empty; BANDDAY.<code>: the table day used) of day D, written before PRICE and A1",
+   "read_by": [
+    "the own band table child (ll_l4_bandtable)",
+    "the live-vs-build ties (LAB4)",
+    "lab3 readers"
+   ],
+   "source": "code/ll_l4_seal_flow.py:seal_flow;code/livelayer_v1_engine_v17.py:Engine.seal;tree/team/LAB3/code/lab3/write.py:write_part"
+  },
+  {
+   "file": "<OUT_ROOT>/day=<D>/LATE/, METRICS_LIVE/, ALARM_LIVE/ (<code>.<field>.lz4, REASONS.txt, WORDS/, index.json)",
+   "fields_in": [
+    "<OUT_ROOT>/day=<D>/<ROWS part>/<code>.<field>.lz4",
+    "<OUT_ROOT>/day=<D>/LATE/<code>.<field>.lz4",
+    "<OUT_ROOT>/day=<D>/METRICS_LIVE/<code>.<field>.lz4",
+    "<OUT_ROOT>/day=<D>/ALARM_LIVE/<code>.<field>.lz4"
+   ],
+   "is": "ROWS parts: every correction after use (LATE.*), the step timing and the alarms' metrics (LIVE.*, C0, A01.*, A02.*, STATE.size), the fires (FIRE.<alarm>.<setting>.<field>)",
+   "read_by": [
+    "the live-vs-build ties (LAB4)",
+    "lab3 readers (lab3.days.Days.rows)"
+   ],
+   "source": "code/livelayer_v1_seal_v9.py:seal_day;code/livelayer_v1_seal_v9.py:metric_rows;code/livelayer_v1_seal_v9.py:fire_code;tree/team/LAB3/code/lab3/write.py:rows_arrays"
+  },
+  {
+   "file": "<OUT_ROOT>/day=<D>/<PART>/index.json",
+   "fields_in": [
+    "<OUT_ROOT>/FORMAT.json",
+    "<OUT_ROOT>/day=<D>/<PART>/",
+    "<OUT_ROOT>/day=<D>/<PART>/index.json"
+   ],
+   "is": "each part's record: coins, readings (fields, dtypes, file sha16s), sources (sha16 of every engine code file, the pins, the rosters read), seal (the settings text), built_utc",
+   "read_by": [
+    "anyone asking which code sealed a day (REGISTER.tsv LL-R12)",
+    "the seal itself (UP TO DATE)"
+   ],
+   "source": "code/livelayer_v1_seal_v9.py:sources;code/livelayer_v1_seal_v9.py:settings;tree/team/LAB3/code/lab3/write.py:write_part"
+  },
+  {
+   "file": "<STATE_DIR>/shadow_ckpt_A.pkl and shadow_ckpt_B.pkl",
+   "fields_in": [
+    "<STATE_DIR>/shadow_ckpt_A.pkl and shadow_ckpt_B.pkl",
+    "<STATE_DIR>/shadow_ckpt_<A|B>.pkl"
+   ],
+   "is": "the checkpoint slots, written in turn every 60 s by a forked child (tmp + os.replace): the engine's state, the follower's place, the transport files",
+   "read_by": [
+    "the shadow's next start (WARM)",
+    "UI2's Live cache maker (UI2 code/u2_livesnap.py)"
+   ],
+   "source": "code/livelayer_v1_shadow_v21.py:Shadow._write_slot;code/livelayer_v1_shadow_v21.py:Shadow._checkpoint;code/livelayer_v1_engine_v17.py:Engine.checkpoint"
+  },
+  {
+   "file": "<STATE_DIR>/tx/tx_<start ns>.bin",
+   "fields_in": [
+    "<STATE_DIR>/tx/tx_<start ns>.bin"
+   ],
+   "is": "the transport: at each checkpoint the rows added since (PRICE bins, A1 steps, LIVE metrics), one frame each, so a WARM start and the seal hold the values used before a restart",
+   "read_by": [
+    "the shadow's WARM start",
+    "the seal child"
+   ],
+   "source": "code/livelayer_v1_shadow_v21.py:Transport.write;code/livelayer_v1_shadow_v21.py:replay_tx"
+  },
+  {
+   "file": "<STATE_DIR>/seal/seal_<D>.pkl and seal_<D>.try<n>.log",
+   "fields_in": [
+    "<STATE_DIR>/seal/seal_<D>.pkl",
+    "<STATE_DIR>/seal/seal_<D>.try<n>.log"
+   ],
+   "is": "the seal snapshot of day D and the seal child's log (its last line SEALED <D> ... with each part's sha16)",
+   "read_by": [
+    "the seal child",
+    "LIVE4's checks"
+   ],
+   "source": "code/livelayer_v1_shadow_v21.py:Shadow._snapshot;code/livelayer_v1_shadow_v21.py:Shadow._start_child;code/livelayer_v1_shadow_v21.py:seal_child"
+  },
+  {
+   "file": "<STATE_DIR>/warm_up/warm_up_<start ns>.json, downtime/DOWNTIME_V1.tsv, downtime/OPEN.json",
+   "fields_in": [
+    "<STATE_DIR>/warm_up/warm_up_<start ns>.json",
+    "<STATE_DIR>/downtime/DOWNTIME_V1.tsv",
+    "<STATE_DIR>/downtime/OPEN.json"
+   ],
+   "is": "a COLD start's record; one row per planned stop and per start (down seconds, planned or not); the planned-stop note",
+   "read_by": [
+    "LAB4 (a COLD first day is excluded from the ties)",
+    "LIVE4's checks"
+   ],
+   "source": "code/livelayer_v1_shadow_v21.py:Shadow.__init__;code/livelayer_v1_shadow_v21.py:dt_row;code/livelayer_v1_shadow_v21.py:downtime_begin;code/livelayer_v1_shadow_v21.py:Shadow._downtime_end"
+  },
+  {
+   "file": "<SPILL_DIR>/METRICS_ALARMS_<h>.npz",
+   "fields_in": [
+    "<SPILL_DIR>/METRICS_ALARMS_<h>.npz"
+   ],
+   "is": "each closed hour of the alarms' metric rows, written whole and freed from RAM (a transport, not a store)",
+   "read_by": [
+    "the seal child (MetricStore.rows)",
+    "UI2's Live cache maker (UI2 code/u2_livesnap.py)"
+   ],
+   "source": "code/livelayer_v1_out_v3.py:MetricStore.spill_before;code/livelayer_v1_out_v3.py:spill_loads"
+  },
+  {
+   "file": "<LOG_DIR>/shadow.out.log",
+   "fields_in": [
+    "<LOG_DIR>/shadow.out.log",
+    "<LOG_DIR>/shadow.err.log",
+    "<LOG_DIR>/shadow.out.log (STATUS lines)",
+    "<LOG_DIR>/shadow.out.log (ALARM BANDS lines)"
+   ],
+   "is": "the service's stdout: SHADOW START, DOWNTIME END, a STATUS line every 60 s, ALARM RAM, SEAL CHILD, SEALED, SEAL FAILED, CHECKPOINT CHILD FAILED",
+   "read_by": [
+    "LIVE4's checks",
+    "people"
+   ],
+   "source": "code/livelayer_v1_shadow_v21.py:Shadow.status;code/livelayer_v1_shadow_v21.py:Shadow._timing;code/livelayer_v1_shadow_v21.py:Shadow._check_child"
+  },
+  {
+   "file": "UI2's <live_cache>/latest.json, alarms_open_a.npz, alarms_open_b.npz, <D>/<kind>/<COIN>.bin",
+   "fields_in": [],
+   "is": "the Live cache: UI2's snapshot of the checkpoints and spill hours, which the Live tabs read; NOT written by this home",
+   "read_by": [
+    "UI2's Live tabs"
+   ],
+   "source_other_tool": "UI2: code/u2_livesnap.py:save_files (UI2's TOOL.json and REGISTER.tsv R07; not this home's code, not checked by this guard)"
+  },
+  {
+   "file": "<OUT>/live_layer_<command>_<stamp>/RESULT.txt and <OUT>/LIVE_LAYER_HOME_LEDGER_V1.tsv",
+   "fields_in": [
+    "<OUT>/live_layer_<command>_<stamp>/RESULT.txt",
+    "<OUT>/live_layer_<command>_<stamp>/INPUTS.txt",
+    "<OUT>/LIVE_LAYER_HOME_LEDGER_V1.tsv"
+   ],
+   "is": "a check, units, equal or render run's result; one ledger line per run start and end",
+   "read_by": [
+    "LIVE4",
+    "release jobs"
+   ],
+   "source": "live_layer.sh:start_run;live_layer.sh:say;live_layer.sh:ledger"
+  },
+  {
+   "file": "<RENDER_DIR>/<stamp>/settings_shadow.json, launchd/com.volat.livelayer_shadow.plist, START.txt",
+   "fields_in": [
+    "<RENDER_DIR>/<stamp>/settings_shadow.json",
+    "<RENDER_DIR>/<stamp>/launchd/com.volat.livelayer_shadow.plist and START.txt"
+   ],
+   "is": "this machine's shadow settings and its plist, every key as installed",
+   "read_by": [
+    "the release jobs",
+    "the installed service (settings_shadow.json)"
+   ],
+   "source": "bin/render_v1.py:main"
+  },
+  {
+   "file": "RELEASE_<NAME>.json (in the home)",
+   "fields_in": [
+    "RELEASE_<NAME>.json"
+   ],
+   "is": "every file of the home with its sha16, written by release only on UNITS PASS with ISOLATION OK",
+   "read_by": [
+    "the HELD install",
+    "GitHub (the owner commits)"
+   ],
+   "source": "bin/home_v1.py:release;bin/home_v1.py:release_files;live_layer.sh:cmd_release"
+  },
+  {
+   "file": "<BANDS_CACHE>/PCT_OWN_<key>_PCT24_<T>.pkl, .pkl.json and .pkl.arrow",
+   "fields_in": [
+    "<BANDS_CACHE>/PCT_OWN_<key>_PCT24_<T>.pkl.json",
+    "<BANDS_CACHE>/PCT_OWN_<key>_PCT24_<T>.pkl.arrow"
+   ],
+   "is": "V1.4: the own band table of day T (pickled band_maker.TableRows, own rows + seed rows) and its sidecar (own and seed metrics, days, seconds, pins) V1.4.1: .pkl.arrow = the merged rows with every metric's data day (metadata day_of), the rows a later table carries (R1 M1, A2).",
+   "read_by": [
+    "the shadow (code/ll_l4_bandtable.py:OwnBands.prefetch, load)"
+   ],
+   "source": "code/ll_l4_bandtable.py:build"
+  },
+  {
+   "file": "<SEED_DAYS>/ (the seed DAYS store)",
+   "fields_in": [
+    "<SEED_DAYS>/day=<D>/BASE.A1|B1|B2|B3/ (<code>.<field>.lz4, index.json, REASONS.txt), FORMAT.json, SEED_DAYS_MANIFEST.tsv"
+   ],
+   "is": "V1.4.1: the OWN store of the seed DAYS, written ONCE by the release job (bin/seed_days_v1.py copy), never by the service; checked at every strict start against history/SEED_DAYS_MANIFEST.tsv",
+   "read_by": [
+    "the table child (code/ll_l4_bandtable.py:own_or_seed)",
+    "the start (code/ll_l1_inputs.py:seed_days_refusals)"
+   ],
+   "source": "bin/seed_days_v1.py:main"
+  }
+ ],
+ "exit_codes": {
+  "0": "done",
+  "2": "refused before any output (settings, arguments, inputs)",
+  "3": "a check or a suite failed: RESULT.txt says which"
+ },
+ "limits": {
+  "memory_units": "units peaked 8,965 MB on the Mac on 31 Oct (LIVE4's figure; not verified here); submit's job header declares MEM_MB 4000 (live_layer.sh:cmd_submit)",
+  "memory_service": "ram_alarm_mb 2048: every STATUS while the process footprint is over it adds a line ALARM RAM (code/ll_l1_settings.py:DEFAULTS; code/livelayer_v1_shadow_v21.py:Shadow.status); it does not stop the service",
+  "restart": "WARM from the newer checkpoint slot (at most 120 s old, or 7200 s after a planned-stop note); 31 Oct's switch: down 44 s (PROTOCOL_LIVE_V1.md section 6)",
+  "install_window": "never 23:50-00:40 UTC: the day's seal runs from 00:05 (ARCHITECTURE.md 19 R3; PROTOCOL_LIVE_V1.md section 6)"
+ },
+ "good_run": "check prints CHECK OK; RESULT.txt ends UNITS PASS | <run folder>, EQUAL PASS | <run folder> or RENDER DONE | ..., and says ISOLATION OK",
+ "dictionaries": {
+  "files_and_fields": "DATA_DICTIONARY.tsv",
+  "extend": "REGISTER.tsv",
+  "card": "TOOL_CARD.md",
+  "steps": "the rows of REGISTER.tsv (the Live area's PLAYBOOK.md covers the feed only today)",
+  "guard": "tests/test_register_v1.py"
+ },
+ "related": {
+  "feed (LIVE4)": "writes FEED_ROOT's live parts the follower reads (through tree/team/FEED/code/feed_v2_read.py, the one reader)",
+  "UI2": "its Live tabs read the checkpoints and spill hours through u2_livesnap and keep the Live cache",
+  "LAB1 and LAB4": "lab3 (copied in tree/team/LAB3) is the one writer of the lab days; LAB4 ties live days to built ones",
+  "SCOUT, BED, LAYERS, PRICES, PCTMAKER": "the alarm cards and code, c22, the producers, the PRICE rule, the band maker: copies in tree/, loaded by sha16 pin"
+ }
+}

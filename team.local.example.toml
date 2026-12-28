@@ -1,0 +1,11 @@
+# This machine's own folders. Copy to team.local.toml (never published) and set each one; then fill the tokens in the
+# published files: python3 tools/crew/machine_paths.py apply team.toml (and .mcp.json, .claude/settings.json).
+[paths]
+HOME_DIR = "/Users/you"          # the home folder: ${HOME_DIR} in team.toml and the settings
+DATA_DRIVE = "/Volumes/DATA"     # the drive that holds LAB_DATA, the archives and the big table: ${DATA_DRIVE}
+
+# What must never stand in a published file: the names of people, and the names of your own strategies.
+# python3 tools/check_publish_clean.py <folder> looks for them.
+[private]
+names = []
+strategies = []

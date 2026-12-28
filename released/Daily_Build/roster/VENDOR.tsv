@@ -1,0 +1,10 @@
+# VENDOR.tsv: written by bin/home_v1.py vendor from VENDOR_PLAN.tsv 603d894d493fca0f and PATCHES_V1.json 658af23732138026 at 20261030T190729Z
+home_path	dev_path	dev_sha16	home_sha16	bytes	change	role
+tree/team/LAYERS/scripts/roster_v3/roster_week_v3.py	team/LAYERS/scripts/roster_v3/roster_week_v3.py	5f9479d6ee1d229b	61c50ffd07f51ef1	10384	public copy: names and paths of the lab's computer replaced	LAYERS' week tool: the build roster and the year roster of Monday M, each written once
+tree/team/LAYERS/scripts/roster_v3/roster_rule_v3.py	team/LAYERS/scripts/roster_v3/roster_rule_v3.py	7dd324a329c2e070	16cc76097d9b5c5b	9325	public copy: names and paths of the lab's computer replaced	LAYERS' roster rule V3 = rule V2 + the owner's drops (loads rule V2 by its pin)
+tree/team/LAYERS/scripts/roster_v3/OWNER_DROPS_V1.tsv	team/LAYERS/scripts/roster_v3/OWNER_DROPS_V1.tsv	5fb4bb585b58fce1	83dfe28719d55f55	473	public copy: names and paths of the lab's computer replaced	the owner's drops (BONK, OP from 2 Nov): part of the rule; a new drop is a new release
+tree/team/LAYERS/scripts/roster_v2/roster_rule_v2.py	team/LAYERS/scripts/roster_v2/roster_rule_v2.py	13630a74d1da09d5	ff4fab6b3854feb3	11400	public copy: names and paths of the lab's computer replaced	LAYERS' roster rule V2 (the owner 22 Oct 15:14 Berlin: join and drop rules)
+bin/home_v1.py	team/RESEARCH/tools/home_kit/home_v1.py	d3301ab21712c791	d3301ab21712c791	16253	exact	the home kit: vendor, check, release, install, current, github
+bin/path_scan_v1.py	team/RESEARCH/tools/home_kit/path_scan_v1.py	86096d88af352d8c	86096d88af352d8c	3116	exact	the home kit: no machine path in the code
+bin/isolation/sitecustomize.py	team/RESEARCH/tools/home_kit/isolation/sitecustomize.py	149fea87f9109bef	149fea87f9109bef	2281	exact	the home kit: every Python process logs a file opened under FORBID
+tests/test_home_kit_v1.py	team/RESEARCH/tools/home_kit/test_home_kit_v1.py	997d6a7379c90ceb	997d6a7379c90ceb	12363	exact	the home kit's tests

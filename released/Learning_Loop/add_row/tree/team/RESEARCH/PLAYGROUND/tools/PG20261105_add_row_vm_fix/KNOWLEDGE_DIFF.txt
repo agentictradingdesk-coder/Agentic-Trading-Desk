@@ -1,0 +1,262 @@
+--- /sessions/rcw-01jthv7wuujqb5tx6pnjbin6/mnt/volat_release/Learning_Loop/add_row/ADD_ROW_V1/tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/add_row.py	2026-11-05 14:32:00.860881956 +0000
++++ team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/add_row.py	2026-11-06 22:50:13.248117980 +0000
+@@ -1,13 +1,17 @@
+-"""add_row: append one LESSONS, RESULTS, TRIED, GAPS, CHANGES or PROMPTS row safely (twin first, clock stamp, column check, unique id).
++"""add_row: append one LESSONS, RESULTS, TRIED, GAPS, CHANGES, PROMPTS or KNOWLEDGE row safely (twin first, clock stamp, column check, unique id).
+ 
+ Usage:
+   python3 add_row.py <file.tsv> key=value [key=value ...]
+ The stamp column (date_utc or utc) is filled from the clock when not given. Creates the file with its header if missing.
++KNOWLEDGE_<SEAT>_V1.tsv: seat is taken from the file name and curator_ref is none unless given (the curator gives it); the row rules are
++common.knowledge_problems (words, evidence, SUPPORTED/REFUTED only from OUR_GRADE with waves and an existing receipt file, PAPER only HYPOTHESIS,
++metric codes in team/LAB3/METRICS_V1.tsv found up from the table, depends_on and supersedes name kids already written).
+ """
+ import csv, os, re, shutil, sys, time
+ sys.path.insert(0, os.path.dirname(__file__))
+ from common import (LESSON_COLS, RESULT_COLS, TRIED_COLS, GAP_COLS, CHANGE_COLS, PROMPT_COLS, STAMP, STATUSES, VERDICTS, TRIED_VERDICTS, FAIL_LAYERS,
+-                    GAP_KINDS, GAP_STATUSES, CHANGE_STATUSES, PROMPT_STATUSES, find_root, ledger_ids, load_config, now_utc, read_tsv)
++                    GAP_KINDS, GAP_STATUSES, CHANGE_STATUSES, PROMPT_STATUSES, find_root, ledger_ids, load_config, now_utc, read_tsv,
++                    KNOWLEDGE_COLS, KNOW_FILE, knowledge_problems, lab_root, metric_codes)
+ 
+ 
+ WARNINGS = []
+@@ -97,10 +101,19 @@
+ def main():
+     path, pairs = sys.argv[1], sys.argv[2:]
+     kind = os.path.basename(path).split('_')[0]
+-    cols = {'LESSONS': LESSON_COLS, 'RESULTS': RESULT_COLS, 'TRIED': TRIED_COLS, 'GAPS': GAP_COLS, 'CHANGES': CHANGE_COLS, 'PROMPTS': PROMPT_COLS}.get(kind)
++    cols = {'LESSONS': LESSON_COLS, 'RESULTS': RESULT_COLS, 'TRIED': TRIED_COLS, 'GAPS': GAP_COLS, 'CHANGES': CHANGE_COLS, 'PROMPTS': PROMPT_COLS,
++            'KNOWLEDGE': KNOWLEDGE_COLS}.get(kind)
+     if cols is None:
+-        sys.exit('file name must start with LESSONS_, RESULTS_, TRIED_, GAPS_, CHANGES_ or PROMPTS_')
++        sys.exit('file name must start with LESSONS_, RESULTS_, TRIED_, GAPS_, CHANGES_, PROMPTS_ or KNOWLEDGE_')
+     rec = dict(p.split('=', 1) for p in pairs)
++    if kind == 'KNOWLEDGE':
++        m = KNOW_FILE.match(os.path.basename(path))
++        if not m:
++            sys.exit('a KNOWLEDGE table is named KNOWLEDGE_<SEAT>_V<n>.tsv')
++        rec.setdefault('seat', m.group(1))
++        rec.setdefault('curator_ref', 'none')
++        if rec['seat'] != m.group(1):
++            sys.exit(f'seat {rec["seat"]} is not the seat of {os.path.basename(path)}')
+     stamp_col = 'date_utc' if kind == 'LESSONS' else 'utc'
+     rec.setdefault(stamp_col, now_utc())
+     unknown = set(rec) - set(cols)
+@@ -129,6 +142,15 @@
+             sys.exit(f'{col} must be one of {sorted(allowed)}')
+     if kind == 'PROMPTS' and rec['status'] == 'CURRENT' and rec['eval_ref'] in ('', 'none'):
+         sys.exit('a CURRENT prompt names the test that earned it (eval_ref)')
++    if kind == 'KNOWLEDGE':
++        root = lab_root(os.path.dirname(os.path.abspath(path)))
++        if not root:
++            sys.exit(f'no team/LAB3/METRICS_V1.tsv up from {path}: a KNOWLEDGE table lives under the forensics tree')
++        kids = {r[0] for r in read_tsv(path)[1]} if os.path.exists(path) else set()
++        probs = knowledge_problems(rec, kids, metric_codes(root), root)
++        if probs:
++            sys.exit('; '.join(probs))
++        rec['id'] = rec['kid']  # the used-id check and the last message read id; only the table's columns are written
+     if any('\t' in v or '\n' in v for v in rec.values()):
+         sys.exit('values may not contain tabs or new lines')
+     if os.path.exists(path):
+--- /sessions/rcw-01jthv7wuujqb5tx6pnjbin6/mnt/volat_release/Learning_Loop/add_row/ADD_ROW_V1/tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/common.py	2026-11-05 14:32:00.842975955 +0000
++++ team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/common.py	2026-11-06 22:47:16.890345618 +0000
+@@ -89,3 +89,123 @@
+     if j >= 0:  # only result rows must be logged; a registration is not a try
+         keep = [l for l in keep if l[j] == rv]
+     return [(l[0][:8], l[k]) for l in keep], len([l for l in lines[1:] if not (j >= 0 and len(l) > j and l[j] != rv)])
++
++
++# KNOWLEDGE table (SCO-A166R, 6 Nov 2026; asked for by the owner; plan team/RESEARCH/plans/PLAN_KNOWLEDGE_STORE_20261106.md section 12):
++# market knowledge rows of one seat, KNOWLEDGE_<SEAT>_V1.tsv, written only by add_row; a correction is a new row naming the old kid in supersedes.
++KNOWLEDGE_COLS = ['kid', 'utc', 'seat', 'mechanism', 'layer', 'claim', 'metric_codes', 'evidence_ref', 'evidence_kind', 'waves', 'tries', 'status',
++                  'depends_on', 'supersedes', 'curator_ref', 'topic']
++K_LAYERS_ORDER = ['OBSERVE', 'MECHANISM', 'ARCHETYPE', 'GOOD', 'BAD', 'BACKGROUND']  # the order of a mechanism page
++K_LAYERS = set(K_LAYERS_ORDER)
++K_EVIDENCE = {'OUR_GRADE', 'OUR_CARD', 'PAPER', 'NOTE'}
++K_STATUSES = {'HYPOTHESIS', 'SUPPORTED', 'REFUTED', 'REVIEW', 'RETIRED'}
++DEAD = {'REFUTED', 'RETIRED'}  # a row whose status is one of these puts the rows that depend on it under REVIEW
++NO_WORDS = {'', 'none', 'unknown', 'n/a', '-'}
++KNOW_FILE = re.compile(r'^KNOWLEDGE_([A-Z0-9]+)_V\d+\.tsv$')
++
++
++def lab_root(start, depth=8):
++    """the folder holding team/LAB3/METRICS_V1.tsv, at most `depth` levels up from `start`; never a tree walk. '' when none."""
++    d = os.path.abspath(start)
++    for _ in range(depth + 1):
++        if os.path.isfile(os.path.join(d, 'team', 'LAB3', 'METRICS_V1.tsv')):
++            return d
++        d = os.path.dirname(d)
++    return ''
++
++
++def metric_codes(root):
++    """the code column of team/LAB3/METRICS_V1.tsv (comment lines skipped)"""
++    with open(os.path.join(root, 'team', 'LAB3', 'METRICS_V1.tsv'), newline='') as f:
++        lines = [l.rstrip('\n').split('\t') for l in f if l.strip() and not l.startswith('#')]
++    k = lines[0].index('code')
++    return {l[k] for l in lines[1:] if len(l) > k}
++
++
++def evidence_files(ref, root):
++    """the files an evidence_ref names that exist: every word holding a '/', without a #anchor or :line, relative to root (or absolute, or ~)"""
++    out = []
++    for w in re.split(r'[\s;,]+', ref):
++        w = re.sub(r'(#.*|:\d[\d-]*)$', '', w.strip('()[]"\''))
++        if '/' not in w or w.startswith(('doi:', 'http')):
++            continue
++        p = os.path.expanduser(w)
++        p = p if os.path.isabs(p) else os.path.join(root, p)
++        if os.path.isfile(p):
++            out.append(p)
++    return out
++
++
++def knowledge_problems(rec, kids, codes, root):
++    """the one rule set of a KNOWLEDGE row, used by add_row (refuse) and loop_check (report). kids: the kids written before this row."""
++    p = []
++    blank = [k for k, v in rec.items() if not v.strip()]
++    if blank:
++        p.append(f'empty fields {blank}: write none, never leave a field blank')
++        return p
++    if rec['layer'] not in K_LAYERS:
++        p.append(f'layer must be one of {K_LAYERS_ORDER}')
++    if rec['evidence_kind'] not in K_EVIDENCE:
++        p.append(f'evidence_kind must be one of {sorted(K_EVIDENCE)}')
++    if rec['status'] not in K_STATUSES:
++        p.append(f'status must be one of {sorted(K_STATUSES)}')
++    if rec['evidence_ref'].strip().lower() in NO_WORDS:
++        p.append('no evidence: evidence_ref names the receipt, card, paper (doi:) or note the claim comes from')
++    for c in ('waves', 'tries'):
++        if not (rec[c].isdigit() or rec[c] == 'none'):
++            p.append(f'{c} is a whole number or none')
++    if rec['status'] in ('SUPPORTED', 'REFUTED'):
++        if rec['evidence_kind'] != 'OUR_GRADE':
++            p.append('SUPPORTED or REFUTED only from our own grade receipts: evidence_kind OUR_GRADE')
++        if not rec['waves'].isdigit():
++            p.append('SUPPORTED or REFUTED needs the wave count of the grade (a whole number)')
++        if not evidence_files(rec['evidence_ref'], root):
++            p.append(f'SUPPORTED or REFUTED: no evidence file of {rec["evidence_ref"]!r} exists under {root}')
++    if rec['evidence_kind'] == 'PAPER' and rec['status'] != 'HYPOTHESIS':
++        p.append('a PAPER row is a HYPOTHESIS until our own grade decides it')
++    if rec['metric_codes'] != 'none':
++        bad = [c for c in rec['metric_codes'].split(',') if c.strip() not in codes]
++        if bad:
++            p.append(f'metric codes {bad} are not in team/LAB3/METRICS_V1.tsv')
++    if rec['depends_on'] != 'none':
++        bad = [d for d in rec['depends_on'].split(',') if d.strip() not in kids]
++        if bad:
++            p.append(f'depends_on {bad}: not a kid written before this row')
++    if rec['supersedes'] != 'none' and rec['supersedes'] not in kids:
++        p.append(f'supersedes {rec["supersedes"]!r}: not a kid written before this row (one kid)')
++    return p
++
++
++def knowledge_view(rows):
++    """computed view, never an edit: (live rows, shown status per kid, review {kid: the dead or REVIEW kid it depends on}).
++    A row is replaced by the latest row that supersedes it; a kid's status is the status of the last row of its chain;
++    a live row that depends on a REFUTED or RETIRED kid, or on a kid shown REVIEW, shows REVIEW."""
++    byid = {r['kid']: r for r in rows}
++    later = {}
++    for r in rows:
++        if r['supersedes'] != 'none':
++            later[r['supersedes']] = r['kid']
++
++    def head(k):
++        seen = set()
++        while k in later and k not in seen:
++            seen.add(k)
++            k = later[k]
++        return k
++    live = [r for r in rows if r['kid'] not in later]
++    dead = {k for k in byid if byid[head(k)]['status'] in DEAD}
++    review = {}
++    grew = True
++    while grew:
++        grew = False
++        for r in live:
++            if r['kid'] in review or r['status'] in DEAD or r['depends_on'] == 'none':
++                continue
++            for d in r['depends_on'].split(','):
++                h = head(d.strip())
++                if h in dead or h in review:
++                    review[r['kid']] = d.strip()
++                    grew = True
++                    break
++    shown = {k: 'REVIEW' if k in review else byid[head(k)]['status'] for k in byid}
++    return live, shown, review
+--- /sessions/rcw-01jthv7wuujqb5tx6pnjbin6/mnt/volat_release/Learning_Loop/add_row/ADD_ROW_V1/tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/loop_check.py	2026-11-05 14:32:00.845781782 +0000
++++ team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/loop_check.py	2026-11-06 22:47:33.532920127 +0000
+@@ -6,10 +6,15 @@
+ Diagnostics: python3 loop_check.py <loop root> [--playground <folder>] [--ledger <tsv> [--since YYYYMMDD]] [--speed]: prints SCOPED, never a pass.
+ Checks: every TRIED row's thought file; every prompt file's sha16; one CURRENT per prompt; every playground row names the closest released thing;
+ every outcome try in the ledger since --since has a TRIED row (the loop died once because nothing checked this).
++KNOWLEDGE table: python3 loop_check.py <KNOWLEDGE_<SEAT>_V1.tsv> --knowledge [--mechanism <M>]
++  every row passes the add_row rules (common.knowledge_problems: evidence named, SUPPORTED/REFUTED only from OUR_GRADE with waves and an existing
++  receipt file); prints REVIEW for each live row that depends on a REFUTED or RETIRED row (or on a REVIEW row): a computed view, the file is never
++  edited; --mechanism prints that mechanism's page (live rows, layer order, shown status). PASS or FAIL.
+ """
+ import argparse, glob, hashlib, os, re, statistics, sys
+ sys.path.insert(0, os.path.dirname(__file__))
+ from common import FAIL_LAYERS, PROMPT_COLS, TRIED_COLS, TRIED_VERDICTS, ledger_ids, load_config, read_tsv
++from common import KNOWLEDGE_COLS, KNOW_FILE, K_LAYERS_ORDER, STAMP, knowledge_problems, knowledge_view, lab_root, metric_codes
+ 
+ 
+ def rows(path, cols, problems):
+@@ -24,6 +29,45 @@
+     return [dict(zip(head, r)) for r in body if len(r) == len(head)]
+ 
+ 
++def knowledge_check(a):
++    """the KNOWLEDGE table: rules per row, the REVIEW view, the page of one mechanism. Read only."""
++    path, problems = a.process, []
++    m = KNOW_FILE.match(os.path.basename(path))
++    if not m or not os.path.isfile(path):
++        sys.exit(f'REFUSED\t{path}: not a KNOWLEDGE_<SEAT>_V<n>.tsv file')
++    root = lab_root(os.path.dirname(os.path.abspath(path)))
++    if not root:
++        sys.exit(f'REFUSED\tno team/LAB3/METRICS_V1.tsv up from {path}')
++    codes = metric_codes(root)
++    got = rows(path, KNOWLEDGE_COLS, problems)
++    seen = set()
++    for r in got:
++        if r['kid'] in seen:
++            problems.append(f'{r["kid"]}: kid used twice')
++        problems += [f'{r["kid"]}: {x}' for x in knowledge_problems(r, seen, codes, root)]
++        if r['seat'] != m.group(1):
++            problems.append(f'{r["kid"]}: seat {r["seat"]} in the table of {m.group(1)}')
++        if not STAMP.match(r['utc']):
++            problems.append(f'{r["kid"]}: utc {r["utc"]!r} is not a clock stamp')
++        seen.add(r['kid'])
++    live, shown, review = knowledge_view(got)
++    print(f'KNOWLEDGE\trows {len(got)}\tlive {len(live)}\treview {len(review)}')
++    for k, d in review.items():
++        print(f'REVIEW\t{k}\tdepends on {d}, shown {shown.get(d, "unknown")}')
++    if a.mechanism:
++        page = sorted([r for r in live if r['mechanism'] == a.mechanism], key=lambda r: K_LAYERS_ORDER.index(r['layer']) if r['layer'] in K_LAYERS_ORDER else 99)
++        if not page:
++            problems.append(f'mechanism {a.mechanism}: no live rows')
++        print(f'PAGE_OF\t{a.mechanism}\t{len(page)} rows\tlayer\tkid\tstatus\tclaim\tmetric_codes\tevidence\twaves\tdepends_on')
++        for r in page:
++            print('\t'.join(['PAGE', r['layer'], r['kid'], shown[r['kid']], r['claim'], r['metric_codes'], f'{r["evidence_kind"]}:{r["evidence_ref"]}', r['waves'], r['depends_on']]))
++    for x in problems:
++        print('PROBLEM\t' + x)
++    print(f'SUMMARY\tknowledge rows {len(got)}\tproblems {len(problems)}')
++    print('VERDICT\t' + ('FAIL' if problems else 'PASS'))
++    sys.exit(1 if problems else 0)
++
++
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument('process')
+@@ -34,7 +78,11 @@
+     ap.add_argument('--accept', action='store_true')
+     ap.add_argument('--try', dest='try_id', default='')
+     ap.add_argument('--edition', default='')
++    ap.add_argument('--knowledge', action='store_true')
++    ap.add_argument('--mechanism', default='')
+     a = ap.parse_args()
++    if a.knowledge:
++        knowledge_check(a)
+     try:
+         cfg = load_config(a.process)
+     except ValueError as e:

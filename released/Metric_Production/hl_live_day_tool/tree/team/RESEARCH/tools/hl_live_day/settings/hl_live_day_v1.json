@@ -1,0 +1,45 @@
+{
+ "about": "hl_live_day_v1 settings (QUANT 2026-10-28). The Hyperliquid LIVE edition: X1.HL* parts of one day into the live store, for the intel dashboard ('never blind'; 'You can create the tool to build and layers incorporates it'). Every root, range and choice is here. ARCHITECTURE_HL_LIVE_DAY_V1.md.",
+ "raw_root": "@HL_RAW@",
+ "raw_root_note": "LIVE4's hl_node_sync_v1 writes it (node_fills_by_block, misc_events_by_block, <D>/<H>.lz4).",
+ "cols_root": "@HL_COLS@",
+ "cols_root_note": "converted columns (about 0.85 GB a day for fills + positions), on the archive drive to keep the Mac free.",
+ "store_root": "@LIVE_HL@",
+ "store_root_note": "the LIVE store, lab_days format (FORMAT.json copied from lab_days); about 245 MB a day; read by intel_day_v3 before lab_days.",
+ "runs_root": "@HL_RUNS@",
+ "format_from": "@LAB_DAYS@/FORMAT.json",
+ "test_roots": [
+  "@TEST_ROOTS@"
+ ],
+ "blocked_roots": [
+  "@BLOCKED_ROOTS@"
+ ],
+ "blocked_roots_note": "research stores and the raw archive: never an output, nor a folder that holds one.",
+ "locked_ranges": [
+  [
+   20260301,
+   20260531,
+   "Mar to May 2026 LOCKED"
+  ]
+ ],
+ "gate_file": "@GATE@",
+ "streams": [
+  "fills",
+  "positions"
+ ],
+ "producers": [
+  "HLPX",
+  "HLLIQX",
+  "HLFLOWX",
+  "HLPOSM",
+  "HLPOSX"
+ ],
+ "coins": "LAB_PART",
+ "coins_note": "LAB_PART = the dashboard's coins: the coins of lab_days day=D/PRICE (nearest earlier day within 7 if D is not built yet), written as a roster file ROSTER_<D>.csv in the run's rosters folder and passed to the producers as ROSTER:<D> (aliases BONK->kBONK etc. are the producers'). The research HL parts use the same 52 lab coins. 'ROSTER:AUTO' would use the week's roster instead.",
+ "budget_s": 5400,
+ "validation": "full",
+ "workers": 1,
+ "workers_note": "1: the live gates are swapped in this process only; worker processes would carry the research gates.",
+ "coins_root": "@LAB_DAYS@",
+ "coins_part": "PRICE"
+}

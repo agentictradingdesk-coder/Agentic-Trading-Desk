@@ -1,0 +1,21 @@
+# What many tries together tell, and what counts (tools/known.py; book chapters 12, 18 and 41). The page is the owner's, and it is written before
+# the first try: afterwards everybody finds a bar that fits. When a bar is changed later, the program notices it and asks for your reason.
+# Take the "#" away and write your own. Then: python3 tools/known.py check
+
+#about = "what makes a parcel late"                  # one thing that many rounds will be about
+#counts = "late parcels in 100"                      # what the numbers in the book are
+#practice = "2026-01-01..2026-10-31"                 # the days that everybody may look at. What lies outside is the locked drawer: nobody
+#                                                    # reads a number there, and it answers with one word, once for each sentence
+#kinds = ["north", "south", "abroad"]                # sets of cases that have nothing in common: shops, makes, countries, customers
+
+#[bars]
+#sure = 2.5           # it counts when it is so many times as large as what luck alone moves. Luck alone gets to 2.5 about 6 times in 1,000
+#cases = 100          # and when it stands on so many cases
+#worth = 2            # less than this, in the unit above, is not worth having, even when it is true
+#separate = 2         # confirmed: seen in so many sets of cases ...
+#drawer = "the same direction, and at least half as large"       # ... and in the locked drawer, by this rule. "" when you have no drawer
+#looked = 2           # refuted: looked for in so many sets of cases, and even with luck on its side it is worth less than that
+
+#[[yardstick]]        # what everything has to beat: the simplest thing that somebody without any idea would do
+#name = "as late as all parcels of the same week"
+#kinds = "all"        # or a list of kinds, and a second yardstick for the others

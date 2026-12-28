@@ -1,0 +1,23 @@
+live file: tools/proc/seats/crew_common.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/seats/crew_common.py	2026-12-08 13:21:43
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__seats__crew_common.py	2026-12-09 14:35:31
+@@ -1,7 +1,6 @@
+ """The checks every crew member's keeper runs (lab owner, TESTLAB seat, 8 Dec 2026).
+ 
+-. Baker, Tidy
++Baker, Tidy
+ Maestro have their own seat modules. This module gives the other members that answer messages and review their day
+ (scribe, tally, nitpick, archie, doc, scout, pixel) the same keeper: one thin file per member in seats/ calls make().
+ The meaning of each check: docs/procedures/CREW_PROCEDURES.md.
+@@ -10,7 +9,7 @@
+ - 7 Dec 18:45:15Z: the evening reviews of doc, pixel and scout were missed (the crew was halted at their slots). The
+   inbox told maestro, nobody sent them again, and those three members never reviewed 7 Dec -> R4, whose fix sends
+   the duty again.
+-- 7 Dec (and builder, tester): logged, never acted on -> R5.
++- 7 Dec (and builder, tester): logged, never acted on -> R5.
+ - 66 failed runs across the crew; a failed run's messages are tried once more, then go to desk -> R1.
+ Every check only reads: the ledger, the member's inbox folder and run lock, team.toml's duties, and the member's own
+ files. Rows and files dated after the clock are not read, so a check run "as of" a time sees what was there then.

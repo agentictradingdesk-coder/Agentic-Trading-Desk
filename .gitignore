@@ -1,0 +1,28 @@
+.claude/settings.local.json
+.claude/agent-memory-local/
+__pycache__/
+*.pyc
+.DS_Store
+drills/.keys/
+.trash/
+scratch/
+work/*/scratch/
+screen_evidence/
+ops/GUARD_LOG.tsv
+ops/THROTTLED/
+ops/night/
+ops/ACCOUNT.LOCK
+/data/*
+!/data/README.md
+/envs/
+ops/run_locks/
+
+# this machine only (tools/crew/machine_paths.py)
+team.local.toml
+
+# which cards an agent has already seen in a session (tools/origin.py)
+ops/origin/shown/
+
+# when the AI was used up or did not answer (tools/ai_away.py)
+ops/ai_away/*
+!ops/ai_away/README.md

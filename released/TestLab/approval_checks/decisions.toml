@@ -1,0 +1,91 @@
+# Meaning decisions: approval_checks (builder, 2026-12-11); each from a lab owner ruling. Those of ruling 4 take the ask's
+# own words (its design, Steps 1 to 6, Generic, Meanings decided 1 to 3, Hazards) as written here.
+[[decision]]
+what = "every limit, the half day, the seed and the age"
+value = "read from settings/settings.parquet, written by the lab owner; none in the code"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "above zero"
+value = "more than 0; zero is not"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "at least two thirds"
+value = "at the limit counts"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "the minute's end pays nothing or less (clocks)"
+value = "line c fails"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "the halves"
+value = "days up to and with HALF_DAY, and days after it"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "the lines of clocks"
+value = "any reading older than AGE_MAX_S, a clock missing or a half of a clock with no row is CANNOT TELL; a, the mean of the 11 other clocks above zero in both halves; b, at least CLOCKS_OVER_ZERO of the 11 above zero over all days; c, that mean at least SHARE_CLOCKS of clock 0; the number to report is the mean of the 12 clocks; a mean over clocks is the mean of their means"
+source = "ruling: testlab/rulings/approval_checks_1.md"
+
+[[decision]]
+what = "the lines of late"
+value = "above zero at 3, 9, 30 and 60 s in both halves, the mean at 60 at least SHARE_LATE of that at 0; a delay with other moments than delay 0 is CANNOT TELL"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "the lines of cliff"
+value = "each cut, both steps: above zero in both halves and at least SHARE_CLIFF of step 0; a step whose row count does not differ from that of step 0 by CLIFF_STEP of it, give or take one row, is CANNOT TELL"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "the line of later"
+value = "every column the rule gives equals the picks table within 1e-9, or both empty, on 100 % of the sample: every picked row and as many refused ones, drawn by SEED"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "what else fails later"
+value = "a column name that holds hindsight, a base row marked live = false, a file opened outside the cut bases and the reader's folders; a control that gets a later value is a fault, never a PASS"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "the concept form of clocks (the column third)"
+value = "its line stands in place of lines a, b and c, over all 12 clocks; the ages and the missing clocks as before; a third with no row in a half of a clock is CANNOT TELL"
+source = "ruling: testlab/rulings/approval_checks_3.md"
+
+[[decision]]
+what = "delay 0 or step 0 pays nothing or less (late, cliff)"
+value = "the share line fails"
+source = "ruling: testlab/rulings/approval_checks_3.md"
+
+[[decision]]
+what = "one step looser and one step tighter (cliff)"
+value = "of the steps -1 and 1 one holds more rows than step 0 and the other fewer, else CANNOT TELL"
+source = "ruling: testlab/rulings/approval_checks_3.md"
+
+[[decision]]
+what = "a picks table with no picked or no refused row (later)"
+value = "CANNOT TELL; all the refused are taken when they are fewer than the picked"
+source = "ruling: testlab/rulings/approval_checks_3.md"
+
+[[decision]]
+what = "a FAIL and a CANNOT TELL together"
+value = "the last line is CANNOT TELL, except that in later a FAIL found is said first"
+source = "ruling: testlab/rulings/approval_checks_3.md"
+
+[[decision]]
+what = "a share at its limit when the settings hold two thirds in ten digits"
+value = "compared within 1e-9, so that exactly two thirds passes"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "a reader call or a direct read of the reader's files that cannot be cut (later)"
+value = "CANNOT TELL, never a PASS"
+source = "ruling: testlab/rulings/approval_checks_4.md"
+
+[[decision]]
+what = "which rows and values the rule may see"
+value = "base rows known strictly before t (known_t, else t); reader values stamped at or before t"
+source = "ruling: testlab/rulings/approval_checks_4.md"

@@ -1,0 +1,94 @@
+# Baker's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/BAKER_PROCEDURES.md.
+# . Restart of a day by the keeper: the owner's yes 07:46Z.
+seat = "baker"
+
+[[procedure]]
+id = "P1"
+name = "hourly watch"
+every = "hour"
+at_minute = 25
+checks = ["W1", "W2", "W3", "W4", "W5", "W6"]
+
+[[procedure]]
+id = "P2"
+name = "day built"
+every = "hour"
+at_minute = 30
+from_hour = 6
+until_pass = true
+checks = ["B1", "B2", "B3", "B4", "B5", "B6"]
+
+[[procedure]]
+id = "P9"
+name = "resume a build waiting for the tick (every minute)"
+every = "minute"
+log_every_min = 60
+checks = ["W7"]
+
+[[procedure]]
+id = "G1"
+name = "clean up after itself (weekly)"
+every = "week"
+weekday = 6
+at = "06:45"
+checks = ["G1"]
+
+[[procedure]]
+id = "P6"
+name = "repair old data (one item at a time)"
+every = "day"
+at = "10:15"
+checks = ["R1", "R2", "R3", "R4", "R5"]
+
+# P4 known fixes (the playbook). A new row comes only from a Baker proposal whose drill passed (P5).
+[[fix]]
+failure = "DAY_FAILED"
+action = "restart_day"
+max_per_day = 2
+
+[[fix]]
+failure = "DAY_STALLED"
+action = "unstick_day"
+max_per_day = 2
+
+[[fix]]
+failure = "GO_LEFT_AFTER_ASIDE"
+action = "set_go_aside"
+max_per_day = 2
+
+[[fix]]
+failure = "TICK_SILENT"
+action = "run_tick_once"
+max_per_day = 2
+
+[[fix]]
+failure = "ROSTER_MISSING"
+action = "run_tick_once"
+max_per_day = 2
+
+[[fix]]
+failure = "RUNNERS_DOWN"
+action = "check_runner_keeper"
+max_per_day = 2
+
+[[fix]]
+failure = "LEFTOVERS"
+action = "ask_tidy"
+max_per_day = 1
+
+[[fix]]
+failure = "HOLES_MISSING"
+action = "file_holes"
+max_per_day = 2
+
+# 17 Dec 2026 (Baker): the HL copy into lab_days was a step by hand; now filed by the keeper (drill C31)
+[[fix]]
+failure = "HL_COPY_MISSING"
+action = "file_hl_copy"
+max_per_day = 2
+
+# 8 Dec 2026 11:5xZ (7 Dec not built at noon): a supervisor stopped at its budget is resumed at once, not at :12
+[[fix]]
+failure = "RESUME_WAITING"
+action = "run_tick_once"
+max_per_day = 6

@@ -1,0 +1,49 @@
+[[decision]]
+what = 'N, the behind limit'
+value = '2 minutes for main, in the settings file; the examples of the request call the same rule with 3'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'what behind by more than N minutes does'
+value = 'the newest whole minute that has ended is ticked, every minute between is skipped'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'how behind is measured'
+value = 'now minus the END of the next minute due; more than N x 60 s'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'what happens to a skipped minute'
+value = 'one not_built_live row, never published later as live; the nightly build has it'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'a tick more than N minutes late when it is about to be published'
+value = 'refused: marked not_built_live, not in the export nor TICKS, and the rule is asked again'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'the running state after a jump'
+value = 'the same as if the skipped minutes had been ticked: the first 30 published minutes after a jump equal those of V0_14_15 on the same rows'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'the oldest slot a WARM start may load after an unplanned stop'
+value = '7200 s, in the settings file, for the main slot and the depth slot'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'the limit that names a stop short or unplanned'
+value = '120 s, in the settings file'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'when a minute may be picked at a jump'
+value = 'only when the read pass that feeds it started at or after its end plus the wait of the runner'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'
+
+[[decision]]
+what = 'the next minute due at a start'
+value = 'one minute after the later of the newest published and the newest skipped minute'
+source = 'ruling: testlab/rulings/live_inputs_backlog_jump_2.md'

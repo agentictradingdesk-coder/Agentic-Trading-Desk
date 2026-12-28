@@ -1,0 +1,44 @@
+[[decision]]
+what = "how a missing value is printed"
+value = "as the word NULL, on the last line before TOTAL"
+source = 'ask: | 1. A missing value | printed as the word NULL, last | request Output |'
+
+[[decision]]
+what = "what the last line holds"
+value = "TOTAL, a tab and the row count of the table"
+source = "ask: Printed as plain lines `value TAB n_rows`, sorted by value with NULL last (as V1_0 sorts), then one last line `TOTAL TAB n` equal to the table's row count. Exit 0."
+
+[[decision]]
+what = "--print and --out given together"
+value = "both happen: the print and the files of row_count V1_0"
+source = "ask: | 2. --print and --out together | both happen: the print, and V1_0's files | request Input |"
+
+[[decision]]
+what = "neither --print nor --out given"
+value = "refused, exit 2"
+source = 'ask: | 3. Neither given | refused, exit 2 | design step 3 |'
+
+[[decision]]
+what = "an empty table"
+value = "only the TOTAL line, with 0"
+source = 'ask: | 4. An empty table | only the TOTAL line with 0 | request Example 2 |'
+
+[[decision]]
+what = "a value that holds a tab or a line break"
+value = "the tab or break is printed as one space"
+source = 'ask: - A value that itself holds a tab or a line break: printed with the tab or break replaced by one space, so a line stays one line.'
+
+[[decision]]
+what = "where the count, the sort and the refusal of a missing column come from"
+value = "the released row_count V1_0 only"
+source = 'ask: - The count, the sort and the refusal of a missing column: from the released row_count only.'
+
+[[decision]]
+what = "when a file is written"
+value = "only when --out is given"
+source = "ask: 5. Read only: it writes nothing unless --out is given. Any member may run it: it needs only the lab's python (testlab/.venv/bin/python)."
+
+[[decision]]
+what = "the speed limit"
+value = "1 s a call"
+source = 'ask: - One unit: 10 planted rows; a real hour is hundreds of rows. Limit: 1 s a call.'

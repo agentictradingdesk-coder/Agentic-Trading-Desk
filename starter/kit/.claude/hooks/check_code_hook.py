@@ -1,0 +1,1 @@
+../../../../.claude/hooks/check_code_hook.py

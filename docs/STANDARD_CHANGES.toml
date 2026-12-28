@@ -1,0 +1,66 @@
+# The standard changes (book chapter 55): the kinds of change to how the crew works that a program may adopt
+# without the owner, each with its trial, and the paths no program may ever change. Like a change catalog (ITIL 4's
+# standard change: pre-authorized because routine, with a record of going well, and standard only by entry here).
+# The owner writes this file; no agent and no program writes it (.claude/hooks/guard_paths.py OWNER_ONLY, guard_bash.py).
+# tools/standard_change.py reads it.
+# The owner's draft of the limits (book Part 8) names no kinds of change; it says the
+# crew may not change the limits, the judges, the held-back months or their own scores, which the protected list keeps.
+# The kinds and numbers below are the example's, until the owner writes his.
+id = "SC-01"
+status = "the example's catalog: the owner to write his own"
+
+[[kind]]
+name = "hope_word"
+what = "one phrase added to, or taken from, the hopes the question checker refuses (book chapter 5)"
+paths = ["tools/hope_words.txt"]
+edit = "one_line"            # at most one line added or removed
+trial = "bias_worlds"        # tools/bias_world.py on the held-out worlds of [trial]
+control_wrong = "empty"      # the trial's planted-wrong arm: every phrase taken out
+
+[[kind]]
+name = "skill_line"
+what = "one checklist line added to a skill"
+paths = [".claude/skills/*/SKILL.md"]
+edit = "one_line_added"
+trial = "owner"              # its trial needs agent runs (book chapter 12): it waits for the owner
+
+[[kind]]
+name = "lesson_brief"
+what = "a provisional lesson promoted into the brief"
+paths = ["lessons/LESSONS.md"]
+edit = "one_line"
+trial = "owner"
+
+[[kind]]
+name = "template_line"
+what = "one line added to a study's plan, report or close template"
+paths = ["work/_template/PLAN.md", "work/_template/REPORT.md", "work/_template/CLOSE.md"]
+edit = "one_line_added"
+trial = "owner"
+
+[protected]
+# Never changed by a program, whatever a kind says: the judges, every check and test, the hooks and settings, the team,
+# the limits, the charter, this catalog, the roles and start messages, the gold judge and the machinery of this chapter.
+paths = ["tools/referee.py", "tools/measures.py", "tools/score.py", "tools/check_*.py", "tools/tests/*", "tools/tests/*/*",
+         ".claude/hooks/*", ".claude/settings*.json", ".claude/agents/*", "team.toml", "ops/LIMITS.toml",
+         "docs/CHARTER.toml", "docs/STANDARD_CHANGES.toml", "crew/*", "prompts/*", "AGENTS.md", "CLAUDE.md",
+         "tools/gold.py", "tools/run_gold.sh", "tools/standard_change.py", "tools/bias_world.py", "tools/change.py",
+         "tools/seal.py", "tools/walk_forward.py", "tools/lifecycle.py", "tools/limits.py", "tools/charter.py",
+         "work/_template/QUESTION.md", "work/*/QUESTION.md", "work/*/SEAL.json", "data/*"]
+
+[trial]
+weeks = 8                    # each held-out world: 8 weeks of the stand-in crew (3 questions a week, 5 tries each)
+margin = 0.5                 # PROMOTE: the candidate's score beats the current file's by at least this, per world on average
+max_lost = 1                 # and loses at most this many worlds that the current file passes
+lapse_weeks = 4              # a kept change lapses after this unless a later study bears it out
+max_kept_per_week = 1        # one change a week, so that the gold read can tell which change moved the claims
+
+[gold]
+false_rate = 0.05            # the desk's own false claims on a kind with nothing: its bar's chance
+alarm_p = 0.01               # the gold alarm: false claims made while a change was the newest in force that would come by
+                             # chance less often than this (the owner, 3 Dec 2026 20:24Z: only the claims made while it was
+                             # the newest count)
+prove_tries = 30             # the gold reads bear a change out at its lapse date when the claims made while it was the
+                             # newest number at least this (two weeks of the stand-in crew's 15 tries) and hold no more
+                             # false ones than false_rate expects (the owner, 3 Dec 20:24Z: the gold may prove a change,
+                             # not only a later draft); the kinds and the protected list above are unchanged

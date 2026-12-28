@@ -1,0 +1,43 @@
+# Meaning decisions of tidy_drive_readers_v1_1 (B5), each from a line of ASK.md (request and design by the lab owner).
+
+[[decision]]
+what = "Which files are DSK records, left out of the reader search"
+value = "forensics/team/DSK/inventory/INV_*.tsv, DSK/trees_daily, DSK/trees_hourly, DSK/FOLDER_LEDGER_V1.tsv, DSK/notes, DSK/hourly_watch, DSK/disk_manager, held as the settings list reader_skip_records; nothing else in DSK is left out."
+source = '''ask: In the reader search, leave out DSK's records: forensics/team/DSK/inventory/INV_*.tsv, DSK/trees_daily, DSK/trees_hourly, DSK/FOLDER_LEDGER_V1.tsv, DSK/notes, DSK/hourly_watch, DSK/disk_manager. A path named only there is not read by anyone. A program (.py, .sh), settings file or seat page naming the path still counts as a reader.'''
+
+[[decision]]
+what = "A record"
+value = "A file under one of the named DSK folders, or a file matching INV_*.tsv or FOLDER_LEDGER_V1.tsv at the named place."
+source = '''ask: | 1. A record | a file under the named DSK folders or INV_*.tsv / FOLDER_LEDGER_V1.tsv | lab owner |'''
+
+[[decision]]
+what = "A reader"
+value = "Any program, settings file or seat page naming the path, DSK programs such as DSK/tools/*.py included, by the released search's rules."
+source = '''ask: | 2. A reader | any program, settings file or seat page naming the path | lab owner |'''
+
+[[decision]]
+what = "Where the exclusion acts"
+value = "At the point a hit is counted as a reader: a hit whose file is under a record path is dropped; every other rule of the search stays as released."
+source = '''ask: 1. As now. 2. Before counting a hit as a reader, drop it if its file is under one of the named DSK record paths.'''
+
+# Design decisions (B6), each from a line of ASK.md.
+
+[[decision]]
+what = "Where the record paths are held"
+value = "team.toml [tidy_drive] key reader_skip_records: a list of absolute path texts. A missing key or an empty list leaves nothing out, so the search is exactly the released one. No record path is typed in the code."
+source = '''ask: The excluded record paths are a list in settings, not code.'''
+
+[[decision]]
+what = "When a reader file is under a record path"
+value = "When the file's full path, as the walk joins it, matches an entry by fnmatch.fnmatchcase (case kept, as the INV_*.tsv entry needs), or starts with the entry plus a slash (a folder entry covers every file under it at any depth)."
+source = '''ask: 1. As now. 2. Before counting a hit as a reader, drop it if its file is under one of the named DSK record paths.'''
+
+[[decision]]
+what = "What else changes in the search"
+value = "Nothing: the record test runs only after named_in has found a hit in code_search, so the walk, code_skip, code_ext, the files-read and skipped counts, the search line, the time limit, UNKNOWN and the CUT SHORT line, and use_reason over watch_files and named_in stay as released."
+source = '''ask: The rest of the search is unchanged.'''
+
+[[decision]]
+what = "Output files"
+value = "READERS, ASK and HOLD files keep their columns; only the rows whose reader is a record file are gone, and a path left with no reader gets the released '-'."
+source = '''ask: As now; the readers list no longer holds DSK record files.'''

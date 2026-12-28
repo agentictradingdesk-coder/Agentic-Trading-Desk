@@ -1,0 +1,29 @@
+{
+ "_what": "E1 dials (the owner, 28 Sep 2026): the trailing windows the fifths are cut on, watched together like the 20/50/200-day averages; nothing in code, everything here.",
+ "windows_days": [
+  14,
+  30,
+  60,
+  90,
+  180,
+  360
+ ],
+ "record_rule_days": 10,
+ "_record_rule": "the record's own dial cuts fifths on the trailing 10 days (CELL_DICTIONARY_V2.md: 'the fires of the trailing 10 days'); computed too, only to compare our fifths with the served ones",
+ "min_fires_in_window": 100,
+ "_min": "under 100 valued fires in a window = NO STATE for that word on that day (e1v2_table.States.MIN_LEARN)",
+ "fee_pp": 0.09,
+ "stops_pp": [
+  1.5,
+  2.0,
+  2.5,
+  3.0
+ ],
+ "horizons_closes": [
+  30,
+  60,
+  240
+ ],
+ "crowd_window_s": 1800,
+ "_crowd": "how many coins fired in the 30 minutes up to and including the fire, counted from our own fires (E1_DEFINITION_V2.md, 'The crowd')"
+}

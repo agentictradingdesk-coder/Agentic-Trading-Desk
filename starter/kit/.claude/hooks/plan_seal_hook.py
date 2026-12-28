@@ -1,0 +1,1 @@
+../../../../.claude/hooks/plan_seal_hook.py

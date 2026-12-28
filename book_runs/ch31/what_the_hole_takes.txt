@@ -1,0 +1,9 @@
+Bitcoin, minutes: 4,023,628 lines, 58,343 are taken away
+   moves of 0.3 in 100 or more: 68,237. Gone by lot:  1.4 of 100. Gone with the busiest: 23.4 of 100
+   moves of 0.5 in 100 or more: 18,631. Gone by lot:  1.4 of 100. Gone with the busiest: 37.2 of 100
+   moves of 1 in 100 or more:  2,562. Gone by lot:  1.2 of 100. Gone with the busiest: 58.1 of 100
+   moves of 2 in 100 or more:    297. Gone by lot:  1.0 of 100. Gone with the busiest: 79.1 of 100
+companies, days: 618,535 lines, 8,969 are taken away
+   moves of 3 in 100 or more: 32,772. Gone by lot:  1.5 of 100. Gone with the busiest: 14.1 of 100
+   moves of 5 in 100 or more:  7,573. Gone by lot:  1.5 of 100. Gone with the busiest: 36.8 of 100
+   moves of 10 in 100 or more:    929. Gone by lot:  1.6 of 100. Gone with the busiest: 76.3 of 100

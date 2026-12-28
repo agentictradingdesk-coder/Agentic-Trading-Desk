@@ -1,0 +1,36 @@
+{
+ "strategy": "EXAMPLE",
+ "phases": {
+  "open": {
+   "required": [
+    "ALARMS",
+    "PX3S",
+    "SLOW_LEVEL"
+   ],
+   "carry_ok": [
+    "SLOW_LEVEL"
+   ]
+  },
+  "fill": {
+   "required": [
+    "PX3S"
+   ],
+   "carry_ok": []
+  },
+  "exit": {
+   "required": [
+    "PX3S"
+   ],
+   "carry_ok": []
+  }
+ },
+ "overrides": {},
+ "source": "STRATEGY ANSWER.md f73bd2e18e40ffcf sec 1; the owner 12:36:18Z (exits); max_fill_delay UNMEASURED; max_fill_delay_s lives in the engine card trade section only (ASK3 I3); V0.3 (GPT REVIEW M7): the five readings of the entry rule are observed inputs (logged, never gating) until STRATEGY rules their limits",
+ "observed": [
+  "MARKET_READING",
+  "COIN_READING_1",
+  "COIN_READING_3",
+  "COIN_READING_4",
+  "COIN_READING_2"
+ ]
+}

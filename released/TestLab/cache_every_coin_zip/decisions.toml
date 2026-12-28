@@ -1,0 +1,24 @@
+[[decision]]
+what = 'which coins the day has'
+value = 'the distinct symbols of every sealed trade hour file of D, and only those; never the cache listing or a list in the code. No FEED_ROOT/sealed/day=<D>: REFUSED, exit 2'
+source = 'ruling: testlab/rulings/cache_every_coin_zip_2.md'
+
+[[decision]]
+what = 'a day whose last hour is not sealed'
+value = 'order: refuse check, coin list, seal check; without SEALED_<D>23.ok print CACHE WAIT <D> <n coins so far>, exit 3, nothing written, no network'
+source = 'ruling: testlab/rulings/cache_every_coin_zip_2.md'
+
+[[decision]]
+what = 'status ok'
+value = 'ok = a zip <SYM>-trades-<YYYY-MM-DD>.zip was in CACHE_TRADES before the run AND it passes the Binance .CHECKSUM. The released fetch is called for EVERY coin of the day; for a zip already there it downloads and overwrites nothing and compares with the .CHECKSUM. Zip there and fetch returns its path: ok. Zip there and fetch raises (checksum mismatch): error, the zip left exactly as it is, its full path in the error text, the day exits 1. Zip there and .CHECKSUM answers 404: not_published, exit 3'
+source = 'ruling: testlab/rulings/cache_every_coin_zip_2.md'
+
+[[decision]]
+what = 'statuses fetched, not_published, error for a coin with no zip'
+value = 'through the released fetch: a path back = fetched (its sha256 equals the .CHECKSUM), None back (404) = not_published, an exception = error, the other coins go on'
+source = 'ruling: testlab/rulings/cache_every_coin_zip_2.md'
+
+[[decision]]
+what = 'exit code and last line on a sealed day'
+value = 'exit 0 CACHE OK <D> <n coins> when every coin is ok or fetched; exit 1 CACHE ERROR <D> <n error> when any is error; else exit 3 CACHE WAIT <D> <n not_published> when any is not_published; exit 2 REFUSED and the reason'
+source = 'ruling: testlab/rulings/cache_every_coin_zip_2.md'

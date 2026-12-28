@@ -1,0 +1,783 @@
+# Everything specific to this project lives in this file. The code in tools/ and .claude/hooks/, the shared rules
+# (AGENTS.md) and the core role files are the same as in the AI_Team_XX template (tools/check_drift.py).
+# why: book chapter 9
+
+[project]
+name = "AI_Trading_Team"
+goal = "Achieve a fully agentic trading desk that is able to do everything on its own and generate money."
+
+[data]
+working_first = "2025-09"   # the months agents may work on
+working_last = "2026-05"    # the months after it are held back in data/hidden/, for the final test only
+
+[question]
+subject_field = "coins"
+subjects = ["AAVE", "ADA", "APT", "ARB", "ASTER", "ATOM", "AVAX", "BCH", "BNB", "BONK", "BTC", "CRV", "DASH", "DOGE", "DOT", "ENA", "ETC", "ETH", "FET", "FIL", "HBAR", "HYPE", "ICP", "INJ", "LDO", "LINK", "LTC", "NEAR", "ONDO", "OP", "PENGU", "PEPE", "PUMP", "RENDER", "SEI", "SHIB", "SOL", "SUI", "TAO", "TIA", "TRUMP", "TRX", "UNI", "VIRTUAL", "VVV", "WLD", "WLFI", "XLM", "XMR", "XRP", "ZEC"]
+splits = ["per coin and month", "per coin", "per month", "all together"]
+units = ["pct", "ratio", "count", "minutes", "price", "usd"]
+soft_words_extra = "tools/soft_words_project.txt"
+
+[results]
+subject_column = "coin"
+
+[crew.writes]
+maestro = ["reports/*", "work/*/PROGRESS.md", "ops/changes/proposed/*"]   # its change files (tools/crew_change.py)
+doc = ["work/*"]
+tally = ["work/*/checks/tally_*.md"]
+nitpick = ["work/*/checks/nitpick_*.md", "work/*/THREAD.md"]
+scout = ["notes/scout/*"]
+scribe = ["ops/incidents/*", "ops/scribe/*"]
+baker = ["ops/incidents/*", "ops/baker/*"]
+archie = ["lessons/LESSONS.md", "work/_changes/*/CHANGE.toml",   # book chapter 55: Archie proposes standard changes
+          "lessons/JOURNAL/*", "docs/DISK_LESSONS.md", "docs/LIVE_LESSONS.md", "docs/NIGHTLY_LESSONS.md",
+          "docs/RESEARCH_LESSONS.md", "docs/CODING_LESSONS.md", "docs/TESTING_LESSONS.md", "docs/trials/*",
+          "work/archie/*", ".claude/agent-memory/archie/*"]   # 9 Dec 2026 TESTLAB: the nightly notebook sweep; the evening lessons (the owner, 6 Dec 2026, 13:37Z and 14:07:36Z)
+tidy = ["ops/tidy/*"]
+pixel = ["screen/*", "ops/pixel/*"]   # ops/pixel: its inbox answers (the owner, 6 Dec 2026, 15:30Z)
+builder = ["testlab/tools/*", "ops/builder/*"]
+builder2 = ["testlab/tools/*", "ops/builder2/*", ".claude/agent-memory/builder/*"]   # the second builder (the owner, 7 Dec 2026, 14:34Z); shares the builder's notebook   # the test lab's builder and tester (the owner, 7 Dec 2026, 13:20Z and 13:22Z);
+builder3 = ["testlab/tools/*", "ops/builder3/*", ".claude/agent-memory/builder/*"]   # ; shares the builder's notebook
+builder4 = ["testlab/tools/*", "ops/builder4/*", ".claude/agent-memory/builder/*"]   # ; shares the builder's notebook
+builder5 = ["testlab/tools/*", "ops/builder5/*", ".claude/agent-memory/builder/*"]   # ; shares the builder's notebook
+builder6 = ["testlab/tools/*", "ops/builder6/*", ".claude/agent-memory/builder/*"]   # : build all analysis and testing tools tonight
+builder7 = ["testlab/tools/*", "ops/builder7/*", ".claude/agent-memory/builder/*"]   # : build all analysis and testing tools tonight
+builder8 = ["testlab/tools/*", "ops/builder8/*", ".claude/agent-memory/builder/*"]   # : build all analysis and testing tools tonight
+builder9 = ["testlab/tools/*", "ops/builder9/*", ".claude/agent-memory/builder/*"]   # : build all analysis and testing tools tonight
+tester2 = ["testlab/tools/*/tests/*", "testlab/tools/*/judge/*", "testlab/tools/*/answers.toml", "testlab/tools/*/READ_BACK.md", "ops/tester2/*", ".claude/agent-memory/tester/*"]   # the second tester; shares the tester's notebook
+tester3 = ["testlab/tools/*/tests/*", "testlab/tools/*/judge/*", "testlab/tools/*/answers.toml", "testlab/tools/*/READ_BACK.md", "ops/tester3/*", ".claude/agent-memory/tester/*"]   # 7 Dec 18:46Z, for STRATEGY's tools; shares the tester's notebook
+tester4 = ["testlab/tools/*/tests/*", "testlab/tools/*/judge/*", "testlab/tools/*/answers.toml", "testlab/tools/*/READ_BACK.md", "ops/tester4/*", ".claude/agent-memory/tester/*"]   # 7 Dec 20:26Z, for STRATEGY's flush_list_check; shares the tester's notebook
+tester5 = ["testlab/tools/*/tests/*", "testlab/tools/*/judge/*", "testlab/tools/*/answers.toml", "testlab/tools/*/READ_BACK.md", "ops/tester5/*", ".claude/agent-memory/tester/*"]   # 
+tester6 = ["testlab/tools/*/tests/*", "testlab/tools/*/judge/*", "testlab/tools/*/answers.toml", "testlab/tools/*/READ_BACK.md", "ops/tester6/*", ".claude/agent-memory/tester/*"]   # 
+tester7 = ["testlab/tools/*/tests/*", "testlab/tools/*/judge/*", "testlab/tools/*/answers.toml", "testlab/tools/*/READ_BACK.md", "ops/tester7/*", ".claude/agent-memory/tester/*"]   # 
+tester8 = ["testlab/tools/*/tests/*", "testlab/tools/*/judge/*", "testlab/tools/*/answers.toml", "testlab/tools/*/READ_BACK.md", "ops/tester8/*", ".claude/agent-memory/tester/*"]   # 
+labowner = ["testlab/rulings/drafts/*", "ops/labowner/*", ".claude/agent-memory/labowner/*"]   # the night lab owner (TESTLAB seat, 8 Dec 2026): writes ruling drafts only; the flow guard applies them
+tester = ["testlab/tools/*/tests/*", "testlab/tools/*/judge/*", "testlab/tools/*/answers.toml", "testlab/tools/*/READ_BACK.md", "ops/tester/*"]   # the step keeper's hook narrows each write to its own step
+
+[crew.forbidden_tools]
+scout = ["Bash", "Edit", "Grep", "Glob", "Agent"]
+tally = ["Edit", "WebFetch", "WebSearch", "Agent"]
+nitpick = ["Edit", "WebFetch", "WebSearch", "Agent"]
+doc = ["WebFetch", "WebSearch", "Agent"]
+scribe = ["Edit", "WebFetch", "WebSearch", "Agent"]
+baker = ["Edit", "WebFetch", "WebSearch", "Agent"]
+archie = ["Edit", "WebFetch", "WebSearch", "Agent"]
+tidy = ["Edit", "WebFetch", "WebSearch", "Agent"]
+pixel = ["WebFetch", "WebSearch", "Agent"]
+builder = ["Agent"]   # web search only in its look-up step (the keeper's hook)
+builder2 = ["Agent"]
+builder3 = ["Agent"]
+builder4 = ["Agent"]
+builder5 = ["Agent"]
+builder6 = ["Agent"]
+builder7 = ["Agent"]
+builder8 = ["Agent"]
+builder9 = ["Agent"]
+tester2 = ["WebFetch", "WebSearch", "Agent"]
+tester3 = ["WebFetch", "WebSearch", "Agent"]
+tester4 = ["WebFetch", "WebSearch", "Agent"]
+tester5 = ["WebFetch", "WebSearch", "Agent"]
+tester6 = ["WebFetch", "WebSearch", "Agent"]
+tester7 = ["WebFetch", "WebSearch", "Agent"]
+tester8 = ["WebFetch", "WebSearch", "Agent"]
+labowner = ["WebFetch", "Agent"]   # web search allowed: a meaning may cite a standard method
+tester = ["WebFetch", "WebSearch", "Agent"]
+maestro = ["WebFetch", "WebSearch", "Agent"]   # phase 1 (6 Dec 2026): the coordinator starts the threads; Maestro writes the morning report
+
+# Outside tool servers (MCP servers: connectors to mail, files, a broker's records, a notice board...) the crew may use. None by
+# default. A server in .mcp.json reaches an agent only if it is named here (tools/mcp_config.py; book chapter 22):
+#   [connectors.notes]
+#   access = "read"          # "read": it only looks things up; "write": it can change, delete or send something
+#   roles = ["doc"]          # the agents that may use it; every other agent starts without it
+#   why = "the desk's notice board: exchange notices Doc needs for the outage study"
+# The role file must also list the tools it uses (tools: ..., mcp__notes__list_notes). Only a "read" server's tools may
+# be pre-approved in .claude/settings.json; a "write" server's tools are refused at night and asked by day.
+[connectors]
+
+[connectors.serena]
+access = "read"     # symbol lookup, references, diagnostics; .serena/project.yml holds it to these: no edits, no shell
+roles = ["builder", "builder2", "builder3", "builder4", "builder5", "builder6", "builder7", "builder8", "builder9", "tester", "tester2", "tester3", "tester4", "tester5", "tester6", "tester7", "tester8"]
+why = "code navigation for builders and testers: find a symbol, its callers and type errors without reading whole files"
+
+# The effort the crew runs at, and the Claude Code version the canary jobs last passed on (book chapter 56). Each role's
+# exact model is in its role file (model: claude-...), never an alias like "opus", which moves to a new model on the
+# day one is released. To change model, effort or Claude Code version: run python3 tools/canary.py before and after,
+# and write the change and both results in docs/CHANGES.md.
+[models]
+effort = "medium"   # what the night records showed the crew running at before it was written down (1 Dec 2026)
+claude_code_checked = "2.1.333"
+
+# What one unattended run may spend, in dollars at list prices (book chapter 3): the start line passes it to Claude Code
+# (--max-budget-usd), which stops the run when it is reached. A heavy night of the crew costs about one or two dollars;
+# a run that reaches the cap has gone wrong. Change it only with a reason, and write the reason in docs/CHANGES.md.
+# The simulator (book chapter 36): made-up worlds in the project's own layout, with an answer only the owner knows,
+# to measure how often the desk claims something when there is nothing (tools/make_world.py, tools/simulator.py). The
+# referee (tools/referee.py) judges a study's proposal with the owner's own count (tools/measures.py), never the agent's.
+[world]
+kind = "market"            # a made-up market: hourly prices per coin and the readings
+held_back_months = 6        # the months after working_last that a world holds back for the referee
+
+[referee]
+chance = 0.05               # besides the sealed bar, the referee asks that an uplift this large comes by chance less often than this
+settled_readings = []       # readings tools/check_readings.py flags that the owner has checked are known at their hour
+                            # (book chapter 32); the referee refuses, before any opening, a proposal using another one
+
+# Forecasts (book chapters 35 and 37): every forecast is scored with tools/score.py beside the floor, and walked
+# forward month by month with tools/walk_forward.py; the first months only warm the model up and are not counted.
+[forecast]
+warm_up_months = 2
+plan_first = true          # the walk refuses a try until the study's plan is sealed (tools/plan.py; book chapter 5)
+
+[usage]
+max_budget_usd = 5
+# The owner's free API credit (the owner, 6 Dec 2026, 16:00:11Z; tools/cards/api_credit.md): night runs go on the key kept
+# in the Mac's Keychain under this name until this month's spending on it reaches the stop line, then on the owner's login.
+# The owner's step, once: security add-generic-password -a crew -s tradinglab-anthropic-key -w   (it asks for the key)
+api_key_keychain = ""
+api_credit_usd = 200         # the free credit each month, in dollars
+api_credit_stop_usd = 190    # the runs go back to the owner's login here: one run spends at most max_budget_usd
+
+# What the crew's work leaves behind, and what may go (tools/tidy.py; book chapter 30). A rule names a kind of leftover:
+# what it is, who owns it, how long it is kept after its NEWEST file changed, and how it is made again. Only what the
+# project can make again belongs in a rule. Tracked files, the data store, released tools, records, questions, seals,
+# reports, lessons and docs are never deleted, whatever a rule says (tools/tidy.py, NEVER). Deletes go to .trash/ first;
+# only you move things there and empty it, after trash_days.
+[tidy]
+trash_days = 7          # a batch in .trash/ can be restored for this many days; then `python3 tools/tidy.py empty --yes`
+free_alarm_gb = 20      # the report's alarm when free space on the project's disk falls below this
+full_alarm_days = 14    # ... or when, at the last week's rate, the disk would be full within this many days
+
+[[tidy.area]]
+path = "work/*/scratch"
+what = "a study's scratch files: in-between files its programs make and no report reads"
+owner = "doc"
+keep_days = 14
+remake = "rerun the study's saved commands"
+
+[[tidy.area]]
+path = "scratch/*"
+what = "shared caches and test copies"
+owner = "whoever's program wrote it"
+keep_days = 7
+remake = "the program that wrote it makes it again"
+
+# How long each kind of record is kept (book chapter 52; the shape of SEC rule 17a-4: trade records about six years,
+# the first two at hand; supporting records three). A private paper trader has no such duty: these are the owner's
+# choices. tools/tidy.py never moves a record inside its period, and no [tidy] rule may reach one (tidy.py check). After
+# archive_after_years a record may move to the archive (tools/archive.py): a sealed copy, read back equal, and only then
+# the working copy goes, through tidy.py's plan and trash. A record leaves the archive only after its years.
+[retention]
+archive_after_years = 2
+archive = "archive"     # owner-only, like approved/ (the guard, the deny rules, the sandbox)
+
+[[retention.kind]]
+kind = "trading records"
+what = "the paper ledger and its head, and the try's saved command: every decision, its reason and its result"
+paths = ["work/*/paper/**", "work/*/results/**"]
+years = 6
+
+[[retention.kind]]
+kind = "reports"
+what = "every trading report, and every copy published to approved/"
+paths = ["work/*/reports/**", "approved/**"]
+years = 6
+
+[[retention.kind]]
+kind = "approvals"
+what = "the owner's approval lines"
+paths = ["docs/APPROVALS.md"]
+years = 6
+
+[[retention.kind]]
+kind = "supporting data"
+what = "the feed a ledger was decided on (its tables and their manifest)"
+paths = ["work/*/feed/**"]
+years = 3
+
+[[retention.kind]]
+kind = "questions"
+what = "questions asked, their readings, saved queries and answers"
+paths = ["work/*/asked/**"]
+years = 3
+
+[[retention.kind]]
+kind = "session records"
+what = "the agents' session transcripts (tools/keep_record.py)"
+paths = ["work/*/records/**", "ops/records/**"]
+years = 3
+
+# What one program may use of the machine the crew shares (tools/run_budget.py; docs/CODING.md; book chapter 24). A program
+# that reads the data runs under this budget when started through run_budget: it is stopped, and the line says why, when
+# its memory passes mem_mb or its time passes minutes. At most max_runs budgeted programs run at once.
+[budget]
+mem_mb = 4000
+minutes = 60
+max_runs = 2
+
+# The screen (book Part 7): one local page with three tabs, served on 127.0.0.1 only. Pixel changes screen/ (the test
+# copy); the live edition is screen_editions/<CURRENT>, released only by the owner (tools/release_screen.py). The golden
+# routes are written here, before any change, so the one who changes the screen cannot change the list it is checked
+# against (tools/screen_gate.py, tools/page_check.py). The freshness line of each live reading: a number older than
+# max_age_s (its cadence plus a margin) is LATE, and says so (book chapter 49).
+[screen]
+live_port = 8780
+test_port = 8781
+helper_max_age_s = 10
+release_by = "owner"
+browser_python = "envs/browser/bin/python"   # Playwright and its Chromium, installed by the owner inside the project (kept out of git)
+
+[screen.freshness]
+price = { cadence_s = 2, max_age_s = 5 }
+volume_usd = { cadence_s = 5, max_age_s = 8 }
+funding_bp = { cadence_s = 15, max_age_s = 18 }
+
+[[screen.route]]
+path = "/day"
+tab = "day"
+golden = ["tabs", "health-line", "day-title", "day-table", "drawn"]
+
+[[screen.route]]
+path = "/day?date=2026-05-14"
+tab = "day"
+golden = ["tabs", "health-line", "day-title", "day-table", "drawn"]
+
+[[screen.route]]
+path = "/day?date=2025-09-01"
+tab = "day"
+golden = ["tabs", "health-line", "day-title", "day-table", "drawn"]
+
+[[screen.route]]
+path = "/live"
+tab = "live"
+golden = ["tabs", "health-line", "live-title", "live-table", "gaps", "drawn"]
+
+[[screen.route]]
+path = "/chat"
+tab = "chat"
+golden = ["tabs", "health-line", "chat-title", "chat-box", "drawn"]
+
+# The chat tab (book chapter 50): one read-only turn per question, behind the lock tools/chat_hook.py. It reads
+# the tables of the working window only (working_first to working_last above); the held-back months are outside it.
+[chat]
+model = "sonnet"                  # an alias of the owner's own login; no API key is ever used (tools/chat.py)
+max_budget_usd = 1                # the spending cap of one question
+read_cmds = ["ls", "head", "tail", "wc", "cat"]   # the only commands its Bash may run, each path checked
+
+# Tidy looks after the whole drives (the owner, 6 Dec 2026): it reads everywhere in the reach, and removes only through
+# tools/tidy_drive.py: the folder's owner says yes first (approved/tidy/YES_*.tsv, written on the owner's side), then a
+# hold on the same drive for hold_hours, then purge, which puts back every small file and note. The never list and the
+# never words are refused by the tool, whatever a yes says. From DSK's NEVER_DELETE_V1 and the owner's rules (raw data
+# untouchable, 2 Nov; the lab days sacred, 4 and 8 Nov; seat folders cleaned by their owners, 8 Nov).
+[feed_day_move]
+# the daily move of finished sealed recorder days from the Mac to WDBLACK (
+#: "yes, tidy should do the job from now on ... So tidy can run that on
+# schedule every day"); the tool: testlab tool feed_day_move (request ops/tidy/requests/feed_day_move/, design by TESTLAB)
+src = "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2/sealed"
+dest = "${DATA_DRIVE}/live_archive/feed_v2_sealed"
+min_free_gb_dest = 100
+need_union = true
+union_dir = "${DATA_DRIVE}/feed_union_y26"
+
+[tidy_drive]
+reach = ["${HOME_DIR}", "${DATA_DRIVE}"]
+hold_hours = 24
+# free space each drive should keep, GB (the real lab's interim lines, DSK seat 4 Dec 2026: the Mac 250, the work drive 500)
+lines_gb = { mac = 250, wdblack = 500 }
+keep_small_mb = 5
+# what must stay, whoever says yes to it. Without this list nothing is held and nothing is deleted. In this copy it is an example;
+# our own Mac names its own list here, outside the project, where no agent can write
+must_stay = "docs/MUST_STAY.tsv"
+open_snapshot_seconds = 120
+trees = { mac = "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/trees_hourly/TREE_NOW_mac.tsv", wdblack = "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/trees_hourly/TREE_NOW_wdblack.tsv" }
+tree_history = "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/trees_hourly/hourly"
+tree_roots = { mac = "${HOME_DIR}", wdblack = "${DATA_DRIVE}" }
+ledger = "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/FOLDER_LEDGER_V1.tsv"
+watch_files = ["${HOME_DIR}/Library/LaunchAgents", "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner",
+               "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner_light"]
+# keep lists, registers and seat pages: a folder any of them names is refused (DSK lessons L08, L15, L31)
+named_in = ["${HOME_DIR}/volat_release/INDEX.md", "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/RESEARCH/KEEP_PINS_V1.tsv",
+            "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/KEEP_LAYERS_DSK_V1.tsv", "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/NEVER_DELETE_V1.md",
+            "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/RESEARCH/PROCESS/*/TRIED_*.tsv", "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/SCRIPT_REGISTER_V1.tsv",
+            "${DATA_DRIVE}/LAB_DATA/SEATS/*/NOW_*.md", "${HOME_DIR}/volat_lab/SEATS/*/NOW_*.md",
+            "${HOME_DIR}/dev/AI_Trading_Team/approved/tidy/KEEP_*.tsv",   # owners' must-stay answers, written by the desk (T13, 6 Dec)
+            "${DATA_DRIVE}/LAB_DATA/ONE_PLACE/checks/story_states_v0_1/picture_v1/cont_model_v1/plan_ab/MODEL1/CACHES.tsv"]   # STRATEGY's caches other tests still read (6 Dec 13:42Z)
+never = [
+  "${HOME_DIR}/volat_store/lab_days", "${HOME_DIR}/volat_store/research_days", "${HOME_DIR}/volat_store/lab_days_live",
+  "${HOME_DIR}/volat_store/lab_serve_cache", "${HOME_DIR}/volat_store/livelayer_shadow", "${HOME_DIR}/volat_store/live_hl",
+  "${HOME_DIR}/volat_store/intel_days_v3", "${HOME_DIR}/volat_store/tardis_union_y26",
+  "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/Documents", "${HOME_DIR}/Desktop",
+  "${HOME_DIR}/Pictures", "${HOME_DIR}/Library", "${HOME_DIR}/.claude", "${HOME_DIR}/.claude-b", "${HOME_DIR}/.ssh",
+  "${DATA_DRIVE}/tardis", "${DATA_DRIVE}/feed_union_y26", "${DATA_DRIVE}/volat_year_20250910", "${DATA_DRIVE}/volat_l0b",
+  "${DATA_DRIVE}/judge_scratch/work_P1", "${DATA_DRIVE}/judge_scratch/packs_l0b", "${DATA_DRIVE}/judge_scratch/packs_l0b_fill",
+  "${DATA_DRIVE}/backups", "${DATA_DRIVE}/research/current/live_exports", "${DATA_DRIVE}/live_archive",
+  "${DATA_DRIVE}/LAB_DATA/SEATS", "${DATA_DRIVE}/LAB_DATA/START_HERE.md", "${DATA_DRIVE}/LAB_DATA/TREE.md",
+  "${DATA_DRIVE}/LAB_DATA/ONE_PLACE/SEALED_JUNSEP_2026", "${DATA_DRIVE}/LAB_DATA/ONE_PLACE/SEALED_OCTNOV_2026",
+  "${DATA_DRIVE}/playground/PG20261113_situations/CASES/0_running/PLAYBOOK/ONE_PLACE",
+  # ${HOME_DIR}/dev left the list (the owner, 7 Dec 2026 16:24Z); still refused there: the recorder and the lab data
+  "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd", "${HOME_DIR}/dev/AI_Trading_Team/data",
+]
+never_words = ["lab_days", "research_days", "tardis", "feed_v2", "_feed_ssd", "journal_feed", "aggtrades", "klines", "raw",
+               "backup", "SEALED", "release", "l0b", "live_exports", "Photos Library", "git"]
+
+# A seat's own list of finished test scratch is that seat's yes, and this registration is the owner's word to purge it
+# without the wait (tools/tidy_drive.py release; card R15). Only rows inside the roots, unchanged since their time.
+[[tidy_drive.release]]
+seat = "STRATEGY"
+list = "${DATA_DRIVE}/LAB_DATA/ONE_PLACE/checks/story_states_v0_1/picture_v1/cont_model_v1/plan_ab/MODEL1/RELEASE_SCRATCH.tsv"
+roots = ["${DATA_DRIVE}/LAB_DATA/ONE_PLACE/checks/story_states_v0_1/picture_v1/cont_model_v1/plan_ab/MODEL1", "${DATA_DRIVE}/LAB_DATA/ONE_PLACE/checks/study_book_family3_v0_1",
+         "${DATA_DRIVE}/strategy_test_out"]   # strategy_test_out: its test output asked about on 6 Dec (ASK_STRATEGY_20261206T082845Z)
+said = "the owner, 6 Dec 2026 13:33:01Z and 13:34:02Z (project chat): a seat's yes is enough for its own test output"
+
+# Each seat marks each finished test with python3 tools/test_done.py <SEAT> <folder> --why <test> [--result <file>]
+# (card tools/cards/test_done.md); Tidy's hourly round deletes what is marked. Roots: the folders today's asks found
+# its test output in (ops/tidy/asks/, 6 Dec 2026); a seat that tests elsewhere asks the owner to add a root.
+[[tidy_drive.release]]
+seat = "LAYERS"
+list = "${HOME_DIR}/dev/AI_Trading_Team/ops/tidy/release/LAYERS.tsv"
+roots = ["${DATA_DRIVE}/judge_scratch/work_LAYERS", "${DATA_DRIVE}/judge_scratch/work_DB2"]
+said = "decision of 6 Dec 2026: a seat's yes is enough for its own test output; each member cleans up its tests from the disk"
+
+[[tidy_drive.release]]
+seat = "BAKERY"
+list = "${HOME_DIR}/dev/AI_Bakery/ops/tidy_release/BAKERY.tsv"
+roots = ["${HOME_DIR}/dev/AI_Bakery/scratch"]
+said = "decision of 7 Dec 2026: the bakery tidies up after itself; a seat's yes is enough for its own test output"
+
+[[tidy_drive.release]]
+seat = "LIVE4"
+list = "${HOME_DIR}/dev/AI_Trading_Team/ops/tidy/release/LIVE4.tsv"
+roots = ["${DATA_DRIVE}/research/current/feed_avail/_spill"]
+said = "decision of 6 Dec 2026: a seat's yes is enough for its own test output; each member cleans up its tests from the disk"
+
+# The folders outside the project a member reads where the real services write, read-only: the sandbox refuses writes
+# there (tools/read_reach.py, run by tools/start_agent.sh). Scribe keeps the live services, Baker the nightly build. The
+# lab days are left out on purpose: a day's part count comes from the build's own marker line (docs/NIGHTLY_LESSONS.md
+# NB09).
+[read_reach]
+scribe = ["${HOME_DIR}/volat_store/live_watch", "${HOME_DIR}/volat_store/memwatch", "${HOME_DIR}/volat_store/livelayer_shadow/logs",
+          "${HOME_DIR}/volat_store/livelayer_shadow/export_inputs",
+          "${HOME_DIR}/volat_store/model_inputs_dev", "${HOME_DIR}/volat_release/Live",
+          "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd", "${DATA_DRIVE}/research/current/feed_avail",
+          "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner", "${HOME_DIR}/Library/LaunchAgents",
+          "${HOME_DIR}/volat_lab/SEATS/LIVE4", "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LIVE4",
+          "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/hb", "${HOME_DIR}/volat_lab/ONE_PLACE/knowledge"]
+baker = ["${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAYERS", "${HOME_DIR}/volat_lab/SEATS/LAYERS",
+         "${HOME_DIR}/volat_release/Daily_Build", "${DATA_DRIVE}/judge_scratch/work_LAYERS",
+         "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner", "${HOME_DIR}/Library/LaunchAgents",
+         "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/hb", "${HOME_DIR}/volat_lab/ONE_PLACE/knowledge",
+         "${HOME_DIR}/Library/Logs",   # the tick's launchd logs (Baker's P5)
+         "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd"]   # the recorder's sealed hours (Baker's P5 practice 8 Dec: W6 could not see them)
+builder2 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+builder3 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+builder4 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+builder5 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+builder6 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+builder7 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+builder8 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+builder9 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+builder = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+tally = ["${DATA_DRIVE}/LAB_DATA/ONE_PLACE/checks", "${HOME_DIR}/volat_lab/SEATS/STRATEGY", "${HOME_DIR}/volat_lab/ONE_PLACE"]
+nitpick = ["${DATA_DRIVE}/LAB_DATA/ONE_PLACE/checks", "${HOME_DIR}/volat_lab/SEATS/STRATEGY", "${HOME_DIR}/volat_lab/ONE_PLACE"]
+# tally and nitpick (6 Dec 2026): STRATEGY's study folders, its seat home and the group map, read only; never TABLE,
+# STORE or the sealed months (the rest of ONE_PLACE is not given).
+# Scribe reads livelayer_shadow/export_inputs (the fast monitor's "no export file" check; s4 was refused it, 10:17Z).
+# The seat by its real path: ${DATA_DRIVE}/LAB_DATA/SEATS is a link to ${HOME_DIR}/volat_lab/SEATS, and the sandbox
+# refuses a read through the link (6 Dec 2026 10:07Z, task rr5).
+
+tester = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+tester2 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+tester3 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+tester4 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+tester5 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+tester6 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+tester7 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+tester8 = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # (read only; writes stay in team.toml [writes]; every day read still through the guard)
+labowner = ["${DATA_DRIVE}", "${HOME_DIR}/volat_release", "${HOME_DIR}/volat_lab", "${HOME_DIR}/volat_env", "${HOME_DIR}/volat_store", "${HOME_DIR}/Documents/GitHub", "${HOME_DIR}/dev/AI_Bakery", "${HOME_DIR}/dev/AI_Team_XX", "${HOME_DIR}/dev/Book_Team", "${HOME_DIR}/dev/Book_Team_data", "${HOME_DIR}/dev/Claude outputs", "${HOME_DIR}/dev/Pilot_Book_Business", "${HOME_DIR}/dev/Pilot_Book_Business_data", "${HOME_DIR}/dev/Pilot_Export_Translations", "${HOME_DIR}/dev/Pilot_Export_Translations_data", "${HOME_DIR}/dev/Pilot_Investment_Manager", "${HOME_DIR}/dev/Pilot_Investment_Manager.rev2_20261203T1030Z", "${HOME_DIR}/dev/Pilot_Investment_Manager_data", "${HOME_DIR}/dev/Pilot_Investment_Manager_data.rev2_20261203T1030Z", "${HOME_DIR}/dev/Portfolio Management", "${HOME_DIR}/dev/TradingPlatform", "${HOME_DIR}/dev/TradingPlatform_repo", "${HOME_DIR}/dev/_bakery_design", "${HOME_DIR}/dev/_judge_tools", "${HOME_DIR}/dev/_scratch_ED3", "${HOME_DIR}/dev/_scratch_scout", "${HOME_DIR}/dev/_scratch_tooltrial", "${HOME_DIR}/dev/_to_delete", "${HOME_DIR}/dev/bed_hold_out_of_git_20261010", "${HOME_DIR}/dev/blind_pick20", "${HOME_DIR}/dev/bp1_trend_page", "${HOME_DIR}/dev/chart_curve", "${HOME_DIR}/dev/chart_curve_v010", "${HOME_DIR}/dev/chart_curve_v010_btc", "${HOME_DIR}/dev/chart_curve_v011_btc", "${HOME_DIR}/dev/chart_curve_v011b", "${HOME_DIR}/dev/chart_curve_v011b_btc", "${HOME_DIR}/dev/chart_curve_v02", "${HOME_DIR}/dev/chart_curve_v03", "${HOME_DIR}/dev/chart_curve_v04", "${HOME_DIR}/dev/chart_curve_v05", "${HOME_DIR}/dev/chart_curve_v06", "${HOME_DIR}/dev/chart_curve_v07", "${HOME_DIR}/dev/chart_curve_v08", "${HOME_DIR}/dev/chart_curve_v09", "${HOME_DIR}/dev/chart_curve_v091", "${HOME_DIR}/dev/chart_curve_v091_btc", "${HOME_DIR}/dev/chart_move_once", "${HOME_DIR}/dev/chart_scorer200", "${HOME_DIR}/dev/chart_scorer_edges", "${HOME_DIR}/dev/chart_v011bS", "${HOME_DIR}/dev/chart_v011bS2", "${HOME_DIR}/dev/chart_v011bS_btc", "${HOME_DIR}/dev/cut2_v0_1", "${HOME_DIR}/dev/edge1_cloudkit", "${HOME_DIR}/dev/feed_fixes_20261203", "${HOME_DIR}/dev/hl_portfolio_scan", "${HOME_DIR}/dev/judge_work_withdrawn_hold_out_of_git_20261010", "${HOME_DIR}/dev/lab3_scratch", "${HOME_DIR}/dev/lab_spool", "${HOME_DIR}/dev/leads_register_v0_1", "${HOME_DIR}/dev/news_days_v0_1", "${HOME_DIR}/dev/picture_cards_v0_1", "${HOME_DIR}/dev/research_library", "${HOME_DIR}/dev/story_groups_v0_2", "${HOME_DIR}/dev/study_pages", "${HOME_DIR}/dev/tide_chart_v0_1", "${HOME_DIR}/dev/trading_lab", "${HOME_DIR}/dev/trial_tmp", "${HOME_DIR}/dev/venvs", "${HOME_DIR}/dev/watch_table_shots", "${HOME_DIR}/dev/watch_viewer"]   # as the testers (read only)
+
+[live_ps]
+# The live programs Scribe may list (tools/live_ps.py; card tools/cards/live_ps.md): its sandbox shows no other program,
+# so this one exact command runs outside it. Patterns match a process's command line (the owner's, 6 Dec 2026, from the
+# services' plists and SEATS/LIVE4/homes/memwatch/BUDGETS.tsv). Programs that run by the clock (the gatekeeper, the lane
+# between runs, the monitors, the guard, memwatch) are judged by their logs, not here.
+members = ["scribe"]
+# 2026-12-08T17:22Z, TESTLAB (labowner note ops/labowner/20261208T172121Z_for_testlab.md: "ui_live_fast NOT RUNNING" read as a fault):
+# the UI server starts these when someone asks (the Live tab) and they stop by themselves when nobody asks (u2_livefast 60 s,
+# u2_livehist 30 min): live_ps prints them IDLE, not NOT RUNNING, when no process runs. Proven 17:22Z: one ask of
+# /api/livelayerfast/ started u2_livefast (84 coins, parent the server).
+# 17:35Z: availability_lane too: launchd runs feed_v17_3_avail.py every 900 s (com.volat.feed_avail_v17_3_5, StartInterval
+# 900, last exit 0); between runs no process is the normal state.
+on_demand = ["ui_live_history", "ui_live_fast", "availability_lane"]
+[live_ps.programs]
+recorder = 'feed_v17_2_main\.py'
+recorder_hl = 'feed_v17_hl_main\.py'
+recorder_health = 'feed_v17_1_health_main\.py'
+availability_lane = 'feed_v17_3_avail\.py'
+live_inputs_main = 'll_inputs_run_v\d+\.py'
+live_inputs_coin = 'll_coin_run_v\d+\.py'
+live_inputs_ctxm = 'll_ctxm_run_v\d+\.py'
+live_inputs_flush = 'll_flush_run_v\d+\.py'
+live_layer = 'livelayer_v1_shadow_v\d+\.py'
+news = 'news_(feed|class_run_v\d+)\.py'
+paper_trader = 'mr_paper_v\d+_\d+\.py'
+# The UI: Scribe checks the released UI2 every hour too (TESTLAB, 15:23Z); Pixel is its ability.
+ui_server = 'u2_server\.py'
+ui_live_history = 'u2_livehist\.py'
+ui_live_fast = 'u2_livefast\.py'
+
+# When the AI is used up or does not answer (tools/ai_away.py; book chapters 3 and 24): nobody is started and nobody has failed, the messages wait, the
+# programs go on, and afterwards one member starts after the other. FIRST DRAFT of 24 December 2026, written for the public copy: our Lab owner has not
+# corrected it yet. What is not named here has the value of the program (python3 tools/ai_away.py now).
+[ai_away]
+look_again_minutes = 10       # our Lab owner on 20 December 2026: the sentence named a time two days away, and an hour later the runs worked again
+first = ["labowner", "maestro", "baker", "tidy"]   # the one who repairs the others, the one who hands out the work, the day's data, the disk
+by_hand = ["the windows that you have open with single agents: write one word into each of them, they do not wake up by themselves"]
+
+[inbox]
+# The members' inboxes and the 1-minute tick that wakes the right member (tools/inbox.py; card tools/cards/inbox.md; the
+# owner, 6 Dec 2026, 11:30-11:32Z). A member sends with python3 tools/inbox.py send; the Mac's scheduler runs
+# python3 tools/inbox.py tick every minute and starts each member with mail through tools/start_agent.sh. Readers have an
+# inbox but are never started: STRATEGY and the desk read theirs with python3 tools/inbox.py list. Times are UTC.
+members = ["scribe", "baker", "tidy", "maestro", "tally", "nitpick", "archie", "doc", "scout", "pixel", "builder", "builder2", "builder3", "builder4", "builder5", "builder6", "builder7", "builder8", "builder9", "tester", "tester2", "tester3", "tester4", "tester5", "tester6", "tester7", "tester8", "labowner"]   # doc, scout, pixel: the owner, 6 Dec 2026, 15:30Z; builder, tester: 7 Dec 2026, 13:20Z
+owner_is_asked_about = ["MONEY", "LIVE TRADING", "SAFETY"]   # rule 1 of the crew: every other question an agent decides itself (tools/owner_ask_check.py)
+readers = ["strategy", "desk", "owner", "layers", "live4", "scout_seat", "quant", "ui", "dsk", "keeper"]   # seats: Tidy asks them about their folders; the SCOUT seat is scout_seat (scout is the member; card inbox.md R13); keeper: the test lab's step keeper (testlab/k), which tells builder and tester when a step is theirs
+outbox = {scout = "notes/scout/outbox"}   # a member with no shell answers through files the tick sends in its name (card inbox.md R12)
+max_hops = 3                 # a reply chain stops at its third answer: past that, write to maestro
+max_starts_per_hour = 4      # per member; past it the messages wait (one "held" line an hour)
+no_start_limit = ["builder", "builder2", "builder3", "builder4", "builder5", "builder6", "builder7", "builder8", "builder9", "tester", "tester2", "tester3", "tester4", "tester5", "tester6", "tester7", "tester8", "labowner", "baker", "archie", "maestro", "tidy", "scribe"]   # archie, maestro, tidy, scribe added 8 Dec 16:29Z (TESTLAB): ; held today: maestro 10, archie 2, tidy 1, scribe 1. baker added 8 Dec 08:54Z: owns the daily build; (still one run at a time each; the key's stop line still holds)
+max_tries = 2                # a message whose run fails twice goes to maestro as not delivered
+grace_minutes = 30           # a duty slot found later than this is not sent late: missed, told to maestro
+dead_minutes = 10            # a run with no rc line and no live lock is failed after this
+max_turns = 40
+member_max_turns = { maestro = 80, builder = 120, builder2 = 120, builder3 = 120, builder4 = 120, builder5 = 120, builder6 = 120, builder7 = 120, builder8 = 120, builder9 = 120, tester = 120, tester2 = 120, tester3 = 120, tester4 = 120, tester5 = 120, tester6 = 120, tester7 = 120, tester8 = 120, labowner = 80, baker = 120 }   # ): a build step ran out of its 40 turns at 14:33Z and was started again; the spend cap per run still holds   # maestro = 80: labowner 9 Dec 07:57Z, ops/labowner/20261209T075746Z_for_testlab.md: 3 duty runs hit 40 turns at 46% context
+claude_config_dir = "$HOME/.claude-c"   # the folder of the login that the crew works with
+time_zone = "Europe/Berlin"  # the owner's board shows times and "today" in this zone (tools/board.py)
+flow_every_minutes = 15     # the flow check (tools/flow_check.py; the owner, 6 Dec 2026, 13:28:55Z, yes 13:39:07Z)
+flow_waiting_minutes = 30   # a member's message waiting longer than this is told to Maestro
+flow_to = "maestro"         # who the flow check tells, only when something is off
+rounds_only = []    # the owner, 7 Dec 2026, 14:14Z: agents learn as each tool ends, so Archie reads the learnings when they arrive (was ["archie"])
+learning_check_at = "19:30"  # UTC (20:30 CET): the evening loop's check (tools/learning_check.py); gaps go to the board
+learning_members = ["scribe", "baker", "tidy", "tally", "nitpick", "doc", "scout", "pixel", "builder", "tester"]   # who reviews its day each evening
+
+[[inbox.duty]]
+name = "hourly_live"
+title = "hourly check of the live services"  # the owner's board shows this (tools/board.py)
+member = "scribe"
+every_hour_at = 2
+text = """Hourly check of the live services (the owner, 6 Dec 2026: Scribe checks once an hour). Follow your role file's
+job for one round: python3 tools/live_ps.py, alone, then each service's own log and health files. Write an incident
+only for something new since your last hourly file in ops/scribe/. Hand back one line per service (running or not,
+lag, last alert, memory against budget), the incidents written, and the pastes waiting for the owner."""
+
+[[inbox.duty]]
+name = "hourly_disk"
+title = "hourly disk round"  # the owner's board shows this (tools/board.py)
+member = "tidy"
+every_hour_at = 10
+text = """Hourly disk round (the owner, 6 Dec 2026 13:33-; a seat's yes is enough for its own test output). Follow your
+role file's job for one round:
+1. python3 tools/tidy_drive.py report, alone: free space per drive comes from it, in GB (never df -g, which counts GiB
+   and made a false 26 GB gap on 6 Dec). Read the tree log's last END line (treehourly.log, in the PARENT of team.toml
+   [tidy_drive] tree_history, next to the TREE_NOW files); if a snapshot ended since your last hourly file in ops/tidy/,
+   read its GROWTH_NOW files too. The keeper checks the trees are fresh every hour (TIDY_PROCEDURES.md P2 D3).
+   Name every folder that grew more than its usual hour: its GB, its writer, and what it is.
+2. For each grower: python3 tools/tidy_drive.py openfiles, then right after it python3 tools/tidy_drive.py check on it; for what check lets go, one ask per owner (job step 3), then
+   one message to that owner: python3 tools/inbox.py send tidy <owner, lower case> "disk: may <folder> go?" --file <your
+   hourly file>, which names the ask file, the GB, and why you think it can go. A writer with no seat (UNKNOWN, a job
+   number) goes to owner. Never ask again about a path already in an open ask.
+   A folder under ${HOME_DIR}/dev is asked like any other (the owner, 7 Dec 2026 16:24Z): its owner seat (AI_Bakery = the
+   bakery, AI_Trading_Team = the member that writes it, testlab = the test lab) says what may go, then hold and purge.
+   A grower still on the never list: one notice per folder and day to owner, never an ask.
+3. The seats' own release lists (team.toml [[tidy_drive.release]]: a seat's list of finished test scratch is its yes):
+   python3 tools/tidy_drive.py openfiles, then right after it release --dry, read it, then release.
+4. Memory (the owner's yes to the check, 7 Dec 2026, via the coordinator 16:24Z): top and sysctl are refused in your
+   sandbox, so the procedure keeper measures outside it at :05 (docs/procedures/TIDY_PROCEDURES.md P2): read the newest
+   ops/tidy/machine/MACHINE_<UTC>.tsv with the Read tool (never top or sysctl yourself). It gives memory free, swap used,
+   fseventsd, load, each drive against its line, each seat's memory and CPU (HEAVY marked), and the 15 biggest processes
+   with their seat. Write the top 15 with their seat and the growth since the reading before (the previous MACHINE file).
+   fseventsd above about 5 GB: one message to owner
+   (python3 tools/inbox.py send tidy --file <your hourly file>). Never kill or stop a
+   process, whatever it uses; the 30 GB line is not confirmed, so it is reported, never acted on.
+5. Every yes in approved/tidy/YES_*.tsv not yet held: hold --dry, read it, hold (job step 4); then purge --dry and purge
+   (job step 5): a yes with its PURGE_NOW word, and a release list's hold, are purged in the same round; any other
+   waits 24 h after its hold. Never anything on the never list, whatever a yes says.
+Hand back: free space per drive against its line; the growers (folder, GB, owner); memory (top 15 with seat and growth,
+swap used); the asks and messages sent; holds and purges (GB freed, hard links, put back, receipt); one line for the owner."""
+
+[[inbox.duty]]
+name = "morning_build"
+title = "morning check of the nightly build"  # the owner's board shows this (tools/board.py)
+member = "baker"
+daily_at = "05:30"
+text = """Morning check of last night's build (06:30 CET). Follow your role file's job for the days the build should
+have made since your last morning file in ops/baker/. Hand back one line per day (built or not, parts, swap, holes,
+midnight gaps), the incidents written, and the pastes waiting for the owner."""
+
+[[inbox.duty]]
+name = "morning_goals"
+title = "morning goals"  # the owner's board shows this (tools/board.py)
+member = "maestro"
+daily_at = "07:30"
+text = """Morning (08:30 CET): follow prompts/start_maestro_morning.md, and write today's goal for each member in your
+report: what it should finish today, and how you will see it is done (a file, a ledger line, a grade). Read
+ops/inbox/LEDGER.tsv for yesterday's runs (started, done, failed, held, missed). Send nothing to a member that its own
+duties already ask."""
+
+[[inbox.duty]]
+name = "evening_goals"
+member = "maestro"
+daily_at = "19:00"
+title = "evening recap and changes"
+text = """Evening recap and changes (20:00 CET): Maestro recaps everything and changes settings or rules itself, aiming for accurate, truthful, tidy and fast.
+1. python3 tools/crew_change.py judge, alone: each change older than a day is kept, or taken back when the day after
+   it was worse.
+2. Mark each member's goal from this morning's report as met, not met or unknown, each with the file or ledger line
+   that shows it. Name every failed, held or missed line in ops/inbox/LEDGER.tsv since the morning.
+3. Read Archie's journal of today (lessons/JOURNAL/<YYYY-MM-DD>.md), the day's refused steps (python3
+   tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone) and your flow notes of today (reports/flow/).
+4. For each rule a member broke twice, each step a role leaves out, each duty that came too late and each kept lesson
+   a role or a duty should carry: make the change yourself (your role file, Changes). One change per thing, the
+   smallest edit that holds it; add or sharpen a rule, never take one away. What a change cannot reach (a hook, a
+   setting, a program, a never list, the data, live trading, a push) goes to the owner as one message.
+5. Write reports/evening/<YYYY-MM-DD>.md: the marks, the lines, each change made (id, what, why), each taken back,
+   and what went to the owner.
+Hand back "Result: N changes made, M taken back, K for the owner"."""
+
+[[inbox.duty]]
+name = "evening_review_scribe"
+member = "scribe"
+daily_at = "17:20"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/scribe/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/scribe/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send scribe archie "learnings: scribe <YYYY-MM-DD>" --file
+   .claude/agent-memory/scribe/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_baker"
+member = "baker"
+daily_at = "17:25"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/baker/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/baker/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send baker archie "learnings: baker <YYYY-MM-DD>" --file
+   .claude/agent-memory/baker/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+4. Your procedure P8 (docs/procedures/BAKER_PROCEDURES.md): every FIX and CASE line of today
+   in ops/proc/log.tsv is one learning with how it ended (cleared by the fix, a case still open, a cause found), and,
+   where the same fix would clear it again, one proposal in ops/baker/proposals/ (your role file, step 3).
+Hand back "Result: N learnings sent to Archie, notebook updated, M proposals"."""
+
+[[inbox.duty]]
+name = "evening_review_tidy"
+member = "tidy"
+daily_at = "17:30"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/tidy/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/tidy/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send tidy archie "learnings: tidy <YYYY-MM-DD>" --file
+   .claude/agent-memory/tidy/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_tally"
+member = "tally"
+daily_at = "17:35"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/tally/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/tally/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send tally archie "learnings: tally <YYYY-MM-DD>" --file
+   .claude/agent-memory/tally/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_nitpick"
+member = "nitpick"
+daily_at = "17:40"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/nitpick/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/nitpick/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send nitpick archie "learnings: nitpick <YYYY-MM-DD>" --file
+   .claude/agent-memory/nitpick/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_doc"
+member = "doc"
+daily_at = "17:45"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/doc/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/doc/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send doc archie "learnings: doc <YYYY-MM-DD>" --file
+   .claude/agent-memory/doc/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_pixel"
+member = "pixel"
+daily_at = "17:50"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/pixel/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/pixel/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send pixel archie "learnings: pixel <YYYY-MM-DD>" --file
+   .claude/agent-memory/pixel/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_scout"
+member = "scout"
+daily_at = "17:55"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If you wrote no note in notes/scout/ today other than
+this review, hand back "Result: no runs today" and stop.
+1. Read your notes of today in notes/scout/ (their dates are in their names), your answers in notes/scout/outbox/sent/
+   and notes/scout/outbox/refused/ of today, and each tool refusal you met today as your notes name it.
+2. Your notebook (.claude/agent-memory/scout/MEMORY.md): add what today taught you that your next search needs (a good
+   source, a trap, a faster way), each with the note that shows it; correct what turned out wrong; never copy what your
+   role file already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/scout/review_<YYYYMMDD>.md, and
+   send them to Archie through your outbox (you have no shell): write notes/scout/outbox/review_<YYYYMMDD>.md with the
+   lines "To: archie", "Subject: learnings: scout <YYYY-MM-DD>", a blank line, then the learnings. The inbox sends it
+   after your run. A learning is what cost time or was a mistake and can be avoided next time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_builder"
+member = "builder"
+daily_at = "18:00"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/builder/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/builder/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send builder archie "learnings: builder <YYYY-MM-DD>" --file
+   .claude/agent-memory/builder/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake in coding and can be avoided next
+   time; never a summary of the day. Archie files it in docs/CODING_LESSONS.md.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_tester"
+member = "tester"
+daily_at = "18:05"
+title = "evening review of its day"
+text = """Evening review of your day. Each member reviews everything it did that day and sends its learnings to be curated. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/tester/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/tester/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send tester archie "learnings: tester <YYYY-MM-DD>" --file
+   .claude/agent-memory/tester/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake in testing and can be avoided next
+   time; never a summary of the day. Archie files it in docs/TESTING_LESSONS.md.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_lessons"
+member = "archie"
+daily_at = "18:30"
+title = "evening lessons"
+text = """Evening lessons (19:30 CET). Your run holds the members' learnings
+today (messages "learnings: <member> <date>"). For each learning: open its evidence file. Drop it when the file does not
+show it, when it is only a summary of the day, or when a lessons page (docs/DISK_LESSONS.md, docs/LIVE_LESSONS.md,
+docs/NIGHTLY_LESSONS.md, docs/RESEARCH_LESSONS.md, docs/CODING_LESSONS.md, docs/TESTING_LESSONS.md) or the member's role already says it; otherwise keep it.
+1. Write lessons/JOURNAL/<YYYY-MM-DD>.md: one line per learning: KEPT or DROPPED, the member, the learning, its
+   evidence file, and the reason.
+   Drop also a learning about the team's set-up rather than the work (a sandbox or permission refusal, a fault of the
+   step keeper or of a tool's settings): write it in the journal as SET-UP, for the owner to fix; it is not a lesson.
+2. File each kept one in the register, provisional (the owner, 7 Dec 2026, 14:10Z: one path for every lesson):
+   python3 tools/lessons.py learn <member> keep|change|stop "<the lesson>" <its evidence file>. A lesson reaches a
+   lessons page only once it is adopted after a paired trial (docs/trials/<name>.md, tools/trial.py); you never add a row
+   for a provisional lesson.
+3. For the oldest provisional coding or testing lesson with no trial yet, write its trial file docs/trials/<L-NNN>.md
+   from docs/trials/_TEMPLATE.md: the change, why, and what is measured with its margin, BEFORE any run (tools/trial.py
+   checks the order). The runs are made by the lesson drill program (testlab/tools/lesson_drill), never by you.
+Send no message (Maestro reads your journal at 20:00 CET). Hand back "Result: N kept (ids), M dropped, K set-up, trial
+written for L-NNN or none"."""
+
+[[inbox.duty]]
+name = "feed_day_move_tidy"
+member = "tidy"
+daily_at = "03:30"
+title = "move the finished sealed feed days off the Mac"
+text = """Daily feed day move. Settings: team.toml [feed_day_move].
+1. If ~/volat_release/TestLab/feed_day_move/current does not exist yet, the tool is still being built in the test lab: hand
+   back "Result: feed_day_move not released yet, nothing moved" and stop.
+2. python3 tools/disk/tidy_drive.py openfiles (outside your sandbox), then run the released tool with --auto (its README says
+   the exact command). It moves only finished days before today that pass every check; the live window and today never move.
+3. Read its receipt (ops/tidy/receipts/FEEDMOVE_<stamp>.parquet). A REFUSED day goes to LIVE4 (a bad Mac day) or to the
+   TESTLAB seat (a fault of the tool), with the receipt; a day on WAIT for 3 days goes to LAYERS (its union is missing).
+Hand back "Result: N moved, N waiting, N refused, Mac free <GB> GB"."""
+
+[crew_split]
+# Members own something every day; abilities are called for one job by their member (
+# "let's split what really are team members and what are abilities"
+# 15:03:19Z the researcher is a member with abilities, today's STRATEGY
+# 15:17:00Z the name: Sleuth). Written by TESTLAB at 15:18Z.
+# The ids in [inbox] stay as they are (doc, scout, nitpick, tally, pixel, builder, tester still get mail and runs);
+# this section says who each one is. tools/board.py draws the crew from it.
+members = ["baker", "tidy", "scribe", "archie", "labowner", "sleuth", "maestro"]
+names = { labowner = "Lab owner", sleuth = "Sleuth" }
+seat = { sleuth = "the STRATEGY seat; inbox name strategy", labowner = "TESTLAB by day, the labowner run at night" }
+# pixel -> scribe: , Scribe owns the UI as a live service and calls Pixel for a page change (15:23Z)
+parked = []   # was ["maestro"]
+works_with_owner = ["sleuth", "maestro"]   # members whose schedule is the owner: no clock of their own
+# Each member's home: a folder in
+# ${DATA_DRIVE}/LAB_DATA/SEATS built by tools/member_home.py from this section. Written by TESTLAB at 15:32Z.
+home = { baker = "BAKER", tidy = "TIDY", scribe = "SCRIBE", archie = "ARCHIE", labowner = "TESTLAB", sleuth = "STRATEGY", maestro = "MAESTRO" }
+inbox_id = { sleuth = "strategy" }
+settings = { baker = ["ops/baker/repairs.toml (the known repairs)", "the build's paths: DEFAULT in tools/proc/seats/baker.py"], tidy = ["team.toml [tidy]", "team.toml [retention]", "team.toml [budget]", "team.toml [feed_day_move]", "team.toml [tidy_drive]"], scribe = ["team.toml [live_ps] (the services it checks, the UI among them)", "team.toml [screen] (the UI's routes and freshness lines)", "team.toml [chat]", "team.toml [read_reach] scribe"], archie = ["team.toml [inbox] learning_members and learning_check_at"], labowner = ["testlab/keeper/schedule.toml (the batch: seats, first list, clocks)", "testlab/keeper/keeper.py MUT_SLOTS, MUT_WORKERS (fault checks at once)", "team.toml [inbox] no_start_limit and member_max_turns"], sleuth = ["team.toml [data] (the working months)", "team.toml [question]", "team.toml [results]"], maestro = ["team.toml [inbox] flow_every_minutes, flow_waiting_minutes, flow_to, max_hops", "team.toml [usage] (spend per run and the API credit lines)"] }
+ability_of = { doc = "sleuth", scout = "sleuth", nitpick = "sleuth", tally = "sleuth", builder = "labowner", tester = "labowner", pixel = "scribe" }
+ability_name = { doc = "study", scout = "outside search", nitpick = "checker", tally = "recounter", builder = "builder", tester = "tester", pixel = "screen builder" }

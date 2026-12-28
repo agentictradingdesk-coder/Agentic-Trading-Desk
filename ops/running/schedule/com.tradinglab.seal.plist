@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.tradinglab.seal</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>$LAB/tools/heartbeat.py</string>
+		<string>run</string>
+		<string>seal</string>
+		<string>--ops</string>
+		<string>$LAB/ops</string>
+		<string>--</string>
+		<string>$LAB/released/recorder/{recorder}/home/feed.sh</string>
+		<string>seal-hour</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>$LAB/ops/night/logs/seal.err.log</string>
+	<key>StandardOutPath</key>
+	<string>$LAB/ops/night/logs/seal.out.log</string>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Minute</key>
+		<integer>5</integer>
+	</dict>
+</dict>
+</plist>

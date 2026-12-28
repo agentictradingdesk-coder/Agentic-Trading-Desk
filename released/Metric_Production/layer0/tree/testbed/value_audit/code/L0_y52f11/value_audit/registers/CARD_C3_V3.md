@@ -1,0 +1,163 @@
+# C3 price_range: the card (edition 3)
+
+Producer C3: 10 metrics in 10 settings. Stream: book_ticker (Binance USDT-margined futures, the top of the book through Tardis), with the quotes stream beside, switched off (the JUDGE's ruling, SOURCE_SPEC_book_ticker_V2 O1 A). It reads the top as C1 does (CARD_C1_V2 rules 1, 2, 4, 5). Status: built and tested (steps 2 and 3, 5 Oct 2026; the results at the end of part 5). Edition 3 = edition 2 with the results; no rule and no case changed. Edition 2 (5 Oct 2026) = edition 1 with cases E9 and E10 held to rule 4 as written (every microsecond: a gap of 30.000001 s leaves no moment over 30 s old; 30.000002 s does). Written 5 Oct 2026 by the Q2 lane for the JUDGE. PAPER F258.
+
+## 1. Purpose and meaning
+
+**What it is.** How wide a coin's price swung over a window ending at e, and where the price now sits in that swing: the high less the low of the mid of the top of book over every moment of the window, set against the mid at e (in percent, a fraction or basis points), the ratio of a short window's range to a longer one's or to the average one-minute range, the average one-minute range of the last hour, and the place of the mid at e between the low (0) and the high (1) of the last 8 hours.
+
+**What it is used for.** Is the coin moving hard now or quiet; is the range widening (a breakout) or narrowing; is the price at the top or the bottom of its recent swing. Nobody reads these metrics today (the brief: no reader found for any of the ten).
+
+**How to read it.**
+- A range is 0 when the mid did not move in the window; 0.5 (percent) = the high and the low were half a percent of the mid apart. It never goes below 0.
+- S07 and S08 near 1: the short window holds most of the longer one's swing (the move is now); near 0: the swing is older.
+- S03: plus = the last minute swung wider than the minute before.
+- S10: 1 = at the 8 h high; 0 = at the 8 h low; 0.5 = in the middle.
+- Empty = the top was not known at some moment of the window (a silence over 30 s, BOOK_HOLE), or a file is missing (NO_FILE), or a ratio has nothing to divide by (NO_SPREAD). Never read empty as 0.
+- At a fire, a minute-end setting shows the last full minute; a fire-second setting the window ending at the fire.
+
+**Who reads it.** Left out of this copy: which of our strategies and labels read these settings, and how. (The empty lines keep the line numbers that other documents name.)
+
+
+
+
+
+**The five decisions.** Left out of this copy: which setting helps with the entry, the side, fade or ride, the exit and the why. Every card has to say it for all five. (The empty lines keep the line numbers.)
+
+
+
+
+
+
+
+
+
+**The settings.** The range of a window [s, e] (s = e - W): the highest less the lowest mid among the tops that stand at some moment of it (rule 3). Percent and ratios to 6 decimals, a fraction to 8, basis points to 4.
+
+| Setting | Window | Read at | Value | Unit | Metrics |
+|---|---|---|---|---|---|
+| S01 | 60 s | minute end | the range over the mid at e | pct | CUBE.range_60s |
+| S02 | 300 s | minute end | the same | pct | CUBE.range_300s |
+| S03 | 60 s, and the 60 s before | minute end | S01 at e less S01 at e - 60 s | pct points | CUBE.range_accel (O2) |
+| S04 | 30 s | fire second | the range over the mid at e | fraction | EF.ef_range_30s |
+| S05 | 120 s | fire second | the same | fraction | EF.ef_range_120s |
+| S06 | 30 s | minute end | the same | bps | N.mid_range_30s_bps |
+| S07 | 60 s and 300 s | minute end | the 60 s range over the 300 s range | ratio | R.range60s_over_range300s |
+| S08 | 300 s, five 60 s bars | minute end | the 300 s range over the mean range of its five minutes | ratio | R.range300s_over_atr300 (O3) |
+| S09 | 60 bars of 60 s | minute end | the mean range of the last 60 minutes over the mid at e | pct | S.atr60_pct (O3) |
+| S10 | 8 h | fire second | (the mid at e less the 8 h low) over (the 8 h high less the low) | 0 to 1 | EF.ef_range_pos (O4) |
+
+**The scale (measured from raw).** Filled by the test run (T6): no measured number is written in step 1.
+
+**Limits (measured).** Filled by the test run (T6). From the stream doc: on 28 Jul the book_ticker stream has 35 outages, 5,908 s in all (F8); every window that touches one is empty BOOK_HOLE (an 8 h window touching any of them: the 8 h after it).
+
+## 2. Inputs and outputs
+
+**Inputs**, for a day D:
+
+| Input | File | Days read |
+|---|---|---|
+| book_ticker, the top of the book | book_ticker_<SYMBOL>_<YYYY-MM-DD>.csv.gz, through code/prod_reader_book_ticker_v2.py | D; D-1 (an 8 h or 1 h window starting before 00:00, and the fallback of C1's rule 2); D-2 only when rule 2 falls back from a moment of D-1 |
+| quotes (the variant beside, switched off) | quotes_<SYMBOL>_<YYYY-MM-DD>.csv.gz, through code/prod_reader_quotes_v2.py | the same days |
+| roster | knowledge/roster/ROSTER_<monday>.csv | the week of D |
+| the moment e | given by the caller (a fire second) | |
+
+Store and packs as C1 (a planted store keeps its packs inside itself, <store>/_packs).
+
+**Outputs**, per setting, for each roster coin: a value at each of the 1,440 minute ends of D, and at any moment the caller names, or empty with its reason. A row is (coin; as_of; value or None; known_at; stale; empty_reason; flags). The 8 stamps:
+
+| Stamp | Content |
+|---|---|
+| producer | C3, its two readers and the stamper, each with sha16 |
+| source | every file read, each with sha16 |
+| as_of | e |
+| known_at | the latest arrival of the rows that stand in the windows the value uses; empty: e |
+| age_at_entry | at a fire: the fire second less as_of |
+| max_staleness | 30 s (the stream's normal gap) |
+| stale | true when the value is empty BOOK_HOLE |
+| empty_reason | none, or the reason |
+
+- Beside, switched off: <setting>.quotes_off (the same rules on the quotes files); at a fire, <setting>.fire_second_off for a minute-end setting.
+- Empty reasons: NO_ROSTER, NO_FILE, BOOK_HOLE, NO_SPREAD.
+- Flags: none (as C1: a bad row never stands).
+
+C1's reasons pass through with C1's meaning; NO_SPREAD (C5's name) here: a ratio or a place whose divisor range is 0.
+
+## 3. Where the information comes from, and how it is processed
+
+**Source.** As C1 (CARD_C1_V2 part 3): Tardis book_ticker files read only through prod_reader_book_ticker_v2.py (quotes through prod_reader_quotes_v2.py), the week's roster.
+
+**Processing.** Each line is a requirement; its ruling is in brackets.
+1. The top standing at a moment tau, its mid, and whether it is known: C1's rules 1, 2, 4 and 5, word for word (the last good row of the file of tau's day stamped at or before tau and received by tau, else of the day before; known when stamped at most 30 s before tau; NO_FILE when a file it must read is missing) [CARD_C1_V2].
+2. The window of a setting ending at e is [s, e] with s = e - W, both ends in.
+3. The range of [s, e]: the highest mid less the lowest mid among the tops that stand at some moment of [s, e]: the top standing at s and every top that comes to stand at a moment of (s, e]. A row that never stands (a later row of the same moment and file is the one that stands, or a bad row) is not in it.
+4. The range is known when the top is known at every moment (every microsecond) of [s, e]; else BOOK_HOLE (stale). NO_FILE first, when a file the window needs is missing (C1 rule 5's order).
+5. S01, S02: the range over the mid at e, times 100; S04, S05: the range over the mid at e (a fraction); S06: times 10,000.
+6. S03: S01 at e less S01 at e - 60 s (each rounded as rule 10), exact; empty when either is, e's reason first (O2).
+7. S07: the 60 s range over the 300 s range ending at e (exact ranges); the 300 s range 0: empty NO_SPREAD, not stale.
+8. S08: the 300 s range over the mean of the ranges of its five minutes ([e - 300 s, e - 240 s], ..., [e - 60 s, e]: each closed, so a minute's range holds the top it opened with, the true range); the mean 0: NO_SPREAD. S09: the mean of the ranges of the 60 minutes ending at e, over the mid at e, times 100 (O3).
+9. S10: (the mid at e less the low of [e - 8 h, e]) over (the high less the low); the range 0: NO_SPREAD (O4).
+10. Rounding: once, at the end, a tie away from 0, never -0: percent and ratios to 6 decimals, the fraction to 8, basis points to 4 [C1 rule 8].
+11. known_at: the latest arrival of the rows that stand in the windows the value uses; empty: e.
+12. The coins: the week's roster by its Binance symbols; without a roster file every setting is empty NO_ROSTER, not stale [C1 rule 11].
+13. At a fire: a minute-end setting gives the last full minute, with <setting>.fire_second_off beside; a fire-second setting's windows end at the fire [C1 rule 12].
+14. Beside, switched off: <setting>.quotes_off (rules 1 to 13 on the quotes files) [the JUDGE's ruling].
+15. Every file is checked against its expected sha16; a changed file stops the run [C1 rule 15].
+
+**OPEN choices** (the recommended one first, applied; for the JUDGE). O1 is ruled: book_ticker, quotes beside.
+- O2 CUBE.range_accel (the record has no words for it). A (applied): the 60 s range less the 60 s range of the minute before (points: widening plus). B: the 60 s range over a fifth of the 300 s range.
+- O3 The ATR of R.range300s_over_atr300 and S.atr60_pct (no words but the names). A (applied): the mean range of one-minute windows, each closed at both ends (it holds the minute's opening top, so it is the true range); atr300 = the five minutes of the 300 s, atr60 = the last 60 minutes. B: atr60 = the last 60 seconds' range.
+- O4 EF.ef_range_pos (its group close_8h_ctx: the 8 h context). A (applied): the place of the mid at e in the 8 h high-low range. B: the place of the mid at e in the 300 s range.
+- O5 A hole inside a window. A (applied): the range is empty BOOK_HOLE when the top is unknown at any moment of it. B: the range of the known moments only.
+- O6 The scale of a range. A (applied): over the mid at e. B: over the mid at s, or over the low.
+
+## 4. Edge cases
+
+Each case is a small planted input (the book grammar of code/plant_Q2_v2.py) and its exact answer. Roster BTC and ETH; the case's coin BTC unless said; m 12:00; times in seconds from m. The background: every coin's book holds a row every 10 s repeating the top that stands among the planted rows (mid 100 until one stands). "101 at -30 s, back at -20 s" = a top of mid 101 (bid 100.99, ask 101.01) planted at -30 s and a top of mid 100 at -20 s. The EDGES file writes answers without trailing zeros. C3 reads the top as C1: C1's stream cases (CARD_C1_V2 E1 to E52) hold for its rule 1.
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| E1 | a changed file | BTC's book file of D changed | every setting refused |
+| E2 | one spike, every setting | 101 at -30 s, back at -20 s | S01 1; S02 1; S03 1; S04 0.01; S05 0.01; S06 100; S07 1; S08 5 (1 over the mean of 0, 0, 0, 0, 1); S09 0.016667 (1 of 60 minutes); S10 0 (the mid at e is the 8 h low) |
+| E3 | the top at s counts | 101 at -60 s, back at -59 s | S01 1 |
+| E4 | a spike ended at s | 101 at -70 s, back at -60 s | S01 0; S02 1 |
+| E5 | ended just after s | 101 at -70 s, back at -59.999999 s | S01 1 |
+| E6 | a row that never stands | 102 then 101, both at -5 s | S01 0.990099 (101 less 100, over 101) |
+| E7 | a bad row | a crossed row at -5 s | S01 0 |
+| E8 | a hole in the window | quiet -95 to -50 s (the top at -60 s is 40 s old) | S01, S02 empty BOOK_HOLE, stale; S06 0 |
+| E9 | the longest gap still known | quiet -45 to +1 s; 100 at -19.999999 s (30.000001 s after the row at -50 s: its last moment before, -20 s, is 30 s old) | S01 0; S06 0 |
+| E10 | a gap of 30.000002 s | quiet -45 to +1 s; 100 at -19.999998 s (the moment -19.999999 s is 30.000001 s old) | S01, S06 empty BOOK_HOLE, stale |
+| E11 | midnight | m 00:00; 101 at -30 s, back at -20 s (D-1) | S01 1; S09 0.016667 |
+| E12 | the hour needs D-1 | m 00:30; BTC's book file of D-1 missing | S09 empty NO_FILE; S01 0 |
+| E13 | the 8 h place | 99 at -3,600 s, back at -3,590 s; 101 at -1,800 s, back at -1,790 s; 100.5 at -5 s | S10 0.75 |
+| E14 | no move | nothing | S01 to S06, S09: 0; S07, S08, S10 empty NO_SPREAD, not stale |
+| E15 | two spiked minutes | 101 at -90 s, back at -85 s; 101 at -30 s, back at -25 s | S08 2.5; S07 1; S03 0 |
+| E16 | at a fire | a fire at +30 s; 101 at +10 s, back at +20 s | S01 0, the window ending at the fire beside 1; S04 0.01; S05 0.01; S10 0 |
+| E17 | quotes beside | the book as E2; the quotes 102 at -30 s, back at -20 s | S01 1, quotes beside 2 |
+| E18 | known_at | quiet -15 to +1 s; 101 stamped -12 s, received -9.5 s | S01 0.990099, known_at -9.5 |
+| E19 | received after e | 102 stamped -1 s, received +5 s | S01 0; S04 0 |
+| E20 | no roster | no roster file | S01 empty NO_ROSTER, not stale |
+| E21 | file missing | BTC's book file of D missing | S01 empty NO_FILE, not stale |
+| E22 | a full day | a whole day | 1,440 rows a coin |
+| E23 | another coin | ETH 103 at -30 s, back at -20 s; the case's coin ETH | S01 3 |
+
+## 5. Test cases (run in the test step)
+
+| Test | What runs | Passes when |
+|---|---|---|
+| T1 Edge cases | each case planted as files (plant_Q2_v2.py), run through the producer (prove_C3_v1.py) | every setting the case is about gives its exact answer, stamps and variants |
+| T2 Two readings | each case through the independent reading (oracle_C3_v1.py), with edges_check_v14.py --card | it equals the hand answer |
+| T3 Real days | 17 Sep: every setting for 3 coins at every minute end, against the independent reading run on the day's rows (on the runner) | every value equal, or the difference explained to the row |
+| T4 Stamps and empties | every row of a day | the 8 stamps filled; empty never 0; known_at never after as_of |
+| T5 Same bytes | day() run twice | the same hash |
+| T6 Levels | from T3 | the scale written into part 1 |
+
+**Results (5 Oct 2026, the Q2 lane; runner job 5036).**
+- T2: edges_check_v14.py --producer C3 --tag C3 --card CARD_C3_V2.md --selftest: SELFTEST: ALL EXPECTATIONS HOLD; EDGES C3: 23 cases, 10 settings: PASS (oracle_C3_v1.py, and again with oracle_C3_v2.py, whose real-day reading finds a file's rows once per file).
+- T1: T1 C3: 23 cases planted and run through prod_C3_v1 from EDGES_C3_V1.tsv: PASS (19.7 s, 8 workers).
+- Breaks, each caught: 31 s instead of 30 for a known top 3 failures; a bad row standing 1; a row standing once stamped, received or not, 2; the top standing at s left out of the range 4.
+- T3 17 Sep: BTC, ETH, PENGU, every setting at the 1,440 minute ends (S10, the 8 h place, at every 10th), book and quotes: 78,624 of 78,624 values equal to the independent reading on the day's rows.
+- T4: 1,382,400 rows of 17 Sep stamped, the 8 stamps each; the stamper refused a value beside a reason and a known_at after as_of (2 of 2): PASS.
+- T5: day() of 17 Sep twice: f71a9de2df2d7988 both times: PASS.
+- day() of 17 Sep: 1,382,400 rows in 30.0 s with 8 workers.
+- T6: not run.

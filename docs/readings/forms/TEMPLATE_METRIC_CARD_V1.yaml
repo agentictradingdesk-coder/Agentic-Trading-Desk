@@ -1,0 +1,93 @@
+# TEMPLATE OF A BUILD METRIC CARD (EDGE1, 18 Oct 2026; BUILD_DEFINITION_WORKPACKAGES_V2). Copy to
+# team/RAWCHECK/notes/BUILD/<PRODUCER>/<ID>_V1.yaml, fill every key ('none' is written, never left out), then run
+#   cd team/RAWCHECK/code && python3 -B -m rawcheck.build_register ../notes/BUILD/<PRODUCER>/<ID>_V1.yaml
+# It writes <ID>_V1.agent.jsonl and <ID>_V1.md only when there are 0 problems. The worked example is COST/K1_V1.yaml.
+# Every rule of ADDON_ARCHITECTURE_V4 holds; the checker enforces the ones marked (checked).
+kind: build_metric                 # (checked)
+id: XN                             # the BUILD_ITEMS_V3 id; the file name starts with it (checked)
+producer: COST                     # COST, BOOKX, VOLX, POSX, LIQX, FLOWX, RETX, TIMEX, CALX (checked)
+item: 'the BUILD_ITEMS_V3 item text, verbatim'
+tier: BUILD                        # BUILD_FIRST, BUILD, BUILD_TEST (+ test_condition), REBUILD (+ rebuilds), FIX, LOW (LOW: the short card) (checked)
+name: what it is, in plain words (the name must say what the value is: RULING 3)
+status:
+  drafter: SEAT
+  reviewer: OTHER_SEAT             # never the drafter (checked)
+  edition: 1
+  signed: false                    # true only after the reviewer's REVIEW <ID> OK; then signed_by: '<SEAT> <UTC stamp>' (checked)
+means: one or two lines a trader understands
+example: a worked example in plain words with its numbers
+formula: >-
+  exact: the interval (u - 60 s, u] or the window, every operation, the order of rows, ties, what is in force, rounding (none: float64)
+source:
+  kind: paper                      # paper, doc, tool, ours (checked)
+  ref: author year, journal or official doc with link; or the RESEARCH_TOOLS_V1 row
+  # for kind tool also: tool, version, licence, difference (from our definition) (checked)
+inputs:                            # one entry per input (checked)
+  - kind: year                     # year (a B group setting), reader (raw through prod_reader_*), addon (another add-on name), file, clock
+    ref: C13 S05                   # year: group and setting, by what it really is (RENAMED_READERS_V1)
+    card: CARD_C13_V5 / OUR_RULE_...   # its card
+    verdict: LIMITS                # CLEAN or LIMITS in LAYER_REGISTER_V32 or later; NOT_CHECKED needs waits_for and blocks signing (checked)
+    rule_in_force: the row in force at the moment (the last row with as_of <= u and known_at <= u)
+    stale_rule: when the input is too old to use
+    days: D, D-1 (a window crossing 00:00), or the days before D of a window
+  # - kind: reader
+  #   ref: prod_reader_book_ticker_v2    # (checked: starts prod_reader_)
+  #   exists: true                       # false: a new reader, then data_check: '...' (checked)
+  #   stream: book_ticker (...)
+overlaps: none                     # or [{setting: 'D2 S04', kind: copy | other_metric, why}] (copy = same state, other source: a cross-check)
+per_coin: price step, 1000-coins, thin coins, 4 h and 1 h funding coins, coins missing on Hyperliquid, coins entering or leaving the roster
+time: hour, weekend, funding settles, quarter hours, crash days, the 00:00 start (the CARRY of D-1), the first year day
+output:
+  group_file: X1/day=<D>/<PRODUCER>.parquet      # (checked)
+  names:                           # S numbers given by the producer card, unique in the producer (checked by --index)
+    - name: S01
+      label: short_snake_label
+      units: bps / USDT / share 0 to 1 / count / minutes
+      value_kind: float            # float, whole, word, decimal (checked)
+      decimals: none               # none = full float64 (the default); or 0 to 15, rounded once by the writer with numpy.round (checked)
+      means: one line
+      # never: ['a trap of this name only']   # every list item a quoted string (a ': ' inside makes a mapping) (checked)
+      # max_staleness_s: 86400              # this name's own, when it differs from output.max_staleness_s (checked)
+  grid: minute                     # minute (1,440 points) or 5s (17,280, minute ends included): 5s only on a reader, A1, C1 or the clock (checked; BUILD_ITEMS_V4)
+  cadence: minute end (1,440 rows per coin per day, u = 00:00 to 23:59 of D)   # 5s: 'every 5 s (minute ends included)' (checked)
+  as_of_rule: as_of = u
+  known_at_rule: known_at = ... so known_at <= as_of        # (checked: every row, empty rows too)
+  empty_reasons:
+    - reason: NO_DATA              # upper-case words (checked); NO_HISTORY required when window_days > 0 (checked)
+      when: exactly when
+  stale_rule: when stale = 1
+  max_staleness_s: 60              # a number (checked)
+  window_days: 0                   # whole days before D the value reads (checked)
+  no_history: none                 # when window_days > 0: when the window first fills and what is written before (checked)
+  fit_rule: none                   # or 'parameters from days before D only, refit ...' (checked: says before D)
+  fifths: none                     # (checked)
+  flags: none                      # or [{flag: UPPER_WORD, when}]
+edge_cases:                        # each with its exact worked answer
+  - case: E1 ...
+    input: planted rows
+    answer: exact values
+unit_tests:                        # at least 3, planted rows and exact answers (checked)
+  - test: U1 (E1)
+    planted: ...
+    expect: ...
+mutants:                           # at least 2 planted mistakes, each with the test that catches it (checked)
+  - mutant: M1 ...
+    caught_by: U1 (the value it gives instead)
+real_check:
+  points:                          # at least 2, each named for its case; never JUL_UNSEEN, FINAL_BLOCK or from 1 Aug 2026 (checked)
+    - point: 2026-03-08, BTCUSDT, 12:00 to 12:59
+      why: the case it covers
+  pass: the tester recomputes from this card's words, never the builder's code; floats within 1e-9 relative, words equal
+meaning_check:
+  pass_lines: [what would show the value does not mean its name, with the level that passes]
+  report_only: [what is shown, not judged]
+conclude:
+  may: [what a reader may conclude from the values]
+  never: [what a reader may never conclude]
+readers: none yet                  # or the chains, labels, lab tables that will read it
+implementation:
+  how: vectorised over the day and all coins; the kernel; no loop over rows or minutes in Python
+  kernel: addon_grid_v1.<kernel>   # one of ADDON_ARCHITECTURE_V4 section 9's kernels, or 'new: <name>' with why
+  memory_mb: 200                   # a number, a target (checked)
+  seconds_share: 2                 # seconds per day, all coins, compute only (the reader pass is the producer's), a target (checked)
+data_checks: none                  # or [{what, who}]

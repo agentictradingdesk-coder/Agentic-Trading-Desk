@@ -1,0 +1,39 @@
+# The settings of the connector "serena" for this project (.mcp.json, team.toml [connectors.serena], book chapter 22).
+# It looks things up in the code for builders and testers, and it changes nothing. Its "planning mode" is only a request:
+# started that way it still offered tools that write (24 December 2026). Two lines here are the lock, read_only and
+# fixed_tools: these seven, whatever a newer version brings along. python3 tools/mcp_config.py --check asks the server
+# itself whether they hold. The other lines are its own defaults; it writes them in when they are missing.
+project_name: "the lab"
+language_servers:
+- python
+read_only: true
+fixed_tools:
+- find_symbol
+- find_referencing_symbols
+- get_symbols_overview
+- find_implementations
+- find_declaration
+- get_diagnostics_for_file
+- initial_instructions
+default_modes:
+added_modes:
+included_apis: []
+excluded_apis: []
+excluded_tools: []
+included_optional_tools: []
+symbol_info_budget:
+language_backend:
+agent_interface:
+line_ending:
+read_only_memory_patterns: []
+ignored_memory_patterns: []
+ls_specific_settings: {}
+ignored_paths: []
+ls_workspace_folders:
+- .
+ls_additional_workspace_folders: []
+ignore_all_files_in_gitignore: true
+initial_prompt: ''
+encoding: utf-8
+activation_command:
+activation_command_timeout: 180.0

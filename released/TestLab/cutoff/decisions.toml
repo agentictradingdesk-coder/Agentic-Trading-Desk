@@ -1,0 +1,34 @@
+[[decision]]
+what = 'which rows a cut copy keeps, and which output rows are compared'
+value = 'the copy keeps input rows with time at or before the cut (rows with time after the cut are removed); output rows with --out-time at or before the cut are compared'
+source = 'ask: random cut times). For each cut the test writes a copy of the input with every row after the cut removed, runs the tool'
+
+[[decision]]
+what = 'the key the compare tool matches output rows by'
+value = 'the columns the caller gives as --key, passed as is to the compare tool; cutoff chooses no key'
+source = 'ask: testlab/tools/compare, never its own comparison). Any difference is a finding: the cut, the key, the column, the value with'
+
+[[decision]]
+what = 'what counts as a finding'
+value = 'every row of the compare tool output (a differing cell, or a row in one run only), with no tolerance'
+source = 'ask: testlab/tools/compare, never its own comparison). Any difference is a finding: the cut, the key, the column, the value with'
+
+[[decision]]
+what = 'the planted column and the tool given it'
+value = 'a column planted_next holding the next row value of the input time column, built anew in each table a run is given (the full input and each cut copy, each sorted by time, its own last row empty), so the last kept row of a cut copy holds empty where the full input holds the later row value; cutoff runs a pass-through tool (copies its input to its output) on these tables, keyed by the input time column, and the column is caught when at least one cut gives a finding. The tool given that column is this pass-through tool, not the tool under test, because a generic tool under test cannot be made to read a column it does not know'
+source = "ask: and without later rows. It also plants one column that holds the next row's value and checks that a tool given that"
+
+[[decision]]
+what = 'where --random N draws its cut times from'
+value = 'N distinct values of the input time column, drawn with the generator seeded by --seed (all of them when the input has fewer than N). A cut copy keeps the rows at or before the cut, so a time between two input times gives the same copy as the earlier one: the input own times are every different copy a cut can make, and drawing from them draws among every possible cut test with no repeat'
+source = 'ask: random cut times). For each cut the test writes a copy of the input with every row after the cut removed, runs the tool'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = cuts, n_pass = cuts with no finding, n_fail = cuts with a finding; PASS only when n_fail is 0 and the planted column was caught'
+source = "ask: column is caught (the test proves it can fail). Output, in parquet: one row per finding and one row per cut with its"
+
+[[decision]]
+what = 'receipt pass_line and pass_line_utc (the receipt tool refuses empty text)'
+value = "pass_line = 'n_fail = 0 and planted caught', pass_line_utc = started_utc"
+source = "ask: counts, and one receipt in the lab's receipt shape (testlab/tools/receipt). Generic: any tool with one table in and out."

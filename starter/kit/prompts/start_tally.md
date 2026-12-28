@@ -1,0 +1,1 @@
+../../../prompts/start_tally.md

@@ -1,0 +1,29 @@
+[[decision]]
+what = 'order of the children and when the fill is not run'
+value = 'run calls cache_every_coin_zip check D first; cache exit 3 means a zip not out, so the fill is not run and the call goes to waiting with the coin the cache names; cache exit 1 or 2 is FAILED cache exit n, exit 1. Only after cache exit 0 the fill runs, and only after fill exit 0 the check runs (DESIGN step 1 a-c)'
+source = 'ruling: testlab/rulings/build_fill_step_5.md'
+
+[[decision]]
+what = 'exit codes'
+value = '0 OK and SHORT, 3 WAIT, 4 LATE, 1 FAILED or MISSING (DESIGN Meanings decided: exit codes)'
+source = 'ruling: testlab/rulings/build_fill_step_5.md'
+
+[[decision]]
+what = 'WAIT against LATE'
+value = 'LATE at or after 10:00:00Z of D+1 by --now (default the call UTC time), WAIT before it: fill D: WAIT FILL_WAITING D coin expected D+1T08:00Z exit 3, fill D: LATE DAY_LATE D coin exit 4; nothing else run in that call (DESIGN step 1d and Meanings decided: LATE)'
+source = 'ruling: testlab/rulings/build_fill_step_5.md'
+
+[[decision]]
+what = 'the check line to the end word'
+value = 'the check one line L, carried word for word: L starts B0 fill OK -> OK exit 0; L starts FILL_SHORT -> SHORT exit 0 (build now and a case); L starts FILL_MISSING -> MISSING exit 1; anything else -> FAILED check said L exit 1. The B0 line is never recomputed, CAUGHT_D.tsv never read (DESIGN step 1c, Meanings decided: SHORT, Never recompute)'
+source = 'ruling: testlab/rulings/build_fill_step_5.md'
+
+[[decision]]
+what = 'what makes a union made from the fill (covers)'
+value = 'COVERED only when U/UNION_D_D.tsv and U/UNION_D_D.from.txt both exist and from.txt first line equals R/fill_D/feed; else NOT COVERED D with no union of D, union of D made from the recorder alone (tsv without from.txt) or union of D made from the other root, exit 3. This tool makes no union and writes no from.txt (DESIGN step 2 and Meanings decided)'
+source = 'ruling: testlab/rulings/build_fill_step_5.md'
+
+[[decision]]
+what = 'the real day the test_real_ tests read'
+value = 'day 20261209, read only, through the recorder sealed day folder (answers.toml real_days); every write goes to a temp test root. The ask Accepted when names a replay of 9 Dec, and the keeper REAL GATE needs a test_real_ test on the real_sample store; R12 in DESIGN names the recorder days as this tool job (not research data), so no research day after 31 May is read and planted roots carry every other test'
+source = 'ruling: testlab/rulings/build_fill_step_5.md'

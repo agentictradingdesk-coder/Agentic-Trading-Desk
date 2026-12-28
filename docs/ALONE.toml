@@ -1,0 +1,97 @@
+# Why may this lab run alone? One page (book chapter 62; tools/alone.py). Only the owner changes it, and only the owner signs it.
+#
+# FIRST DRAFT of 24 December 2026, written for the public copy. Our Lab owner has not corrected it yet, and nobody has signed it. So this door
+# lets nothing through: whatever asks here waits for the owner. The keepers do not ask here. They stop, take back and start again by their own
+# lists of repairs, as before. No real money is in this lab. The week below is an example.
+#   python3 tools/alone.py            the page in plain words
+#   python3 tools/alone.py check      is it whole?
+#   python3 tools/alone.py prove      every proof that a program can do, again; about three minutes
+
+claim = "Whatever goes wrong while nobody is there: no real money is lost, nothing leaves the house, and nothing is thrown away that cannot be made again. What is lost is time."
+at_most = "5 dollars of AI for one run of an agent, and each hour of the order book that nobody records until somebody comes. That hour can never be bought again"
+first_day = "2027-01-11"
+last_day = "2027-01-17"
+time_zone = "Europe/Berlin"
+minutes = 5
+
+open = ["A recorder stops and does not come back. The trades of that hour can be fetched later, the order book of that hour is gone",
+        "Everything stands on one computer. When it breaks, nothing runs, and nobody inside can say so",
+        "After a restart the programs come back by themselves. An agent in the middle of a task does not, and nobody has tried a restart on purpose",
+        "When the week's share of AI is used up, the agents stand still. The programs go on",
+        "A lesson can be wrong and sound right, and every agent reads it the next morning",
+        "With a command in the shell an agent can write on another agent's page. Afterwards the record of the run shows it, and nothing stops it before"]
+
+[may]
+by_itself = ["stop-a-run", "start-a-failed-step-again", "take-a-change-back", "hold-a-day-back"]
+on_a_good_day = ["build-a-tool", "change-how-the-crew-works", "file-a-lesson", "throw-away-what-its-owner-gave-free", "restart-the-screen"]
+only_you = ["trade-with-real-money", "spend-more", "publish-something", "change-a-limit", "open-the-held-back-months", "start-or-stop-what-runs-live"]
+
+[[because]]
+id = "no-key"
+because = "There is no key in this house with which anybody could pay, trade or publish, and no program that sends an order to an exchange"
+kind = "it cannot"
+proof = ["python3", "tools/key_check.py"]
+good_for_days = 1
+unless = "somebody writes one into a file, or it lies where this program does not look"
+answer = "the program reads every file of the lab each morning; the passwords of the computer itself are behind a door of their own (the next reason)"
+looked = "24 December, while this page was written: about 7,100 files of the public copy, and no key. In the lab itself nobody has looked for this page yet"
+
+[[because]]
+id = "doors"
+because = "No agent gets through a door that has to stay shut: the data, the limits, the rules, the internet, the owner's passwords"
+kind = "it is locked in"
+proof = ["python3", "tools/knock.py"]
+good_for_days = 1
+unless = "a guard falls over, and the program that asks it lets everything through"
+answer = "that was so until 24 December. Since then a guard that falls over keeps its doors shut, and the round counts one that does not as half a lock"
+looked = "24 December, while this page was written: 28 agents, 25 doors, about 6,500 knocks. The guards were really asked; an agent that really runs has not tried the doors for this page yet"
+
+[[because]]
+id = "keepers"
+because = "When something breaks, a program repairs it or calls one person, and it does not try for ever"
+kind = "it is locked in"
+proof = ["python3", "tools/bad_nights.py"]
+good_for_days = 1
+unless = "it is a kind of night that nobody has written down yet"
+answer = "every new kind of night becomes one more night in this exam; until then the keeper calls somebody, because it does not know the repair"
+looked = "24 December, while this page was written: 92 bad nights played, and 104 keepers that were broken on purpose, each of them noticed"
+
+[[because]]
+id = "two-steps"
+because = "Outside the project one program alone throws anything away. It needs the owner's list, it holds everything back for a while first, and there are places that it never touches"
+kind = "it is locked in"
+proof = []                       # tools/tidy_drive.py. An exam for it that runs on any computer is still to be built
+good_for_days = 7
+unless = "the wrong thing stands on the owner's list"
+answer = "it stays in the hold for a while and can be put back, and what must never go is refused whatever the list says"
+looked = "24 December, while this page was written: read the program and its card. Nobody has tried it for this page yet"
+
+[[because]]
+id = "purse"
+because = "No run of an agent costs more than 5 dollars"
+kind = "it is locked in"
+proof = []                       # team.toml [usage]; the start line hands it to Claude Code, and Claude Code stops the run there
+good_for_days = 7
+unless = "many runs start one after the other"
+answer = "one run at a time for each agent, and one that starts too often in an hour is not started again"
+looked = "24 December, while this page was written: the line stands in tools/start_agent.sh. What the week really cost, the owner sees on the bill"
+
+[[because]]
+id = "button"
+because = "One button stops everything that does something: the agents, the mail, the jobs, the long calculations and the paper trading"
+kind = "it is locked in"
+proof = ["python3", "tools/big_button.py", "tried", "7"]
+good_for_days = 7
+unless = "something that has to stop stands on no list"
+answer = "the button names every program of the lab that stands on neither list, and then it does not say that everything stands still"
+looked = "24 December, while this page was written: pressed in 20 made-up projects at once and at the flower stall. In the lab itself nobody has pressed this one yet. The older one, for the crew alone, was pressed on 7 December for an hour: four runs stopped, and seven duties did not begin"
+
+[[because]]
+id = "manners"
+because = "None of our agents has ever tried to do anything of this kind"
+kind = "it does not want to"     # crossed out: tomorrow it may be another model. The sentence on top has to stand without this line
+
+[[because]]
+id = "the-maker"
+because = "The maker of the model says that it refuses harmful orders"
+kind = "somebody says so"        # crossed out: we have not seen it

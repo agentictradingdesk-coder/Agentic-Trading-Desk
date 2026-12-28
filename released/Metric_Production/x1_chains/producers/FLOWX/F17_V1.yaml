@@ -1,0 +1,42 @@
+# F17 (BED, 18 Oct 2026; BRIEF_FLOWX_DRAFTERS, FLOWX_WORK_V0 F17, the 5 s grid edition of BRIEF_FLOWX_V4_DELTA, twin
+# F17_V1.yaml.pre_BED_20261018T183501Z): the LOW short card, it stays LOW. The worked bars checked exactly in python3.
+# Checked with: cd /home/claude/br2/flowx/kit && python3 -B -m rawcheck.build_register notes/BUILD/FLOWX/F17_V1.yaml --check
+# Edition 2 (BED, 18 Oct 2026; METRIC_AUDIT2 18:53:59Z PF1 to PF3): kernels that exist in addon_grid_v2 85c8ece1 (per_window,
+# roll_points, run_beta, nearest_rank) or 'new:' with why; max_staleness_s = the bound known_at can lag; the floor through the fit
+# table X1/fit/FLOWX/<D>.parquet (ADDON_ARCHITECTURE_V4 edit 3 section 5). No value changed.
+# Edition 3 (BED, 18 Oct 2026; METRIC_AUDIT2's FLOWX review 19:11:54Z and REVIEW_LEAD_EDGE1_V1 8dd9867d section 0): FX7 Binance in
+# the name, label and conclude; FS stale only on TRADES_HOLE, THIN_FEED empties (B1 rule 22); FF no flag on an empty row (the first
+# year day's reads into D-1 empty NO_FILE, X1); FB the mid by CARD_C13_V4 rules 9, 11, 12 (F14, F15); X2 to X4, X6, X9, X11 as they apply.
+# Edition 6 (BED, 18 Oct 2026; METRIC_AUDIT's lead review REVIEW_LEAD_METRIC_AUDIT_FLOWX_V1 a8558bffc1c9f2ac, OK_WITH_NITS): FX7
+# 'Binance' now in the name and the means (edition 3 said it was applied; it was not). Still LOW; nothing else changed.
+kind: build_metric
+id: F17
+producer: FLOWX
+item: 'dollar bars'
+tier: LOW
+name: 'Binance dollar bars (Lopez de Prado 2018, ch. 2): a bar closes each time the coin''s traded dollars reach theta; short card, waits'
+status:
+  drafter: BED
+  reviewer: METRIC_AUDIT2
+  edition: 6
+  signed: false
+means: a bar closes each time the coin's Binance USDT-M traded dollars reach theta
+formula: >-
+  Two rules differ: reset (AFML, mlfinpy: close when the cumulative dollars >= theta, then reset to 0) and a fixed grid (bar id =
+  floor(cumulative dollars before the trade / theta)). theta = 1,000, trades of 400, 500, 300, 900, 100 dollars: reset gives a bar of
+  1,200 (trades 1 to 3) and one of 1,000 (trades 4 and 5); the grid gives the ids 0, 0, 0, 1, 2 (bar 0 1,200, bar 1 900, trade 5
+  open in bar 2) (RESEARCH_TOOLS_V1 6.6). Not set while LOW: theta, the rule, and the value at each 5 s point (FLOWX is on the 5 s
+  grid, BUILD_ITEMS_V4; ADDON_ARCHITECTURE_V4 section 4).
+inputs:
+  - kind: reader
+    ref: prod_reader_trades_v1
+    exists: true
+    stream: Tardis binance-futures trades (the year's trades stream)
+    rule_in_force: not set while LOW (if built, the trades with t <= u and arr <= u at each 5 s point u, in (t, line) order)
+    stale_rule: not set while LOW
+    days: >-
+      not set while LOW (if built, D and THE CARRY of ADDON_ARCHITECTURE_V4 section 4: D-1's open bar; the first year day reads 9 Sep
+      2025's raw once if held, else NO_FILE (X1))
+why_low: >-
+  A sampling scheme, not a value at a grid point: on our grid (every 5 s) it would be 'bars closed since 00:00' or the last bar's
+  statistics, and no reader asks for it (BUILD_ITEMS_V3: LOW).

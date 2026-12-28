@@ -1,0 +1,31 @@
+{
+ "doc": "pct V1.0 (LAYERS 30 Oct 2026): the only changes made to copied files. Each 'old' occurs exactly once in the dev source (bin/home_v1.py vendor refuses otherwise). Every change replaces a machine path by a value from the settings file that pct.sh exports; with the settings' values (the nightly's own defaults) the code behaves as in the dev tree.",
+ "patches": {
+  "tree/team/LAB3/code/lab3/bands.py": [
+   {
+    "old": "PCT_ROOT = os.environ.get('LAB3_PCT_ROOT') or '${HOME_DIR}/volat_store/pct24_y52v3'",
+    "new": "PCT_ROOT = os.environ.get('LAB3_PCT_ROOT', '')  # pct tool copy: the store from the settings (PCT24_ROOT; pct.sh exports LAB3_PCT_ROOT)",
+    "why": "machine path -> settings PCT24_ROOT (the same store; the nightly leaves LAB3_PCT_ROOT unset and takes this default)"
+   },
+   {
+    "old": "PCTX_ROOT = os.environ.get('LAB3_PCTX_ROOT') or '${HOME_DIR}/volat_store/pctx_v1'",
+    "new": "PCTX_ROOT = os.environ.get('LAB3_PCTX_ROOT', '')  # pct tool copy: from the settings (PCTX_ROOT)",
+    "why": "machine path -> settings PCTX_ROOT"
+   }
+  ],
+  "tree/team/LAB3/code/lab3/reader.py": [
+   {
+    "old": "ROOT = os.environ.get('LAB3_ROOT') or '${HOME_DIR}/volat_store/lab_v3'",
+    "new": "ROOT = os.environ.get('LAB3_ROOT', '')  # pct tool copy: from the settings (LAB3_ROOT)",
+    "why": "machine path -> settings LAB3_ROOT"
+   }
+  ],
+  "tree/testbed/value_audit/code/prod_FIFTHS_v11.py": [
+   {
+    "old": "ROOTS = ('${DATA_DRIVE}/volat_l0b', os.path.expanduser('~/mnt/WDBLACK/volat_l0b'))",
+    "new": "ROOTS = tuple(p for p in os.environ.get('PCTT_L0B_ROOTS', '').split(':') if p)  # pct tool copy: the l0b root from the settings (L0B_ROOT)",
+    "why": "machine paths -> settings L0B_ROOT (the second root was a VM mount, never on the Mac)"
+   }
+  ]
+ }
+}

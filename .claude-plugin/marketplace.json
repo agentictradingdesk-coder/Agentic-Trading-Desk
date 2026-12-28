@@ -1,0 +1,21 @@
+{
+  "name": "agentic-trading-desk",
+  "owner": {
+    "name": "Agentic Trading Desk"
+  },
+  "metadata": {
+    "description": "What the lab made that others can use in their own projects"
+  },
+  "plugins": [
+    {
+      "name": "lab-starter",
+      "source": "./starter",
+      "description": "A crew of AI agents for any project, and a guide that fits it to yours"
+    },
+    {
+      "name": "strategy-guide",
+      "source": "./strategy_guide",
+      "description": "From a trading idea to a strategy, or to an honest no: twelve questions, answered with your own prices"
+    }
+  ]
+}

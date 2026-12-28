@@ -1,0 +1,16 @@
+live file: tools/proc/proc_keeper.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/proc_keeper.py	2026-12-08 13:21:43
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__proc_keeper.py	2026-12-09 14:19:40
+@@ -1,8 +1,7 @@
+ #!/usr/bin/env python3
+ """The procedure keeper (lab owner, TESTLAB seat, 8 Dec 2026).
+ 
+-
+-07:52Z: (Baker's procedures P1-P8
++Each ability has its procedures with a keeper, so the lab runs on its own (Baker's procedures P1-P8 first,
+ docs/procedures/BAKER_PROCEDURES.md).
+ 
+ A program, no AI. Run every minute from the crew's tick (tools/inbox.py). For each seat with a procedures file

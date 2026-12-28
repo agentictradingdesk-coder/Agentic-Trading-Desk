@@ -1,0 +1,24 @@
+live file: testlab/keeper/door.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/door.py	2026-12-09 13:21:51
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/testlab__keeper__door.py	2026-12-09 14:38:43
+@@ -28,7 +28,7 @@
+ LAB = os.path.expanduser("~/dev/AI_Trading_Team")
+ CREDIT = [os.path.join(LAB, "tools", "api_credit.py")]
+ PYCREDIT = "/opt/homebrew/bin/python3"
+-MAX_SESSION_USD = 8.0     # 
++MAX_SESSION_USD = 8.0     # 
+ 
+ 
+ def credit_settings(base):
+@@ -357,7 +357,7 @@
+ 
+ 
+ def review(h, s):
+- """The independent reviewer of a design step: a
++    """The independent reviewer of a design step: a
+     fresh agent on Opus that sees only the research (the ask and the look-up rows) and the step's output, never the
+     builder's or the tester's reasoning. It must confirm that the step follows the research and that no decision lacks a
+     judge receipt or the owner's message id; if it disagrees, the step stays open."""

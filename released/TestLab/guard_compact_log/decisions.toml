@@ -1,0 +1,39 @@
+[[decision]]
+what = 'file hour'
+value = 'YYYYMMDDTHH taken from the line own t (the utc text V1_2 writes): its first 13 characters with - removed, no second clock read'
+source = 'ruling: testlab/rulings/guard_compact_log_2.md'
+
+[[decision]]
+what = 'which allowed opens get an o line'
+value = 'only the first open of each (store, coin, day, via) within one process; distinct is kept per process (pid), never per run or per file'
+source = 'ruling: testlab/rulings/guard_compact_log_2.md'
+
+[[decision]]
+what = 'store of an opened file'
+value = 'its folder relative to ${DATA_DRIVE}/LAB_DATA/ONE_PLACE/ without its coin= and day= parts; under numbers/ only its first two parts; a file outside ONE_PLACE its folder as stored'
+source = 'ruling: testlab/rulings/guard_compact_log_2.md'
+
+[[decision]]
+what = 'how a line is written'
+value = 'one file LOGD/<program>_<YYYYMMDDTHH>.jsonl shared by every process of the program; each line one os.write on an os.open(O_WRONLY|O_APPEND|O_CREAT) descriptor before the call returns'
+source = 'ruling: testlab/rulings/guard_compact_log_2.md'
+
+[[decision]]
+what = 'line size'
+value = 'at most 1,000 bytes with its newline; a longer refusal reason why is cut until the line fits'
+source = 'ruling: testlab/rulings/guard_compact_log_2.md'
+
+[[decision]]
+what = 'line form'
+value = 'json.dumps with separators , and : and keys in the ask order for h, o, x, f'
+source = 'ruling: testlab/rulings/guard_compact_log_2.md'
+
+[[decision]]
+what = 'footer'
+value = 'written once per process by flush(), called at normal exit by atexit and by multiprocessing Finalize; flush() returns the current file'
+source = 'ruling: testlab/rulings/guard_compact_log_2.md'
+
+[[decision]]
+what = 'copied unchanged'
+value = 'guard_v8.py and ALLOWED_DAYS.parquet byte for byte from V1_2; in guard_v9g.py only the log writing changes'
+source = 'ruling: testlab/rulings/guard_compact_log_2.md'

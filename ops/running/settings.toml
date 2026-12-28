@@ -1,0 +1,12 @@
+# The running system's settings (book chapter 55): changed only through tools/change.py, with a way back rehearsed.
+[paper]
+fresh_minutes = 90          # a price older than this is not decided on (ops/MORNING.toml R5 holds the same limit)
+venue_gap_pct = 1.0         # the second exchange must confirm the price within this
+stop_sigmas = 1.5           # the stop under every paper trade, in usual hourly moves (book chapter 44)
+min_expected_pct = 0.0      # the margin above zero a trade must expect after costs (book chapter 43)
+
+[recorder]
+streams = 8                 # the streams a sealed hour must hold
+
+[archive]
+target = "archive"          # under ops/night/: where yesterday's sealed hours are copied and read back

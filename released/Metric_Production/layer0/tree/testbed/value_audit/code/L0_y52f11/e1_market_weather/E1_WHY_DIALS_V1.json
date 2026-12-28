@@ -1,0 +1,98 @@
+{
+ "_what": "E1_WHY_DIALS_V1.json: the floors in real units of the why words (E1_WHY_ARCHITECTURE_V1.md s2); the owner's numbers; v1 proposals from the value check of 1 Oct 2026 (WHY_VALUE_CHECK_3days). Units named per dial. Read by code/why_labels.py through d('name'); never in code.",
+ "alarm_burst_ret": {
+  "value": 0.0025,
+  "unit": "fraction of price in the alarm's last 60 s",
+  "why": "0.25 percent: ADA 16:10Z -0.43 percent reads BURST, APT 11:47Z -0.012 percent reads DRIFT"
+ },
+ "alarm_burst_sig": {
+  "value": 200,
+  "unit": "the alarm's r60 signal, absolute",
+  "why": "ADA -445"
+ },
+ "liq_strong_usd": {
+  "value": 250000,
+  "unit": "dollars liquidated in the minute, roster, one side",
+  "why": "the quiet day's top fifth was 3,000 dollars; the down day's cascades a median of 974,000"
+ },
+ "liq_mild_usd": {
+  "value": 50000,
+  "unit": "dollars liquidated in the minute, roster, one side",
+  "why": "the mild words read 6,000 to 7,600 dollars without a floor: noise"
+ },
+ "trend_push_15m": {
+  "value": 0.3,
+  "unit": "percent, BTC over the last 15 minutes, absolute",
+  "why": "TREND-SELLING read -0.10 percent without a floor"
+ },
+ "trend_push_1h": {
+  "value": 0.5,
+  "unit": "percent, BTC over the last hour, absolute",
+  "why": ""
+ },
+ "alt_move_pts": {
+  "value": 0.5,
+  "unit": "points, the median coin 1-hour return minus BTC's, absolute",
+  "why": ""
+ },
+ "air_range_pct": {
+  "value": 0.6,
+  "unit": "percent, the median coin 5-minute range",
+  "why": ""
+ },
+ "chop_range_pct": {
+  "value": 0.3,
+  "unit": "percent, the median coin 15-minute range",
+  "why": "the SMALL fires' 15-minute range median 0.28, LARGE 0.78"
+ },
+ "scope_wide_share": {
+  "value": 0.4,
+  "unit": "share of coins moving the alarm's way 0.6 percent or more over the hour",
+  "why": "ADA 16:10Z 0.69"
+ },
+ "scope_near_btc": {
+  "value": 0.85,
+  "unit": "share of coins within 0.5 points of BTC's 1-hour return",
+  "why": "BTC-LED fires read 0.90 to 0.98"
+ },
+ "context_hours_pct": {
+  "value": 1.0,
+  "unit": "percent, BTC over the last 6 hours, absolute",
+  "why": "UPTREND fires' 6-hour median 2.5, DOWNTREND -0.77: the floor asks a real trend"
+ },
+ "big_extreme": {
+  "value": 1.2,
+  "unit": "percent, the median coin 15-minute range",
+  "why": ""
+ },
+ "big_large": {
+  "value": 0.6,
+  "unit": "percent, the median coin 15-minute range",
+  "why": "LARGE fires' median 0.78 on the three days"
+ },
+ "big_normal": {
+  "value": 0.3,
+  "unit": "percent, the median coin 15-minute range",
+  "why": "SMALL fires' median 0.28"
+ },
+ "fresh_newlow_min": {
+  "value": 3,
+  "unit": "minutes",
+  "why": "a new extreme the alarm's way inside the last 3 minutes = the price move still running"
+ },
+ "fresh_done_min": {
+  "value": 5,
+  "unit": "minutes without a wave",
+  "why": "ADA: paused at 4 minutes without a wave, done at 9"
+ },
+ "fresh_btc_pct": {
+  "value": 0.1,
+  "unit": "percent, BTC over the last 15 minutes: DONE needs it no longer against the bet beyond this",
+  "why": ""
+ },
+ "pos_z": {
+  "value": 1.0,
+  "unit": "the market funding z, absolute",
+  "why": "CROWDED-LONGS read a median of 1.95 and a minimum of 0.69 without a floor"
+ }
+}

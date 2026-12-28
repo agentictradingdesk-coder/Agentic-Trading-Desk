@@ -1,0 +1,73 @@
+gui/501/com.volat.feed_gatekeeper = {
+	active count = 0
+	path = ${HOME_DIR}/Library/LaunchAgents/com.volat.feed_gatekeeper.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /Library/Frameworks/Python.framework/Versions/3.11/bin/python3
+	arguments = {
+		/Library/Frameworks/Python.framework/Versions/3.11/bin/python3
+		-B
+		${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_7/code/feed_gatekeeper_v4.py
+		--health-dir
+		${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/journal_feed/health
+		--gate
+		${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_gate/BACKFILL_GATE.txt
+		--once
+	}
+
+	working directory = ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_7/code
+
+	stdout path = ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_gate/gatekeeper.out.log
+	stderr path = ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_gate/gatekeeper.err.log
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.eIuehkSkUK/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		FEED_V2_HEALTH => ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2/health
+		PYTHONDONTWRITEBYTECODE => 1
+		XPC_SERVICE_NAME => com.volat.feed_gatekeeper
+	}
+
+	domain = gui/501 [100023]
+	asid = 100023
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 8396
+	last exit code = 0
+
+	resource coalition = {
+		ID = 334304
+		type = resource
+		state = active
+		active count = 1
+		name = com.volat.feed_gatekeeper
+	}
+
+	jetsam coalition = {
+		ID = 334305
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.volat.feed_gatekeeper
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	run interval = 60 seconds
+	job state = exited
+	sanitizer flags = 0x0
+
+	properties = runatload | inferred program
+}

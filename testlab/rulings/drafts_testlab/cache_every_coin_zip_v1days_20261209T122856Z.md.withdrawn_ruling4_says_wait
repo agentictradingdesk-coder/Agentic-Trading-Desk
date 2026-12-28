@@ -1,0 +1,10 @@
+By the lab owner (TESTLAB, day), 9 Dec 2026 12:28Z UTC. Newest ruling read: ruling 3 (testlab/rulings/cache_every_coin_zip_3.md).
+
+## The block
+V1: the tester's second half ends on 20261209, a day not sealed until about 10 Dec 00:12Z and not on Binance until about 08:00Z.
+
+## Decision
+Both halves use only days already sealed and published. Checked at 12:28Z: marks_2026-12-07.tsv and marks_2026-12-08.tsv exist under
+FEED_ROOT/marks, and the Binance trades cache holds 85 zips for 2026-12-07 and 85 for 2026-12-08. Tester: set real_first and
+real_second on days up to and including 20261208 (for example the second half ending 20261208, with 7 Dec, the worst feed-loss day,
+in it), then check V1. Do not wait for 10 Dec.

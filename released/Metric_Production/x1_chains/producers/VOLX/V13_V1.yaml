@@ -1,0 +1,36 @@
+# V13_V1.yaml: VOLX variance ratio and Hurst, the LOW short card (METRIC_AUDIT, 18 Oct 2026; BUILD_DEFINITION_WORKPACKAGES_V2 edit 2
+# ac90daf8 section 2: a LOW item writes kind, id, producer, item, tier, name, status, means, formula, inputs, why_low). No S number yet.
+# Edition 2: TREE's review (REVIEW_VOLX_TREE_V1 404b9dcd): BUILD_ITEMS_V4 9d424de3 cited (the row unchanged).
+# Edition 3: EDGE1's lead review (REVIEW_LEAD_EDGE1_V1 8dd9867d section 3, X1 to X11): no change (OK).
+kind: build_metric
+id: V13
+producer: VOLX
+item: 'variance ratio and Hurst'
+tier: LOW
+name: the coin's Lo-MacKinlay variance ratio of 1-minute log mids at a horizon q, with its robust z, and a rescaled-range Hurst exponent, over a trailing window (not built)
+status:
+  drafter: METRIC_AUDIT
+  reviewer: TREE
+  edition: 3
+  signed: false
+means: >-
+  Whether the coin's mid trended (variance ratio above 1, Hurst above 0.5) or mean-reverted (below) over the window: a regime reading,
+  not a level.
+formula: >-
+  When built (RESEARCH_TOOLS_V1 aad3cc38 row V6, section 5.6): y = ln C13 S05 at the window's minute ends (LEVELS, not returns, as
+  arch.unitroot.VarianceRatio takes them); arch 8.0.0 (NCSA) VarianceRatio(y, lags = q, trend 'c', debiased True, robust True,
+  overlap True): .vr and .stat (the robust z); planted y = [0, 1, 2, 1, 0], q = 2: VR 2.0 debiased, stat 2.3094. Hurst by R/S over
+  chunks (nolds 0.6.3, MIT, hurst_rs with fit, corrected and unbiased pinned; planted chunk [1, 1, -1, -1]: R/S 2.0 with the
+  population sd). The window, q and the chunk sizes are the owner's to choose before any build.
+inputs:
+  - kind: year
+    ref: C13 S05
+    card: MEANING_C13_V4 b39b9f4e0c4caad8
+    verdict: LIMITS
+    rule_in_force: B's rows at the minute ends as written
+    stale_rule: an empty mid breaks the level series (a gap rule to pin before any build)
+    days: the trailing window's days (to choose)
+why_low: >-
+  BUILD_ITEMS_V4 9d424de3 row V13 tier LOW (unchanged from V3 3dbb747a): a regime reading with two free choices (q, window) and tools that need their defaults
+  pinned (nolds RANSAC, the Anis-Lloyd correction); no chain or label asks for it yet. It waits until V1 to V12 are signed and a
+  reader names it.

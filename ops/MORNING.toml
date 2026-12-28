@@ -1,0 +1,294 @@
+# What must be true every morning (book chapter 53), and how the night is watched (chapter 54).
+# why: book chapter 53
+# The owner's file: agents read it, never edit it. Every requirement is one sentence a program can prove false: a measure
+# (the file the jobs already write, and what is counted), a limit with a number, a window, a budget of breached days a
+# month, an owner and the action written before the morning it is needed. tools/morning.py --lint refuses any other shape.
+# Times are UTC. "day" is yesterday (D); the morning is D+1 at [morning] judge_at. Paths are relative to the ops folder.
+
+[morning]
+judge_at = "07:00"           # every requirement is judged as the files stood at this time
+page_written_by = "07:15"    # the morning page itself must exist by then (the dead man's switch checks it)
+night = "night"              # where the night's jobs write (recorder, paper, build, archive, health, beats)
+
+[[requirement]]
+id = "R1"
+name = "sealed"
+sentence = "By 07:00 every one of yesterday's 24 hours has its seal mark, written whole."
+measure = "recorder/sealed/day=<D>/SEALED_<hour>.ok: one non-empty mark per hour of D, written (file time) by 07:00"
+limit = 24
+unit = "hours sealed"
+window = "the 24 hours of yesterday, judged at 07:00"
+budget_days_per_month = 1
+owner = "Scribe watches; the owner decides"
+action = "Scribe writes the incident from the recorder's marks; the refill fills what the exchange's daily files hold; the day is built only after every hour is sealed."
+
+[[requirement]]
+id = "R2"
+name = "gaps marked"
+sentence = "Every hole the sealed manifests of yesterday count has its GAP mark: 0 holes without a mark."
+measure = "recorder/sealed/day=<D>/MANIFEST.tsv holes per hour and coin, against recorder/marks/marks_<D>.tsv GAP lines"
+limit = 0
+unit = "holes without a mark"
+window = "the 24 hours of yesterday, judged at 07:00"
+budget_days_per_month = 0
+owner = "Scribe watches; the owner decides"
+action = "The day is not built until the recorder's marks are complete; Scribe lists the holes without a mark in an incident."
+
+[[requirement]]
+id = "R3"
+name = "built"
+sentence = "By 07:00 the night build has written yesterday's BUILT mark, whole and not NOT BUILT."
+measure = "build/BUILT_<D>.ok exists, is not empty, its first word is BUILT, written (file time) by 07:00"
+limit = 1
+unit = "BUILT mark"
+window = "yesterday, judged at 07:00"
+budget_days_per_month = 2
+owner = "Baker watches; the owner decides"
+action = "Baker reads the build's log and names the missing part; the owner reruns the build once the part exists; nothing reads the day until then."
+
+[[requirement]]
+id = "R4"
+name = "paper steps"
+sentence = "Every one of yesterday's 24 hours has its paper step in the ledger (a tick, or a halt with its reason)."
+measure = "paper/study/paper/LEDGER.jsonl: tick or halt lines whose hour is in D"
+limit = 24
+unit = "hours stepped"
+window = "the 24 hours of yesterday, judged at 07:00"
+budget_days_per_month = 2
+owner = "the owner"
+action = "The missing hours stay missing (paper never decides late); the owner reads the paper job's log and the beats."
+
+[[requirement]]
+id = "R5"
+name = "fresh values"
+sentence = "No paper decision of yesterday used a price older than 90 minutes or one the second exchange did not confirm within 1 percent."
+measure = "paper/study/paper/LEDGER.jsonl decide lines of D: value_age_min and venue_gap_pct"
+limit = 0
+unit = "decisions on an untrusted value"
+fresh_minutes = 90
+venue_gap_pct = 1.0
+window = "the decisions of yesterday, judged at 07:00"
+budget_days_per_month = 0
+owner = "the owner"
+action = "Set ops/HALT; the owner reads every decision named; the paper settings are put back by their way back (tools/change.py back)."
+
+[[requirement]]
+id = "R6"
+name = "ledger chain"
+sentence = "The paper ledger's chain holds: paper.py's check finds 0 problems."
+measure = "paper/study: tools/paper.py's check (chain, heads, order)"
+limit = 0
+unit = "ledger problems"
+window = "the whole ledger, judged at 07:00"
+budget_days_per_month = 0
+owner = "the owner"
+action = "Set ops/HALT; nothing is added to the ledger; the owner compares it with the last archive copy."
+
+[[requirement]]
+id = "R7"
+name = "disk"
+sentence = "At 07:00 the recorder's disk has at least 20 GB free and, at the last week's rate, is not full within 14 days."
+measure = "health/disk.tsv (date_utc, free_bytes), the last line by 07:00 and a straight line over the last 7 days (tools/tidy.py's rule)"
+limit = 20
+unit = "GB free"
+full_within_days = 14
+window = "the last 7 days, judged at 07:00"
+budget_days_per_month = 1
+owner = "Tidy reports; the owner deletes"
+action = "Tidy's plan (python3 tools/tidy.py plan); the owner empties the trash or moves sealed days to the archive disk."
+
+[[requirement]]
+id = "R8"
+name = "archive"
+sentence = "By 07:00 yesterday's sealed hours are in the archive copy and read back equal, 24 of 24."
+measure = "archive/day=<D>/READBACK.ok: 'equal 24 of 24', written (file time) by 07:00"
+limit = 24
+unit = "hours read back equal"
+window = "yesterday, judged at 07:00"
+budget_days_per_month = 1
+owner = "Tidy watches; the owner decides"
+action = "Nothing of yesterday is deleted from the recorder's disk until the copy reads back equal; the owner reruns the archive job."
+
+[[requirement]]
+id = "R9"
+name = "guard"
+sentence = "The running permission file has the 16-character fingerprint the owner approved: 0 changed files."
+measure = "running/permissions.json: the first 16 hex of its sha256, against approved_sha16"
+limit = 0
+unit = "changed permission files"
+approved_sha16 = "3460ffa023c60f0b"
+window = "as the file stands at 07:00"
+budget_days_per_month = 0
+owner = "the owner"
+action = "Set ops/HALT; the owner compares the file with the last approved one and puts it back with its way back."
+
+[[requirement]]
+id = "R10"
+name = "jobs ran"
+sentence = "Every job of the night started, ended and left exit code 0, by its beats."
+measure = "beats/<job>.tsv: a start and an end line with exit 0 for every run the job list below expects in the window"
+limit = 0
+unit = "runs without a clean start and end"
+window = "the 24 hours before 07:00: every run expected to have ended by then"
+budget_days_per_month = 2
+owner = "the owner"
+action = "The owner reads the job's log; a job that failed after its work is rerun only by its runbook."
+
+[[requirement]]
+id = "R11"
+name = "limits"
+sentence = "The owner's limits file (LIMITS.toml) has the 16-character fingerprint the owner approved: 0 changed files."
+measure = "LIMITS.toml: the first 16 hex of its sha256, against approved_sha16 (book chapter 23)"
+limit = 0
+unit = "changed limits files"
+approved_sha16 = "3a1c3c25ba2faa7d"
+window = "as the file stands at 07:00"
+budget_days_per_month = 0
+owner = "the owner"
+action = "Set ops/HALT; the owner compares LIMITS.toml with the last approved one and either puts it back or records the edit: python3 tools/change.py record LIMITS.toml --ops <ops> --why <reason>."
+
+# The night's jobs, as the requirements expect them (the dead man's switch reads this list, not the running schedules:
+# what must run is written here; how it is started is in running/schedule/).
+[[job]]
+name = "seal"
+every = "hour"
+at_minute = 5
+grace_minutes = 10
+max_minutes = 20
+[[job]]
+name = "paper"
+every = "hour"
+at_minute = 10
+grace_minutes = 10
+max_minutes = 20
+[[job]]
+name = "build"
+every = "day"
+at = "01:30"
+grace_minutes = 15
+max_minutes = 75
+[[job]]
+name = "archive"
+every = "day"
+at = "02:30"
+grace_minutes = 15
+max_minutes = 45
+[[job]]
+name = "morning"
+every = "day"
+at = "07:00"
+grace_minutes = 10
+max_minutes = 10
+night = false                # watched by the dead man's switch; not one of R10's night jobs (it is the one judging)
+
+# When a change may be applied (chapter 3; the live protocol: "a window after the previous hour's seal"), worked out from
+# the jobs above: tools/change.py apply refuses while any [[job]] is due or running, from its start time to its start +
+# max_minutes (an hourly job every hour, a daily one at its time). With these jobs a change goes in from hh:30 to
+# hh+1:05 (after the hour's seal and paper step, before the next), never 01:05-03:30 (the build and the archive) nor
+# 07:00-07:30 (the morning page). The way back (tools/change.py back) is never held to the window.
+[change]
+not_while_jobs_run = true
+
+# How the night is watched (chapter 2). Levels: page = the owner is told now, because a requirement will be breached by
+# the morning and there is still time to act; ticket = it goes on the morning page; log = written, nobody is told.
+# detect_minutes is the longest a fault of this rule may stay unseen: from the moment it starts to its first alert.
+[watch]
+watcher_every_minutes = 15
+deadman_every_minutes = 15
+stale_after_runs = 2               # a watcher (or the dead man's switch) silent for more than this many of its periods is stopped
+standing_after_hours = 24          # an alert open this long goes on the owner's decisions page, once a day
+reset_minutes = 30                 # an alert clears within this many minutes of its fault's end (two watcher periods);
+                                   # tools/alert_audit.py grades every reset against it (added 3 Dec 2026, before round 2)
+
+[[alert]]
+id = "A1"
+rule = "job did not start"
+by = "deadman"
+level = "page"
+detect_minutes = 30
+[[alert]]
+id = "A2"
+rule = "job started and did not end"
+by = "deadman"
+level = "page"
+detect_minutes = 30                # after the job's max_minutes
+[[alert]]
+id = "A3"
+rule = "job ended with a non-zero exit"
+by = "deadman"
+level = "page"
+detect_minutes = 20
+[[alert]]
+id = "A4"
+rule = "the watcher is silent"
+by = "deadman"
+level = "page"
+detect_minutes = 45
+[[alert]]
+id = "A5"
+rule = "the dead man's switch is silent"
+by = "watcher"
+level = "ticket"
+detect_minutes = 45
+[[alert]]
+id = "A6"
+rule = "an hour is not sealed 45 minutes after it ended"
+by = "watcher"
+level = "page"
+stale_minutes = 45
+detect_minutes = 70
+[[alert]]
+id = "A7"
+rule = "a required file is present but empty, or says it is partial"
+by = "watcher"
+level = "page"
+detect_minutes = 20
+[[alert]]
+id = "A8"
+rule = "the clock is off"
+by = "watcher"
+level = "page"
+ticket_ms = 1000
+page_ms = 60000
+detect_minutes = 20
+[[alert]]
+id = "A9"
+rule = "free disk under the floor, or full within the days of R7, or full within 4 hours at the last hour's rate"
+by = "watcher"
+level = "page"                     # under the floor: page; full within 14 days at the last week's rate: ticket
+page_full_within_hours = 4         # book chapter 54's rule (added 3 Dec 2026, before round 2): full within 4 hours at the
+page_rate_minutes = 60             # rate of the last 60 minutes' readings, the forecast held 5 minutes: page
+page_held_minutes = 5
+detect_minutes = 20
+[[alert]]
+id = "A10"
+rule = "an exchange is silent"
+by = "watcher"
+level = "page"
+silent_minutes = 10
+detect_minutes = 30
+[[alert]]
+id = "A12"
+rule = "the paper ledger has not stepped for 80 minutes, or is missing (raised at the watcher's next run: a ledger that is not there cannot step)"
+by = "watcher"
+level = "page"
+stale_minutes = 80
+detect_minutes = 100
+[[alert]]
+id = "A11"
+rule = "the night build or the archive has not written its mark by its end time"
+by = "watcher"
+level = "page"
+detect_minutes = 30
+[[alert]]
+id = "A13"
+rule = "the conductor stopped a crew job on a state it does not know (unreadable settings, a clock behind its last run, a stale lock, a missing input, a work list it could not make)"
+by = "conductor"
+level = "page"
+detect_minutes = 5                 # written by the start itself
+[[alert]]
+id = "A14"
+rule = "a crew job was held: the nightly agent budget is not set by the owner, or the night's spend would pass it"
+by = "conductor"
+level = "ticket"
+detect_minutes = 5

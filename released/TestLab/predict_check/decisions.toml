@@ -1,0 +1,41 @@
+[[decision]]
+what = 'the next move at a horizon'
+value = 'for horizon h minutes, the sum of the next h one-minute moves of the --move column of that coin, starting at the minute after the reading, worked out on read and given to alphalens as its forward returns (alphalens.utils.get_clean_factor with the precomputed forward returns), so no price table is built'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: costs is needed, it is worked out on read: the sum of the next minutes' one-minute moves minus the cost (measured round"
+
+[[decision]]
+what = 'the grid'
+value = 'the --grid the caller gives, 1 or 5 minutes; only the minutes whose UTC minute of the hour divides by the grid are reading dates, each date one cross-section of all coins; any other grid is refused'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: Build the predictive power check. Question: does a reading rank the next move? For one reading and horizons the caller names, it gives the rank correlation with the next move (IC) per horizon, mean return by quantile, the top-minus-bottom spread, turnover and how the edge fades with horizon (decay), using alphalens-reloaded on a fixed grid (1 or 5 minutes, the caller's choice) with the coins as the cross-section; plus a per-coin time-series rank correlation (a short function). Output: one row per horizon and quantile, one row per coin."
+
+[[decision]]
+what = 'the number of quantiles and which rows count'
+value = 'the --quantiles the caller gives, passed as is to alphalens; when none is given, the package own default (5) and the package own max_loss, so the wrapper sets nothing alphalens does not; rows where the reading or the forward return is missing (a horizon running past the end of the coin rows) are dropped by alphalens'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: PROBLEM_SOLVER_20261207/reports/analysis_lab.md, section 2 job J3 and section 5). Wrap the package thinly: never'
+
+[[decision]]
+what = 'the cost'
+value = 'none by default (the gross move); --cost fixed takes off each forward return the fraction --round-trip-coin COIN=FRACTION gives for that coin, else --round-trip (default 0.0017); the lab real command passes --cost fixed --round-trip-coin HYPE=0.0013, so 0.0013 for HYPE and 0.0017 for every other coin, with no coin name in the code (lab ruling testlab/rulings/predict_check_1.md); --cost table takes off (cost-buy at the reading minute + cost-sell at the exit minute) / 10000 for that coin, as the caller asks'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: trip 0.17%, HYPE 0.13%; or the table's own per-minute \"cost to buy / sell $10k\" when the caller asks). Output in parquet,"
+
+[[decision]]
+what = 'the per-coin rows'
+value = 'one row per coin for each horizon the caller names, the Spearman rho of the reading against that horizon forward return over the coin grid minutes, by scipy.stats.spearmanr'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: Build the predictive power check. Question: does a reading rank the next move? For one reading and horizons the caller names, it gives the rank correlation with the next move (IC) per horizon, mean return by quantile, the top-minus-bottom spread, turnover and how the edge fades with horizon (decay), using alphalens-reloaded on a fixed grid (1 or 5 minutes, the caller's choice) with the coins as the cross-section; plus a per-coin time-series rank correlation (a short function). Output: one row per horizon and quantile, one row per coin."
+
+[[decision]]
+what = 'a disallowed day'
+value = 'any coin-day of the input the guard does not allow, or any time on or after 2026-06-01 UTC, stops the run with an error before any value is used: no parquet result, receipt FAIL'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: only the 116 allowed coin-days Oct 2025 - Mar 2026, look-back and look-forward included; nothing from 1 Jun 2026 on; a'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = horizons named, n_pass = horizons given an IC, n_fail = n_cases - n_pass; PASS when every coin-day was allowed and both files were written, else FAIL; pass_line = every named horizon given an IC and every coin-day allowed by the guard, pass_line_utc = started_utc'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: plus one receipt in the lab's shape (testlab/tools/receipt). Keep it small."

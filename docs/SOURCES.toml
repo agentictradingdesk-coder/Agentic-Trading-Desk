@@ -1,0 +1,12 @@
+# Which sources count in this lab? (book chapter 41; tools/quotes.py) Only the owner changes this page.
+#
+# FIRST DRAFT of 24 December 2026, written for the public copy. Our Lab owner has not corrected it yet, and no plan of ours has been looked up with it.
+# An agent writes a source like this:  https://arxiv.org/abs/2605.07723 says "the sentence, copied word for word"
+#   python3 tools/quotes.py check      is every quoted sentence found? For everybody. It opens nothing
+#   python3 tools/quotes.py open       the owner, or the clock once an hour: opens what is new
+# What each word means stands on top of the page for any project: starter/kit/docs/SOURCES.toml
+
+look_in = ["work/*/PLAN.md", "work/*/REPORT.md"]
+hosts = ["arxiv.org", "doi.org", "ncbi.nlm.nih.gov", "nber.org", "bis.org", "federalreserve.gov", "sec.gov", "docs.python.org", "code.claude.com"]
+shelf = "library"
+good_for_days = 365

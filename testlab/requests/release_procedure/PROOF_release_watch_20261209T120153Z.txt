@@ -1,0 +1,2 @@
+proof for testlab/keeper/release_watch.py (20261209T120153Z)
+PASS release_watch drill

@@ -1,0 +1,39 @@
+[[decision]]
+what = 'how many days are kept'
+value = 'U2_HIST_KEEP_DAYS, counting today, at least 2; missing, wrong or below 2: 2. Today and yesterday are never deleted (ruling 1, point 1)'
+source = 'ruling: testlab/rulings/ui_live_hist_keep_days_2.md'
+
+[[decision]]
+what = 'which folders may be deleted, and by whom'
+value = 'only a real folder (not a link) named day= and a true calendar day YYYYMMDD, directly under the history folder, older than the days kept, and only when the released live_keeper_only allows it (ruling 1, point 2)'
+source = 'ruling: testlab/rulings/ui_live_hist_keep_days_2.md'
+
+[[decision]]
+what = 'a keeper that may not delete'
+value = 'it behaves as the released one: it runs the released move_old with its released 2 days, so older days move to _old as today, and it deletes nothing (ruling 1, point 4)'
+source = 'ruling: testlab/rulings/ui_live_hist_keep_days_2.md'
+
+[[decision]]
+what = 'days already in _old'
+value = 'never touched by the new setting; they go by the released trim_once and U2_TRIM_KEEP_DAYS. A history folder setting that points at _old itself is refused, exit 2 (ruling 1, point 3)'
+source = 'ruling: testlab/rulings/ui_live_hist_keep_days_2.md'
+
+[[decision]]
+what = 'an older day whose name is also in _old'
+value = 'the one directly under the history folder is deleted, the one in _old is left, and the log line names both (ruling 1, point 5)'
+source = 'ruling: testlab/rulings/ui_live_hist_keep_days_2.md'
+
+[[decision]]
+what = 'an older day the keeper would make again'
+value = 'an older day that is still one of the two newest day folders of an export store is left in place, logged WAIT_EXPORT, and deleted on the first pass where it is not; the released keep_once reads those two days on every pass and would make the day again (ruling 1, point 6)'
+source = 'ruling: testlab/rulings/ui_live_hist_keep_days_2.md'
+
+[[decision]]
+what = 'an older day that holds a file the keeper did not write'
+value = 'left in place and logged SKIP_UNKNOWN, by the same released check (live_trim._hist_day_ok) that guards the _old trim today (ruling 1, point 7)'
+source = 'ruling: testlab/rulings/ui_live_hist_keep_days_2.md'
+
+[[decision]]
+what = 'the settings loader and the way back'
+value = 'the changed u2_settings.py belongs to this edition; the code, its settings key and u2_settings.py are released together. README and CHANGELOG say that a rollback to UI2_V2_119 takes the key out of the settings file first. The proof starts the server once on a copy of the settings with the key, and shows that the released loader refuses it (ruling 1, point 8)'
+source = 'ruling: testlab/rulings/ui_live_hist_keep_days_2.md'

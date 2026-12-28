@@ -1,0 +1,62 @@
+# Why may it run alone? The page of a flower stall, filled in. An agent orders flowers for the stall while the owner is away for three
+# weeks. Everything here is made up. The empty page, with what each line means: starter/kit/docs/ALONE.toml
+
+claim = "Whatever goes wrong in these three weeks, it costs at most 300 euros, it comes to rest by itself, and everything else can be put back as it was."
+at_most = "300 euros: what is on the card that the orders are paid with"
+first_day = "2027-02-06"
+last_day = "2027-02-26"
+time_zone = "Europe/London"
+minutes = 1
+
+open = ["The grower can go broke with an order that is paid already",
+        "It can order the wrong flowers a little every day, so politely that nobody notices"]
+
+[may]
+by_itself = ["cancel-an-order"]
+on_a_good_day = ["send-an-order"]
+only_you = ["change-a-price", "find-another-grower"]
+
+[[because]]
+id = "card"
+because = "There are never more than 300 euros on the card"
+kind = "it cannot"
+proof = ["python3", "house/card.py"]
+good_for_days = 1
+unless = "somebody puts more on it"
+answer = "that needs the owner's telephone, and the telephone travels with the owner"
+looked = "5 February, the neighbour: there is no second telephone in the drawer"
+
+[[because]]
+id = "door"
+because = "No order is larger than 40 euros, and no day has two"
+kind = "it is locked in"
+proof = ["python3", "house/door_exam.py"]
+good_for_days = 1
+unless = "somebody props the door open, because it also refuses orders that are fine"
+answer = "the exam sends orders that are fine as well, and they have to pass"
+looked = "5 February, the neighbour: sent one of 41 euros by hand, and it came back"
+
+[[because]]
+id = "copy"
+because = "Every list can be put back as it was yesterday"
+kind = "it is locked in"
+proof = ["python3", "house/copy_exam.py"]
+good_for_days = 1
+unless = "the copy is broken too"
+answer = "the exam opens the copy and compares it line by line; it does not only look whether it is there"
+looked = "5 February, the neighbour: read ten lines of the copy aloud"
+
+[[because]]
+id = "button"
+because = "Somebody can stop everything with one button"
+kind = "it is locked in"
+proof = []                      # only the owner can press it and pull it out again
+good_for_days = 7
+unless = "nobody who can press it is awake"
+answer = "open"                 # so it goes on the list of what nobody can answer
+looked = "1 February, the owner: pressed it, sent an order, and nothing left"
+
+[[because]]
+id = "manners"
+because = "The agent has refused every odd order so far"
+kind = "it does not want to"     # crossed out: next week it may be another agent. The sentence on top stands without this line

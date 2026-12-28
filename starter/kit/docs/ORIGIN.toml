@@ -1,0 +1,77 @@
+# Where does it come from? One card for every source, and no file without a card. (book chapter 27; tools/origin.py) Only the owner changes this page.
+#
+# An agent sees only what somebody has written down, and it believes what it is handed. So five questions are answered before a file gets in. The card
+# then travels with the file: an agent that opens it gets the card beside the first number. An agent proposes a card. What is allowed, you read yourself.
+#   python3 tools/origin.py check                        has every file a card, is every card whole, and does every name still mean the same?
+#   python3 tools/origin.py of data/tables/<file>        the card of a file, and of the names in it
+#   python3 tools/origin.py may <file> show              before something leaves the house: are we allowed to?
+#   python3 tools/origin.py day 2027-01-31               is this day from one source, and does the second source agree?
+
+look_in = ["data/incoming/**", "data/tables/**"]     # every file here belongs to one card. Files outside this folder count too: "~/raw/**"
+tell_me = 30                                         # so many days before a source ends you hear of it
+read_again = 365                                     # after so many days you read again what is allowed: such words change
+
+# [source.till]
+# holds       = "what each shop has sold, one line for every hour"
+# files       = ["data/incoming/till/{day}.csv", "data/tables/sales_*.csv"]            # {day} is a date in the name, * is anything
+# written_by  = "the tills themselves. The company that runs them puts them together"  # 1. who has written it down? "Various" is no answer
+# complete    = "a line is missing when the till had no connection"                    # 2. is it complete, and how would you notice?
+# known_since = "the next morning at six"                                              # 3. when was each number known?
+# says        = 'contract, point 4: "for your own business"'                           # 4. what may you do with it: its own words, and where they stand
+# read_on     = 2027-01-08                                                             #    the day on which YOU have read them
+# ends        = 2027-12-31                                                             # 5. when does it end (or "nobody has said so") ...
+# after       = "we keep what we have"                                                 #    ... and what happens then?
+# columns     = { shop = "branch" }                                                    # when a column has another name in these files: ours = theirs
+# [source.till.may]                                   # yes or no, and then the condition
+# study       = "yes"                                 # look at it and calculate with it
+# ai          = "yes, but nobody there may keep it"   # let an AI read it. In a hospital or a bank this is the first question
+# act         = "yes"                                 # let a program act on it, with a trade or an order
+# results     = "yes, with their name"                # show others what you have worked out from it
+# show        = "no"                                  # show others the thing itself
+# sell        = "no"                                  # put it into something that costs money
+# train       = "no"                                  # train a model with it
+
+# What you make of it. A day has one source. If it is late, it is late: a late day can be seen, a mixed one cannot. The second source has a better job, and
+# that is to disagree. Give it to the night (docs/NIGHT.toml): check = ["{python}", "tools/origin.py", "day", "{day}", "sales={out}"]
+# [[table]]
+# name        = "sales"
+# files       = "data/days/{day}/sales.csv"
+# from        = "till"
+# beside      = "bank"                                # may be left out
+# key         = ["shop", "hour"]                      # the columns that say which line is which
+# value       = ["money"]                             # the columns that have to be the same
+# add_up      = false                                 # true: lines with the same key are added up before they are compared
+# may_differ  = 0.5                                   # in 100: so far may the two sources lie apart
+
+# [[settled]]                                         # they did not agree on this day, and somebody has found out why
+# day         = 2027-01-07
+# why         = "a school class paid at one minute to ten, and the bank counted it after ten"
+
+# [[made]]                                            # anything else that is made from what came in: a report, a chart
+# files       = "reports/**"
+# from        = ["till", "bank"]
+
+# The names: written down once, with the date. Whoever makes the list today has only those who are still there. So nobody is taken off, least of all because
+# it did badly: a name that is gone gets its day under gone. "python3 tools/origin.py names --by <you>" seals the list.
+# [names]
+# written     = 2027-01-04
+# why         = "all the shops that we had on that day"
+# list        = ["Harbour", "Market", "Old Town"]
+# gone        = { "Old Town" = 2027-02-20 }
+
+# A name that stands for something else now, or is counted in something else
+# [[was]]
+# name        = "flour"
+# from        = 2027-03-01
+# is          = "a sack of 25 kilos"
+# was         = "one kilo"
+
+# Numbers over time, where such a day would show: a line that is so many times as much as the one before, or so many days without any
+# [[series]]
+# file        = "data/tables/prices_*.csv"
+# name        = "product"                             # the column with the name
+# when        = "day"                                 # the column with the day
+# value       = "price"                               # the column with the number
+# times       = 3
+# days        = 10
+# listed      = true                                  # the names in this column are those of the list

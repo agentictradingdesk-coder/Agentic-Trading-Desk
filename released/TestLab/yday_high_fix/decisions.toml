@@ -1,0 +1,29 @@
+[[decision]]
+what = "yesterday"
+value = "the full previous UTC day (d0-86400, d0], its last minute included"
+source = "ruling: testlab/rulings/yday_high_fix_2.md"
+
+[[decision]]
+what = "which price makes the high and low"
+value = "the 3-second Hyperliquid mid as guard_v9g G.prices gives it (np.exp of the log price)"
+source = "ruling: testlab/rulings/yday_high_fix_2.md"
+
+[[decision]]
+what = "which price is the close every % is measured from"
+value = "the minute mid of MID_<COIN>.parquet (column mid, USD) at the same minute end t; NaN with the reason in why when that minute has no mid"
+source = "ruling: testlab/rulings/yday_high_fix_2.md"
+
+[[decision]]
+what = "today"
+value = "from the day start to the minute end, (d0, t]"
+source = "ruling: testlab/rulings/yday_high_fix_2.md"
+
+[[decision]]
+what = "distance sign and unit"
+value = "% = (level - close) / close * 100; + = level above the close"
+source = "ruling: testlab/rulings/yday_high_fix_2.md"
+
+[[decision]]
+what = "previous day not allowed"
+value = "C11.S06 and C11.S07 are NaN with the reason in why; never a value from a partial day"
+source = "ruling: testlab/rulings/yday_high_fix_2.md"

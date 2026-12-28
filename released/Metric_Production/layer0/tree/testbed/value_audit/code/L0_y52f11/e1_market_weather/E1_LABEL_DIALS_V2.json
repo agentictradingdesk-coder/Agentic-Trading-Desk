@@ -1,0 +1,1095 @@
+{
+ "_what": "E1_LABEL_DIALS_V2.json: EVERY FLOOR OF EVERY LABEL WORD, IN REAL UNITS, WITH ITS MEASURED RARITY (the owner, 1 Oct 2026 13:51Z: re-express all the families, measure the new floors, one canonical script and one health script, so that fifths and floors are always clear). One dial per floor: the measure or column it sits on, where it is measured (minutes = the market minutes cache; fires = the readings of the fires; register / read / book = the fire registers), the direction, the target (RULED <number> = the owner's or the JUDGE's number in real units; TOP x% / BOTTOM x% / ABS-TOP x% = the value at that share of the record, measured by code/label_floors.py), the value, the unit, and measured_rarity = the share of minutes (or fires, rows) at or beyond the value on the record, re-measured by the health run. Read by code/labels_v4.py through d('name'); nothing in code.",
+ "_rule": "a word = its fifth condition AND its floor; the fifth says 'high for now' (against the last 14 days), the floor says 'a lot' in real units; a floor with a percentile target is re-measured on every rebuild and its value moves with the record (adaptive), a RULED floor moves only by the owner's word.",
+ "dials": {
+  "hot_dial_2h": {
+   "measure": "dial_2h",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "TOP 10%",
+   "unit": "percent, the median coin 2-h range",
+   "used_by": "HEAT/HOT, PATH-HEAT",
+   "value": 2.35486,
+   "measured": {
+    "rarity": 0.1,
+    "among_active": "",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "hot_heat": {
+   "measure": "heat",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "TOP 10%",
+   "unit": "x, the 15-min dial over the 2-h dial",
+   "used_by": "HEAT/HOT",
+   "value": 0.4743,
+   "measured": {
+    "rarity": 0.1001,
+    "among_active": "",
+    "n": 89277,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "quiet_dial_2h": {
+   "measure": "dial_2h",
+   "where": "minutes",
+   "direction": "<=",
+   "target": "BOTTOM 20%",
+   "unit": "percent",
+   "used_by": "HEAT/QUIET",
+   "value": 0.82758,
+   "measured": {
+    "rarity": 0.2,
+    "among_active": "",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "btc_all_day": {
+   "measure": "btc_day",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "ABS-TOP 25%",
+   "unit": "percent, BTC since 00:00 UTC, absolute",
+   "used_by": "BTC/BTC-UP-ALL, BTC/BTC-DOWN-ALL",
+   "value": 1.088475,
+   "measured": {
+    "rarity": 0.25,
+    "among_active": "",
+    "n": 89050,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "trend_push_15m": {
+   "measure": "btc_15m",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "RULED 0.30",
+   "unit": "percent, BTC over 15 min, absolute",
+   "used_by": "BTC/BTC-BOUNCE, BTC/BTC-PULLBACK, why TREND-*, why BTC-LED",
+   "value": 0.3,
+   "measured": {
+    "rarity": 0.0763,
+    "among_active": "",
+    "n": 88934,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "trend_push_1h": {
+   "measure": "btc_1h",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "RULED 0.50",
+   "unit": "percent, BTC over 1 h, absolute",
+   "used_by": "why TREND-*",
+   "value": 0.5,
+   "measured": {
+    "rarity": 0.1091,
+    "among_active": "",
+    "n": 88914,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "context_hours_pct": {
+   "measure": "btc_6h",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "RULED 1.0",
+   "unit": "percent, BTC over 6 h, absolute",
+   "used_by": "BTC/BTC-BOUNCE, BTC/BTC-PULLBACK, why CONTEXT-HOURS",
+   "value": 1.0,
+   "measured": {
+    "rarity": 0.1751,
+    "among_active": "",
+    "n": 88864,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "extreme_6h": {
+   "measure": "btc_6h",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "ABS-TOP 5%",
+   "unit": "percent, BTC over 6 h, absolute",
+   "used_by": "EXTREME/EXTREME-RECENT",
+   "value": 1.822085,
+   "measured": {
+    "rarity": 0.05,
+    "among_active": "",
+    "n": 88864,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "extreme_day": {
+   "measure": "btc_day",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "ABS-TOP 5%",
+   "unit": "percent, BTC since 00:00 UTC, absolute",
+   "used_by": "EXTREME/EXTREME-LONG",
+   "value": 3.08223,
+   "measured": {
+    "rarity": 0.05,
+    "among_active": "",
+    "n": 89050,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "alt_lag_pts": {
+   "measure": "alt_excess_1h",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "ABS-TOP 20%",
+   "unit": "points, the median coin 1-h return minus BTC's, absolute",
+   "used_by": "ALTS/ALTS-LAGGING, ALTS/ALTS-LEADING",
+   "value": 0.3212,
+   "measured": {
+    "rarity": 0.2001,
+    "among_active": "",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "alt_move_pts": {
+   "measure": "alt_excess_1h",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "RULED 0.5",
+   "unit": "points",
+   "used_by": "why ALT-MOVE, why ALT-ROTATION",
+   "value": 0.5,
+   "measured": {
+    "rarity": 0.093,
+    "among_active": "",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "liq_mild_usd": {
+   "measure": "long_liq_60s",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 50000",
+   "unit": "dollars liquidated in the minute, roster, one side",
+   "used_by": "FUEL/SHORT-SQUEEZE, FUEL/LONG-FLUSH, why *-MILD, why HOW-FRESH",
+   "value": 50000.0,
+   "measured": {
+    "rarity": 0.0571,
+    "among_active": "11.7%",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "liq_strong_usd": {
+   "measure": "long_liq_60s",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 250000",
+   "unit": "dollars",
+   "used_by": "why CASCADE-DOWN, why SQUEEZE-UP",
+   "value": 250000.0,
+   "measured": {
+    "rarity": 0.0183,
+    "among_active": "3.8%",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "liq_extreme_usd": {
+   "measure": "long_liq_60s",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 1000000",
+   "unit": "dollars",
+   "used_by": "(no word yet)",
+   "value": 1000000.0,
+   "measured": {
+    "rarity": 0.0054,
+    "among_active": "1.1%",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "air_range_pct": {
+   "measure": "dial_5m",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 0.6",
+   "unit": "percent, the median coin 5-min range",
+   "used_by": "why AIR-POCKET",
+   "value": 0.6,
+   "measured": {
+    "rarity": 0.0324,
+    "among_active": "",
+    "n": 89242,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "chop_range_pct": {
+   "measure": "dial_15m",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "TOP 25%",
+   "unit": "percent, the median coin 15-min range",
+   "used_by": "why CHOP (true 71% of minutes: to re-rule)",
+   "value": 0.5649,
+   "measured": {
+    "rarity": 0.2501,
+    "among_active": "",
+    "n": 89277,
+    "where": "minutes of 62 days",
+    "note": ""
+   },
+   "target_was": "RULED 0.3",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "big_extreme": {
+   "measure": "dial_15m",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 1.2",
+   "unit": "percent",
+   "used_by": "why HOW-BIG/EXTREME",
+   "value": 1.2,
+   "measured": {
+    "rarity": 0.0232,
+    "among_active": "",
+    "n": 89277,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "big_large": {
+   "measure": "dial_15m",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 0.6",
+   "unit": "percent",
+   "used_by": "why HOW-BIG/LARGE",
+   "value": 0.6,
+   "measured": {
+    "rarity": 0.2159,
+    "among_active": "",
+    "n": 89277,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "big_normal": {
+   "measure": "dial_15m",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 0.3",
+   "unit": "percent",
+   "used_by": "why HOW-BIG/NORMAL",
+   "value": 0.3,
+   "measured": {
+    "rarity": 0.7066,
+    "among_active": "",
+    "n": 89277,
+    "where": "minutes of 62 days",
+    "note": "SAYS NOTHING: true on more than half"
+   },
+   "note": "the lower edge of the NORMAL band (0.3 to 0.6): true on 71 percent of minutes by design; SMALL is the rest"
+  },
+  "scope_wide_share": {
+   "measure": "part_dn_1h",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 0.30",
+   "unit": "share of coins moving the alarm's way 0.6 percent or more over the hour",
+   "used_by": "why MARKET-WIDE (0.40 -> 0.30, the ADA finding)",
+   "value": 0.3,
+   "measured": {
+    "rarity": 0.1545,
+    "among_active": "",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "scope_near_btc": {
+   "measure": "share_near_btc",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "TOP 25%",
+   "unit": "share of coins within 0.5 points of BTC's 1-h return",
+   "used_by": "why BTC-LED",
+   "value": 0.9388,
+   "measured": {
+    "rarity": 0.2548,
+    "among_active": "",
+    "n": 89280,
+    "where": "minutes of 62 days",
+    "note": ""
+   },
+   "target_was": "RULED 0.85",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "fresh_btc_pct": {
+   "measure": "btc_15m",
+   "where": "minutes",
+   "direction": "ABS>=",
+   "target": "RULED 0.10",
+   "unit": "percent",
+   "used_by": "why HOW-FRESH/DONE",
+   "value": 0.1,
+   "measured": {
+    "rarity": 0.3924,
+    "among_active": "",
+    "n": 88934,
+    "where": "minutes of 62 days",
+    "note": ""
+   }
+  },
+  "fresh_done_min": {
+   "measure": "min_since_wave",
+   "where": "minutes",
+   "direction": ">=",
+   "target": "RULED 5",
+   "unit": "minutes",
+   "used_by": "why HOW-FRESH/DONE",
+   "value": 5.0,
+   "measured": {
+    "rarity": 0.521,
+    "among_active": "",
+    "n": 22231,
+    "where": "minutes of 62 days",
+    "note": "SAYS NOTHING: true on more than half"
+   },
+   "note": "among the minutes with a wave in the window (25 percent of all); the design: 5 minutes without a wave = the flow is over"
+  },
+  "fresh_newlow_min": {
+   "measure": "",
+   "where": "ruled",
+   "direction": "",
+   "target": "RULED 3",
+   "unit": "minutes",
+   "used_by": "why HOW-FRESH/PRICE-RUNNING",
+   "value": 3.0,
+   "measured": {
+    "note": "not a measured floor"
+   }
+  },
+  "alarm_burst_ret": {
+   "measure": "g_ret_60s",
+   "where": "register",
+   "direction": "ABS>=",
+   "target": "ABS-TOP 30%",
+   "unit": "fraction of price in the alarm's last 60 s (unit to confirm)",
+   "used_by": "why ALARM-KIND/BURST",
+   "value": 0.003957,
+   "measured": {
+    "rarity": 0.3001,
+    "among_active": "",
+    "n": 4895,
+    "where": "register rows",
+    "note": ""
+   },
+   "target_was": "RULED 0.0025",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "alarm_burst_sig": {
+   "measure": "g_r60_sig",
+   "where": "register",
+   "direction": "ABS>=",
+   "target": "ABS-TOP 30%",
+   "unit": "the alarm's r60 signal, absolute",
+   "used_by": "why ALARM-KIND/BURST",
+   "value": 371.2429,
+   "measured": {
+    "rarity": 0.3,
+    "among_active": "",
+    "n": 4837,
+    "where": "register rows",
+    "note": ""
+   },
+   "target_was": "RULED 200",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "taker_low": {
+   "measure": "taker",
+   "where": "fires",
+   "direction": "<=",
+   "target": "BOTTOM 20%",
+   "unit": "x, the median coin 5-min taker buy/sell ratio",
+   "used_by": "FLOW/FORCED",
+   "value": 0.616116,
+   "measured": {
+    "rarity": 0.2003,
+    "among_active": "",
+    "n": 4917,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "taker_high": {
+   "measure": "taker",
+   "where": "fires",
+   "direction": ">=",
+   "target": "TOP 20%",
+   "unit": "x",
+   "used_by": "FLOW/ORGANIC",
+   "value": 1.444398,
+   "measured": {
+    "rarity": 0.2001,
+    "among_active": "",
+    "n": 4917,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "whale_low": {
+   "measure": "whale_net",
+   "where": "fires",
+   "direction": "<=",
+   "target": "BOTTOM 20%",
+   "unit": "share of coins with whales net buying minus net selling",
+   "used_by": "FLOW/FORCED",
+   "value": -0.191489,
+   "measured": {
+    "rarity": 0.2034,
+    "among_active": "",
+    "n": 4917,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "whale_high": {
+   "measure": "whale_net",
+   "where": "fires",
+   "direction": ">=",
+   "target": "TOP 20%",
+   "unit": "share",
+   "used_by": "FLOW/ORGANIC",
+   "value": 0.125,
+   "measured": {
+    "rarity": 0.2038,
+    "among_active": "",
+    "n": 4917,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "pos_z": {
+   "measure": "funding_z",
+   "where": "fires",
+   "direction": "ABS>=",
+   "target": "RULED 1.0",
+   "unit": "the market funding z, absolute",
+   "used_by": "POSITIONING/CROWDED-*",
+   "value": 1.0,
+   "measured": {
+    "rarity": 0.3207,
+    "among_active": "",
+    "n": 4550,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "pos_top": {
+   "measure": "pos_6h",
+   "where": "fires",
+   "direction": ">=",
+   "target": "RULED 0.9",
+   "unit": "where BTC sits in its 6-h range, 0 low 1 high",
+   "used_by": "STRETCH/AT-TOP-6H",
+   "value": 0.9,
+   "measured": {
+    "rarity": 0.1861,
+    "among_active": "",
+    "n": 4917,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "pos_bottom": {
+   "measure": "pos_6h",
+   "where": "fires",
+   "direction": "<=",
+   "target": "RULED 0.1",
+   "unit": "share of the 6-h range",
+   "used_by": "STRETCH/AT-BOTTOM-6H",
+   "value": 0.1,
+   "measured": {
+    "rarity": 0.1474,
+    "among_active": "",
+    "n": 4917,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "thin_z": {
+   "measure": "depth_thin_z",
+   "where": "fires",
+   "direction": ">=",
+   "target": "RULED 1.0",
+   "unit": "z, books thin against the last 24 h",
+   "used_by": "BOOKS/THIN-BOOKS",
+   "value": 1.0,
+   "measured": {
+    "rarity": 0.2675,
+    "among_active": "",
+    "n": 4916,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "thick_z": {
+   "measure": "depth_thin_z",
+   "where": "fires",
+   "direction": "<=",
+   "target": "RULED -1.0",
+   "unit": "z",
+   "used_by": "BOOKS/THICK-BOOKS",
+   "value": -1.0,
+   "measured": {
+    "rarity": 0.1233,
+    "among_active": "",
+    "n": 4916,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "disp_hi": {
+   "measure": "disp_15m",
+   "where": "fires",
+   "direction": ">=",
+   "target": "TOP 20%",
+   "unit": "the spread of the coins' 15-min returns",
+   "used_by": "REGIME/SCATTERED",
+   "value": 0.005753,
+   "measured": {
+    "rarity": 0.2,
+    "among_active": "",
+    "n": 4904,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "disp_lo": {
+   "measure": "disp_15m",
+   "where": "fires",
+   "direction": "<=",
+   "target": "BOTTOM 20%",
+   "unit": "the spread",
+   "used_by": "REGIME/TOGETHER",
+   "value": 0.002634,
+   "measured": {
+    "rarity": 0.2,
+    "among_active": "",
+    "n": 4904,
+    "where": "fires",
+    "note": ""
+   }
+  },
+  "book_green_share": {
+   "measure": "ff_open_in_profit_share",
+   "where": "register",
+   "direction": ">=",
+   "target": "RULED 0.6",
+   "unit": "share of our open fades in profit",
+   "used_by": "OURBOOK/BOOK-GREEN",
+   "value": 0.6,
+   "measured": {
+    "rarity": 0.2821,
+    "among_active": "",
+    "n": 4878,
+    "where": "register rows",
+    "note": ""
+   }
+  },
+  "book_bleed_share": {
+   "measure": "ff_open_in_profit_share",
+   "where": "register",
+   "direction": "<=",
+   "target": "RULED 0.4",
+   "unit": "share",
+   "used_by": "OURBOOK/BOOK-BLEEDING",
+   "value": 0.4,
+   "measured": {
+    "rarity": 0.42,
+    "among_active": "",
+    "n": 4878,
+    "where": "register rows",
+    "note": ""
+   }
+  },
+  "streak_failed": {
+   "measure": "ff_streak_failed_any",
+   "where": "register",
+   "direction": ">=",
+   "target": "RULED 3",
+   "unit": "fades failed in a row",
+   "used_by": "STREAK/STREAK-FAILED-3",
+   "value": 3.0,
+   "measured": {
+    "rarity": 0.0073,
+    "among_active": "",
+    "n": 4917,
+    "where": "register rows",
+    "note": ""
+   }
+  },
+  "refire_60m": {
+   "measure": "ff_same_coin_60m",
+   "where": "register",
+   "direction": ">=",
+   "target": "RULED 1",
+   "unit": "fires of the same coin in the last 60 min",
+   "used_by": "REFIRE/REFIRE",
+   "value": 1.0,
+   "measured": {
+    "rarity": 0.2772,
+    "among_active": "",
+    "n": 4917,
+    "where": "register rows",
+    "note": ""
+   }
+  },
+  "crowd_n": {
+   "measure": "crowd_30m_n",
+   "where": "register",
+   "direction": ">=",
+   "target": "TOP 20%",
+   "unit": "coins fired in the 30 min up to the fire",
+   "used_by": "CROWD/CROWDED",
+   "value": 8.0,
+   "measured": {
+    "rarity": 0.2377,
+    "among_active": "",
+    "n": 4917,
+    "where": "register rows",
+    "note": ""
+   }
+  },
+  "day_bleed_share": {
+   "measure": "ff_done_stopped15_share",
+   "where": "register",
+   "direction": ">=",
+   "target": "RULED 0.5",
+   "unit": "share of today's done fades stopped at -1.5",
+   "used_by": "DAY/DAY-BLEEDING",
+   "value": 0.5,
+   "measured": {
+    "rarity": 0.1004,
+    "among_active": "",
+    "n": 3945,
+    "where": "register rows",
+    "note": ""
+   }
+  },
+  "day_pay_share": {
+   "measure": "ff_done_stopped15_share",
+   "where": "register",
+   "direction": "<=",
+   "target": "BOTTOM 30%",
+   "unit": "share",
+   "used_by": "DAY/DAY-PAYING",
+   "value": 0.13,
+   "measured": {
+    "rarity": 0.3014,
+    "among_active": "",
+    "n": 3945,
+    "where": "register rows",
+    "note": ""
+   },
+   "target_was": "RULED 0.25",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "pace_many": {
+   "measure": "ff_fires_30m",
+   "where": "register",
+   "direction": ">=",
+   "target": "TOP 20%",
+   "unit": "fires in the last 30 min",
+   "used_by": "PACE/MANY-FIRES-NOW",
+   "value": 7.0,
+   "measured": {
+    "rarity": 0.2262,
+    "among_active": "",
+    "n": 4917,
+    "where": "register rows",
+    "note": ""
+   }
+  },
+  "funding_near_min": {
+   "measure": "min_to_funding",
+   "where": "register",
+   "direction": "<=",
+   "target": "RULED 15",
+   "unit": "minutes to the funding stamp",
+   "used_by": "FUNDINGCLOCK/FUNDING-NEAR",
+   "value": 15.0,
+   "measured": {
+    "rarity": 0.022,
+    "among_active": "",
+    "n": 4917,
+    "where": "register rows",
+    "note": ""
+   }
+  },
+  "giveback_pp": {
+   "measure": "giveback",
+   "where": "read",
+   "direction": ">=",
+   "target": "TOP 30%",
+   "unit": "points given back from the best to the close",
+   "used_by": "EXIT/FAST-EXIT-WINS",
+   "value": 1.4934,
+   "measured": {
+    "rarity": 0.3,
+    "among_active": "",
+    "n": 4917,
+    "where": "read rows",
+    "note": ""
+   },
+   "target_was": "RULED 0.5",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "giveback_small_pp": {
+   "measure": "giveback",
+   "where": "read",
+   "direction": "<=",
+   "target": "RULED 0.2",
+   "unit": "points",
+   "used_by": "EXIT/HOLD-WINS",
+   "value": 0.2,
+   "measured": {
+    "rarity": 0.121,
+    "among_active": "",
+    "n": 4917,
+    "where": "read rows",
+    "note": ""
+   }
+  },
+  "pay1_fast_min": {
+   "measure": "pay1_min",
+   "where": "read",
+   "direction": "<=",
+   "target": "BOTTOM 30%",
+   "unit": "minutes to the first pay",
+   "used_by": "EXIT/FAST-EXIT-WINS",
+   "value": 3.0,
+   "measured": {
+    "rarity": 0.3761,
+    "among_active": "",
+    "n": 4690,
+    "where": "read rows",
+    "note": ""
+   },
+   "target_was": "RULED 30",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "close240_pp": {
+   "measure": "close240",
+   "where": "read",
+   "direction": ">=",
+   "target": "RULED 0.5",
+   "unit": "points net at 240",
+   "used_by": "EXIT/HOLD-WINS",
+   "value": 0.5,
+   "measured": {
+    "rarity": 0.3252,
+    "among_active": "",
+    "n": 4917,
+    "where": "read rows",
+    "note": ""
+   }
+  },
+  "swings_few": {
+   "measure": "n_swings",
+   "where": "read",
+   "direction": "<=",
+   "target": "RULED 1",
+   "unit": "swings",
+   "used_by": "SHAPE/ONE-WAY",
+   "value": 1.0,
+   "measured": {
+    "rarity": 0.106,
+    "among_active": "",
+    "n": 4917,
+    "where": "read rows",
+    "note": ""
+   }
+  },
+  "swings_many": {
+   "measure": "n_swings",
+   "where": "read",
+   "direction": ">=",
+   "target": "TOP 25%",
+   "unit": "swings",
+   "used_by": "SHAPE/CHOPPY",
+   "value": 14.0,
+   "measured": {
+    "rarity": 0.2622,
+    "among_active": "",
+    "n": 4917,
+    "where": "read rows",
+    "note": ""
+   },
+   "target_was": "RULED 4",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "pay1_pp": {
+   "measure": "pay1",
+   "where": "read",
+   "direction": ">=",
+   "target": "RULED 0.3",
+   "unit": "points of the first pay",
+   "used_by": "SEQUENCE/PAID-THEN-RUN-OVER",
+   "value": 0.3,
+   "measured": {
+    "rarity": 0.3465,
+    "among_active": "",
+    "n": 4690,
+    "where": "read rows",
+    "note": ""
+   }
+  },
+  "maxheat_deep_pp": {
+   "measure": "maxheat",
+   "where": "read",
+   "direction": "<=",
+   "target": "BOTTOM 25%",
+   "unit": "points, the deepest heat",
+   "used_by": "SEQUENCE/PAID-THEN-RUN-OVER",
+   "value": -1.9895,
+   "measured": {
+    "rarity": 0.2501,
+    "among_active": "",
+    "n": 4623,
+    "where": "read rows",
+    "note": ""
+   },
+   "target_was": "RULED -1.0",
+   "why_changed": "the first measurement (FLOORS_V2 799f4573e33c958e) found the ruled number true on more than half of the record: it said nothing; set to a share of the record instead (the JUDGE, 1 Oct 14:1xZ; the owner may re-rule)"
+  },
+  "heat_b4_pp": {
+   "measure": "heat_b4",
+   "where": "read",
+   "direction": "<=",
+   "target": "RULED -0.5",
+   "unit": "points of heat before the first pay",
+   "used_by": "SEQUENCE/RUN-OVER-FIRST",
+   "value": -0.5,
+   "measured": {
+    "rarity": 0.1309,
+    "among_active": "",
+    "n": 4690,
+    "where": "read rows",
+    "note": ""
+   }
+  },
+  "res_min_n": {
+   "measure": "res_long_n_4h",
+   "where": "book",
+   "direction": ">=",
+   "target": "RULED 8",
+   "unit": "closed fades in the window",
+   "used_by": "LONGRESULT-*, SHORTRESULT-*, SIDEPAY-*, SIDETURN",
+   "value": 8.0,
+   "measured": {
+    "rarity": 0.2849,
+    "among_active": "",
+    "n": 4917,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "res_fade_pays": {
+   "measure": "res_long_mean_4h",
+   "where": "book",
+   "direction": ">=",
+   "target": "RULED 0.2",
+   "unit": "points, the mean net of the closed fades",
+   "used_by": "*RESULT-*/FADE-PAYS",
+   "value": 0.2,
+   "measured": {
+    "rarity": 0.4659,
+    "among_active": "",
+    "n": 4520,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "res_ride_pays": {
+   "measure": "res_long_mean_4h",
+   "where": "book",
+   "direction": "<=",
+   "target": "RULED -0.38",
+   "unit": "points",
+   "used_by": "*RESULT-*/RIDE-PAYS",
+   "value": -0.38,
+   "measured": {
+    "rarity": 0.215,
+    "among_active": "",
+    "n": 4520,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "gap_lead_1d": {
+   "measure": "gap_1d",
+   "where": "book",
+   "direction": "ABS>=",
+   "target": "ABS-TOP 30%",
+   "unit": "points, longs mean net minus shorts over the day",
+   "used_by": "SIDEPAY-1D, SIDETURN",
+   "why": "one floor per window: a 7-day gap is smoother than a 1-day gap (the first run gave SHORTS-LEAD-7D 0 fires with the 1-day floor)",
+   "value": 1.28269,
+   "measured": {
+    "rarity": 0.3,
+    "among_active": "",
+    "n": 4910,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "gap_lead_7d": {
+   "measure": "gap_7d",
+   "where": "book",
+   "direction": "ABS>=",
+   "target": "ABS-TOP 30%",
+   "unit": "points, over the week",
+   "used_by": "SIDEPAY-7D, SIDETURN",
+   "value": 0.63519,
+   "measured": {
+    "rarity": 0.3,
+    "among_active": "",
+    "n": 4910,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "open_green_share": {
+   "measure": "open_long_green",
+   "where": "book",
+   "direction": ">=",
+   "target": "RULED 0.6",
+   "unit": "share of the open side in profit",
+   "used_by": "LONGBOOK, SHORTBOOK",
+   "value": 0.6,
+   "measured": {
+    "rarity": 0.4929,
+    "among_active": "",
+    "n": 4520,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "open_underwater_share": {
+   "measure": "open_long_green",
+   "where": "book",
+   "direction": "<=",
+   "target": "RULED 0.4",
+   "unit": "share",
+   "used_by": "LONGBOOK, SHORTBOOK",
+   "value": 0.4,
+   "measured": {
+    "rarity": 0.3876,
+    "among_active": "",
+    "n": 4520,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "btc_1d_pct": {
+   "measure": "btc_chg_1d",
+   "where": "book",
+   "direction": "ABS>=",
+   "target": "RULED 1",
+   "unit": "percent",
+   "used_by": "MKT-1D, MKTTURN",
+   "value": 1.0,
+   "measured": {
+    "rarity": 0.4707,
+    "among_active": "",
+    "n": 4767,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "btc_7d_pct": {
+   "measure": "btc_chg_7d",
+   "where": "book",
+   "direction": "ABS>=",
+   "target": "RULED 3",
+   "unit": "percent",
+   "used_by": "MKT-7D, MKTTURN",
+   "value": 3.0,
+   "measured": {
+    "rarity": 0.372,
+    "among_active": "",
+    "n": 3944,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "btc_14d_pct": {
+   "measure": "btc_chg_14d",
+   "where": "book",
+   "direction": "ABS>=",
+   "target": "RULED 5",
+   "unit": "percent",
+   "used_by": "MKT-14D",
+   "value": 5.0,
+   "measured": {
+    "rarity": 0.3504,
+    "among_active": "",
+    "n": 3867,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "moving_calm": {
+   "measure": "move_range_1h_x7d",
+   "where": "book",
+   "direction": "<=",
+   "target": "RULED 0.7",
+   "unit": "x, the 1-h range over its 7-day norm",
+   "used_by": "MOVING/MOVING-CALM",
+   "value": 0.7,
+   "measured": {
+    "rarity": 0.0787,
+    "among_active": "",
+    "n": 4485,
+    "where": "book rows",
+    "note": ""
+   }
+  },
+  "moving_wild": {
+   "measure": "move_range_1h_x7d",
+   "where": "book",
+   "direction": ">=",
+   "target": "RULED 1.5",
+   "unit": "x",
+   "used_by": "MOVING/MOVING-WILD",
+   "value": 1.5,
+   "measured": {
+    "rarity": 0.2861,
+    "among_active": "",
+    "n": 4485,
+    "where": "book rows",
+    "note": ""
+   }
+  }
+ }
+}

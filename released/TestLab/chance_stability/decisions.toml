@@ -1,0 +1,96 @@
+[[decision]]
+what = 'which rows are the events and which are chance moments'
+value = 'the table holds every moment that could be an event, with its result, and a boolean event column marks the real events; chance draws pick non-event and event rows alike from the same table, since a chance event needs a result at a moment that is not a real event'
+source = 'cmsg_01PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP'
+ruling = 'testlab/rulings/chance_stability_1.md'
+from_ask = 'ask: days, or shuffles of the event times within each coin and day), the number of draws, and N, the number of tries, read from'
+
+[[decision]]
+what = 'how the event is given on a real table'
+value = '--event NAME takes a boolean or 0/1 column as stored; --event NAME>VALUE or NAME<VALUE marks a moment an event when that column is strictly above or below VALUE, the caller giving VALUE; the real cuts in testlab/real_cases/cuts hold no event column, so the rule form lets the tool read them as stored, with no hand-made events file'
+source = 'ask: try counted, and when it holds across time and coins. Input: a table of events with their time, coin and result; the'
+
+[[decision]]
+what = 'which rows count'
+value = 'a row whose result is empty (null or NaN) has no result and is left out of the table before the observed check, the draws and the splits; the real cuts leave the first minute of move_1m_pct empty'
+source = 'ask: try counted, and when it holds across time and coins. Input: a table of events with their time, coin and result; the'
+
+[[decision]]
+what = 'the day and clock time of a moment'
+value = 'the guard day edges (d0, d0+86400]: a moment at 00:00:00 belongs to the day before, its clock time is its seconds after d0 in (0, 86400], and its month is the month of that day; used by the clock draw (same clock time, other day), the shuffle (within coin and day) and the month split'
+source = 'ask: days, or shuffles of the event times within each coin and day), the number of draws, and N, the number of tries, read from'
+
+[[decision]]
+what = 'the clock draw'
+value = 'each real event is moved to a row of the same coin at the same clock time on another day of the table, the day drawn at random; one draw moves every event once'
+source = 'ask: measure (mean or share of a result column) and its observed value; how to draw chance events (the same clock times on other'
+
+[[decision]]
+what = 'the shuffle draw'
+value = 'within each coin and day, the real events are moved to as many rows of that coin and day drawn at random without replacement'
+source = 'ask: days, or shuffles of the event times within each coin and day), the number of draws, and N, the number of tries, read from'
+
+[[decision]]
+what = 'the measure'
+value = 'mean = mean of the result column over the events; share = share of the events whose result column is true'
+source = 'ask: measure (mean or share of a result column) and its observed value; how to draw chance events (the same clock times on other'
+
+[[decision]]
+what = 'at or beyond the observed value'
+value = 'the side is an argument, above or below, with no default; p_chance = (b + 1) / (m + 1), b the draws at or beyond the observed value on that side, m the draws (research row outside, Phipson and Smyth)'
+source = 'ask: the pass-line ledger (testlab/tools/passline_ledger), never typed by hand. It gives the share of chance draws at or beyond'
+
+[[decision]]
+what = 'corrected for N tries'
+value = 'Bonferroni, p_corrected = min(1, N x p_chance), N the n_tries of the check and question in the ledger (research row outside names Bonferroni and Sidak and leaves the choice to the contract; Bonferroni holds without assuming the tries are independent)'
+source = 'cmsg_01PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP'
+ruling = 'testlab/rulings/chance_stability_1.md'
+from_ask = 'ask: the observed value, the same corrected for N tries, and the measure split by month, by coin and by two halves of the span'
+
+[[decision]]
+what = 'the splits'
+value = 'month = UTC calendar month of the event time; coin = the coin column; halves = events before the midpoint between the first and last event time (first) against the rest (second)'
+source = 'ask: the observed value, the same corrected for N tries, and the measure split by month, by coin and by two halves of the span'
+
+[[decision]]
+what = 'on the same side'
+value = 'a month or coin is on the side when its measure lies strictly on the same side of ITS OWN chance mean (the mean of the measure over M chance draws made inside that same slice) as the observed value lies of the whole table chance mean; a slice whose measure equals its own chance mean is not on the side; share = slices on the side over all slices at or over the minimum'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH'
+ruling = 'testlab/rulings/chance_stability_2.md'
+from_ask = 'ask: (first against second), with the share of months and coins on the same side and the largest share carried by one coin.'
+
+[[decision]]
+what = 'the chance draws of a slice'
+value = 'for each month, coin and half, M draws are made inside that slice only: the draw scheme asked (clock or shuffle) run on the rows of that slice alone, so no slice draw uses a moment outside the slice; the slice chance_mean is the mean of the measure over those M draws'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH'
+ruling = 'testlab/rulings/chance_stability_2.md'
+from_ask = 'ask: days, or shuffles of the event times within each coin and day), the number of draws, and N, the number of tries, read from'
+
+[[decision]]
+what = 'the minimum rows for a slice to count in the shares'
+value = 'a slice counts when it holds at least one event and at least one non-event moment (with no other moment its draws cannot move and its chance mean is its own value); a slice under the minimum still gets its row, with same_side empty, and is left out of the share'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH'
+ruling = 'testlab/rulings/chance_stability_2.md'
+from_ask = 'ask: (first against second), with the share of months and coins on the same side and the largest share carried by one coin.'
+
+[[decision]]
+what = 'the largest share carried by one coin'
+value = 'for each coin, its events x (its measure - chance_mean), over the same sum for all events; largest_coin_share is the largest of these and largest_coin its coin'
+source = 'cmsg_01PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP'
+ruling = 'testlab/rulings/chance_stability_1.md'
+from_ask = 'ask: (first against second), with the share of months and coins on the same side and the largest share carried by one coin.'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = draws asked, n_pass = draws made, n_fail = the rest; PASS only when n_fail is 0 and N was read from the ledger; FAIL with zero output rows when the ledger has no N for the check and question; the pass line is copied for the record and not judged'
+source = "ask: Output, in parquet: one row per split and one summary row, and one receipt in the lab's receipt shape"
+
+[[decision]]
+what = 'the seed'
+value = 'one numpy default_rng(seed) for every draw, the draws made in a fixed order (the whole table first, then the slices in row order), so the same seed gives the same draws'
+source = 'ask: (testlab/tools/receipt). The same seed gives the same draws. Generic: any events table with time and coin. Keep it small.'
+
+[[decision]]
+what = 'row order'
+value = 'month rows, then coin rows, then half rows (first, second), then the summary row; within a split, values ascending'
+source = 'ask: (testlab/tools/receipt). The same seed gives the same draws. Generic: any events table with time and coin. Keep it small.'

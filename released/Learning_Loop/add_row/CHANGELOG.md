@@ -1,0 +1,3 @@
+# CHANGELOG add_row
+- ADD_ROW_V2 (2026-11-06, SCO-A166R): asked for by the owner (plan team/RESEARCH/plans/PLAN_KNOWLEDGE_STORE_20261106.md section 12: no new tools, extend the learning loop). add_row.py takes a third kind of table, KNOWLEDGE_<SEAT>_V1.tsv (market knowledge rows); loop_check.py --knowledge checks it, shows REVIEW rows and prints one mechanism's page. One rule set (common.knowledge_problems) for both. Old tables behave as in ADD_ROW_V1 (their tests unchanged and passing). Diff: tree/.../KNOWLEDGE_DIFF.txt.
+- ADD_ROW_V1 (2026-11-06, SCO-A160): first release, the VM fix copy of the research-learning-loop script (st_birthtime only when present).

@@ -1,0 +1,119 @@
+# What comes out when each part of tools/tests/run_tests.py runs by itself on a fresh download. Written by: python3 tools/tests/run_here.py renew
+part	right	waiting	seconds	after	waits_for	about
+T2	5	0	4			planted faults in a copy of the lab must be caught by check_setup
+W1	11	0	10			the workshop's locks, each removed in a copy, must be caught by check_setup
+W4	9	0	6			a bench per study
+R1-R5	17	0	7			released tools
+T3	18	0	1			the guard hook on planted tool calls
+T4	4	0	1			check_progress on planted PROGRESS files
+S1	4	0	3			planted bad skills must be caught by check_setup
+S2	4	0	1			check_report on planted reports
+S3	3	0	1			check_results on planted results tables
+Q1-Q3	10	0	1			check_question on the template, a whole question and planted faults
+Q4	3	0	1			check_report compares rows taken from QUESTION.md with the question
+Q5	12	0	1			the faults Skeptic found in its first review
+R2	9	0	1			report checker faults Skeptic found
+Q6	8	0	1			Skeptic's second review: other spellings of the same Markdown must fail
+Q7 and R3	20	0	1			Skeptic's third review
+R6	4	0	1			after the skills' paired test
+H1-H2	6	0	12			Tally's recount
+SE1-SE7	15	0	63			seals, counted tries and the final test
+TR1-TR6	0	0	1			paired trials for changes to the process
+LS1-LS6	24	0	12			the close and the lessons register
+RC1-RC3	4	0	2			the record of a night run
+DE1, CO1	2	0	2			the owner's decisions and the crew's cost
+NT1-NT4	4	0	5			a new team from the template
+NS1	1	0	2			new_study.py copies the template whole
+NS2	1	0	2			new_study.py refuses a name that is an option or not a plain name
+CN1-CN8	12	0	12			the outside world: servers, plugins and settings
+ST1-ST3	3	0	1			hidden text and lines to AI agents
+TA1-TA2	2	0	1			tool use read from records; quiet checks
+MV1-MV4	5	0	4			models, effort, versions, canaries
+SE9	1	0	5			a held-back file in an old commit is caught
+DR1-DR2	2	0	3			drills for the owner
+CX1-CX3, US1	6	0	6			context and usage
+TD	16	0	13			Tidy, the disk's rules: what may go, and every delete in two steps
+CB	15	0	18			the coding rules and the budget: what a program may take from the machine
+SIM	20	0	415			worlds with a known answer, the owner's count and the referee
+SC, CS, WF	13	0	973			the score, the score check and the walk forward
+TH	6	0	1			the desk's thread between Doc and Nitpick
+LK	6	0	392			leaks in programs, in data and in memory
+LU	4	0	300			luck, many tries and few good days
+QH	1	0	1			the owner's hopes stay out of the question
+AU, TR	5	0	28			the autopsy
+PA	4	0	284	AU, TR		paper trading, an hour at a time
+SZ, SR	2	0	1			how much, and when to stop
+FD	2	0	2			what the desk knows
+CT	23	0	75	AU, TR		built the lab's way
+R2 (2)	15	0	336	AU, TR		the second review's findings, each with its test
+R3	6	0	57			the third review's findings, each with its test
+R4	8	0	65			the fourth review's findings, each with its test
+FT	1	0	9			the final test opens only the try the report chose, and never a referee's study
+R5	7	0	49			the fifth review's findings, each with its test
+R5b	3	0	13			the final test's selection and its numbers; the protocol in releases
+R6 (2)	8	0	20			the sixth review's findings, each with its test
+R7	8	0	18			the seventh review's findings, each with its test
+R7b	5	0	213			the held-back verdicts at their boundaries, through the owning entry points
+R8	6	0	10			the eighth review's class 1 findings
+R9	8	0	2			the ninth review's class 1 findings, each with its test
+R10	8	0	4			the tenth review's class 1 findings, each with its test
+R11	5	0	4			the eleventh review's class 1 findings
+R12	6	0	14			the twelfth review's class 1 findings, each with its test
+R13	1	0	1			the thirteenth review's class 1 findings, each with its test
+W12 closed	4	0	2			WF36 again, with an opening reserved and the real shop scorer
+R14	4	0	3			the fourteenth review's class 1 findings
+R15	4	0	2			the fifteenth review's class 1 findings, each with its test
+R16	5	0	48			the sixteenth review's class 1 findings, each with its test
+R17	5	0	11			the seventeenth review's class 1 findings
+R18	4	0	50			the eighteenth review's class 1 findings
+R19	3	0	13			the nineteenth review's class 1 findings, each with its test
+R20	4	0	37			the twentieth review's class 1 findings, each with its test
+R21	3	0	2			the twenty-first review's class 1 findings, each with its test
+R22	2	0	4			the twenty-second review's findings on test strength, each with its test
+R23	2	0	2			the twenty-third review's findings on test strength, made deterministic
+W11 closed	1	0	5	R10		the rounded-up bound, through sizing
+SP	4	0	5			start any project: the brief, the team design, the team built from it
+RV	36	1	42		the lab at home: RV04b	the review fixes of 3 Dec 2026
+TN, BD, SW, SG, PC, ...	64	0	293			the screen
+Book Part 8, the reliable system	32	0	44			the morning page, the watchers, changes, HALT and the trust gate, incidents, game days
+book chapter 23	8	0	9			the owner's limits
+book chapter 9	8	0	3			the conductor
+book chapter 61	7	0	47			the charter and the forward referee
+book chapter 60	6	0	12			a strategy's life on paper
+book chapter 55	7	0	11			the crew improves itself, inside a catalog
+Book Part 8, review round 1	7	0	37	book chapter 60; book chapter 9; book chapter 55		the lab fixes
+P4F	2	0	1			the Part 6 review's class 1 lab findings, each with its test
+P3F	34	0	1198			the Part 5 review's lab findings
+DK, JR, AK	35	0	615			the analyst desk
+B2F	6	0	39			the outside review's class 1 lab findings, batch 2
+OC	8	0	7			the owner's calls on book Part 8, 3 Dec 2026 20:24Z, each with its test
+book chapter 63	11	0	66			weeks without the owner
+OP	10	0	257			the owner's calls on book Part 5's design items
+XA	4	0	4			Skeptic's review of the money count
+XD1-XD8	8	0	4			the outside review of the level C tools
+XE	7	0	11			the outside review of the level C tools, round 1
+XC	3	0	2			the referee after Skeptic's review of the level C tools
+XB	6	0	10			Skeptic's review of the level C tools, round 1
+XF	1	0	2			after Skeptic's round 1
+YA	3	0	2			Skeptic's round 2 of the money count
+YD	8	0	8			the outside review of the level C tools, round 2
+YB	5	0	10			Skeptic's review of the level C tools, round 2
+YC	3	0	2			Skeptic's review of the level C tools, round 2
+TD (2)	9	0	8			tidy_drive.py, Tidy on the whole drives
+TD10-TD11	2	0	4			Tidy's locks
+TD12-TD14	9	0	12			DSK's lessons in tidy_drive
+TD21-TD22	2	0	5			what a purge frees, said before the yes and counted after it
+TD23	1	0	7			a seat's release list is its yes
+TD24	1	0	7			a hold never takes a stamp a receipt already has
+TD25	1	0	6			the list of what must stay wins over every yes
+TS1-TS5	5	0	3			test_done.py, each seat marks its finished test for Tidy
+RR1-RR5	5	0	2			read_reach.py, the read-only folders of Scribe and Baker
+RL1-RL5	6	0	2			run_lock.py, one run per member at a time
+LP1-LP5	5	0	2			live_ps.py, the live programs Scribe may list
+KG1	6	0	8			no member stops or signals a program
+IB1-IB14	15	0	26			the members' inboxes and the 1-minute tick
+BD1-BD12	12	0	6			the owner's board, drawn from what the team writes
+FL1-FL10	10	0	14			the 15-minute flow check
+CC1-CC7	7	0	8			Maestro's changes to the crew
+EL1-EL6	6	0	13			the evening learning loop's check
+AK1-AK7	9	0	5			api_credit.py, the crew's runs on the owner's free API credit

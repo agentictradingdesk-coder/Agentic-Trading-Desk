@@ -1,0 +1,2 @@
+study,coin,month,measure,value,unit,n_events,source
+eval-3,ALL,ALL,bounce_within_15m,0.61,ratio,133,data/tables

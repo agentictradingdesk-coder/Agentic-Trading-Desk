@@ -1,0 +1,36 @@
+# pyright receipt: Live/live_layer code/ (LIVE4 helper 2026-12-04T14:34:24Z; ARCHITECTURE.md 12.3, guard S07 checks it against code/ now)
+# where: the Mac (the pyright serena-live4 runs) or LIVE4's cloud workspace; remade by tests/ll/pyright_receipt_v1.py after every change of code/
+# pyright 1.1.403
+WARNING: there is a new pyright version available (v1.1.403 -> v1.1.414).
+Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`; python 3.11; config: {"extraPaths": ["code", "tree/team/FEED/code", "tree/team/LAB3/code", "tree/team/PCTMAKER/code", "tree/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4", "tree/team/RESEARCH/tools/alarms"], "ignore": ["code/livelayer_v1_a1_v3.py", "code/livelayer_v1_alarms_v4.py", "code/livelayer_v1_band_v1.py", "code/livelayer_v1_engine_v16.py", "code/livelayer_v1_feed_v5.py", "code/livelayer_v1_flow_v1.py", "code/livelayer_v1_ind_v2.py", "code/livelayer_v1_out_v3.py", "code/livelayer_v1_seal_v9.py", "code/livelayer_v1_shadow_v18.py", "code/livelayer_v1_alarms_v5.py", "code/livelayer_v1_engine_v17.py", "code/livelayer_v1_shadow_v21.py"], "include": ["code"], "pythonVersion": "3.11"}
+# files (sha16 = first 16 hex of sha256):
+#   code/livelayer_v1_a1_v3.py 69e27c5b86c4b254
+#   code/livelayer_v1_alarms_v4.py 2b612feffebed86c
+#   code/livelayer_v1_alarms_v5.py 74359f041c765532
+#   code/livelayer_v1_band_v1.py f77dd60eb8a3a391
+#   code/livelayer_v1_engine_v16.py 0978af12ad1d8f81
+#   code/livelayer_v1_engine_v17.py aa6c23acec8030d5
+#   code/livelayer_v1_feed_v5.py e469e0c8bc9ed144
+#   code/livelayer_v1_flow_v1.py db56917d66c1a7cc
+#   code/livelayer_v1_ind_v2.py 25188fa1ac71a561
+#   code/livelayer_v1_out_v3.py dbdfda6eb0b7769b
+#   code/livelayer_v1_seal_v9.py d08e7ff162d8c4d5
+#   code/livelayer_v1_shadow_v18.py 05af3c1d697180c4
+#   code/livelayer_v1_shadow_v21.py 0b77c5111721f668
+#   code/ll_l0_base.py 7b89d5642effc66c
+#   code/ll_l1_inputs.py 2803d7a02cfb718e
+#   code/ll_l1_paths.py 60430cd7f41c6e9b
+#   code/ll_l1_settings.py f76fe83bd586c4df
+#   code/ll_l2_pins.py 51bbc8350b4d400a
+#   code/ll_l3_price.py 4829a3f28492ff05
+#   code/ll_l3_roster.py 61c730aed2b7f6f0
+#   code/ll_l4_bandtable.py db5886cf6b285d18
+#   code/ll_l4_catalog.py 909d80cef79a3755
+#   code/ll_l4_export.py 1cf3231f09aebc65
+#   code/ll_l4_seal_flow.py 34c6ddb5352c7a4d
+#   code/ll_l4_store_v2.py c961924da5f5f897
+# run 2 (counted, nothing ignored): 117 errors, 0 warnings, 0 informations; per file: livelayer_v1_a1_v3.py 6, livelayer_v1_alarms_v4.py 7, livelayer_v1_alarms_v5.py 7, livelayer_v1_band_v1.py 2, livelayer_v1_engine_v16.py 12, livelayer_v1_engine_v17.py 12, livelayer_v1_feed_v5.py 12, livelayer_v1_flow_v1.py 18, livelayer_v1_ind_v2.py 19, livelayer_v1_out_v3.py 14, livelayer_v1_seal_v9.py 2, livelayer_v1_shadow_v18.py 3, livelayer_v1_shadow_v21.py 3
+# run 2 errors outside the copies: 0
+# run 1 (the gate): the V1.2 modules checked, the copies' own diagnostics ignored (their text is V1.1's)
+0 errors, 0 warnings, 0 informations
+# pyright exit code: 0

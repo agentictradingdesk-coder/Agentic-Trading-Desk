@@ -1,0 +1,106 @@
+{
+ "tool": "UI2",
+ "edition": "V2.116",
+ "status": "TEST, not reviewed (proven by its install tests and gate V2, RUN_PROOF.md); the owner's UI",
+ "answers": "the owner's one window on the program: for any built day and coin every stored metric with its plain name, unit and source; the live layer as it runs; the market report; news and the calendar; the crew's open tasks and messages (Crew tab). It prints stored values and computes none.",
+ "use_when": [
+  "the owner (or you) wants to look at a built day, the live day, the market report, the news or the calendar in a browser",
+  "you add a metric, a tab, a data store or a drawing function to the owner's UI (read REGISTER.tsv and ../PLAYBOOK.md first)"
+ ],
+ "not_for": {
+  "computing, filling, averaging or grading a value": "the producers (LAYERS), the lab seats, the live layer (LIVE4), QUANT's intel tool",
+  "research answers for a seat (no seat reads UI2's /api/)": "the lab tools and the Strategy tools (Trading/Strategy/AGENTS.md)",
+  "trading or alarms": "the Alarm and Strategy tools"
+ },
+ "paths": {
+  "release": "${HOME_DIR}/volat_release/UI/UI2/current",
+  "github": "${HOME_DIR}/Documents/GitHub/Trading/UI/UI2",
+  "dev": "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/UI2",
+  "settings": "${HOME_DIR}/volat_release/UI/UI2/current/settings/ui2_settings.json",
+  "out": "${HOME_DIR}/volat_store/ui2/runs",
+  "live_cache": "${HOME_DIR}/volat_store/ui2/cache_live",
+  "api_log": "${HOME_DIR}/volat_store/ui2/api_log"
+ },
+ "launch": "8762 runs `ui2.sh run` from the release, started only by a UI runner job (team/UI/jobs/*_live_*.job.sh: the way back to the previous edition written first). check, units and smoke run as runner jobs on Q_UI, or through `ui2.sh submit`.",
+ "commands": {
+  "check": {
+   "usage": "bash <release>/ui2.sh check <settings>",
+   "does": "the settings (unknown keys refused), the data folders, the copies' fingerprints, the machine-path scan, the Python and node",
+   "writes": "a run folder under out"
+  },
+  "units": {
+   "usage": "bash <release>/ui2.sh units <settings>",
+   "does": "every unit test from the home on planted data (seconds): home kit, settings, the readers and builders, the Live tests, guards G12 prefix, G13 kit = manual, G14 census, G15 register, G16 one edition name, the data contract checker and the market page's keys against its contract; the JS tests with node",
+   "writes": "a run folder; ISOLATION and HOME UNCHANGED proven"
+  },
+  "smoke": {
+   "usage": "bash <release>/ui2.sh smoke <settings> [port]",
+   "does": "a second server on test_port: every tab, static file and API asked against the real stores; then stopped (the live one is never touched)",
+   "writes": "a run folder"
+  },
+  "run": {
+   "usage": "bash <release>/ui2.sh run <settings> [port]",
+   "does": "the server in the foreground on port (8762 is the live UI); every /api/ ask logged",
+   "writes": "the api log, the Live cache"
+  },
+  "submit": {
+   "usage": "bash <release>/ui2.sh submit <settings> <claim> <check|units|smoke>",
+   "does": "the same as a runner job named by its claim number (job_alloc.py claim)",
+   "writes": "a job file in the queue"
+  },
+  "contracts": {
+   "usage": "bash <release>/ui2.sh contracts <settings>",
+   "does": "every data contract in contracts/ (one per store the UI reads; owners' rulings in each file) checked on the folders the settings name: days present and fresh, a day held upstream said as a WARN, files, receipts, the keys the UI reads, parts, live files",
+   "writes": "a run folder under out with RESULT.txt and CONTRACTS.json; reads the stores only"
+  }
+ },
+ "outputs": [
+  {
+   "file": "/api/<route>/ (HTTP, JSON)",
+   "is": "each tab's payload: values as stored, each with read_from; empty values as words",
+   "read_by": [
+    "the owner's browser"
+   ]
+  },
+  {
+   "file": "<api_log>/API_LOG_<D>.tsv",
+   "is": "every /api/ ask: utc, path, client, user agent, referer",
+   "read_by": [
+    "UI (replays, speed)"
+   ]
+  },
+  {
+   "file": "<live_cache>/latest.json, alarms_open_a.npz, alarms_open_b.npz, <D>/<kind>/<COIN>.bin",
+   "is": "the Live snapshot (u2_livesnap): one save at a time; latest.json names its slot and the size of every open-day file",
+   "read_by": [
+    "the Live tabs (save_rows)"
+   ]
+  },
+  {
+   "file": "<out>/ui2_<cmd>_<stamp>/RESULT.txt",
+   "is": "a check, units or smoke run's result; UI2_LEDGER_V1.tsv one row a run",
+   "read_by": [
+    "UI",
+    "release jobs"
+   ]
+  }
+ ],
+ "exit_codes": {
+  "0": "done",
+  "2": "refused before any output (bad arguments, settings missing or with unknown keys, a data folder missing)",
+  "3": "a step or a check failed: RESULT.txt names it (a test, ISOLATION, HOME UNCHANGED, a guard)"
+ },
+ "good_run": "RESULT.txt ends UNITS PASS | ..., SMOKE PASS | ... or CHECK OK, and the run says ISOLATION OK",
+ "dictionaries": {
+  "files_and_fields": "DATA_DICTIONARY.tsv",
+  "extend": "REGISTER.tsv",
+  "kit": "docs/CHART_CANON_V1.md"
+ },
+ "related": {
+  "lab3 (LAB3)": "the Day tab reads lab days through its reader (copied in tree/)",
+  "live layer (LIVE4)": "the Live tabs read its checkpoints and spill hours through u2_livesnap",
+  "QUANT's intel tool": "writes the Dashboard's market day (INTEL_<D>.json)",
+  "news_class (LIVE4/LIVE5)": "writes the News and Calendar stores",
+  "home_kit (Strategy)": "release, install, github, current (bin/home_v1.py)"
+ }
+}

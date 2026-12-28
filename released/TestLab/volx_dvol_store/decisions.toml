@@ -1,0 +1,57 @@
+# The design is the lab owner's (ASK.md "Design: volx_dvol_store", labowner 23 Dec 2026 18:00Z); its "Meanings decided" rows are carried here.
+# The cmsg_ id is the owner's word of 8 Dec 2026 06:50Z (the lab owner defines, the abilities implement), as ruling 1 cites it.
+
+[[decision]]
+what = 'which stream key gets the store'
+value = 'deribit_dvol, the key VOLX NEEDS names (prod_VOLX_v1.py l.104, addon_inputs_v1.py l.55), not dvol. DESIGN "Meanings decided" row 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which chains get the store'
+value = 'every chain whose groups hold VOLX: VOLX, COMBO3, COMBO4; every other chain text stays as chains_v10. DESIGN "Meanings decided" row 2, steps 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'where the store path comes from'
+value = 'the argument --dvol-store PATH, no default; not given means no change at all. DESIGN "Meanings decided" row 3, step 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'how the store is given to the add-on pass'
+value = 'as --stores deribit_dvol=PATH on the A= line and the addon_day call, never the VOLAT_DERIBIT variable. DESIGN "Meanings decided" row 4, ruling A1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'what a missing store does'
+value = 'refused twice: at filing exit 2 with nothing filed and the message naming PATH; in the job before the first addon_day call exit 8 with DVOL STORE MISSING PATH. Never a fallback to the reader default. DESIGN "Meanings decided" row 5, steps 2 and 4'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which stages carry the store'
+value = 'every stage of the chain, plan, a and b, and the trap re-calls carry --dvol-store PATH. DESIGN "Meanings decided" row 6, step 5'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which PATH text is accepted'
+value = 'absolute, of letters, digits and _ . / - only, else exit 2 at filing: the job runs cd $CH so a relative path points elsewhere, and quoting would change the ruled line echo "DVOL STORE PATH". ARCHITECTURE D7'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'where the store lines go in a job'
+value = 'after the producer sha16 checks, before the A= line in common() and before the addon_day call in body(), so before the trap is set: a missing store re-files nothing. ARCHITECTURE D8'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which calls run the filing isdir check'
+value = 'every call that gives --dvol-store, whatever the chain, since a VOLX job refill re-calls other chains with the same argument. ARCHITECTURE D9'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which trap re-calls carry --dvol-store'
+value = 'every re-call written by a job of a VOLX chain that names no --dvol-store yet; jobs of other chains get none, so their text stays v10s. ARCHITECTURE D10'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'what example 1 expects'
+value = 'no day, row count or MANIFEST value; the COMBO3 plan, file_a and file_b texts with the SEAGATE8 path hold the --stores, the DVOL STORE line and the trap --dvol-store. Ruling 1 points 1 and 3'
+source = 'ruling: testlab/rulings/volx_dvol_store_1.md'

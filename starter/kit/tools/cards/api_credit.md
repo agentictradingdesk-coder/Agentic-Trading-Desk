@@ -1,0 +1,1 @@
+../../../../tools/cards/api_credit.md

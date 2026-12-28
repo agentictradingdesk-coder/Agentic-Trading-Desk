@@ -1,0 +1,19 @@
+[[decision]]
+what = "which bars fix each point"
+value = "every point (start, p1, p2, p3) is the extreme minute bar of its own span: a high is the highest C13.S02 bar between the low before it and the low after it, a low the lowest C13.S03 bar likewise; nothing is kept because V0_1 stored it"
+source = "ruling: testlab/rulings/swings_order_fix_1.md"
+
+[[decision]]
+what = "which legs exist and when each was confirmed"
+value = "the register dials C13/C10 as stored (direction, age, size, back) at 0.25, 0.5 and 1 dial for small, medium, large; no new swing sizes or definitions"
+source = "ruling: testlab/rulings/swings_order_fix_4.md"
+
+[[decision]]
+what = "a point whose minute cannot be found on a bar"
+value = "not known: price NaN and time -1, never a guessed minute"
+source = "ruling: testlab/rulings/swings_order_fix_4.md"
+
+[[decision]]
+what = "what counts as out of order"
+value = "a point time not strictly before the one after it, or a high below a neighbouring low"
+source = "ruling: testlab/rulings/swings_order_fix_4.md"

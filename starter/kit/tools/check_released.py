@@ -1,0 +1,1 @@
+../../../tools/building/check_released.py

@@ -1,0 +1,4 @@
+code	scope_kind	kind	cadence_s	max_stale_s	carry_max_s	recover	limit_source	notes
+ALARMS	market	event	60	71	0	fresh_samples:1	CODE_NEED	heartbeat = export_alarms TICKS minute rows (minute m written at about m+7 s); due every 60 s, an alarm must be in by t+11 s (E:230,267): 60+11
+PX3S	market	periodic	1	6	0	fresh_samples:2	CODE_NEED	the trade stream watermark that finalizes 3 s bins (ll_px3s_live_v1); a bin ending t is final by t+6 s (card K:19); market-wide: a quiet coin has no bin and is not a hole
+SLOW_LEVEL	market	periodic	60	120	3600	fresh_samples:1	RULING	the slow level one row a minute; may be carried for an hour; the fresh limit of 120 s is not measured yet

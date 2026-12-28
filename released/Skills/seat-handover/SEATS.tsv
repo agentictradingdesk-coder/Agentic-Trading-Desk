@@ -1,0 +1,10 @@
+seat	kind	home	board	core
+STRATEGY	lead	team/RESEARCH/LEAD	hb/STRATEGY.txt	yes
+SCOUT	desk	team/SCOUT	hb/SCOUT.txt	yes
+LIVE4	builder	team/LIVE4	hb/LIVE4.txt	yes
+LAYERS	builder	team/LAYERS	hb/LAYERS.txt	yes
+UI	builder	team/UI	hb/UI.txt	yes
+DSK	builder	team/DSK	hb/DSK.txt	yes
+GPT	reviewer	team/RESEARCH/GPT	hb/GPT.txt	yes
+LAB4	checker	team/LAB3/LAB4	hb/LAB4.txt	yes
+DOCS	docs	team/DOCS	hb/DOCS.txt	no

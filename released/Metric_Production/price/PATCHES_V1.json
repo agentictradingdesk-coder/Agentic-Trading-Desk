@@ -1,0 +1,4 @@
+{
+ "doc": "Metric_Production / price V1.1 (LAYERS 30 Oct 2026): the only changes made to copied files. None: the maker takes every path as an argument; lab/paths.py takes LAB_WD and LAB_TEAM from the environment (price.sh exports them from the settings), so its Mac fallbacks and job-text names are never read (PATH_ALLOW.tsv).",
+ "patches": {}
+}

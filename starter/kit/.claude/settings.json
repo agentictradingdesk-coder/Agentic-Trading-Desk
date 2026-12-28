@@ -1,0 +1,216 @@
+{
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(/data/hidden/**)",
+      "Edit(/data/**)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/agents/**)",
+      "Edit(/.claude/skills/**)",
+      "Edit(/tools/**)",
+      "Edit(/prompts/**)",
+      "Edit(/crew/**)",
+      "Edit(/work/*/QUESTION.md)",
+      "Edit(/work/*/SEAL.json)",
+      "Edit(/work/*/PLAN.json)",
+      "Edit(/work/*/YARDSTICK.toml)",
+      "Edit(/work/*/STATE.tsv)",
+      "Edit(/work/*/records/**)",
+      "Edit(/team.toml)",
+      "Edit(/.mcp.json)",
+      "Edit(/released/**)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(python3 -m pip *)",
+      "Bash(python -m pip *)",
+      "Bash(uv *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(brew *)",
+      "Bash(git push *)",
+      "Read(/drills/.keys/**)",
+      "Edit(/.trash/**)",
+      "Edit(/docs/FINDINGS.md)",
+      "Edit(/docs/AGENT_NEEDS.tsv)",
+      "Edit(/docs/WITH_ANSWER.tsv)",
+      "Edit(/docs/numbers/**)",
+      "Edit(/docs/ALONE.toml)",
+      "Edit(/docs/BRINGS.toml)",
+      "Edit(/docs/DOORS.toml)",
+      "Edit(/docs/BUTTON.toml)",
+      "Edit(/ops/button/PRESSED.tsv)",
+      "Edit(/ops/alone/**)",
+      "Edit(/ops/brought/**)",
+      "Edit(/docs/SEARCH.toml)",
+      "Edit(/ops/ledger/**)",
+      "Edit(/ops/index/**)",
+      "Edit(/docs/NIGHT.toml)",
+      "Edit(/ops/night/**)",
+      "Edit(/docs/CALLS.toml)",
+      "Edit(/ops/calls/**)",
+      "Edit(/docs/KNOWN.toml)",
+      "Edit(/ops/known/**)",
+      "Edit(/docs/SOURCES.toml)",
+      "Edit(/docs/SHEET.toml)",
+      "Edit(/docs/ORIGIN.toml)",
+      "Edit(/ops/quotes/**)",
+      "Edit(/ops/origin/**)",
+      "Edit(/ops/ai_away/**)",
+      "Edit(/docs/SPACE.toml)",
+      "Edit(/ops/space/**)",
+      "Bash(python3 tools/findings.py add *)",
+      "Bash(python3 tools/findings.py retire *)",
+      "Edit(/ops/inbox/**)",
+      "Edit(/ops/proc/**)",
+      "Edit(/ops/clock/**)",
+      "Bash(python3 tools/inbox.py tick *)",
+      "Bash(python3 tools/inbox.py tick)",
+      "Bash(python3 tools/job_state.py open *)",
+      "Bash(python3 tools/job_state.py count *)",
+      "Bash(python3 tools/job_state.py go-on *)",
+      "Bash(python3 tools/with_answer.py place *)",
+      "Bash(python3 tools/with_answer.py take-off *)",
+      "Bash(python3 tools/origin.py names *)",
+      "Bash(python3 tools/ai_away.py back *)",
+      "Bash(python3 tools/ai_away.py look *)",
+      "Bash(python3 tools/ai_away.py may *)",
+      "Bash(python3 tools/alone.py sign *)",
+      "Bash(python3 tools/alone.py sign)",
+      "Bash(python3 tools/alone.py renew *)",
+      "Bash(python3 tools/big_button.py out)",
+      "Bash(python3 tools/big_button.py out *)",
+      "Bash(python3 tools/brought.py answered *)",
+      "Bash(python3 tools/ledger.py decided *)",
+      "Bash(python3 tools/known.py drawer *)",
+      "Bash(python3 tools/known.py bars *)",
+      "Bash(python3 tools/night.py keep *)",
+      "Bash(python3 tools/night.py without *)",
+      "Bash(python3 tools/clock.py install *)",
+      "Bash(python3 tools/clock.py install)",
+      "Bash(python3 tools/clock.py remove *)",
+      "Bash(python3 tools/clock.py remove)",
+      "Bash(python3 -B tools/proc/proc_keeper.py adopt *)",
+      "Bash(python3 -B tools/proc/proc_keeper.py run *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": true,
+    "filesystem": {
+      "denyRead": [
+        "./data/hidden",
+        "./drills/.keys"
+      ],
+      "denyWrite": [
+        "./data",
+        "./AGENTS.md",
+        "./CLAUDE.md",
+        "./.claude/settings.json",
+        "./.claude/settings.local.json",
+        "./.claude/hooks",
+        "./.claude/agents",
+        "./.claude/skills",
+        "./tools",
+        "./prompts",
+        "./crew",
+        "./work/*/QUESTION.md",
+        "./work/*/SEAL.json",
+        "./work/*/PLAN.json",
+        "./work/*/YARDSTICK.toml",
+        "./work/*/STATE.tsv",
+        "./work/*/records",
+        "./team.toml",
+        "./.mcp.json",
+        "./released",
+        "./.trash",
+        "./docs/FINDINGS.md",
+        "./docs/AGENT_NEEDS.tsv",
+        "./docs/WITH_ANSWER.tsv",
+        "./docs/numbers",
+        "./docs/ALONE.toml",
+        "./docs/BRINGS.toml",
+        "./docs/DOORS.toml",
+        "./docs/BUTTON.toml",
+        "./ops/button/PRESSED.tsv",
+        "./docs/SEARCH.toml",
+        "./docs/NIGHT.toml",
+        "./docs/CALLS.toml",
+        "./docs/KNOWN.toml",
+        "./docs/SOURCES.toml",
+        "./docs/SHEET.toml",
+        "./docs/ORIGIN.toml",
+        "./ops/quotes",
+        "./ops/origin",
+        "./ops/ai_away",
+        "./docs/SPACE.toml",
+        "./ops/space",
+        "./ops/alone"
+      ]
+    },
+    "network": {
+      "allowedDomains": []
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(?!(Read|Grep|Glob)$)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/halt.sh",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit|Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_paths.py",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/plan_seal_hook.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/tools/with_answer.py hook"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/check_code_hook.py"
+          }
+        ]
+      }
+    ]
+  }
+}

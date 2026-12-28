@@ -1,0 +1,150 @@
+# Where does it come from? One card for every source of our lab. (book chapter 27; tools/origin.py) Only the owner changes this page.
+#
+# FIRST DRAFT of 24 December 2026, written for the public copy. An agent has looked up what each source says about itself. What stands under "may" is our
+# reading, in our own words; the words that count stand at the address under "says". One thing is still missing, and an agent cannot do it: on no card
+# stands the day on which the owner has read them (read_on). Until it does, the program answers every question about them with no.
+#   python3 tools/origin.py check                                   which cards are whole, and is there a file that nobody can explain?
+#   python3 tools/origin.py may exchange_files results              may we show others what we have worked out from it?
+#   python3 tools/origin.py of ~/book_prices/shares.csv             the card of one file
+#
+# The first three are the free files behind the numbers of the book. You fetch them yourself (book_runs/prices.py), and then these words are meant for you too.
+# The others come into our lab. None of their files is in this copy, and none ever will be.
+
+look_in = ["data/incoming/**", "data/tables/**", "~/book_prices/**"]     # ~/book_prices is where book_runs/prices.py puts what it fetches
+tell_me = 30
+read_again = 180                                                         # such words change: one of them wrote its own anew in December 2026, after four months
+
+# ---------- the free files behind the book ----------
+[source.exchange_files]
+holds       = "the prices of coins, one line for every minute, second or day; and the two best prices of Bitcoin around 48 sharp falls"
+files       = ["~/book_prices/minutes/*", "~/book_prices/seconds/*", "~/book_prices/quotes/*", "~/book_prices/all_coins/*"]
+written_by  = "the exchange Binance itself, about its own trades"
+complete    = "they do not promise it (point 10.3). Minutes in which the exchange was down are simply not there: book_runs/ch31 counts them"
+known_since = "the price was public in the same second. The file came a day or a month later, so nobody had the file on the day that it is about"
+says        = "Binance Vision Dataset Terms, version 1.1 of 21 December 2026, https://data.binance.vision/Binance_Vision-Terms_of_Use.pdf, and the licence CC BY-NC-SA 4.0"
+ends        = "nobody has said so. They may stop on any day without a word (point 5.3)"
+after       = "what we have, we keep, under the words that were valid when we fetched it (point 1.4)"
+[source.exchange_files.may]
+study       = "yes"
+ai          = "yes, when the company behind the AI keeps nothing of it and trains nothing with it (point 4.6)"
+act         = "yes, with your own money and only for yourself; never with somebody else's (points 4.2 and 4.3)"
+results     = "yes, as long as it costs nothing: with the name Binance Vision beside it and under the same licence (points 2.4, 4.1 and 4.7)"
+show        = "no. Whoever wants the files fetches them there (point 4.4)"
+sell        = "no, and that includes a chart or a number made from them. It needs a licence in writing (point 3.5)"
+train       = "yes, a model of your own that nobody else gets (point 4.2)"
+
+[source.shares]
+holds       = "505 large American companies, one line for each day, from February 2013 to February 2018"
+files       = ["~/book_prices/shares.csv"]
+written_by  = "nobody says so. It lies in a collection of examples that the company Plotly has put together for people who learn to draw charts"
+complete    = "no. It has only the companies that were on the list in February 2018. Of the 133 that had left it before, 131 are missing, and the file does not mention them (book_runs/ch27)"
+known_since = "the evening of each day. The prices were corrected for splits later, so nobody saw exactly these numbers on that day"
+says        = "the MIT licence of the collection, https://github.com/plotly/datasets/blob/master/LICENSE. It does not say who has written the prices down"
+ends        = 2018-02-07
+after       = "we use it for questions about those five years, and for nothing else"
+[source.shares.may]
+study       = "yes"
+ai          = "yes"
+act         = "no: nobody signs for these numbers"
+results     = "yes"
+show        = "no. The licence allows it, but we do not know whose prices they are. Whoever wants the file fetches it there"
+sell        = "no, for the same reason"
+train       = "yes"
+
+[source.index_list]
+holds       = "which companies came onto the list of the 500 large American ones, and which left it, since 1996"
+files       = ["~/book_prices/index_changes.csv"]
+written_by  = "one person, by hand, from the announcements"
+complete    = "it is still being corrected: more than a thousand entries of the time before 2019 were looked through again in December 2026"
+known_since = "the first day on which the change was valid. It had been announced some days before"
+says        = "the MIT licence, https://github.com/fja05680/sp500"
+ends        = "nobody has said so. One person does it, in their free time"
+after       = "we keep the file that our numbers were made with"
+[source.index_list.may]
+study       = "yes"
+ai          = "yes"
+act         = "yes"
+results     = "yes"
+show        = "yes, with the licence beside it"
+sell        = "yes, with the licence beside it"
+train       = "yes"
+
+[[made]]                                              # small tables that book_runs keeps, so that it does not have to open a thousand files again
+files       = "~/book_prices/ready/**"
+from        = ["exchange_files", "shares"]
+
+# ---------- what comes into our lab ----------
+# In the lab these files lie on two other drives. The Lab owner puts the real folders here.
+[source.exchange_live]
+holds       = "every trade, the order book, the funding and the forced sales of 85 coins, in the moment in which they happen"
+files       = ["data/incoming/exchange_live/**"]
+written_by  = "our own recorder. It keeps a line to the exchange Binance open, day and night"
+complete    = "no, but we see it: every trade has a number, so a hole has a beginning and an end, and the exchange's own file fills it on the next day. Of the forced sales only one a second and coin is sent, so whoever adds them up knows no more than 'at least so much'"
+known_since = "two clocks on every line: when it happened, and when it arrived here"
+says        = "the general terms of the exchange, https://www.binance.com/en/terms. The page itself is empty, the text hangs behind it as a file. Nobody has read it yet"
+ends        = "nobody has said so"
+after       = "what we have written down ourselves stays here"
+
+[source.open_ledger]
+holds       = "every trade of the exchange Hyperliquid with both sides, its order book and its funding, for 74 coins; and its own files with every trade of the day before"
+files       = ["data/incoming/open_ledger/**"]
+written_by  = "live: our own recorder. The day after: the exchange's own computers, in a ledger that is open to everybody"
+complete    = 'live: no. Their numbers do not follow each other, so a missing trade cannot be seen. That is what the files of the next day are for. About those they say: "data may be missing"'
+known_since = "live: two clocks on every line, and only our own one where the exchange sends none. The files come the day after"
+says        = "https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data says who pays for the way (whoever fetches), and not what is allowed. We have found no terms"
+ends        = "nobody has said so"
+after       = "what we have, we keep"
+
+[source.fear_index]
+holds       = "how much movement the buyers of insurance on Bitcoin and Ether expect, about once a second (Deribit's index DVOL)"
+files       = ["data/incoming/fear_index/**"]
+written_by  = "the exchange Deribit works it out, and our recorder writes it down"
+complete    = "a silence can be seen, because it comes about once a second. They say themselves that it may be wrong (point 2.9)"
+known_since = "two clocks on every line"
+says        = 'their terms of 13 August 2026, https://support.deribit.com/hc/en-us/articles/25944532191645: market data and what is derived from it "is for personal use only" (point 2.10)'
+ends        = "nobody has said so"
+after       = "what we have, we keep, unless they say no"
+[source.fear_index.may]                               # about an AI they say nothing. So these two questions stay open until somebody has asked them
+study       = "yes, for ourselves"
+act         = "yes, for ourselves"
+results     = "no, not without their yes in writing: what is worked out from it counts too"
+show        = "no"
+sell        = "no"
+
+[source.news_pages]
+holds       = "headline, link and time of whatever appears on 48 public pages: newspapers, exchanges, ministries, central banks, calendars"
+files       = ["data/incoming/news_pages/**"]
+written_by  = "each page itself. Our recorder writes down what it has seen, and when"
+complete    = "no. On 9 November 2026 nothing had come from 15 of the 48, and the page of the recorder says so every minute"
+known_since = "two times on every line: what the page says, and when we saw it. Only the second one counts"
+says        = "each of the 48 has words of its own, and nobody has read them yet"
+ends        = "nobody has said so. Pages disappear without a word"
+after       = "our lines stay, the page behind the link may not"
+
+[source.world_news]
+holds       = "one line for every piece of news that a program has found anywhere in the world (GDELT)"
+files       = ["data/incoming/world_news/**"]
+written_by  = "a program that reads the world's news pages day and night. Nobody checks what it has understood"
+complete    = "nobody can know"
+known_since = "the quarter of an hour in which the program had read it, and not the hour in which it happened"
+says        = 'https://www.gdeltproject.org/about.html: "unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee", with their name and a link'
+ends        = "nobody has said so"
+after       = "what we have, we keep"
+[source.world_news.may]
+study       = "yes"
+ai          = "yes"
+act         = "yes"
+results     = "yes, with their name and a link"
+show        = "yes, with their name and a link"
+sell        = "yes, with their name and a link"
+train       = "yes, with their name and a link"
+
+[source.seller]
+holds       = "the prices, trades and order books of the time before our own recorder ran"
+files       = ["data/incoming/seller/**"]
+written_by  = "a company that has been listening to many exchanges for years, and sells what it has written down"
+complete    = "no. It names the holes, and some of ours it does not have either"
+known_since = "two clocks on every line, theirs and the exchange's. We had none of it on the day that it is about"
+says        = "their contract, points 9.2 to 9.5. An agent has summed it up in docs/system/02_INFORMATION_RECORDING.md, part 2.12: reports yes, never the numbers themselves"
+ends        = 2026-12-09
+after       = "what we have used is kept, as far as the contract lets us"

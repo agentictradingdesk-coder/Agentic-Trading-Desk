@@ -1,0 +1,67 @@
+# The whole house on one sheet (book chapter 26; tools/sheet.py): the rooms, what each of them hands on to the next, and what must never happen.
+# You draw it. A program sets the two words: "stands" when the proof of a room has just held, and "planned" for everything else.
+#   python3 tools/sheet.py                    how it stands now; every proof is really run
+#   python3 tools/sheet.py build              writes docs/SHEET.md, the page for you and for the agents. Do it after every change here
+#   python3 tools/sheet.py check              for every night (ops: tools/proc/procedures/caretaker.toml, procedure P10)
+#   python3 tools/sheet.py touches <file>     for whoever repairs something: what hangs on this file?
+# Draw it on the first evening, before you build. Nearly everything is planned then, and that is how it should be. Agents do not write here.
+
+about = ""             # what is this house for, in one sentence? Empty: the goal in team.toml
+goals = []             # what you want, in sentences that can turn out to be wrong. "Sell more" cannot. "By June we throw away less than ten loaves in a hundred" can
+odds = ""              # how others have done who tried the same: look it up before you begin
+not_this = []          # what you are not building. Otherwise somebody builds it, out of pure kindness
+
+# every program of the project has to stand in one of the rooms
+everything = ["tools/*.py", "tools/*.sh"]
+
+# A room: name, does, hands_on (what the next one gets), takes_from (the rooms it gets something from), thinks ("nobody", "an AI", "you"),
+# programs (a program that you name goes before one that a pattern finds), keeps (its files and folders), proof (a command that ends well
+# when the room does what stands here; {folder} is an empty folder of its own), missing (while it is planned: what is not there yet).
+[[room]]
+name = "What comes in"
+does = "Fetches what the work is about, and writes down where it came from and when"
+hands_on = "a table of yesterday"
+thinks = "nobody"
+keeps = ["data/tables", "docs/numbers"]
+missing = "write here what comes in, and from where. Then name the program that fetches it, and the command that shows it was here last night"
+
+[[room]]
+name = "The work"
+does = "One question at a time: an agent looks for the answer, and a second one looks for what is wrong with it"
+hands_on = "an answer"
+takes_from = ["What comes in"]
+thinks = "an AI"
+keeps = ["work", "lessons", "reviews"]
+missing = "the first question that has gone all the way through"
+
+[[room]]
+name = "What you see"
+does = "One page in the morning: what was done, what was not, and what waits for you"
+hands_on = "your answer"
+takes_from = ["The work"]
+thinks = "nobody"
+programs = ["tools/board.py"]
+keeps = ["ops/board", "reports"]
+missing = "the first morning on which you did not have to ask anybody"
+
+[[room]]
+name = "The floor"
+does = "Carries the rest: starts the work, brings the messages, watches, repairs what it knows, and calls somebody for everything else"
+takes_from = ["everybody"]
+for_all = true
+thinks = "an AI, only for what no program knows how to repair"
+programs = ["tools/*.py", "tools/*.sh", "tools/proc/*.py", "tools/proc/seats/*.py"]
+keeps = ["ops", "crew", "prompts", "docs", "team.toml"]
+proof = ["python3", "-B", "tools/proc/proc_drill_caretaker.py"]
+
+# The back of the sheet: what must never happen, one sentence for each room and one for the floor. A sentence alone stops nobody, so each of
+# them names a program that can say no, and a proof that shows it saying no.
+[[never]]
+what = "An agent opens, changes or sends something that it must not"
+who = "the locks. A program knocks at each of them, once for every agent (tools/knock.py)"
+proof = ["python3", "tools/knock.py"]
+
+[[never]]
+what = "A password or a key lies in a file"
+who = "a program that reads every file (tools/key_check.py)"
+proof = ["python3", "tools/key_check.py"]

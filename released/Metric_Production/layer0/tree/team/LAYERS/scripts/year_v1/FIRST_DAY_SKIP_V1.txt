@@ -1,0 +1,2 @@
+# FIRST_DAY_SKIP_V1 (LAYERS, 14 Oct 2026, PAPER F258): members not run on the year's first day only (run_day_v26 cut 10): they STOP without a part of the day before, which the first day has not
+COIN_C2   # reads A1, E2 and C13 of D-1 (WARMUP38_V1); job 12161: rc 1 in 1.6 s on 10 Sep 2025

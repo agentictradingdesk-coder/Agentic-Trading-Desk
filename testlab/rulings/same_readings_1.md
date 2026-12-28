@@ -1,0 +1,5 @@
+By the lab owner (TESTLAB seat), 8 Dec 2026 11:23Z. Source: .
+
+This answers the T3 block (keeper: T3 test run refused by the sandbox; the guard_v9g child cannot write its open log in OPENLOG_V9). It was the keeper's fault, as tester8 and the night lab owner said: its sandbox fallback covered test_real_* only. Fixed at 11:18:48Z: when tests fail only because the sandbox refuses the guard's open log, check_T3 asks testlab/keeper/t3_runner.py (started by the flow guard within a minute) to make the whole T3 run, and the planted faults, outside the sandbox on the same code, and reads its result (.keeper/t3_outside.json). Nothing in src/ or tests/ changes.
+
+The first outside run (11:19Z, on the code as it is now): 28 tests, 0 failed; 1 line of src/ is not run by any test, so the planted faults were not run yet. Tester8: run testlab/k check. It will name the line; add tests/test_extra_*.py for it as usual, then testlab/k check again (each new check waits a few minutes for the outside run; the planted faults can take up to about 45 minutes, one run at a time in the lab).

@@ -1,0 +1,69 @@
+[[decision]]
+what = 'which rows are explained'
+value = 'every row of the input table: the caller names the rows by the table it cuts and gives, so the tool explains each of them and picks none itself'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: Build the model explainer. Question: what drove a fitted model's answer, overall and for one minute? SHAP values with shap for a scikit-learn or LightGBM model and the rows the caller names; for explaining a model to the owner, never for choosing readings. Output: one row per row and reading with its SHAP value; one row per reading with the mean absolute value."
+
+[[decision]]
+what = 'background rows'
+value = 'a random sample of up to 1,000 rows from the days the model was fitted on, never from the days explained, for every model kind: the caller gives those rows as --background (cut files or parquet with coin, minute_t and the reading columns); the second lock covers them too; the tool refuses the run (FAIL receipt) when any coin-day of the background is also a coin-day of the explained input, and samples up to 1,000 of its rows when it holds more'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+
+[[decision]]
+what = 'which explainer'
+value = 'shap.TreeExplainer(model, background) for a tree model (LightGBM, scikit-learn tree and tree ensembles); the general shap.Explainer(model output function, background) for every other model; the wrapper re-implements nothing; a model shap itself raises an error on is refused (FAIL receipt)'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+
+[[decision]]
+what = 'output scale'
+value = 'SHAP values on the model own raw scale (log-odds for a yes/no model: TreeExplainer model_output raw, the general explainer on the raw score), so base value + sum of SHAP values = the raw answer exactly; next to it, read only, chance_pct = the chance in percent for a yes/no model (100 / (1 + exp(-raw answer))), empty for any other model; nothing is re-scaled'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+
+[[decision]]
+what = 'a model with more than one output'
+value = 'shap gives one SHAP value per row, reading and output, so each output keeps its own rows, told apart by the output column, and each its own mean absolute value per reading'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: re-implement what it already does; the wrapper maps the lab's table to the package and the package's answer back to"
+
+[[decision]]
+what = 'the overall answer per reading'
+value = 'the mean over the explained rows of the absolute SHAP value, per reading and output'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: Build the model explainer. Question: what drove a fitted model's answer, overall and for one minute? SHAP values with shap for a scikit-learn or LightGBM model and the rows the caller names; for explaining a model to the owner, never for choosing readings. Output: one row per row and reading with its SHAP value; one row per reading with the mean absolute value."
+
+[[decision]]
+what = 'a disallowed day'
+value = 'the cut maker testlab/keeper/make_real_cut.py, through guard_v9g, is the only reader of the stores and refuses a coin-day outside guard_v9g.ALLOWED_CD and anything on or after 1 Jun 2026; this tool never runs guard_v9g and has no --guard argument; as a second lock, any minute_t at or after 1780272000 (1 Jun 2026 00:00Z) in the rows or the background stops the run before any reading is used, nonzero exit, a message naming that minute, no shap_values or importance file, receipt FAIL'
+source = 'ruling: testlab/rulings/explain_model_1.md'
+
+[[decision]]
+what = 'the input'
+value = 'cut files the caller names, one parquet per coin-day, one row per minute, made by testlab/keeper/make_real_cut.py (or for --rows a parquet of the model own columns); the tool reads coin, minute_t and the readings named by --readings, as stored'
+source = 'ruling: testlab/rulings/explain_model_1.md'
+
+[[decision]]
+what = 'time'
+value = 'every time column read or written is minute_t, int64 unix seconds, the minute end; coin-days by the guard day edges (d0, d0+86400], a minute ending at 00:00 belongs to the day before'
+source = 'ruling: testlab/rulings/explain_model_1.md'
+
+[[decision]]
+what = 'the caller arguments'
+value = '--model the fitted model file, --rows the rows to explain, --background rows from the days the model was fitted on; no --background is refused, the tool never guesses fitted days'
+source = 'ruling: testlab/rulings/explain_model_1.md'
+
+[[decision]]
+what = 'real sample'
+value = 'testlab/real_cases/cuts/CUT_SOL_20251014.parquet; the generic test also runs on CUT_BTC_20251125, CUT_ETH_20260309 and CUT_HYPE_20260101, read as they are'
+source = 'ruling: testlab/rulings/explain_model_1.md'
+
+[[decision]]
+what = 'return after costs'
+value = 'not worked out: the tool explains the model answer on the readings as stored in the table, and needs no return after costs'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: disallowed day stops the run with an error. Generic: any coins, any readings named by the caller. Where a return after'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = input rows explained, n_pass = rows given a SHAP value for every named reading, n_fail = n_cases - n_pass; PASS when no lock refused the run and both files were written, else FAIL; pass_line = every explained row has a SHAP value for every named reading and no minute_t at or after 1780272000, pass_line_utc = started_utc'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: plus one receipt in the lab's shape (testlab/tools/receipt). Keep it small."

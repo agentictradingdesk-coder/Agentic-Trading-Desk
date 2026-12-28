@@ -1,0 +1,26 @@
+{
+ "doc": "UI2 V2.0 (UI seat, 30 Oct 2026): the only changes made to copied files. Each 'old' occurs exactly once in the dev source; bin/home_v1.py vendor refuses otherwise. Each change points a copied old-tree tool at the old tree's DATA root from the settings (it used its own file's folder, which in this home holds code only). Nothing else is changed.",
+ "patches": {
+  "tree_old/tools/notyet.py": [
+   {
+    "old": "ROOT = os.path.dirname(HERE)\n",
+    "new": "ROOT = os.environ.get('U2_FORENSICS_ROOT') or os.path.dirname(HERE)   # UI2 home copy: the old tree's data root from the settings\n",
+    "why": "the old tree's DATA root from the settings (OLD_TREE, exported as U2_FORENSICS_ROOT), never this home's copy folder; the code itself is this home's copy"
+   }
+  ],
+  "tree_old/tools/plant_aim.py": [
+   {
+    "old": "ROOT = os.path.dirname(HERE)\n",
+    "new": "ROOT = os.environ.get('U2_FORENSICS_ROOT') or os.path.dirname(HERE)   # UI2 home copy: the old tree's data root from the settings\n",
+    "why": "the old tree's DATA root from the settings (OLD_TREE, exported as U2_FORENSICS_ROOT), never this home's copy folder; the code itself is this home's copy"
+   }
+  ],
+  "tree_old/tools/week_universe.py": [
+   {
+    "old": "ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\n",
+    "new": "ROOT = os.environ.get('U2_FORENSICS_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # UI2 home copy: the old tree's data root from the settings\n",
+    "why": "the old tree's DATA root from the settings (OLD_TREE, exported as U2_FORENSICS_ROOT), never this home's copy folder; the code itself is this home's copy"
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+Bitcoin, costs 0.2 in 100
+   1 minute    the usual move   0.040 in 100, must be right in 298.3 of 100 (1,402,479 journeys)
+   15 minutes  the usual move   0.156 in 100, must be right in 114.1 of 100 (93,498 journeys)
+   1 hour      the usual move   0.312 in 100, must be right in  82.1 of 100 (23,374 journeys)
+   4 hours     the usual move   0.635 in 100, must be right in  65.7 of 100 (5,843 journeys)
+   1 day       the usual move   1.763 in 100, must be right in  55.7 of 100 (973 journeys)
+   1 week      the usual move   4.934 in 100, must be right in  52.0 of 100 (967 journeys)
+   30 days     the usual move  11.657 in 100, must be right in  50.9 of 100 (944 journeys)
+505 companies, costs 0.1 in 100
+   1 day       the usual move   1.065 in 100, must be right in  54.7 of 100 (618,535 journeys)
+   1 week      the usual move   2.468 in 100, must be right in  52.0 of 100 (616,515 journeys)
+   1 month     the usual move   5.183 in 100, must be right in  51.0 of 100 (608,435 journeys)
+   3 months    the usual move   9.169 in 100, must be right in  50.5 of 100 (587,244 journeys)
+Bitcoin, the other way, August 2017 to October 2024
+   stretches of  1 days: right 54.4 of 100, one brings +0.055 in 100, after costs -0.054; in a year +20.2, after costs -19.6
+   stretches of  3 days: right 50.8 of 100, one brings -0.136 in 100, after costs -0.237; in a year -16.5, after costs -28.9
+   stretches of  5 days: right 49.7 of 100, one brings -0.837 in 100, after costs -0.936; in a year -61.1, after costs -68.4
+   stretches of  7 days: right 49.6 of 100, one brings -0.937 in 100, after costs -1.037; in a year -48.8, after costs -54.0
+   stretches of 14 days: right 49.2 of 100, one brings -0.540 in 100, after costs -0.639; in a year -14.1, after costs -16.7
+   stretches of 30 days: right 52.3 of 100, one brings -3.610 in 100, after costs -3.715; in a year -43.9, after costs -45.2

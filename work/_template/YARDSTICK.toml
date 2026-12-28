@@ -1,0 +1,21 @@
+# Are we getting closer? Only the owner writes this page, before the first run; agents read it and cannot change it.
+# A program counts after every run (tools/job_state.py; book chapter 18). Count what is still missing, never what has been done:
+#   something is to be built       the points of the brief that are still a no
+#   a question is to be answered   how much could still be true (the width of the range)
+#   something is to be found       the places where it could still be
+#   something is to get better     the mistakes on cases nobody has practised on
+# Leave count empty and nothing is counted: then nobody notices when a job goes nowhere.
+
+count = ""            # a program of yours in tools/, released/ or this job's checks/; the last number it prints is taken
+counts = ""           # what that number is, in plain words, for example "the width of the range, in percent"
+enough = 0            # finished when the number is this or lower
+by_itself = 0         # how much the number moves when nothing has changed; a change no larger than this is no progress
+stop_after = 3        # so many runs in a row without progress: the next one does not start, and you are asked
+runs = 20             # at most so many runs for this job
+way_back = 2          # the last runs are for the report, the page and a tidy folder
+
+# Instead of count: the points of your brief, each with a check that ends well (exit 0) when the answer is yes. What is counted
+# is the points that are still a no. The one who does the work must not be able to write the check.
+#[[point]]
+#says = "an order without a day gets an answer that asks for the day"
+#check = "python3 work/<job>/checks/order_without_day.py"

@@ -1,0 +1,22 @@
+# What each job at the stall brings, and how often at the least. The empty page: starter/kit/docs/BRINGS.toml
+time_zone = "Europe/London"
+
+[[job]]
+who = "order_taker"
+brings = "the wishes of the day, on one page"
+every_hours = 50                    # every day, and one may be missing
+made = "wishes/*.md"
+used_in = "sent/*.txt"              # an order names the page that it was made from
+
+[[job]]
+who = "stall_planner"
+brings = "a plan for next week, or none"
+every_hours = 170
+made = "plans/*.md"
+used_in = "wishes/*.md"
+
+[[job]]
+who = "copier"
+brings = "yesterday's lists, in the second place"
+every_hours = 25
+last = ["python3", "house/last_copy.py"]

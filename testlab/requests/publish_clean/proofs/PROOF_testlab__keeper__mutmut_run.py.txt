@@ -1,0 +1,24 @@
+live file: testlab/keeper/mutmut_run.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py	2026-12-08 12:00:40
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/testlab__keeper__mutmut_run.py	2026-12-09 14:38:18
+@@ -4,7 +4,7 @@
+ 
+ 8 Dec 2026 (TESTLAB, lab owner): every mutant worker is capped in memory and in time. At 09:35Z one worker (a planted
+ fault that never stopped allocating) reached 25 GB in 2 minutes, pushed the Mac's swap from 2 to 25 GB and took 30 GB of
+-its disk; the owner stopped it by hand. macOS does not enforce a memory rlimit, so a small watcher process (started here;
++its disk; the owner stopped it by hand. macOS does not enforce a memory rlimit, so a small watcher process (started here;
+ a separate process, so that mutmut's forks never copy a running thread) looks at this process's descendants every 2 s:
+ a worker above MEM_CAP_GB, or alive longer than WALL_CAP_S, gets SIGXCPU (mutmut records
+ it as "timeout", which counts as caught, like its own CPU limit) and SIGKILL 5 s later if still alive. It touches only
+@@ -110,7 +110,7 @@
+ 
+ 
+ def keep_survivors(out, names):
+- """The keeper removes its planted-fault copy once the results are read (clean up), so first each
++    """The keeper removes its planted-fault copy once the results are read (clean up), so first each
+     surviving fault's change is kept as text, <out>/<name>.txt, a few hundred bytes each (8 Dec 2026)."""
+     import contextlib
+     import io

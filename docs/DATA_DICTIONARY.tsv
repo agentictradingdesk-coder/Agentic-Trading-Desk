@@ -1,0 +1,23 @@
+table	column	kind	name	unit	words
+day_*.csv	coin	key	Coin		coin
+day_*.csv	day	key	Day	date	day
+day_*.csv	open	value	Open	price	open,opened,opening
+day_*.csv	high	value	High	price	high,highest,top
+day_*.csv	low	value	Low	price	low,lowest,bottom
+day_*.csv	close	value	Close	price	close,closed,closing,ended
+day_*.csv	change_pct	value	Change	pct	change,changed,rose,fell,gained,lost,up,down,return,move
+day_*.csv	range_pct	value	Range	pct	range,swing,high to low,high-to-low
+day_*.csv	hours	value	Hours recorded	count	hours,recorded,coverage
+day_*.csv	note	text	Note		note
+day_*.csv	known_at	time	Known at	time	known
+snapshot.csv	coin	key	Coin		coin
+snapshot.csv	price	value	Price	price	price
+snapshot.csv	price_known_at	time	Price known at	time	price
+snapshot.csv	volume_usd	value	Volume	usd	volume
+snapshot.csv	volume_usd_known_at	time	Volume known at	time	volume
+snapshot.csv	funding_bp	value	Funding	bp	funding
+snapshot.csv	funding_bp_known_at	time	Funding known at	time	funding
+gaps_*.csv	coin	key	Coin		coin
+gaps_*.csv	reading	key	Reading		reading
+gaps_*.csv	gap_from	key	Gap from	time	from
+gaps_*.csv	seconds	value	Gap length	s	gap,gaps,seconds,long

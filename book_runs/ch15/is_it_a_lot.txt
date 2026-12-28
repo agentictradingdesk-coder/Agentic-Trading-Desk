@@ -1,0 +1,13 @@
+Bitcoin  over one minute  876,960 readings: 0.31 or more in 54.76 of 100. One in ten is above 0.760
+Bitcoin  over one hour     14,616 readings: 0.31 or more in  3.67 of 100. One in ten is above 0.234
+Bitcoin  over one day         609 readings: 0.31 or more in  0.00 of 100. One in ten is above 0.086
+Ether    over one minute  876,960 readings: 0.31 or more in 48.19 of 100. One in ten is above 0.671
+Ether    over one hour     14,616 readings: 0.31 or more in  1.42 of 100. One in ten is above 0.199
+Ether    over one day         609 readings: 0.31 or more in  0.00 of 100. One in ten is above 0.074
+Solana   over one minute  876,960 readings: 0.31 or more in 48.87 of 100. One in ten is above 0.670
+Solana   over one hour     14,616 readings: 0.31 or more in  1.75 of 100. One in ten is above 0.206
+Solana   over one day         609 readings: 0.31 or more in  0.00 of 100. One in ten is above 0.067
+Zcash    over one minute  776,518 readings: 0.31 or more in 82.59 of 100. One in ten is above 1.000
+Zcash    over one hour     14,616 readings: 0.31 or more in 26.98 of 100. One in ten is above 0.462
+Zcash    over one day         609 readings: 0.31 or more in  0.33 of 100. One in ten is above 0.152
+days of 3 in 100 or more in five years: the calmest companies PEP 6, JNJ 8, SO 8; one in the middle 51; the wildest FCX 309, AMD 323, CHK 372

@@ -1,0 +1,20 @@
+36 rules, 13 finished after their first year
+                            first year   later at the top   with the stairs   o out  p paper  s small  F full, one letter for a quarter
+Bitcoin, 1 days, follow            +87               -543                +0   po
+Bitcoin, 3 days, follow           +132                +52               +36   psFFFspo
+Bitcoin, 7 days, follow            +41                +33                -1   pspsFsFsFFFsFsFFspspo
+Bitcoin, 14 days, follow           +41               +345                +0   po
+Bitcoin, 30 days, follow           +14               +381              +127   psFFspsFsFFFFFsFFsFFFFFFsFsF
+Bitcoin, 60 days, follow           +75               +378               +80   psFFFspo
+Ether, 1 days, follow             +117               -710                +0   po
+Ether, 3 days, follow             +135                 +5               -10   pspo
+Ether, 7 days, follow              +94               +376              +223   psFFFFFsFFFFFsFFsFFFsFFspsps
+Ether, 14 days, follow             +30               +430              +120   psFFFsFspspsFsFFFspo
+Ether, 30 days, follow             +86               +481              +355   psFFspsFFFFFFsFFFsFsFFsFFsFF
+Ether, 60 days, follow            +108               +423              +201   psFFsFspsFFFsFFFspsFsFFsFFFF
+shares, 63 days, against            +2                -20                -2   pspo
+the 9 that were retired:                                 all at the top from the first day -30, with the stairs +224
+the 4 that are still there:                              all at the top from the first day +1,662, with the stairs +907
+all together:                                            all at the top from the first day +1,632, with the stairs +1,131
+the 12 with coins, on the same days: the deepest hole 741 dollars at the top, 287 with the stairs. The deepest hole of a single rule 715 and 143
+the highest step they ever reached: paper 3, small 2, full 8

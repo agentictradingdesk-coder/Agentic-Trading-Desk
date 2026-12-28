@@ -1,0 +1,14 @@
+live file: tools/archie/pages.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/archie/pages.py	2026-12-09 09:41:28
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__archie__pages.py	2026-12-09 14:37:53
+@@ -1,5 +1,5 @@
+-""Weekly clean-up
+-the pages": "This is important"). Rows that say the same thing are merged into one, rows that are wrong or out of date are
++"""Archie's weekly clean-up of the six topic pages (lab owner, TESTLAB seat, 9 Dec 2026).
++Rows that say the same thing are merged into one, rows that are wrong or out of date are
+ retired, each with its reason; a fresh agent checks every merge and every retirement; the pages stay append only.
+ 
+   python3 tools/archie/pages.py audit <work/archie/cleanup_YYYYMMDD> [--pages-dir D] [--lessons-dir L]

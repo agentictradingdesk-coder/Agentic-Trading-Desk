@@ -1,0 +1,37 @@
+Bitcoin, after the first 365 days: wild 25.6 of 100, in the first year 47.7
+   learned once, in the first year  score 0.2392, best of the three in 12 of 75 months. By year: 2018 0.239  2019 0.239  2020 0.240  2021 0.245  2022 0.238  2023 0.234  2024 0.238
+   learns from everything           score 0.1975, best of the three in 25 of 75 months. By year: 2018 0.225  2019 0.202  2020 0.201  2021 0.241  2022 0.191  2023 0.153  2024 0.185
+   learns from the last sixty days  score 0.1880, best of the three in 38 of 75 months. By year: 2018 0.190  2019 0.187  2020 0.197  2021 0.242  2022 0.184  2023 0.132  2024 0.186
+   on the last day they say 47.7, 28.7, 20.0 in 100
+   by quarter: how many of 100 days were wild, and what the three had said on average
+      2018 3   25.0      47.7   47.4   30.6
+      2018 4   28.3      47.7   41.8   18.8
+      2019 1   11.1      47.7   39.3   25.1
+      2019 2   33.0      47.7   36.0   18.3
+      2019 3   29.3      47.7   36.3   39.3
+      2019 4   23.9      47.7   35.0   24.3
+      2020 1   36.3      47.7   34.2   26.8
+      2020 2   27.5      47.7   34.3   36.3
+      2020 3   15.2      47.7   33.0   16.5
+      2020 4   29.3      47.7   31.9   20.5
+      2021 1   46.7      47.7   32.8   47.0
+      2021 2   40.7      47.7   33.2   38.5
+      2021 3   35.9      47.7   33.6   39.7
+      2021 4   32.6      47.7   33.7   34.5
+      2022 1   28.9      47.7   33.5   29.1
+      2022 2   28.6      47.7   33.2   27.7
+      2022 3   25.0      47.7   33.1   29.8
+      2022 4   14.1      47.7   32.4   17.4
+      2023 1   23.3      47.7   31.6   16.4
+      2023 2   15.4      47.7   31.2   19.9
+      2023 3    6.5      47.7   30.4   10.7
+      2023 4   16.3      47.7   29.6   11.8
+      2024 1   28.6      47.7   29.3   23.4
+      2024 2   20.9      47.7   29.3   29.2
+      2024 3   26.1      47.7   28.9   20.4
+      2024 4   12.9      47.7   28.8   23.0
+the companies, after the first 251 days: wild 13.7 of 100, in the first year 12.5
+   learned once, in the first year  score 0.1187, best of the three in 12 of 49 months. By year: 2014 0.098  2015 0.138  2016 0.146  2017 0.087  2018 0.159
+   learns from everything           score 0.1186, best of the three in 12 of 49 months. By year: 2014 0.098  2015 0.138  2016 0.145  2017 0.088  2018 0.158
+   learns from the last sixty days  score 0.1171, best of the three in 25 of 49 months. By year: 2014 0.098  2015 0.135  2016 0.142  2017 0.087  2018 0.159
+   on the last day they say 12.5, 13.5, 14.7 in 100

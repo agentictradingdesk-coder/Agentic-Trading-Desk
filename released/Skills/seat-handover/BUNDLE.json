@@ -1,0 +1,7 @@
+{
+  "kind": "HANDOVER_BUNDLE_V1",
+  "version": "1.5",
+  "status": "RELEASE_OK",
+  "payload_sha256": "337f2fa4c914c9a5cf2b26f69ca2963956bc2371193f01949ec9c843d0f75660",
+  "acceptance_sha256": "dfed348daa016b3fc21215b51b908e1d8b485ff9bf7aeac0dda9e33f25663ecd"
+}

@@ -1,0 +1,23 @@
+# Six questions only you can answer. Your agent asks them one by one and writes your answers here.
+
+[person]
+# 1. What do you want to trade, and where?  (shares, funds, coins ... at which broker or exchange)
+what = ""
+
+# 2. How long do you want to hold a trade?  In your words, and counted in the steps of your price file (days, hours).
+hold = ""
+hold_steps = 0
+
+# 3. How much money is it about, and how much of it may be gone before you stop, in percent?
+money = 0
+currency = "EUR"
+loss_percent = 0
+
+# 4. What result in a year, in percent, would make it worth your time?
+worth_it_percent = 0
+
+# 5. What do you see in the market, and why should it happen again?
+idea = ""
+
+# 6. From which date on do the prices stay closed until the final test?  Empty: the last 30 percent.
+closed_from = ""

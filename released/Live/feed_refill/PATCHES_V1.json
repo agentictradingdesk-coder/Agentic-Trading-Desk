@@ -1,0 +1,12 @@
+{
+  "doc": "Live/feed_refill V1.0 (LIVE4 30 Oct 2026): the only changes made to copied files. Each old text occurs exactly once in the dev source; a machine path becomes a value from the settings (feed_refill.sh exports it). Nothing else changes.",
+  "patches": {
+    "tree/team/FEED/code/gate_wait_v1.py": [
+      {
+        "old": "GATE = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/stops/BACKFILL_GATE.txt'",
+        "new": "GATE = os.environ.get('FEED_GATE_FILE', '')",
+        "why": "the recorder's gate file from the settings (GATE_FILE, exported as FEED_GATE_FILE by feed_refill.sh), not the Mac path; empty = no file = PAUSE by gate_wait's own rule (the refill waits, never runs past a paused recorder)"
+      }
+    ]
+  }
+}

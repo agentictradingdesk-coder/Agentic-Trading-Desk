@@ -1,0 +1,29 @@
+[[decision]]
+what = 'when an hour may be packed'
+value = 'an hour HH of day D is due only when now is at least D HH:00 + 1 h + MIN_AGE_H (2 h), age counted from the hour end; the current hour and any younger hour are WAIT, nothing packed or moved; at 10:45Z pack all packs up to and including 20261209T07, and 08, 09 and 10 are WAIT (ruling 1 point 2, ruling 2)'
+source = 'ruling: testlab/rulings/openlog_pack_1.md'
+
+[[decision]]
+what = 'which folder may be packed'
+value = 'only a LOG_DIR whose base name is OPENLOG_V9; any other folder, such as VIEWERS_LOG, is REFUSED with a message saying only OPENLOG_V9 is packed, exit 2, nothing read or written but the REFUSED ledger row (the ask: Not its job, Example 3)'
+source = 'cmsg_01FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'
+
+[[decision]]
+what = 'when the originals may leave OPENLOG_V9'
+value = 'only after the pack and the tar are re-read from disk and: pack rows = sum of the ROWS field of the names = rows read, distinct src_file = n_files, the tar listing (names and sizes) equals the files, and the sha256 of every tar member equals its src_sha256; any difference or an unreadable file makes the hour FAIL and nothing is moved (the ask: Not its job, nothing is deleted, design Steps 6 and 7, Meanings decided)'
+source = 'cmsg_01FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'
+
+[[decision]]
+what = 'which hours get a ledger row'
+value = 'each hour a run decides on: PACKED once, then skipped by later runs with no new row; WAIT and FAIL get a row each run they are seen, so a later run may pack them; a REFUSED run gets one row; a WAIT is not a case and is never counted as packed (the ask: Output ledger status, lesson L-028)'
+source = 'cmsg_01FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'
+
+[[decision]]
+what = 'how a file is given its hour'
+value = 'the YYYYMMDDTHH of the UTC stamp in the file name, found by the regex _(\d{8}T\d{2})\d{4}Z_ on the base name, so a program name with underscores is kept whole; the folder is listed once per run with os.scandir and files are sorted by name inside an hour (design Steps 2 and 4)'
+source = 'cmsg_01FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'
+
+[[decision]]
+what = 'what the pack and the tar hold'
+value = 'the pack holds every row of every file of the hour, the 13 guard columns copied as stored plus src_file, src_bytes and src_sha256, parquet zstd; the tar holds the original files byte for byte under their base names, compressed with zstd; each file is read once as bytes and both the sha256 and the rows come from those bytes (the ask: Output, design Steps 4 and 5, Speed budget)'
+source = 'cmsg_01FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'

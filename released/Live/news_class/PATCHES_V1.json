@@ -1,0 +1,38 @@
+{
+ "doc": "Live/news_class V1.0 (LIVE4 30 Oct 2026): the only changes made to copied files. Each old text occurs exactly once in the dev source; a dev-tree path becomes a path inside this home, relative to the file. Nothing else changes. V1.2 (LIVE4 31 Oct 2026): the patches of the classifier's own files left with them (code/, tests/: their text holds the patched lines).",
+ "patches": {
+  "tree/team/LAYERS/tools/news_reader_v2/prod_reader_news_v2.py": [
+   {
+    "new": "_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'testbed', 'value_audit', 'code', 'L0_y52f11', 'value_audit', 'code'))",
+    "old": "_sys.path.insert(0, '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code')",
+    "why": "the year home's paths_v1 inside this home, not the dev tree"
+   }
+  ],
+  "tree/team/LAYERS/tools/news_reader_v3/prod_reader_news_v3.py": [
+   {
+    "new": "_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'testbed', 'value_audit', 'code', 'L0_y52f11', 'value_audit', 'code'))",
+    "old": "_sys.path.insert(0, '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code')",
+    "why": "the year home's paths_v1 inside this home (tree/testbed/...), not the dev tree"
+   }
+  ],
+  "tree/team/LAYERS/tools/news_reader_v3/test_prod_reader_news_v3.py": [
+   {
+    "new": "sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'testbed', 'value_audit', 'code', 'L0_y52f11', 'value_audit', 'code'))",
+    "old": "sys.path.insert(0, '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code')",
+    "why": "reader v1's home inside this home"
+   },
+   {
+    "new": "V1 = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'testbed', 'value_audit', 'code', 'L0_y52f11', 'value_audit', 'code'), 'prod_reader_news_v1.py')",
+    "old": "V1 = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_news_v1.py'",
+    "why": "reader v1 inside this home"
+   }
+  ],
+  "tree/testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py": [
+   {
+    "new": "REPO_FOR = _first('VOLAT_REPO_FOR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..', '..'))",
+    "old": "REPO_FOR = _first('VOLAT_REPO_FOR', '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics', '~/mnt/dev/TradingPlatform_repo/volat-agent/forensics')",
+    "why": "the producers' repo root when VOLAT_REPO_FOR is unset: this home's tree, not the dev repo (the import no longer looks at the dev repo) (LIVE4 V1.1)"
+   }
+  ]
+ }
+}

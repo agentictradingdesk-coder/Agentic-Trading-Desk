@@ -1,0 +1,6 @@
+# Emptied 7 Dec 2026 18:45Z: blocks moved back to QUEUE.toml on the owner's go.
+# 19:12Z: flush_kinds parked; its home testlab/tools/flush_kinds is kept as built.
+[[tool]]
+name = "flush_kinds"
+ask = "asks/flush_kinds.md"
+handed_at = "2026-12-07T17:41:11Z"

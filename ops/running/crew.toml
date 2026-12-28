@@ -1,0 +1,103 @@
+# The crew's scheduled jobs (book chapter 9). Owner-approved, like everything in ops/running: changed only through
+# tools/change.py. The times are in each job's launchd file, ops/running/schedule/com.tradinglab.crew.<job>.plist
+# (heartbeat.py around tools/conductor.py run <job>); this file says what a start does. tools/conductor.py reads it at
+# every start; a file it cannot read stops every crew job (and pages the owner).
+#   work         the work list (tools/crew_lists.py <work>): what the job has to do tonight, read from files only
+#   agent        the agent started for each item, through tools/start_agent.sh --night (capped by team.toml [usage]);
+#                agent jobs are held while LIMITS.toml [agents] night_budget_usd reads "owner to set"
+#   program      or a program run for each item, with args ({0}, {1}: the item's words; {slot}: the start's slot)
+#   needs        inputs that must exist before the job starts (morning_rows: the morning page's rows for the night)
+#   max_minutes  a lock older than this is a stale lock: the conductor stops instead of guessing
+#   max_items    at most this many items in one start; the rest wait for the next night
+
+[conductor]
+ledger = "night/conductor/LAUNCHES.tsv"
+grace_minutes = 15          # the dead man's switch: a crew start this late is a missed start (A1)
+
+[[crew]]
+name = "next_question"      # book chapter 61: Doc drafts the next question from a study's newest autopsy
+work = "autopsies_to_draft"
+agent = "doc"
+item_is_study = true
+prompt = "prompts/start_next_question.md"
+max_turns = 30
+max_minutes = 45
+max_items = 1
+
+[[crew]]
+name = "charter"            # book chapter 61: each waiting draft checked against docs/CHARTER.toml, before the desk
+work = "drafts_waiting"
+program = "tools/charter.py"
+args = ["adopt", "work/_drafts/{0}", "--now", "{slot}"]
+max_minutes = 15
+max_items = 10
+
+[[crew]]
+name = "desk"
+work = "ready_studies"
+agent = "doc"
+item_is_study = true
+prompt = "prompts/start_doc_desk.md"
+max_turns = 40
+max_minutes = 120
+max_items = 3
+
+[[crew]]
+name = "autopsy"
+work = "scored_runs"
+program = "tools/autopsy.py"
+args = ["work/{0}", "{1}"]
+max_minutes = 60
+max_items = 4
+
+[[crew]]
+name = "scout"
+work = "idea_board"
+agent = "scout"
+prompt = "prompts/start_scout.md"
+max_turns = 30
+max_minutes = 60
+max_items = 1
+
+[[crew]]
+name = "archie"
+work = "lessons_to_file"
+agent = "archie"
+prompt = "prompts/start_archie.md"
+max_turns = 30
+max_minutes = 60
+max_items = 1
+
+[[crew]]
+name = "maestro"
+work = "morning_report"
+agent = "maestro"
+prompt = "prompts/start_maestro.md"
+needs = ["morning_rows"]
+max_turns = 20
+max_minutes = 30
+max_items = 1
+
+[[crew]]
+name = "referee"            # book chapter 61: the forward referee, once a week, on proposals sealed a week or more ago
+work = "proposals_waiting"
+program = "tools/referee.py"
+args = ["work/{0}", "--forward", "--now", "{slot}"]
+max_minutes = 30
+max_items = 10
+
+[[crew]]
+name = "lifecycle"           # book chapter 60: each strategy moved up, down or out by the ladder's rules, once a day
+work = "moves_due"
+program = "tools/lifecycle.py"
+args = ["due", "{0}", "--now", "{slot}"]
+max_minutes = 15
+max_items = 20
+
+[[crew]]
+name = "improve"             # book chapter 55: each proposed standard change decided (catalog, trial, change.py), each whose weeks are up ended or lapsed, once a week
+work = "changes_due"
+program = "tools/standard_change.py"
+args = ["step", "{0}", "--now", "{slot}"]
+max_minutes = 60
+max_items = 10

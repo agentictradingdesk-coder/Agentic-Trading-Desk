@@ -1,0 +1,1 @@
+"""Registered scoring cards."""

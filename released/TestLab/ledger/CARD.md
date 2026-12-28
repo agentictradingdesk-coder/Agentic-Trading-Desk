@@ -1,0 +1,26 @@
+# ledger: tool card (LEDGER_V1_1)
+
+## What it does
+One tool to write into and to search in any of the lab's ledgers (ideas, decisions, findings), where a new ledger is a new settings folder with no new code and a line once written is never changed (ASK.md, "Job").
+
+## Command
+`testlab/.venv/bin/python -B testlab/tools/ledger/src/ledger.py --settings DIR [find WORDS | show ID | open | note N | TABLE FIELDS... | load TABLE FILE | check]. No words after DIR prints the list. TABLE is a table of the settings; its FIELDS are the id of the parent line first when the table has a parent, then the columns in their order. --settings is the only path given; none comes from the environment (ask: Meanings decided 1). Exit 0 done or check PASS; 1 check FAIL or REFUSED, one line that starts with "REFUSED: ", and nothing is written (ideas.py stop).`
+
+## Inputs
+(1) DIR, parquet (ask: Settings). settings: key, value (text), keys DB_PATH, STATE_COLUMN ("table.field" or empty), STATE_NONE, OPEN. tables: table, parent, id_form (text). columns: table, column (text), order (int), choices (text), least_letters (int), needs_digit, unique (bool), refusal (text). sources: path, split (text). same: group (int), word (text). A missing file, column, key or unknown value is refused by name. (2) the sources, text, only read: split a pattern = a matching line starts a new note; split empty = a tab table, a line a note. A file is read again only when its size or time changed. (3) FILE of load, parquet: the table's id (when it has one), its parent (when it has one), at, and its columns, all text. Refused whole: TABLE not empty, a column missing, an id missing or there twice. Clock: UTC. No market data.
+
+## Outputs
+The database at DB_PATH (sqlite): one table a TABLE of the ledger, one row = one line once written: id (by id_form; with an empty id_form the number of the line), the parent's id when it has one, at (UTC, YYYY-MM-DDTHH:MMZ as ideas.py), its columns as given, mark (16 letters). It also holds the order of all lines, which check needs, and the search index. Update and delete are refused by triggers. The notes index is a separate file beside it that can be made again at any time. Printed (decisions.toml: as ideas.py): an add prints the new id, or "written" for a table with no id; the list prints "ID  first field" and "     2 ways: 1 LEAD, 1 NEVER TRIED" (count, table name with s, states in the order of their choices then STATE_NONE); a found line prints "N1.01  LEAD        tried 1x  buy   buy once the sellers are out", then "result: ", "receipt: ", "next: " of the last line under it (its last three columns), or with none the line's own last column as next; find prints "IDEAS: 1 found", "IDEAS: none has all the words; the nearest:" or "IDEAS: none", then "NOTES: the 5 nearest" when the settings have sources; show prints the first line's text, its lines, and for one line every line under it whole; open prints the lines whose state is in OPEN; check prints "PASS", the number of lines, the newest mark and the seconds, or "FAIL" with the name of the first line that does not fit. A line end or tab is shown as a space. Proof (look-up, proof row): random adds, finds and checks beside a plain model; lines changed, deleted and cut off in the database itself; two processes adding at once; find timed on 20,000 lines and 5 MB.  Key columns: each TABLE: id (unique in its table). The order of all lines: its number, 1 and up. settings: key. tables: table. columns: table, column. sources: path. same: word. Receipt: no receipt file: the ask's Output is the database and the printed lines only. Each line keeps its own proof, its mark, and check prints what a receipt of it would hold: PASS or FAIL, the number of lines, the newest mark, the first line that does not fit, the seconds taken.
+
+## Limits
+Real days: no: it stores and searches text and reads no market data (ask: Not its job). Imports: sqlite3,pyarrow,hashlib,re,datetime,pathlib,sys. Mutation survivors: ledger.x_check__mutmut_27 // ledger.x_find__mutmut_61 // ledger.x_make__mutmut_31 ledger.x_check__mutmut_27: equivalent, sqlite reads keywords and table names the same in capitals, so the count is the same number // ledger.x_find__mutmut_61: equivalent, sqlite reads keywords, the function name and the table and column names the same in capitals, the text inside quotes has no letters and the answer is read by place, so the note printed is the same // ledger.x_make__mutmut_31: equivalent, only the name of an internal index changes, no statement uses that name, the index holds the same column, and neither the contract nor the table check of the tool reads index names
+
+## Tests
+tests/ (pytest). Pass lines: {"tests": "every test passes", "coverage": "every line of src/ is run by a test (100%)", "planted_faults": "every planted fault is caught, or named with its reason", "speed": "the tester's speed test passes", "chance": "on shuffled input the judge sits at its chance line (when the tool has one)", "real_days": "the verdict on real days passes in both halves; a FAIL stays a FAIL"}. Judge: tests.
+
+## How to change
+A change is a new edition through the test lab's keeper and release_testlab.py; never edit an installed edition.
+
+## Owner
+the owner (asked 7 Dec 2026). Built by builder2, tested by tester2,
+kept by the TESTLAB seat.

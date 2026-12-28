@@ -1,0 +1,178 @@
+{
+  "doc": "Live/live_layer V1.0 (LIVE4 30 Oct 2026): the only changes made to copied files. Each old text occurs exactly once in the dev source. A machine path becomes a path inside this home (relative to the file) or a value from the settings (live_layer.sh exports it; render_v1.py writes it into the plist). Nothing else changes.",
+  "patches": {
+    "tree/team/LIVELAYER/code/livelayer_v1_alarms_v4.py": [
+      {
+        "old": "R = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team'",
+        "new": "R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')",
+        "why": "the team folder the alarm cards, SCOUT's alarms and the c22 package are found under: this home's tree/team, not the dev tree (the shadow's settings cannot name LIVELAYER_CARDS)"
+      }
+    ],
+    "tree/team/LIVELAYER/code/livelayer_v1_feed_v5.py": [
+      {
+        "old": "FEED_CODE_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/code'",
+        "new": "FEED_CODE_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'FEED', 'code')",
+        "why": "the signed feed readers inside this home (tree/team/FEED/code); LIVELAYER_FEED_CODE still overrides"
+      }
+    ],
+    "tree/team/LIVELAYER/code/livelayer_v1_price.py": [
+      {
+        "old": "E_PX2_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/PRICES/code/e_px2'",
+        "new": "E_PX2_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'PRICES', 'code', 'e_px2')",
+        "why": "the PRICE rule's code inside this home; LIVELAYER_E_PX2 still overrides"
+      },
+      {
+        "old": "MAKER_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAYERS/scripts/price_v1/make_price_past_v1.py'",
+        "new": "MAKER_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'LAYERS', 'scripts', 'price_v1', 'make_price_past_v1.py')",
+        "why": "LAYERS' price maker inside this home (the shadow's settings cannot name LIVELAYER_PRICE_MAKER)"
+      }
+    ],
+    "tree/team/LIVELAYER/code/livelayer_v1_seal_v2.py": [
+      {
+        "old": "LAB3_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/code'",
+        "new": "LAB3_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'LAB3', 'code')",
+        "why": "LAB1's lab3 writers inside this home; LIVELAYER_LAB3 still overrides"
+      }
+    ],
+    "tree/team/LIVELAYER/code/livelayer_v1_seal_v4.py": [
+      {
+        "old": "LAB3_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/code'",
+        "new": "LAB3_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'LAB3', 'code')",
+        "why": "LAB1's lab3 writers inside this home; LIVELAYER_LAB3 still overrides"
+      }
+    ],
+    "tree/team/LIVELAYER/code/livelayer_v1_seal_v5.py": [
+      {
+        "old": "LAB3_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/code'",
+        "new": "LAB3_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'LAB3', 'code')",
+        "why": "LAB1's lab3 writers inside this home; LIVELAYER_LAB3 still overrides"
+      }
+    ],
+    "tree/team/LIVELAYER/code/livelayer_v1_seal_v8.py": [
+      {
+        "old": "LAB3_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/code'",
+        "new": "LAB3_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'LAB3', 'code')",
+        "why": "LAB1's lab3 writers inside this home; LIVELAYER_LAB3 still overrides"
+      }
+    ],
+    "tree/team/LIVELAYER/code/livelayer_v1_seal_v9.py": [
+      {
+        "old": "LAB3_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/code'",
+        "new": "LAB3_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'LAB3', 'code')",
+        "why": "LAB1's lab3 writers inside this home; LIVELAYER_LAB3 still overrides"
+      }
+    ],
+    "tree/team/LIVELAYER/flow/livelayer_v1_band_v1.py": [
+      {
+        "old": "PCTMAKER = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/PCTMAKER/code'",
+        "new": "PCTMAKER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'PCTMAKER', 'code')",
+        "why": "PCTMAKER's band_maker inside this home"
+      },
+      {
+        "old": "ROOT = '${HOME_DIR}/volat_store/lab_days'",
+        "new": "ROOT = os.environ.get('LIVELAYER_LAB_DAYS', '')",
+        "why": "the built lab days the bands read: LAB_DAYS in the settings (live_layer.sh and the rendered plist export LIVELAYER_LAB_DAYS)"
+      },
+      {
+        "old": "LAB3 = os.environ.get('LIVELAYER_LAB3') or '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/code'",
+        "new": "LAB3 = os.environ.get('LIVELAYER_LAB3') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'LAB3', 'code')",
+        "why": "the LAB3 default when LIVELAYER_LAB3 is unset: this home's copy, not the dev repo (the shadow always sets it) (LIVE4 V1.1)"
+      }
+    ],
+    "tree/team/LIVELAYER/flow/livelayer_v1_flow_v1.py": [
+      {
+        "old": "PRODUCER_DIR = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code'",
+        "new": "PRODUCER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'testbed', 'value_audit', 'code', 'L0_y52f11', 'value_audit', 'code')",
+        "why": "the B1-B3 producers inside this home (tree/testbed/...), loaded by file and sha16-checked as before"
+      }
+    ],
+    "tree/team/LIVELAYER/indicators/livelayer_v1_ind_v1.py": [
+      {
+        "old": "PRODUCER_DEFAULT = ('${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code/'",
+        "new": "PRODUCER_DEFAULT = (os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'testbed', 'value_audit', 'code', 'L0_y52f11', 'value_audit', 'code') + '/'",
+        "why": "NAUTILUS inside this home (the next line's file name is joined to it); LIVELAYER_NAUTILUS still overrides"
+      }
+    ],
+    "tree/team/LIVELAYER/indicators/livelayer_v1_ind_v2.py": [
+      {
+        "old": "PRODUCER_DEFAULT = ('${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code/L0_y52f11/value_audit/code/'",
+        "new": "PRODUCER_DEFAULT = (os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'testbed', 'value_audit', 'code', 'L0_y52f11', 'value_audit', 'code') + '/'",
+        "why": "NAUTILUS inside this home (the next line's file name is joined to it); LIVELAYER_NAUTILUS still overrides"
+      }
+    ],
+    "tree/team/LIVELAYER/book/live_book_proc_v1.py": [
+      {
+        "old": "root='${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2'",
+        "new": "root=os.environ.get('LIVELAYER_FEED_ROOT')",
+        "why": "the recorder root from the settings (FEED_ROOT), not the Mac path"
+      }
+    ],
+    "tree/team/LIVELAYER/book/test_live_book_v1.py": [
+      {
+        "old": "ROOT = '${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2'",
+        "new": "ROOT = os.environ.get('LIVELAYER_FEED_ROOT', '')",
+        "why": "the recorder root the real-day book test reads: FEED_ROOT from the settings"
+      }
+    ],
+    "tree/team/LIVELAYER/code/livelayer_v1_feed_v4.py": [
+      {
+        "old": "FEED_CODE_DEFAULT = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/code'",
+        "new": "FEED_CODE_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'FEED', 'code')",
+        "why": "feed_v4's FEED_CODE default inside this home (as feed_v5's), not the dev repo; v18 passes LIVELAYER_FEED_CODE anyway (LIVE4 V1.1)"
+      }
+    ],
+    "tree/team/LAB3/code/lab/paths.py": [
+      {
+        "old": "MAC_FORENSICS = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics'",
+        "new": "MAC_FORENSICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..')",
+        "why": "LAB1's Mac forensics root (for lab job texts; the live layer writes none): this home's tree, not the dev repo (LIVE4 V1.1)"
+      }
+    ],
+    "tree/testbed/value_audit/code/paths_v1.py": [
+      {
+        "old": "REPO_FOR = _first('VOLAT_REPO_FOR', '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics', '~/mnt/dev/TradingPlatform_repo/volat-agent/forensics')",
+        "new": "REPO_FOR = _first('VOLAT_REPO_FOR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))",
+        "why": "the producers' repo root when VOLAT_REPO_FOR is unset: this home's tree, not the dev repo (the import no longer looks at the dev repo) (LIVE4 V1.1)"
+      }
+    ],
+    "tree/testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py": [
+      {
+        "old": "REPO_FOR = _first('VOLAT_REPO_FOR', '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics', '~/mnt/dev/TradingPlatform_repo/volat-agent/forensics')",
+        "new": "REPO_FOR = _first('VOLAT_REPO_FOR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..', '..'))",
+        "why": "the producers' repo root when VOLAT_REPO_FOR is unset: this home's tree, not the dev repo (the import no longer looks at the dev repo) (LIVE4 V1.1)"
+      }
+    ],
+    "tree/team/LIVELAYER/launchd/settings_shadow_v8.json": [
+      {
+        "old": "\"c22\": \"${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4\"",
+        "new": "\"c22\": \"<this home>/tree/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4\"",
+        "why": "template value: render_v1.py writes this home's folder here; the dev repo path is gone from the template (LIVE4 V1.1)"
+      },
+      {
+        "old": "\"LIVELAYER_C22\": \"${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4\"",
+        "new": "\"LIVELAYER_C22\": \"<this home>/tree/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4\"",
+        "why": "template value: render_v1.py writes this home's folder here; the dev repo path is gone from the template (LIVE4 V1.1)"
+      },
+      {
+        "old": "\"LIVELAYER_SCOUT_ALARMS\": \"${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/RESEARCH/tools/alarms\"",
+        "new": "\"LIVELAYER_SCOUT_ALARMS\": \"<this home>/tree/team/RESEARCH/tools/alarms\"",
+        "why": "template value: render_v1.py writes this home's folder here; the dev repo path is gone from the template (LIVE4 V1.1)"
+      },
+      {
+        "old": "\"LIVELAYER_LAB3\": \"${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/code\"",
+        "new": "\"LIVELAYER_LAB3\": \"<this home>/tree/team/LAB3/code\"",
+        "why": "template value: render_v1.py writes this home's folder here; the dev repo path is gone from the template (LIVE4 V1.1)"
+      },
+      {
+        "old": "\"LIVELAYER_FEED_CODE\": \"${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/code\"",
+        "new": "\"LIVELAYER_FEED_CODE\": \"<this home>/tree/team/FEED/code\"",
+        "why": "template value: render_v1.py writes this home's folder here; the dev repo path is gone from the template (LIVE4 V1.1)"
+      },
+      {
+        "old": "\"LIVELAYER_E_PX2\": \"${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/PRICES/code/e_px2\"",
+        "new": "\"LIVELAYER_E_PX2\": \"<this home>/tree/team/PRICES/code/e_px2\"",
+        "why": "template value: render_v1.py writes this home's folder here; the dev repo path is gone from the template (LIVE4 V1.1)"
+      }
+    ]
+  }
+}

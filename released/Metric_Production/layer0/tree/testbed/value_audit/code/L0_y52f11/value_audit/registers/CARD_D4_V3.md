@@ -1,0 +1,198 @@
+# D4 mlofi: the card (edition 3)
+
+Edition 3 (5 Oct 2026, before any use) = edition 2 (CARD_D4_V2.md) with case E16 set right and E16a added: the book reader marks a line of another symbol why 64 and keeps its stamps (only why 1 has no stamp), so that line is a bad row of its own stamp; edition 2 read it as stamp-less, the reading of the book_ticker reader (D1 E19).
+
+Edition 2 (5 Oct 2026, before any use) = edition 1 (CARD_D4_V1.md) with its case E26 split in two, E26 and E26a: a case is read at one moment.
+
+Producer D4: 12 metrics in 12 settings. Stream: book_snapshot_25 (the top 25 levels of each side of the book of Binance USDT-margined futures, as Tardis rebuilds it from the depth stream), read through prod_reader_book_snapshot_25_v1.py (the JUDGE's ruling: D4 is a multi-level order flow imbalance, it reads book levels, not only the top; SOURCE_SPEC_book_snapshot_25_V2 leaves which stream D4 reads to this step). A row stands for a moment when it is stamped by it and received by it (the readers' in_force rule, OPEN B1 a). Status: defined; build and test next. Written from BRIEF_D4_V1.md (its section 6 ignored; its "NO STREAM DOC" is answered by SOURCE_SPEC_book_snapshot_25_V2.md, the stream's step 0) and that spec, nothing else; the example is A1 (CARD_A1_V3.md), the flow rules follow D1 (CARD_D1_V1.md) level by level.
+
+## 1. Purpose and meaning
+
+**What it is.** The order flow at the first 10 levels of each side of the book of one coin in a window ending at a moment e: at every level, the dollars that came to or left it, signed by the side they help (as D1 at the top: bids added or asks taken away help the buyers), summed over the 10 levels and over every change of the book in the window (Xu, Gould and Howison's multi-level order flow imbalance, summed over its levels). Three forms per coin: the ratio (net over gross, -1 to +1), the gross (every dollar that moved at the 10 levels, whole dollars) and the acceleration (the gross per second of the last 5 s over that of the last 60 s). For the market: the median roster coin's 30 s ratio.
+
+**What it is used for.** Is the book, deeper than its top, being bought into or sold into, how busy is it, and is the flow speeding up. Nothing is built on it.
+
+**How to read it.**
+- Ratio +1: every dollar that moved at the 10 levels helped the buyers; -1 the sellers; 0 balanced or nothing moved (then the gross is 0). Read it with its gross.
+- Gross 0 = the book was seen through the window and none of its first 10 levels changed. Empty = the book was not seen, or a row could not be read; the reason says why. Never read empty as 0.
+- Acceleration 1 = the flow of the last 5 s at the pace of the last minute; 3 = three times faster; 0 = no flow in the last 5 s; empty NO_FLOW when nothing moved in the 60 s.
+- book_imbalance: the market's median coin, -1 to +1, read by its fifths (the chains).
+- The scale is filled by the test run (T6): no measured number is written in step 1.
+
+**Who reads it.** Left out of this copy: which of our strategies and labels read these settings, and how. (The empty lines keep the line numbers that other documents name.)
+
+
+
+
+
+
+
+
+
+**The five decisions.** Left out of this copy: which setting helps with the entry, the side, fade or ride, the exit and the why. Every card has to say it for all five. (The empty lines keep the line numbers.)
+
+
+
+
+
+
+
+
+
+**The settings.** Every metric of the brief is in exactly one setting.
+
+| Setting | Form | Window | Scope | Read at | Levels | Metrics |
+|---|---|---|---|---|---|---|
+| S01 | ratio | 1 s | coin | fire second | 10 | EF.ef_mlofi_1s |
+| S02 | ratio | 5 s | coin | fire second | 10 | EF.ef_mlofi_5s |
+| S03 | ratio | 30 s | coin | fire second | 10 | EF.ef_mlofi_30s |
+| S04 | ratio | 60 s | coin | fire second | 10 | EF.ef_mlofi_60s |
+| S05 | ratio | 120 s | coin | fire second | 10 | EF.ef_mlofi_120s |
+| S06 | gross | 1 s | coin | fire second | 10 | EF.ef_mlofi_gross_1s |
+| S07 | gross | 5 s | coin | fire second | 10 | EF.ef_mlofi_gross_5s |
+| S08 | gross | 30 s | coin | fire second | 10 | EF.ef_mlofi_gross_30s |
+| S09 | gross | 60 s | coin | fire second | 10 | EF.ef_mlofi_gross_60s |
+| S10 | gross | 120 s | coin | fire second | 10 | EF.ef_mlofi_gross_120s |
+| S11 | acceleration: the 5 s gross per second over the 60 s gross per second | 5 s and 60 s | coin | fire second | 10 | EF.ef_flow_accel |
+| S12 | the median roster coin's ratio | 30 s | market | fire second | 10 | book_imbalance |
+
+**The scale and the limits.** Filled by the test run (T6).
+
+## 2. Inputs and outputs
+
+**Inputs**, for a day D:
+
+| Input | File | Days read |
+|---|---|---|
+| book_snapshot_25, USDT perpetual | book_snapshot_25_<SYMBOL>_<YYYY-MM-DD>.csv.gz, through prod_reader_book_snapshot_25_v1.py | D; D-1 (needed when e - W - 15 s is before 00:00 of D, rule 8) |
+| roster | knowledge/roster/ROSTER_<monday>.csv | the week of D |
+| the moment e | each minute end of D, or a moment the caller names (a fire) | |
+
+Store: Expansion disk, volat_archive/pulled_20260910_eramap/tardis/binance-futures (paths_v1.STORE); packs in packs/book_snapshot_25_v1 (the reader's).
+
+**Outputs**: per coin (S01 to S11) and for the market (S12), a value at each of the 1,440 minute ends of D and at any moment e the caller names. A ratio has exactly 6 decimals, a gross is a whole number of dollars, the acceleration has 4 decimals; or the value is empty with its reason. With every value, the 8 stamps and the flags:
+
+| Stamp | Content |
+|---|---|
+| producer | D4, its reader and stamper, each with sha16 |
+| source | every file read, each with sha16 |
+| as_of | e |
+| known_at | the latest arrival of the window's events (an event arrives with the later of its two rows), else e; S11: that of its 60 s window; S12: the latest of the coins counted; e for an empty value |
+| age_at_entry | at a fire: the fire moment less as_of |
+| max_staleness | 15 s (the stream's normal gap, SOURCE_SPEC_book_snapshot_25_V2 OPEN B2 a) |
+| stale | true exactly when the value is empty BOOK_HOLE, or a market value is empty with every coin BOOK_HOLE |
+| empty_reason | none, or the reason |
+
+- Beside, switched off: each coin setting with the book seen at e only ('<setting>.seen_at_e_off', O2 B, as D1; V-SEEN_AT_E); the market's coverage ('S12.coverage', V-COV).
+- A1's empty reasons that pass through: NO_ROSTER, NO_FILE, BAD_INPUT, ALL_COINS_EMPTY. D1's BOOK_HOLE. New, for a case none of them names: NO_FLOW (S11 when nothing moved at the 10 levels in the 60 s: the rate it divides by is 0).
+- Empty reasons: NO_ROSTER, NO_FILE, BOOK_HOLE, BAD_INPUT, ALL_COINS_EMPTY, NO_FLOW.
+- Flags: DUPLICATE_ROW, BAD_INPUT (in S12, a coin's reason as a flag: a coin left out by its bad row while others count, as A1).
+
+## 3. Where the information comes from, and how it is processed
+
+**Source.** Tardis CSV files of Binance USDT-margined futures, book_snapshot_25 (SOURCE_SPEC_book_snapshot_25_V2.md, quoted word for word there): a row is the whole top 25 levels of each side of the book as Tardis rebuilt it from the depth stream, written every time one of those 50 levels changed (Q-B1, Q-C1); timestamp = the event time E of the last depth update applied (Q-N5, Q-C2), local_timestamp = the arrival (Q-B2); asks rise from the best ask, bids fall from the best bid, a side with fewer levels leaves its last ones empty (Q-B3); a level's amount is the quantity resting at its price (Q-X2), its dollars price x amount, exact in the reader; the file is in book order (F3: stamps rise strictly, arrivals never fall). The reader marks a bad row (why, bit by bit: 1 a stamp, 2 a half level, 4 a value 0 or below, 8 a filled level after an empty one, 16 out of order, 32 crossed, 64 another exchange or symbol, 128 not a number; a row with why 1 has no stamp) and a repeated row (dup: the 100 level values and the timestamp of the row before), never dropping one. Read only through prod_reader_book_snapshot_25_v1.py.
+
+**Processing.** Each line is a requirement; its ruling is in brackets. [x] is 1 when x holds, else 0. Times are whole microseconds. Level m (m = 0 to 9) of a row: P^b_m, q^b_m the bid price and amount, P^a_m, q^a_m the ask's; an empty level is a bid at price 0 and an ask at an infinite price, each of amount 0 and 0 dollars.
+1. Rows: the coin's book_snapshot_25 rows of D-1 (when its file is there) and D, in file order, D-1's file first (the last row of D-1 stands until D's first row, OPEN B3 a); the two days brought to one scale; a row is bad when the reader marks it; a row with no stamp stands at the stamp and arrival of the row before it, the first row read with no stamp in no window [D1 rule 1, O6, O7].
+2. Events: an event is a row n of the rows read with the row before it, n-1. Its stamp is row n's; it is received at the later arrival of the two. At each level m from 0 to 9:
+   - bid: b_m = [P^b_m,n >= P^b_m,n-1] P^b_m,n q^b_m,n - [P^b_m,n <= P^b_m,n-1] P^b_m,n-1 q^b_m,n-1
+   - ask: a_m = [P^a_m,n >= P^a_m,n-1] P^a_m,n-1 q^a_m,n-1 - [P^a_m,n <= P^a_m,n-1] P^a_m,n q^a_m,n
+   - net = the sum over the 10 levels of b_m + a_m; gross = the sum of |b_m| + |a_m|. A row that repeats the first 10 levels gives 0; the first row read has no event [Xu, Gould and Howison's multi-level OFI, each level as D1 rule 2, in dollars; O1 A, O2 A, O3 A].
+3. The window of W seconds ending at e: the events stamped after e - W and up to e, and received by e [A1 rule 1].
+4. Gross form (S06 to S10): the window's gross sum, exact, rounded once to the whole dollar, half up [A1 rule 2].
+5. Ratio form (S01 to S05): the window's net sum over its gross sum, exact, rounded once to 6 decimals, half up (a tie away from 0), written with 6 decimals; 0.000000 when the gross sum is 0 or the ratio rounds to 0 [D1 rule 5].
+6. Seen: the book is seen at a moment u when a row read (good or bad) is stamped in [u - 15 s, u] and received by u. The value is empty BOOK_HOLE unless the book is seen at every moment of [e - W, e] [D1 rule 6, O2 A; the normal gap 15 s, SOURCE_SPEC_book_snapshot_25_V2 OPEN B2 a]. Beside, switched off: seen at e only ('.seen_at_e_off', O2 B).
+7. The value is empty BAD_INPUT when an event of the window has a bad row, as row n or as the row before it [D1 rule 7].
+8. Files: D's file is always needed; D-1's when e - W - 15 s is before 00:00:00 of D. A needed file missing, or only a .part file, makes the value empty NO_FILE; a file with only its header or an empty gzip has no rows [D1 rule 8].
+9. The first failing reason, in this order: NO_FILE, BOOK_HOLE, BAD_INPUT [A1 O4].
+10. S11: (the 5 s gross sum / 5) / (the 60 s gross sum / 60) = 12 x the 5 s gross over the 60 s gross, exact, rounded once to 4 decimals, half up; empty with the 60 s window's reason when it has one, else NO_FLOW when the 60 s gross sum is 0 [O4 A].
+11. S12: the median of the exact 30 s ratios (rule 5 before its rounding) of the roster coins with a value at e (the middle one, or the mean of the two middle ones), rounded once to 6 decimals, half up; no coin with a value: the coins' common reason, else ALL_COINS_EMPTY; flags: a coin left out by BAD_INPUT while others count, BAD_INPUT:<coin>, and the DUPLICATE_ROW flags of the coins counted; the coverage beside [A1 rule 8, R4, O1; D2 rule 11].
+12. Stamps: known_at = the latest arrival of the window's events, else e (S11: of its 60 s window; S12: the latest of the coins counted); e for an empty value; stale = true exactly when the value is empty BOOK_HOLE, or S12 is empty with every coin BOOK_HOLE; max_staleness 15 s [A1 S4].
+13. A repeated row (the reader's dup) is an event of flow 0 and counts; the value is flagged DUPLICATE_ROW:<coin> when such an event is in the window (S11: its 60 s window). An empty value carries no flag [D1 rule 11].
+14. day(D) gives the 1,440 minute ends of D, 00:00 to 23:59; at(e): every setting reads at e [A1 rules 12, 13]. One function gives both.
+15. Roster: the coins of the week's roster file, read by their Binance symbols (PEPE is read as 1000PEPEUSDT); a coin off the roster is ignored; without a roster file every value is empty NO_ROSTER [A1 rules 8, 14].
+16. Every file is checked against its expected sha16; a changed file stops the run and nothing is returned [A1 rule 15].
+
+**OPEN choices** (the recommended one first, applied; the JUDGE's lane rules them and the ruling is the A):
+- O1 How many levels. A: 10 (the brief's book_imbalance: "10-level"). B: all 25.
+- O2 How the levels are summed. A: with equal weight. B: a weight falling with the level.
+- O3 An empty level. A: a bid at price 0 and an ask at an infinite price, amount 0 (a level that empties gives the flow of its removal). B: the event bad.
+- O4 The acceleration. A: the 5 s rate over the 60 s rate. B: the 1 s rate over the 30 s rate.
+- O5 The stream. A: book_snapshot_25 (the JUDGE's ruling). B: book_ticker, the top only (D1).
+
+## 4. Edge cases
+
+Each case is a small planted input and its exact answer; EDGES_D4_V1.tsv holds them as data in the grammar of plant_Q4_v3.py (plant_Q4_v2.py's grammar with the book items bk:, book:, and bk in gap:, stop:, file:, badrow:; its docstring; oracle_D4_v1.py parses the same). The background: every roster coin has a book_snapshot_25 row stamped at every whole second of D-1 and D, received 0.05 s after its stamp, repeating the last good book before it in its file: bids at 100 - 0.1 k and asks at 101 + 0.1 k (k = 0 to 24), each of amount 10, unless a book: item says; a planted row changes the levels it names from the book in force and replaces the row of its second; files in arrival order. Roster BTC and ETH unless said (BTC, ETH and SOL for S12); the answer is BTC's; times are seconds from m (12:00 of D unless said). "bid +200" is level 0's bid amount from 10 to 12 (100 x 12). A ratio is written with 6 decimals.
+
+**The stream cases (D4 reads book_snapshot_25 itself; each mirrors the A1 or D1 stream case named):**
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| E1 | a changed file (A1 E1) | BTC's book file of D changed after its sha16 was taken | every setting refused, nothing returned |
+| E2 | arrival after e (A1 E2) | bid +200 stamped -0.5 s, received +5 s | 1 s: 0.000000 and 0, known_at 0; 30 s: 0.000000, known_at -0.95 |
+| E3 | arrival exactly at e (A1 E3) | the same row received at 0 | 1 s: 1.000000 and 200, known_at 0 |
+| E4 | a silence inside the window (D1 E4) | no row stamped between -35 and -10 s | 5 s: 0.000000; 30 s: empty BOOK_HOLE, stale; seen at e only beside: 0.000000 |
+| E5 | silent at e (D1 E5) | no row after -20 s | every setting empty BOOK_HOLE, stale, seen at e only too |
+| E6 | midnight (A1 E7) | at 00:00, bid +200 at 23:59:30 of D-1 | 30 s: 0.000000 and 0; 60 s: 1.000000 and 200 |
+| E7 | end of day (A1 E8) | at 23:59, bid +200 at -30 s | 60 s: 1.000000 and 200 |
+| E8 | known_at (A1 E9, E47) | bid +200 stamped -0.5 s, received -0.2 s | 1 s and 5 s: 1.000000 and 200, known_at -0.2 |
+| E9 | no event in the window (A1 E9) | the background only | 1 s: 0.000000 and 0, known_at 0; 5 s: known_at -0.95 |
+| E10 | the 5 s window (A1 E10) | bid +200 at -5 s, bid +200 more at -4.999999 s | 5 s: 1.000000 and 200; 30 s gross 400 |
+| E11 | the 30 s window (A1 E11) | bid +200 at -30 s, bid +200 more at -29.999999 s | 30 s: 1.000000 and 200; 60 s gross 400 |
+| E12 | the 60 s and 120 s windows (A1 E12) | bid +200 at -120 s and -119.999999 s; level 0's ask amount 12 at -60 s and 14 at -59.999999 s | 60 s: -1.000000 and 202; 120 s: -0.337748 and 604 |
+| E13 | the level's own price (A1 E13) | level 0's bid up to 100.05 x 4 at -4 s | 60 s: 1.000000 and 400 (100.05 x 4 = 400.2) |
+| E14 | a bad row inside the window (A1 E16) | a crossed row (level 0's bid 101 = the ask) at -10 s | 5 s: 0.000000; 30 s: empty BAD_INPUT, not stale |
+| E15 | a bad row as the base (A1 E15) | a half level (level 0's bid with a price and no amount) at -5 s | 1 s: 0.000000; 5 s: empty BAD_INPUT |
+| E16 | a line of another symbol (the book reader keeps its stamps: why 64) | a line of the symbol XXXUSDT stamped -0.5 s between the rows of -1 s and 0 s | 1 s and 5 s: empty BAD_INPUT (a bad row with its own stamp in both windows) |
+| E16a | a line with no timestamp (D1 E19: why 1, no stamp) | a line with an empty timestamp between the rows of -1 s and 0 s | it stands at -1 s: 5 s: empty BAD_INPUT; 1 s: 0.000000 |
+| E17 | a 1000-symbol coin and a coin off the roster (A1 E21) | roster PEPE (1000PEPEUSDT) and ETH; PEPE's book bids 0.01 - 0.00001 k, asks 0.0101 + 0.00001 k, amounts 100,000; level 0's bid to 0.01 x 120,000 at -10 s; SOL off the roster with a row | PEPE 60 s: 1.000000 and 200; SOL ignored |
+| E18 | D's file missing (A1 E26) | BTC's book file of D not there | every setting empty NO_FILE, not stale |
+| E19 | an empty gzip | BTC's book file of D a 20-byte gzip | empty BOOK_HOLE, stale |
+| E20 | a file with only its header | the header line | empty BOOK_HOLE |
+| E21 | an unfinished download | only a .part file of D | empty NO_FILE |
+| E22 | quiet (A1 E28) | the background only | every ratio 0.000000, every gross 0; S11 empty NO_FLOW |
+| E23 | no roster (A1 E30) | no roster file | every setting empty NO_ROSTER |
+| E24 | a repeated row (A1 E32) | the same row (bid +200) twice at -10 s | 60 s: 1.000000 and 200, flagged DUPLICATE_ROW:BTC |
+| E25 | midnight file (A1 E36) | at 00:00, BTC's file of D-1 missing | empty NO_FILE |
+| E26 | D-1 needed exactly (D1 E35) | at a fire 45 s after 00:00, BTC's file of D-1 missing | 30 s: 0.000000 and 0 (e - 30 s - 15 s is 00:00:00, not before it); 60 s: empty NO_FILE |
+| E26a | D-1 needed, one microsecond earlier | the same at a fire 44.999999 s after 00:00 | 30 s: empty NO_FILE |
+| E27 | the order of reasons (A1 E38) | D's file missing and the book stopped at -20 s | empty NO_FILE |
+| E28 | BOOK_HOLE before BAD_INPUT (D1 E37) | no row stamped between -35 and -10 s and a crossed row at -8 s | 30 s: empty BOOK_HOLE |
+| E29 | flags beside an empty value (A1 E40) | the same row twice at -10 s and a crossed row at -3 s | 60 s: empty BAD_INPUT, no flag |
+| E30 | late rows (A1 E49) | bid +200 at -20 s; bid +200 more stamped -10 s, received +30 s | 60 s: 1.000000 and 200 |
+| E31 | a full day (A1 E50) | a whole day | 1,440 rows per coin setting and coin, and for the market |
+| E32 | two calls (A1 E46) | bid +200 at -30 s; a fire exactly at m | 60 s: 1.000000 and 200 |
+| E33 | a read at a fire (A1 E35) | bid +200 at -10 s; bid +200 more at +20 s received +21 s; a fire 30 s after m | 30 s: 1.000000 and 200, known_at +29.05; 60 s gross 400 |
+
+**D4's own cases (every boundary of part 3):**
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| E34 | a deeper level (rule 2) | level 5's bid amount from 10 to 30 at 99.5, at -10 s | 60 s: 1.000000 and 1,990 |
+| E35 | the 10th level counts (rule 2, O1) | level 9's bid amount to 30 at 99.1, at -10 s | 60 s: 1.000000 and 1,982 |
+| E36 | the 11th level does not (rule 2, O1) | level 10's bid amount to 30 at 99, at -10 s | 60 s: 0.000000 and 0 |
+| E37 | an ask level that empties (rule 2, O3) | the asks of levels 9 to 24 emptied at -10 s | 60 s: 1.000000 and 1,019 (the 101.9 x 10 taken away) |
+| E38 | a bid level that empties (rule 2, O3) | the bids of levels 9 to 24 emptied at -10 s | 60 s: -1.000000 and 991 |
+| E39 | an empty level filled again (rule 2, O3) | the asks of levels 9 to 24 emptied at -20 s, level 9's ask back as 101.9 x 5 at -10 s | 60 s: 0.333333 (509.5 over 1,528.5) and 1,529 |
+| E40 | the acceleration, all in the last 5 s (rule 10) | bid +200 at -3 s | S11 12.0000 (12 x 200 / 200) |
+| E41 | the acceleration, half (rule 10) | bid +200 at -30 s and +200 more at -3 s | S11 6.0000 |
+| E42 | the acceleration, nothing in the last 5 s (rule 10) | bid +200 at -30 s | S11 0.0000 |
+| E43 | the acceleration rounded once (rule 10) | level 0's bid amount to 15 at -30 s (+500), to 17 at -3 s (+200) | S11 3.4286 (12 x 200 / 700 = 3.428571) |
+| E44 | the acceleration with its 60 s empty (rule 10) | no row stamped between -35 and -10 s | S11 empty BOOK_HOLE (the 5 s is seen), stale |
+| E45 | the market median, odd (rule 11) | roster BTC, ETH, SOL: BTC bid +200, ETH level 0's ask amount 12 (-202), SOL bid +200 and ask amount 12 in one row (-2 over 402), all at -10 s | S12 -0.004975 (between -1 and +1), coverage 3 |
+| E46 | the market median, even (rule 11) | BTC bid +200, ETH ask amount 12 at -10 s; SOL silent after -20 s | S12 0.000000 (the mean of +1 and -1), coverage 2 |
+| E47 | the median of the exact ratios (rule 11) | BTC level 0's bid amount to 25,010.015 at -20 s (+2,500,001.5), to 10.03 at -10 s (-2,499,998.5): 3 over 5,000,000; ETH quiet; SOL silent after -20 s | S12 0.000000 (the mean of 0.0000006 and 0 is 0.0000003; rounded first, 0.000001 and 0, it would be 0.000001) |
+| E48 | a coin out by a bad row, and a repeated row counted (rule 11) | BTC a crossed row at -10 s; ETH bid +200 twice at -10 s; SOL quiet | S12 0.500000 (the mean of ETH +1 and SOL 0), flagged BAD_INPUT:BTC and DUPLICATE_ROW:ETH, coverage 2 |
+| E49 | every coin out (rule 11) | BTC silent after -20 s, ETH's file of D missing, SOL's book stopped too | S12 empty ALL_COINS_EMPTY, not stale |
+| E50 | every coin out for one reason (rule 11) | roster BTC and ETH, both silent after -20 s | S12 empty BOOK_HOLE, stale |
+
+## 5. Test cases (run in the test step)
+
+| Test | What runs | Passes when |
+|---|---|---|
+| T1 Edge cases | each case planted as files (plant_Q4_v3.py), run through the producer (prove_D4_v1.py): a case at m through day(), a case at a fire through at() | every setting the case is about gives its exact answer, flags, stated stamps and stated variants; E1 refused |
+| T2 Two readings | each case through the independent reading (oracle_D4_v1.py): edges_check_v14.py --card | it equals the hand answer (EDGES D4 PASS, SELFTEST ALL EXPECTATIONS HOLD) |
+| T3 Real days | 17 Sep (then 28 Jul and 19 Aug): every setting and variant, at every minute end, for 3 coins and the market | every value, reason and flag equals the independent reading on the day's raw rows (oracle_D4 real_day), or the difference is explained to the row |
+| T4 Stamps and empties | every value of a day() run | the 8 stamps filled; empty never 0; known_at never after as_of; the stamper refuses a value beside a reason and a known_at after as_of |
+| T5 Same bytes | day() run twice on 17 Sep | the same hash |
+| T6 Levels | from T3 | the per-coin and market scale written into part 1 (not run in this edition) |

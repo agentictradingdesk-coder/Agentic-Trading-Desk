@@ -1,0 +1,9 @@
+year by year, a day in 100: 2017 -1.12 (right on 48 of 100 days), 2018 +0.23 (right on 56 of 100 days), 2019 -0.10 (right on 53 of 100 days), 2020 +0.37 (right on 59 of 100 days), 2021 +0.39 (right on 56 of 100 days), 2022 -0.04 (right on 51 of 100 days), 2023 -0.06 (right on 55 of 100 days), 2024 +0.02 (right on 54 of 100 days)
+made from 2018-01-01 to 2018-12-31: promised 0.231 in 100 a day, size 160.1. Full on 2023-10-23, after 1,756 days. Until then the rule brought 0.105 a day, since then 0.079
+made from 2018-01-01 to 2019-12-31: promised 0.067 in 100 a day, size 151.8. It has never been full
+how full, in 100: 2019-06-30 35, 2019-12-31 72, 2020-03-13 23, 2020-12-31 43, 2021-12-31 21, 2022-12-31 56, 2023-10-23 105
+the closest it came before 2022: 91 on 2019-10-24. The last time it was empty: 2021-07-21, 824 days before it was full
+three bad months in a row: 2019-06, 2020-12, 2022-02, 2023-03, 2023-10
+2019-01-01 to 2021-12-31: +80.6 in 100 a year before costs, +39.8 after costs
+2022-01-01 to 2023-10-23: -32.2 in 100 a year before costs, -70.6 after costs
+2023-10-24 to 2024-12-31: +28.7 in 100 a year before costs, -11.3 after costs

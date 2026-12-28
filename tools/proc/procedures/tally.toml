@@ -1,0 +1,39 @@
+# Tally's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/CREW_PROCEDURES.md.
+# . The member's own work stays its role file and its inbox duties in team.toml; the keeper runs the
+# checks below. Checks: tools/proc/seats/tally.py (shared ones in crew_common.py).
+seat = "tally"
+
+[[procedure]]
+id = "C1"
+name = "its own runs: none failed, no message waiting, none stuck (every hour)"
+every = "hour"
+at_minute = 57
+checks = ["R1", "R2", "R3"]
+
+[[procedure]]
+id = "C2"
+name = "the day's review done (17:35Z duty), checked every hour until it is"
+every = "hour"
+at_minute = 40
+from_hour = 18
+until_pass = true
+checks = ["R4"]
+
+[[procedure]]
+id = "C3"
+name = "learnings sent to Archie when it worked"
+every = "day"
+at = "19:45"
+checks = ["R5"]
+
+[[procedure]]
+id = "C4"
+name = "every study's report recounted"
+every = "hour"
+at_minute = 20
+checks = ["T1"]
+
+[[fix]]
+failure = "DUTY_NOT_DONE"
+action = "resend_duty"
+max_per_day = 1

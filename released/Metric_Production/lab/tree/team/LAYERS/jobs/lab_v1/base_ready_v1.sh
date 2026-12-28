@@ -1,0 +1,2 @@
+# base_ready_v1.sh (LAYERS): base_ready <lab_days> <day>: rc 0 when day D holds a whole BASE with index.json, or a split base where every BASE.<G> has index.json (at least one); rc 1 otherwise. Same rule as labmaker_day_v6 base_parts (ARCH 14 rev 22).
+base_ready() { local LD=$1 D=$2 n=0 g; [ -f $LD/day=$D/BASE/index.json ] && return 0; for g in $LD/day=$D/BASE.*; do [ -d "$g" ] || continue; case "$g" in *aside*) continue;; esac; [ -f "$g/index.json" ] || return 1; n=$((n+1)); done; [ $n -ge 1 ]; }

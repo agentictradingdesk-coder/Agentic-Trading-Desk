@@ -1,0 +1,49 @@
+# What has to stand still when somebody presses the big button? (book chapters 23 and 62; tools/big_button.py) Only the owner changes this page.
+#
+# Anybody may press it, and an agent may ask for it. Only the owner pulls it out again.
+#   python3 tools/big_button.py                    what it stops, what goes on, and what of it runs now
+#   python3 tools/big_button.py check              does anything of this project run that this page does not name?
+#   python3 tools/big_button.py press "<why>"      press it. Once a week on purpose, too: a button that nobody has pressed is a hope
+#   python3 tools/big_button.py copy <folder>      a second one outside this project, with a file to click on, for the day on which this disk is stuck
+#
+# It puts down the file ops/HALT and ends what is running, both at once. Then it looks whether everything stands still, and names what does not.
+#
+# [[still]]       what has to stand still
+#   what          its name, in your words
+#   program       the name of the program itself, "claude" for example. Or several: ["claude", "codex"]
+#   words         or a piece of its command line, as `ps -ax -o command` shows it
+#   by_hand       where you go with your own hand when this button is broken too. Always needed
+#   seconds       how long it may take: politely for the first half, then by force. 10 when nothing is said
+#   by_the_clock  true: this computer's clock starts it again and again; it finds ops/HALT, does nothing, and ends. That is no coming back
+#   stop, start   commands of its own, for what somebody else would start again, or what runs on another computer:
+#                 stop = ["launchctl", "bootout", "gui/501/my.recorder"]
+#   stands        a command that looks for itself: exit 0 when the thing stands still
+#   quiet         files that nobody may write in any more: "ops/orders/*.csv"
+#   anywhere      true: it is ours wherever it runs. Otherwise only what works in this folder is stopped
+# [[goes_on]]     what the button leaves alone: what, program or words, and because
+#
+# At the top, when you need them: places = ["/Volumes/BIG/our_data"] (other folders of this project), copies = ["/Volumes/USB/button"] (where a
+# second button lies), look_on = 3 (seconds that it goes on looking, for what somebody starts again).
+
+[[still]]
+what = "every agent, and your own sessions with Claude Code"
+program = ["claude", "codex"]
+words = ["tools/start_agent.sh", "tools/run_watchdog.py", "tools/run_skeptic.sh"]
+by_hand = "close their windows. Without a window: look for claude in the Activity Monitor (Mac) or in top. What runs on claude.ai you stop there"
+
+[[still]]
+what = "the clock and what it starts: the mail, the keeper, the work of the night, the calls, the look at the disk"
+words = ["tools/clock.py", "tools/inbox.py", "tools/proc/proc_keeper.py", "tools/night.py", "tools/calls.py", "tools/space_watch.py"]
+by_the_clock = true
+by_hand = "python3 tools/clock.py remove"
+
+#[[still]]
+#what = "the letters to the customers"
+#words = "tools/my_letters.py"
+#quiet = "ops/letters/*.eml"
+#by_hand = "the mail provider's page, button Pause"
+
+#[[goes_on]]
+#what = "the recorder"
+#words = "tools/my_recorder.py"
+#because = "it sends nothing out, and an hour that nobody has written down is gone for ever"

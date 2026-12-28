@@ -1,0 +1,29 @@
+[[decision]]
+what = 'what a series, a pair and a move are'
+value = 'a series is one reading column the caller names for one coin, named coin:column, ordered by --time; a pair is a leader series and a follower series as the caller names them; a move is the change of the reading from the row one --step earlier (one minute or finer as the table allows), relative change when --move pct and difference when --move diff, as the caller says; null when that row is missing'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'the lags and their sign'
+value = 'the --lags the caller gives, in steps, as is; corr at lag k is the Pearson correlation (polars pl.corr) of the leader move at time t with the follower move at time t plus k steps, so a positive k with a high corr means the leader moves first, the standard lead-lag cross-correlation the B3 outside row names'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'per month and per half of the span'
+value = 'month = the UTC calendar month of the leader move time t; the span runs from the earliest to the latest --time of the input, the first half holds the times before its midpoint, the second half the rest'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'the lag of the peak'
+value = 'the caller lag with the largest corr among those with a non-null corr, null when every corr is null; worked the same way over the whole span, in each month and in each half'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'a disallowed day'
+value = 'every coin-day of the input goes to guard_v9g run as its own command; any coin-day it refuses, or any time on or after 2026-06-01 UTC, stops the run with an error before any move is worked out: no lags or peaks file, receipt FAIL, non-zero exit'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'return after costs'
+value = 'not worked out: the scan correlates moves of the readings the caller names, and the ask asks for a return after costs only where one is needed'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'

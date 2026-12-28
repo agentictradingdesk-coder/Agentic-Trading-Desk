@@ -1,0 +1,10 @@
+{
+  "root": "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2",
+  "roster_dir": "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/knowledge/roster",
+  "oi_period_s": 30,
+  "dvol": true,
+  "seal": true,
+  "ram_ceiling_mb": 4096,
+  "weight_hold": 1200,
+  "weight_ceil": 1300
+}

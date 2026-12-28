@@ -1,0 +1,127 @@
+live file: testlab/keeper/flow_guard.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/flow_guard.py	2026-12-09 12:59:28
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/testlab__keeper__flow_guard.py	2026-12-09 14:38:13
+@@ -2,9 +2,7 @@
+ """The test lab's flow guard (TESTLAB seat, 8 Dec 2026). Run by the crew's own one-minute tick (tools/inbox.py), so it
+ works whether or not any Claude session is awake.
+ 
+-
++No seat or tool may get stuck: every case has a way forward, also while nobody is awake.
+ 
+ Each minute it looks at every test-lab tool and every builder and tester, and acts (each kind of stuck and its answer is in
+ testlab/FLOW.md):
+@@ -16,25 +14,24 @@
+ The lab owner is the TESTLAB seat when it is awake; when no one answers a case within 20 minutes, the night lab owner run
+ (crew member "labowner", .claude/agents/labowner.md) is started with the case, and it rules under PROCEDURE_TOOL_V1.md.
+   S6 a step that waits for the owner (Y1, his yes before real days) -> when ASK.md holds his yes in the form "Owner's yes
+-     for this tool (thread message cmsg_..., the owner, <when>...): \"<his words>\"", the guard applies it (k _yes) itself;
+-     otherwise the lab owner, who applies the yes the owner already gave elsewhere in the ask or asks him once
++     for this tool (thread message cmsg_..., the owner, <when>...): \"<his words>\"", the guard applies it (k _yes) itself;
++     otherwise the lab owner, who applies the yes the owner already gave elsewhere in the ask or asks him once
+   S7 a background helper of the lab is not running (the door: reviews and fresh-agent trials; the real-test runner; the
+      release of a tool whose steps all passed) -> started again, detached, logged
+ The night lab owner writes a ruling draft in testlab/rulings/drafts/<tool>__<STEP or NONE>__<anything>.md; this guard applies
+ it with testlab/k _rule (the guard runs outside any member's sandbox) and moves it to drafts/applied/.
+-A tool HELD by the owner is left alone.
++A tool HELD by the owner is left alone.
+   S10 a seat asks for a new tool (docs/procedures/EVERY_SEAT.md G2: ops/<seat>/requests/<tool>/REQUEST.md) -> the lab owner,
+- until FILED.txt (the tool's name in the lab) or REFUSED.txt (why) is written beside the request
+- S12 a locked test that a ruling changes (
+-     "you can reopen any test as well, you are the lab owner") -> the lab owner (the TESTLAB seat, or the night lab owner)
++     until FILED.txt (the tool's name in the lab) or REFUSED.txt (why) is written beside the request
++  S12 a locked test that a ruling changes -> the lab owner (the TESTLAB seat, or the night lab owner)
+      writes one line in testlab/rulings/drafts/reopen_pending.tsv: <tool> TAB <locked test file> TAB <ruling>; when the tool
+      stands at T2 with that file locked, this guard runs k _reopen once (logged in reopen_done.tsv), so nobody waits for a seat
+   S15 a tool parked with k waituntil <UTC>: no case; at that time its block is cleared and its member woken
+   S16 a lab program (testlab/keeper/*.py) changed without the install gate (testlab/keeper/lab_install.py, INSTALLS.tsv)
+      -> written to testlab/keeper/LIVE_EDITS.tsv and a lab owner case until it is put back or installed through the gate
+- (TESTLAB's own keeper)
++     (TESTLAB's own keeper)
+   S14 a crew member's message waits over 15 min with no run of that member (held, failed, not started) -> the lab owner,
+- with the ledger's last line on the member
++     with the ledger's last line on the member
+   S11 a seat proposes a playbook fix (ops/<seat>/proposals/<FAILURE>.toml, Baker's P5) -> the lab owner, until
+      tools/proc/proc_keeper.py adopt writes <proposal>.ADOPTED.txt, or the lab owner writes <proposal>.REFUSED.txt
+ 
+@@ -278,7 +275,7 @@
+             spawn([PY, "-B", os.path.join(KDIR, "real_runner.py"), n], os.path.join("flow_guard", "real_runner.log"), now,
+                   f"real-day request of {n} waiting: its own real runner started", dry)
+             busy += 1
+-    # 8 Dec 2026 15:08Z: one T3
++    # 8 Dec 2026 15:08Z: one T3
+     # runner per waiting tool, the batch's tools first, at most keeper.MUT_SLOTS at once (one planted-fault slot each)
+     reqs = glob.glob(os.path.join(TL, "tools", "*", ".keeper", "t3_run_request"))
+     if reqs:
+@@ -298,7 +295,7 @@
+             spawn([PY, "-B", os.path.join(KDIR, "t3_runner.py"), n], os.path.join("flow_guard", "t3_runner.log"), now,
+                   f"T3 request of {n} waiting: its own T3 runner started", dry)
+             busy += 1
+-    # 9 Dec 2026: every tick the release
++    # 9 Dec 2026: every tick the release
+     # watch lists tested tools that are not released (a lab owner note each, a fixed one tried again) and calls of a tool from a
+     # work folder (docs/procedures/RELEASE_PROCEDURES.md)
+     if not dry:
+@@ -426,9 +423,9 @@
+ 
+ 
+ def live_edits(now, dry):
+- """S16 (8 Dec 2026 19:2xZ TESTLAB): on
++    """S16 (8 Dec 2026 19:2xZ TESTLAB): on
+     8 Dec TESTLAB changed six lab programs while they ran, before testing them. A watched program whose bytes differ from its
+-    last row in INSTALLS.tsv is written once to LIVE_EDITS.tsv (the record the owner and Maestro read) and is a case."""
++    last row in INSTALLS.tsv is written once to LIVE_EDITS.tsv (the record the owner and Maestro read) and is a case."""
+     try:
+         spec = importlib.util.spec_from_file_location("lab_install", os.path.join(KDIR, "lab_install.py"))
+         li = importlib.util.module_from_spec(spec)
+@@ -468,8 +465,7 @@
+ 
+ 
+ def waiting_messages(now):
+- """S14 (8 Dec 2026 16:30Z, TESTLAB): a crew member's message (ops/inbox/<member>/*.md) older than 15
++    """S14 (8 Dec 2026 16:30Z, TESTLAB): a crew member's message (ops/inbox/<member>/*.md) older than 15
+     minutes while that member has no run -> one case per member for the lab owner, with the ledger's last word on it (held by
+     the start limit, failed, not delivered). The lab owner itself and the owner's box are left out."""
+     import tomllib
+@@ -539,7 +535,7 @@
+     apply_reopens(k, now, dry)
+     release_waits(k, now, dry)
+     helpers(now, dry)
+-    # S13 (8 Dec 2026): the
++    # S13 (8 Dec 2026): the
+     # scheduler moves tools into and out of the batch; a tool over an hour in the batch is a case for the lab owner
+     sched_cases, active = {}, None
+     if os.path.exists(os.path.join(KDIR, "schedule.toml")):
+@@ -567,25 +563,25 @@
+             continue
+         if s.get("review_pending"):
+             continue
+- if cur["who"] in ("door") and cur["id"] == "Y1":   # S6: waits for the owner's yes before real days
+- if getattr(k, "Y1_OFF", None):                 # 16:36Z, TESTLAB: Y1 removed by the owner (keeper.Y1_OFF
++ if cur["who"] in ("door") and cur["id"] == "Y1":   # S6: waits for the owner's yes before real days
++            if getattr(k, "Y1_OFF", None):                 # 16:36Z, TESTLAB: Y1 removed by the owner (keeper.Y1_OFF
+                 if not dry:                                # 16:35:12Z): the keeper ticks it (k _y1off), nobody waits
+                     r = subprocess.run([os.path.join(TL, "k"), "_y1off", n], capture_output=True, text=True, timeout=60, cwd=LAB)
+                     log(now, "{n}: {(r.stdout + r.stderr).strip()[:160]}", dry)
+                 continue
+-            yes = re.search(r"Owner's yes for this tool \(thread message (cmsg_\w{20,}), the owner, ([^,)]+)[^)]*\): \"([^\"]{5,300})",
++            yes = re.search(r"Owner's yes for this tool \(thread message (cmsg_\w{20,}), the owner, ([^,)]+)[^)]*\): \"([^\"]{5,300})",
+                             k.read(os.path.join(h, "ASK.md")))
+             if yes:                                    # his yes is already written in the ask: apply it, nobody waits
+                 if not dry:
+                     r = subprocess.run([os.path.join(TL, "k"), "_yes", n, yes.group(1),
+                                         f"{yes.group(3)} ({yes.group(2)})"], capture_output=True, text=True, timeout=60,
+                                        cwd=LAB)
+- log(now, "{n}: Y1 passed with the owner's yes already in ASK.md ({yes.group(1)}): "
++ log(now, "{n}: Y1 passed with the owner's yes already in ASK.md ({yes.group(1)}): "
+                         f"{(r.stdout + r.stderr).strip()[:150]}", dry)
+                 continue
+             key = f"{n}: Y1 waits for the owner's yes"
+             live_keys.add(key)
+-            owner_case(st, key, f"Tool {n} is at Y1 (the owner's yes before real days). If ASK.md already holds the owner's yes covering "
++            owner_case(st, key, f"Tool {n} is at Y1 (the owner's yes before real days). If ASK.md already holds the owner's yes covering "
+                        f"real days, apply it: testlab/k _yes {n} <his message id> \"<his words>\"; otherwise ask him once and keep the "
+                        f"other tools moving.", now, dry)
+             continue

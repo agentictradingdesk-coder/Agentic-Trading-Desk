@@ -1,0 +1,104 @@
+# Archie's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/CREW_PROCEDURES.md.
+# . The member's own work stays its role file and its inbox duties in team.toml; the keeper runs the
+# checks below. Checks: tools/proc/seats/archie.py (shared ones in crew_common.py).
+seat = "archie"
+
+[[procedure]]
+id = "C1"
+name = "its own runs: none failed, no message waiting, none stuck (every hour)"
+every = "hour"
+at_minute = 59
+checks = ["R1", "R2", "R3"]
+
+[[procedure]]
+id = "C2"
+name = "the day's lessons done (18:30Z duty), checked every hour until it is"
+every = "hour"
+at_minute = 35
+from_hour = 19
+until_pass = true
+checks = ["R4"]
+
+[[procedure]]
+id = "C3"
+name = "learnings sent to Archie when it worked"
+every = "day"
+at = "19:45"
+checks = ["R5"]
+
+[[procedure]]
+id = "C4"
+name = "every closed study's lessons filed"
+every = "hour"
+at_minute = 24
+checks = ["A1"]
+
+[[procedure]]
+id = "C5"
+name = "every new notebook entry curated, tested, filed and its owner told, within the hour "
+every = "hour"
+at_minute = 15
+from_hour = 0
+to_hour = 22
+checks = ["A2"]
+
+[[procedure]]
+id = "C6"
+name = "the lessons batch goes on (A2 again at :30: the next part when Archie is idle)"
+every = "hour"
+at_minute = 30
+from_hour = 0
+to_hour = 22
+checks = ["A2"]
+
+[[procedure]]
+id = "C7"
+name = "the lessons batch goes on (A2 again at :45: the next part when Archie is idle)"
+every = "hour"
+at_minute = 45
+from_hour = 0
+to_hour = 22
+checks = ["A2"]
+
+[[procedure]]
+id = "C8"
+name = "the lessons batch goes on (A2 again at :00: the next part when Archie is idle)"
+every = "hour"
+at_minute = 0
+from_hour = 0
+to_hour = 22
+checks = ["A2"]
+
+[[fix]]
+failure = "DUTY_NOT_DONE"
+action = "resend_duty"
+max_per_day = 1
+
+[[fix]]
+failure = "NOT_CURATED"
+action = "send_batch"
+max_per_day = 32
+
+[[fix]]
+failure = "NOT_TESTED"
+action = "finish_sweep"
+max_per_day = 4
+
+[[procedure]]
+id = "C9"
+name = "the weekly clean-up of the topic pages: audited on Sunday, decided by Archie, checked by a fresh agent, applied "
+every = "hour"
+at_minute = 40
+from_hour = 0
+to_hour = 22
+checks = ["A3"]
+
+[[fix]]
+failure = "CLEANUP_NOT_DECIDED"
+action = "send_cleanup"
+max_per_day = 8
+
+[[fix]]
+failure = "CLEANUP_NOT_APPLIED"
+action = "apply_cleanup"
+max_per_day = 3

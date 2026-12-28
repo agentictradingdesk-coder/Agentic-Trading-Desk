@@ -1,0 +1,20 @@
+Bitcoin: of 20 settings 9 earned something before, 12 after
+   the best before, per trade: a fall of 1.5, held for 240 minutes. Before 239 trades, +0.395 each, +94.4 together. After 22 trades, +0.798 each, +17.6 together, place 1 of 20
+   the best before, in total : a fall of 0.8, held for 240 minutes. Before 1,128 trades, +0.101 each, +114.3 together. After 113 trades, +0.124 each, +14.1 together, place 7 of 20
+   the setting on the page, 0.8 and 15 minutes: after, 138 trades, +0.005 each, one trade spreads by 1.21. To see a true gain of 0.1 in 100 it needs 1,245 trades
+Ether: of 20 settings 7 earned something before, 4 after
+   the best before, per trade: a fall of 1.5, held for 240 minutes. Before 342 trades, +0.373 each, +127.6 together. After 48 trades, +0.100 each, +4.8 together, place 2 of 20
+   the best before, in total : a fall of 1.5, held for 60 minutes. Before 493 trades, +0.311 each, +153.4 together. After 50 trades, -0.347 each, -17.4 together, place 18 of 20
+   the setting on the page, 0.8 and 15 minutes: after, 302 trades, -0.064 each, one trade spreads by 1.36. To see a true gain of 0.1 in 100 it needs 1,583 trades
+Solana: of 20 settings 10 earned something before, 13 after
+   the best before, per trade: a fall of 1.5, held for 240 minutes. Before 320 trades, +0.631 each, +202.0 together. After 92 trades, +0.936 each, +86.1 together, place 1 of 20
+   the best before, in total : a fall of 1.0, held for 240 minutes. Before 836 trades, +0.546 each, +456.4 together. After 225 trades, +0.376 each, +84.7 together, place 4 of 20
+   the setting on the page, 0.8 and 15 minutes: after, 676 trades, -0.036 each, one trade spreads by 1.53. To see a true gain of 0.1 in 100 it needs 2,017 trades
+Zcash: of 20 settings 0 earned something before, 8 after
+   the best before, per trade: a fall of 1.5, held for 15 minutes. Before 433 trades, -0.018 each, -7.7 together. After 173 trades, +0.124 each, +21.4 together, place 5 of 20
+   the best before, in total : a fall of 1.5, held for 15 minutes. Before 433 trades, -0.018 each, -7.7 together. After 173 trades, +0.124 each, +21.4 together, place 5 of 20
+   the setting on the page, 0.8 and 15 minutes: after, 1,025 trades, -0.059 each, one trade spreads by 1.74. To see a true gain of 0.1 in 100 it needs 2,591 trades
+the companies: of 20 settings 12 earned something before, 13 after
+   the best before, per trade: a fall of 5, held for 10 days. Before 1,495 trades, +1.103 each, +1648.6 together. After 1,567 trades, +1.642 each, +2573.1 together, place 1 of 20
+   the best before, in total : a fall of 3, held for 10 days. Before 5,764 trades, +0.936 each, +5397.0 together. After 4,825 trades, +1.268 each, +6118.3 together, place 3 of 20
+   the setting on the page, 5 and 1 days: after, 2,072 trades, -0.085 each, one trade spreads by 3.18. To see a true gain of 0.1 in 100 it needs 8,636 trades

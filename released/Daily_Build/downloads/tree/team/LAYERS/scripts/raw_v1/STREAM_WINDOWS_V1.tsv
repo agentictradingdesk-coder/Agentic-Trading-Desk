@@ -1,0 +1,9 @@
+# STREAM_WINDOWS_V1 (LYD, 7 Oct 2026, PAPER F258; FOR ALL 17:35:39Z (a)): per raw stream, the days of the Seller archive the store build/raw must hold for day D, back and ahead. 'observed' = the widest window any member opened in 20 Jul r12 and r13 (the builder's input maps work_E1R/run20/audit_20260720_r12 and _r13, raw files and the packs keyed by them; OPENS_20260720_r12.txt, OPENS_20260720_r13.txt by streamwin_v1.py); 'held' = what prep_raw_copy keeps (never narrower than observed). A member's window wider than 'held' stops the day at the copy check (prep_raw_copy_v5).
+venue	stream	held_back	held_ahead	observed_back	observed_ahead	widest members (observed)	code line
+binance-futures	trades	15	0	15	0	A6, COIN_C1B D-15..D (NAUTILUS D-3, B1 B2 B3 A5 C13 D-1)	prod_A6_v3.py line 44 WARMUP = 14 (a chain from D-14, each day reading its D-1), line 418
+binance-futures	liquidations	15	0	15	0	A6, COIN_C1B D-15..D (NAUTILUS D-4, A2 A4 A7 D-3, A1 B1 C13 SHAPE D-2)	prod_A6_v3.py line 44, 418
+binance-futures	book_ticker	2	1	2	1	C1 C4 C5 C6 D-2..D; TRUTH_PATH TRUTH_MINUTE TRUTH_TRAIL(_T3) PREP_Y1V2_D PREP_WORDS_KEEPS ..D+1	prod_TRUTH_PATH_v1.py lines 153-158 (rule r4: D+1 when e + W reaches 24:00)
+binance-futures	quotes	2	1	2	1	as book_ticker	prod_TRUTH_PATH_v1.py lines 153-158
+binance-futures	book_snapshot_25	2	1	1	0	D3 D4 PREP_LVF_D3 PREP_LVF_D4 PREP_SH_DIGEST D-1..D	(held D-2..D+1 as the other book streams: 1.9 GB a day, kept for the readers' guard margin)
+binance-futures	derivative_ticker	23	1	2	0	A7 D-2..D (E1 E2 E3 Z3 D-1)	(held D-23..D+1 since 20 Jul's copy: 0.08 GB a day)
+hyperliquid	derivative_ticker	23	0	23	0	E1, PREP_LVF_E1, Z3 D-23..D	prod_E1_v2 (22 days of history and the day before)

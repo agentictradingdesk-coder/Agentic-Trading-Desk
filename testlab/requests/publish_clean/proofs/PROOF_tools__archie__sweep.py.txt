@@ -1,0 +1,23 @@
+live file: tools/archie/sweep.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/archie/sweep.py	2026-12-09 08:29:41
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__archie__sweep.py	2026-12-09 14:37:57
+@@ -1,7 +1,6 @@
+ """Archie's nightly sweep of every agent's notebook (lab owner, TESTLAB seat, 9 Dec 2026; docs/procedures/ARCHIE_PROCEDURES.md P1).
+ 
+-. This program does the part with no judgement: it reads every notebook and lists each entry that is new since
++This program does the part with no judgement: it reads every notebook and lists each entry that is new since
+ the last sweep that was finished, so nothing can be skipped. Archie curates the list; tools/archie/curate_check.py tests it.
+ 
+ usage: python3 tools/archie/sweep.py run [--day YYYYMMDD] [--root DIR] [--state FILE] [--out DIR] [--messages GLOB]
+@@ -112,7 +111,7 @@
+ 
+ 
+ def extras(team):
+- """9 Dec 2026 (incident files, keeper cases and guard refusals hold lessons too): each incident file
++    """9 Dec 2026 (incident files, keeper cases and guard refusals hold lessons too): each incident file
+     (ops/incidents/*.md, member = the one it says wrote it, else scribe), each keeper case (ops/<member>/cases/*.md;
+     reports/cases/*.md is maestro's) one entry; each distinct guard refusal (ops/GUARD_LOG.tsv: member and reason) one entry
+     with its count. The id leaves the count out, so a refusal is new once, not at every further refusal."""

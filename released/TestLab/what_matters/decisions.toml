@@ -1,0 +1,41 @@
+[[decision]]
+id = 'D1'
+what = 'how a cluster is shuffled and what the drop is'
+value = 'inside each test fold, one row order drawn from the seeded generator is applied to every reading column of the cluster at once, so the cluster readings stay together; the drop is the score on the untouched test rows minus the score on the shuffled test rows, with the model fitted once per fold on the train rows; each fold is shuffled R times and the drops are averaged'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: Build the importance check under correlated readings. Question: which readings matter once copies are handled? Clustered permutation importance: shuffle all readings of one cluster together (clusters from same_readings' output) inside time-ordered cross-validation with a gap between train and test (purged), with a scikit-learn model the caller names. Output: one row per cluster and fold with the drop in score, and the mean and spread per cluster.'''
+
+[[decision]]
+id = 'D2'
+what = 'time order of the folds when the table holds several coins'
+value = 'folds are cut by sklearn TimeSeriesSplit(n_splits=K, gap=G) on the sorted distinct minutes t, so all coins of one minute fall in the same fold and the gap G counts minutes'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: Build the importance check under correlated readings. Question: which readings matter once copies are handled? Clustered permutation importance: shuffle all readings of one cluster together (clusters from same_readings' output) inside time-ordered cross-validation with a gap between train and test (purged), with a scikit-learn model the caller names. Output: one row per cluster and fold with the drop in score, and the mean and spread per cluster.'''
+
+[[decision]]
+id = 'D3'
+what = 'the purge when the target is a forward return'
+value = 'with --target-return-minutes H the run refuses with an error a gap G smaller than H, so no train row target reaches into the test minutes'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: Build the importance check under correlated readings. Question: which readings matter once copies are handled? Clustered permutation importance: shuffle all readings of one cluster together (clusters from same_readings' output) inside time-ordered cross-validation with a gap between train and test (purged), with a scikit-learn model the caller names. Output: one row per cluster and fold with the drop in score, and the mean and spread per cluster.'''
+
+[[decision]]
+id = 'D4'
+what = 'the spread per cluster'
+value = 'the sample standard deviation (ddof 1) of the per-fold drop_mean over the folds; empty when there is one fold'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: Build the importance check under correlated readings. Question: which readings matter once copies are handled? Clustered permutation importance: shuffle all readings of one cluster together (clusters from same_readings' output) inside time-ordered cross-validation with a gap between train and test (purged), with a scikit-learn model the caller names. Output: one row per cluster and fold with the drop in score, and the mean and spread per cluster.'''
+
+[[decision]]
+id = 'D5'
+what = 'the return after costs worked out on read'
+value = 'for a row of coin c at minute t: the sum of the --move-col values of coin c at minutes t+1 to t+H, in percent, minus the cost; --cost fixed takes the round trip from the arguments, never from the code (lab ruling what_matters_2): --round-trip FRACTION (required with --cost fixed, no default) for every coin not named and --round-trip-coin COIN=FRACTION (repeatable) for a named coin, each a fraction multiplied by 100 to give percent, with no coin named in the code; the lab real command passes --round-trip 0.0017 --round-trip-coin HYPE=0.0013, the ask measured 0.17 percent and HYPE 0.13 percent; either argument with --cost table stops the run with an error; --cost table takes cost to buy $10k at t plus cost to sell $10k at t+H, divided by 100 to give percent; a row without all H next minutes of its coin in the table has no target and is left out of fit and score'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: Where a return after costs is needed, it is worked out on read: the sum of the next minutes' one-minute moves minus the cost (measured round trip 0.17%, HYPE 0.13%; or the table's own per-minute "cost to buy / sell $10k" when the caller asks).'''
+
+[[decision]]
+id = 'D6'
+what = 'the score the drop is measured in when --scoring is left out'
+value = 'the score method of the scikit-learn model the caller names (R2 for a regressor, accuracy for a classifier); with --scoring the named scikit-learn scorer'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: Build the importance check under correlated readings. Question: which readings matter once copies are handled? Clustered permutation importance: shuffle all readings of one cluster together (clusters from same_readings' output) inside time-ordered cross-validation with a gap between train and test (purged), with a scikit-learn model the caller names. Output: one row per cluster and fold with the drop in score, and the mean and spread per cluster.'''

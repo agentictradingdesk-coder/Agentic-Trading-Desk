@@ -1,0 +1,39 @@
+[[decision]]
+what = 'trades into a daily return series: which day, which days'
+value = 'with --kind trades, a trade counts on the UTC day of its entry time; days with no trade are not added as zero days (owner choice 1). How several trades entered on the same day combine into that day return (sum, compound or mean) is not given by the owner: open for the judge (ARCHITECTURE.md section 19), added at B7 with its judge receipt. With --kind daily the series is the table as given'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+
+[[decision]]
+what = 'trade return'
+value = 'each trade return is read from the trade table given, already after costs (owner choice 3); the wrapper subtracts no cost by default'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+
+[[decision]]
+what = 'cost only when the caller asks'
+value = 'only when the caller passes --gross is the measured round trip subtracted from each trade return: the fraction --round-trip-coin COIN=FRACTION gives for that coin, else --round-trip (default 0.0017); the lab real command passes --gross --round-trip-coin HYPE=0.0013, so 0.0013 for HYPE and 0.0017 for every other coin, with no coin name in the code (ask: measured round trip 0.17%, HYPE 0.13%; lab ruling testlab/rulings/perf_report_1.md); with --cost-buy and --cost-sell the cost is instead (cost to buy + cost to sell) / 10000 from the trade row (ask: the table own per-minute cost to buy / sell $10k when the caller asks)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'quantstats settings'
+value = 'sharpe = quantstats.stats.sharpe with rf 0, periods 365, annualize true (owner choice 2); max_drawdown, win_rate, worst, monthly_returns = quantstats.stats with their own defaults; worst_week = quantstats.stats.worst with aggregate week; nothing is recomputed by the wrapper'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+
+[[decision]]
+what = 'hit rate'
+value = 'the ask hit rate is quantstats.stats.win_rate of the daily series: the share of days with a return above 0, not the share of winning trades (the standard method the ask names, quantstats; B3 outside row)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'which rows count'
+value = 'the coin-days of the table go to the guard_v9g at the path the caller gives with --guard, run as its own command (guard_v8, if needed, from the folder of that path; no path in the code, lab ruling testlab/rulings/perf_report_1.md); a day it disallows, or any row dated 1 Jun 2026 or later, stops the run with an error and no metrics are written (ask: a disallowed day stops the run with an error; nothing from 1 Jun 2026 on)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'as in answers.toml receipt_fields (B5): n_cases = days in the daily series, n_pass = days with a return above 0, n_fail = n_cases - n_pass; PASS when metrics.parquet and monthly.parquet were written, else FAIL (ask: plus one receipt in the lab shape). pass_line text and pass_line_utc: open for the judge (ARCHITECTURE.md section 19)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'chart file'
+value = 'no chart file is written; the outputs are metrics.parquet, monthly.parquet and the receipt only (ask: a chart file may be written beside it; Keep it small)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'

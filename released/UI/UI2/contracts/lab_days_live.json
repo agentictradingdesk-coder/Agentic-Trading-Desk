@@ -1,0 +1,59 @@
+{
+ "contract_version": 2,
+ "status": "V2 1 Nov 2026: LIVE4 ruling (hb/LIVE4.txt 2026-11-01T08:59:13Z, PASS WITH ITEMS)",
+ "store": "lab_days_live",
+ "owner": "LIVE4",
+ "setting": "U2_LAB_DAYS_LIVE",
+ "producer": "the live layer's seal (team/LIVELAYER)",
+ "owner_doc": "team/LIVELAYER README; ARCH_LIVE_LAYER_V3",
+ "ui_readers": [
+  "team/UI2/code/u2_faces/dashboard.py day_builds()",
+  "team/UI2/code/u2_faces/livelayer.py"
+ ],
+ "days": {
+  "pattern": "day=<D>",
+  "ignore": [
+   ".aside_",
+   ".lock"
+  ],
+  "due_hours": 24,
+  "late": "FAIL",
+  "no_gaps_days": 7,
+  "check_last": 2
+ },
+ "parts": {
+  "format_file": "FORMAT.json",
+  "format_equals": {
+   "edition": 3
+  },
+  "index": "index.json",
+  "index_require": [
+   "aside",
+   "built_utc",
+   "code_sha16",
+   "coins",
+   "coins_missing",
+   "day",
+   "format",
+   "inputs",
+   "part",
+   "readings",
+   "sources"
+  ],
+  "must_have": [
+   "PRICE",
+   "A1",
+   "ALARM_LIVE",
+   "IND_LIVE",
+   "METRICS_LIVE"
+  ],
+  "ignore": [
+   ".aside"
+  ]
+ },
+ "notes": [
+  "FORMAT.json store lab_days IS meant: the seal writes with the lab3 edition 3 writers (LIVE4 1).",
+  "ALARM_LIVE is written when the alarm module has settings; on a good day it holds the fires or empty rows (seal_v9 l.303).",
+  "The newest sealed day is yesterday: day D is due at D+2 00:00 UTC."
+ ]
+}

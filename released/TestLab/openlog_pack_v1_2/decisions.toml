@@ -1,0 +1,20 @@
+[[decision]]
+what = 'which .parquet column sets pack and how an old row is told'
+value = 'exactly the 13 guard columns pack as V1_1; exactly the 11 old columns (utc, program, program_sha16, pid, file, coin, day, allowed, refused, reason, via) pack as rows of the 13 with run_id and guard null; any other column set fails the hour as V1_1; an old row is a row whose guard is null'
+source = 'ruling: testlab/rulings/openlog_pack_v1_2_2.md'
+
+[[decision]]
+what = 'what counts as an unreadable parquet'
+value = 'a .parquet file whose bytes pyarrow cannot open as parquet (no footer, bad magic, a torn file); a readable file with a wrong column set is not unreadable, it fails the hour'
+source = 'ruling: testlab/rulings/openlog_pack_v1_2_2.md'
+
+
+[[decision]]
+what = 'what happens to an unreadable parquet'
+value = 'its bytes go into the hour tar under its base name, proven by sha256 only; it adds no rows; it is removed with the other originals only after the tar and the pack are verified; the hour ledger row names it with reason unreadable parquet and its tar member; the rest of the hour packs and the hour is PACKED'
+source = 'ruling: testlab/rulings/openlog_pack_v1_2_2.md'
+
+[[decision]]
+what = 'a bad .jsonl line'
+value = 'still fails its whole hour, as openlog_pack_jsonl ruling 1; only an unreadable .parquet is set aside'
+source = 'ruling: testlab/rulings/openlog_pack_v1_2_2.md'

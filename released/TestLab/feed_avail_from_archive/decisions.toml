@@ -1,0 +1,72 @@
+# The source of each decision is the owner's word that the lab owner defines and the abilities implement (8 Dec 2026 06:50Z);
+# the line of the lab owner's request and design (ASK.md) that each one stands on is cited at the end of its value.
+
+[[decision]]
+what = 'which hours are wanted'
+value = 'done means a row with data for the main file (ruling 1 point 5), so wanted =every sealed hour of the last --back-hours hours (default 240) with at least one asked stream whose MAIN signed file has no AVAIL.tsv row with a file. A NO_LIVE_PARTS row is not done, and a row of a late file never makes its hour done. A stream with no signed file in that hour has nothing to make and is not wanted. Cited: ASK.md design step 1 and Input row back hours'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'where the parts come from'
+value = 'decided per hour of the three the twin reads (H-1, H, H+1), in this order: live/ when complete there, then the held folder (--held, parts put back earlier, same layout as live/) when complete there, then that hour tar, plain or zst. Complete = every part of the asked stream that the source_parts column of the signed MANIFEST names for that hour is there, and, once the tar receipt exists, every live/ member of the stream in the receipt is there too (this covers role B parts, which the MANIFEST does not name). A part that is absent sends the hour to the next place. A part that is there and fails its check does not: it is an error. Cited: ruling 1 point 6 (testlab/rulings/feed_avail_from_archive_1.md) and ASK.md design step 2'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'when an hour stays open, and with which word'
+value = 'when a needed part of H-1, H or H+1 is in none of the three places, also when only a neighbour hour is missing: no row with data, the reason names the part, the run goes on to the next wanted hour, and the hour is tried again in later runs. ARCHIVE_NOT_READY when the archive folder cannot be read or holds no tar at all (drive not mounted), when the tar is there without its receipt, or when the tar is not there and no tar of a later hour is there either (the archive job has not come that far). NO_LIVE_PARTS only when the archive is readable and the tar does not exist although a later hour has one, or the tar receipt lists no part of that stream: printed as a RED line, and one NO_LIVE_PARTS row in AVAIL.tsv if the signed file has no row yet. ARCHIVE_NOT_READY never writes to AVAIL.tsv. Cited: ruling 1 point 7; the later-hour test is how this tool tells not there yet from does not exist, which the ruling leaves open'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'a tar member that differs from its sha256'
+value = 'the sha256 is compared with the receipt line of that same member, never searched anywhere in the text. A difference, a member missing from the tar or from the receipt, or a tar that ends early refuses the hour, names the file, writes no row with data, and the next hour goes on. Cited: ASK.md Example 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'the order of the hours'
+value = 'among the wanted hours whose parts are complete in live/, those whose own live parts leave the Mac within the next 3600 s (end of the hour + --live-keep-hours, default 3) go first, the newest of them first; otherwise the oldest wanted hour. One hour made a run; an hour that is unknown or refused does not use up the run. Cited: ASK.md design step 3; the 3 hours are in Not its job line 2'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'an hour whose computing failed'
+value = 'it goes behind every wanted hour that has not failed since the last change of its parts, so one bad hour cannot hold up the rest; among failed hours the one tried longest ago goes first. Cited: ASK.md Example 3 (the next hour goes on) and Job (every recorded hour)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'how long one run works'
+value = 'the goal is 600 s an hour and the limit 1200 s an hour, so no new stream is started after --max-seconds, default 1200 s; a stream already started is finished, and what is left is the next run work. The 900 s limit of ASK.md Speed budget no longer holds. Cited: ruling 1 point 4 and ASK.md Generic (the hour budget by arguments)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'when the job says it is behind'
+value = 'BEHIND is printed when the oldest wanted hour ended more than 7200 s before the start of the run; n is the number of wanted hours, unknown ones included. Cited: ASK.md design step 6 and Output row 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'the machine load'
+value = 'never read: no pause and no failure because of load; one run at a time by a lock. Cited: ASK.md design step 5'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'an old NO_LIVE_PARTS line'
+value = 'the row with data is ADDED after it and the old line stays. The lab owner searched for the readers: the job itself, feed_v17_3_read.py (keeps the last line that has a file) and check_avail_exact_v1.py. Read at B6: check_avail_exact_v1.py never opens AVAIL.tsv, it opens the side file day=D/STREAM/hour=HH.avail.parquet by its name, so two lines for one stream-hour change nothing for it. Other folders of TradingPlatform_repo and the seats folders were not searched. Cited: ruling 1 point 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'the sha256 check of parts from live/ and the held folder'
+value = 'every part, from any of the three places, is compared with the sha256 on its own line of that hour tar receipt before the twin reads it. A part that differs is an error: result FAILED with the name of the part, no row with data, no other place is tried for it. A held part whose receipt cannot be read is not used. A live part of an hour that has no readable receipt yet has no recorded sha256 anywhere: it is checked on the bytes the signed MANIFEST lists, used, and counted in RUNS as parts_unchecked. Cited: ruling 1 point 6; the case without a receipt is not in the ruling and is asked of the lab owner, this is the choice until he answers, because waiting for the tar would stop the live hours whenever the drive is away'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'how long an unpacked hour is kept'
+value = 'the checked parts of an unpacked tar hour stay in the kept folder of the work folder while the next wanted hour in the order still reads that hour, also from one run to the next, and are cleared at the start and the end of a run as soon as it does not. At most three hours stay between runs (three only when a run stopped in the middle of an hour). Everything else in the work folder is emptied when an hour ends and, after a crash, at the next start. A kept part is checked against its sha256 again before it is read. Cited: ruling 1 points 4 and 8'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'the proof that decides'
+value = 'hour 14 of 12 Dec 2026 made once from its live parts and once from its tar: every column of every side file equal, every column of the AVAIL.tsv rows but the write time equal. Cited: ruling 1 points 2 and 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'days after 1 June 2026 and files that are not parquet'
+value = 'the tool reads every recorded hour, and reads and adds to AVAIL.tsv in its present text format, because the request names all days for its three inputs and keeps the output format unchanged; its own new records (RUNS, REFUSED) are parquet. Cited: ASK.md Data it reads (days allowed: all) and Output rows 1 and 2'
+source = 'a rule of the owner'

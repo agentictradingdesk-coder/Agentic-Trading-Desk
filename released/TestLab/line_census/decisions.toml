@@ -1,0 +1,64 @@
+[[decision]]
+what = 'how each source file and how it counts its lines are given'
+value = 'SOURCES.parquet with columns name, path, row_col (empty = count by the file own row count), first_row (the number of the first line when counted by row count)'
+source = "ask: 159 of 1,365 readings kept). Input: the source files (parquet, csv or line-per-record text), how each one counts its own"
+
+[[decision]]
+what = 'the line numbers of a source counted by its own row count'
+value = 'first_row, first_row + 1, ... in file order, first_row given per source by the caller (0 or 1 as the reader numbers them), so census chooses no numbering'
+source = "ask: lines (the file's own row count, or a row-number column when the source has one), the reader's output table, and the"
+
+[[decision]]
+what = 'the line numbers of a source with a row-number column'
+value = 'the values of its row_col column, one line per row'
+source = "ask: lines (the file's own row count, or a row-number column when the source has one), the reader's output table, and the"
+
+[[decision]]
+what = 'what one line of each source kind is'
+value = 'parquet: one row (count from the parquet metadata); csv: one data row under the header row; text: one line split on newline, a last line with no newline counted, nothing after a final newline'
+source = "ask: 159 of 1,365 readings kept). Input: the source files (parquet, csv or line-per-record text), how each one counts its own"
+
+[[decision]]
+what = 'how an output row is matched to a source line'
+value = 'the --file-col value equals the source name in SOURCES.parquet and the --row-col value equals one of its line numbers; both columns named by the caller'
+source = "ask: column in the output that names each line's source file and row. The census counts the lines of each source file from"
+
+[[decision]]
+what = 'missing and doubled'
+value = 'missing: a source line no output row names; doubled: a source line two or more output rows name, counted once per line in files.parquet with its n_out in lines.parquet'
+source = "ask: twice or not from any source. Output, in parquet: one row per source file (lines in, lines out, missing, doubled) and one"
+
+[[decision]]
+what = 'not from any source'
+value = 'an output row whose file is not a source, whose row is not a line of that file, or whose file or row is empty; listed in lines.parquet as kind no_source, once per distinct file and row with n_out'
+source = "ask: the file itself, counts the lines of each file found in the output, and lists every source line that is missing, kept"
+
+[[decision]]
+what = 'lines_out'
+value = 'the number of output rows that name this file, doubles counted each time'
+source = "ask: the file itself, counts the lines of each file found in the output, and lists every source line that is missing, kept"
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = source lines + no_source rows, n_fail = missing + doubled + no_source rows, n_pass = n_cases - n_fail, result PASS when n_fail is 0'
+source = "ask: row per missing or doubled line, and one receipt in the lab's receipt shape (testlab/tools/receipt). Generic: any reader"
+
+[[decision]]
+what = 'which kind a source file is'
+value = 'by its name ending: .parquet is parquet, .csv is csv, any other is line-per-record text; a text source with a row_col is refused (text has no columns)'
+source = "ask: 159 of 1,365 readings kept). Input: the source files (parquet, csv or line-per-record text), how each one counts its own"
+
+[[decision]]
+what = 'sort of files.parquet and lines.parquet'
+value = 'files.parquet by file; lines.parquet by file, then row (nulls last, pyarrow sort_by default)'
+source = "ask: twice or not from any source. Output, in parquet: one row per source file (lines in, lines out, missing, doubled) and one"
+
+[[decision]]
+what = 'how the census counts fast'
+value = 'read only the two named output columns and each source row count or row column; one pyarrow group_by count over (file, row) of the output, then joins against the source lines; no Python loop over lines'
+source = 'ask: whose output keeps the source and row. Fast: ten million lines in under a minute. Keep it small.'
+
+[[decision]]
+what = 'receipt pass_line and pass_line_utc (the receipt tool refuses empty text)'
+value = "pass_line = 'missing, doubled and no_source are 0', pass_line_utc = started_utc"
+source = "ask: row per missing or doubled line, and one receipt in the lab's receipt shape (testlab/tools/receipt). Generic: any reader"

@@ -1,0 +1,43 @@
+# The parent edition's meanings, unchanged (DESIGN Closest existing tool: "its ASK.md rulings stand unchanged: what is
+# filled, the WAIT/LATE rule, the B0 lines and the exit codes. Only the memory shape changes"). Each value is the parent's
+# decisions.toml row word for word, with its source, the lab owner ruling feed_fill_before_build_4.
+
+[[decision]]
+what = 'ids_binance'
+value = 'the distinct ids in the Binance trades zip of the coin with time in the UTC hour, and nothing else: the aggTrade f..l and the id range do not count, the aggTrade sealed file is not read (ruling 1 question 2a: "the distinct ids in Binance trades zip with time in the hour, as Meanings decided row 6 says, and nothing else")'
+source = 'ruling: testlab/rulings/feed_fill_before_build_4.md'
+
+[[decision]]
+what = 'ids_recorder'
+value = 'of the ids_binance ids, the ones the recorder holds, from every sealed trade file of D (late files included) and D+1 hour 00, by T in the hour; a recorder id the zip does not publish is counted in neither ids_recorder nor ids_after_fill, and is kept as a row of the filled trades (ruling 1 question 2c)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_4.md'
+
+[[decision]]
+what = 'ids_after_fill and pct_after_fill'
+value = 'ids_after_fill = of the ids_binance ids, the ones held after the fill (recorder or added refill rows); pct_after_fill = ids_after_fill / ids_binance x 100, one decimal, written 100.0 only when the two counts are equal, so a short hour never reads 100.0 (ruling 1 The CAUGHT columns)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_4.md'
+
+[[decision]]
+what = 'which ids the fill adds'
+value = 'only rows from feed_refill parts as written whose (symbol, t) is in none of the recorder trade rows of D (D 24 hours, P hour 23, D+1 hour 00 with T in D); the tool never reads a zip to add a row. A zip id outside every GAP mark is not filled: it shows as pct_after_fill under 100.0 and B0 says FILL_SHORT, a case for Baker (ruling 1 question 2b)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_4.md'
+
+[[decision]]
+what = 'one row per trade id in the filled trades'
+value = 'the filled trades hold one row per distinct (symbol, t) in the whole day, the recorder own ids included: a sealed row the stream repeated after a reconnect is written once, the first in stored order (ruling 1 "filled trades of the hour: one row per distinct id, the recorder own ids included")'
+source = 'ruling: testlab/rulings/feed_fill_before_build_4.md'
+
+[[decision]]
+what = 'the hour of a row and where a refill row goes'
+value = 'the UTC hour of trade time T in CAUGHT and for refill rows, which get recv_wall_ns = T x 1,000,000 so feedunion_v2 reads them in their trade-time hour of D; sealed rows stay in their arrival hour file. Rows of D received in D+1 hour 00 count as caught for D but are not copied into D files (ask Meanings decided rows 2, 7 and 8)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_4.md'
+
+[[decision]]
+what = 'WAIT, FILL_WAITING and DAY_LATE'
+value = 'feed_refill rc 3, or a coin with recorder rows and no zip: fill writes WAIT_<D>.txt "WAIT <D>: Binance trades zip of <coin> not out at <UTC>" (coin = the first of REFILL_REPORT open) and exits 3, no filled root. check on a WAIT line: "FILL_WAITING <D> <coin> expected <D+1>T08:00Z", exit 0, while now is before D+1 10:00Z; "DAY_LATE <D> <coin>", exit 3, at or after D+1 10:00Z (ruling 3)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_4.md'
+
+[[decision]]
+what = 'the B0 check answers'
+value = '"B0 fill OK" (exit 0) when CAUGHT_<D>.tsv and FILLED_<D>.ok are there, the sha16 matches and every row has ids_after_fill == ids_binance; "FILL_SHORT <coin> <hour> <pct>" (exit 3) on the first row under 100 with the count of short rows; "FILL_MISSING <D>" (exit 3) with neither a table nor a WAIT line; the check only reads (ask design step 6)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_4.md'

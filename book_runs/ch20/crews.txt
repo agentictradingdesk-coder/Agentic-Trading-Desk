@@ -1,0 +1,10 @@
+36 pairs, 25 must stay apart: other keys 15, at the same time 6, fresh eyes 4
+the whole house: 9 jobs, 21,147 ways to share them, 60 break nothing. The smallest crew has 6 (18 ways)
+after programs have taken over three jobs: 6 jobs, 203 ways to share them, 27 break nothing. The smallest crew has 3 (4 ways)
+   Scout | Tally and Nitpick and Archie | Doc and Maestro
+   Scout | Doc and Archie | Tally and Nitpick and Maestro
+   Tally and Nitpick | Scout | Doc and Archie and Maestro
+   Doc | Scout | Tally and Nitpick and Archie and Maestro
+without the question about 'other keys': 9 jobs, 21,147 ways to share them, 2193 break nothing. The smallest crew has 4 (288 ways)
+without the question about 'fresh eyes': 9 jobs, 21,147 ways to share them, 203 break nothing. The smallest crew has 4 (1 ways)
+without the question about 'at the same time': 9 jobs, 21,147 ways to share them, 295 break nothing. The smallest crew has 5 (54 ways)

@@ -1,0 +1,10 @@
+# VENDOR.tsv: written by bin/home_v1.py vendor from VENDOR_PLAN.tsv 777566101de58392 and PATCHES_V1.json 28a2f5ee1b908707 at 20261030T234524Z
+home_path	dev_path	dev_sha16	home_sha16	bytes	change	role
+tree/team/LIVE4/tools/hl_node_sync/hl_node_sync_v1.py	team/LIVE4/tools/hl_node_sync/hl_node_sync_v1.py	98979170e0193939	98979170e0193939	5005	exact	LIVE4's day sync: runs the downloader for one day, then writes MANIFEST_<D>.tsv whole (owner LIVE4; copied exactly)
+tree/team/LIVE4/tools/hl_node_sync/aws_s3_capped.cfg	team/LIVE4/tools/hl_node_sync/aws_s3_capped.cfg	2ed0785a1003934d	2ed0785a1003934d	114	exact	LIVE4's aws settings: 10 MB/s, 2 requests, the classic client; no keys (owner LIVE4; copied exactly)
+tree/team/LIVE4/tools/hl_node_sync/tests/test_hl_node_sync_v1.py	team/LIVE4/tools/hl_node_sync/tests/test_hl_node_sync_v1.py	24ca5e07e7977617	24ca5e07e7977617	4782	exact	LIVE4's tests of the sync (owner LIVE4; copied exactly; units runs 6 of its 8)
+tree/team/LAYERS/tools/hl_sync_v1/hl_download_v5.sh	team/LAYERS/tools/hl_sync_v1/hl_download_v5.sh	d9f66140437419ce	063a5e4b86ae6c9a	2250	patched: the archive folder -> the settings (DEST, as HL_DEST); the owner's gate folder -> the settings (STOPS, as HL_STOPS); LIVE4's aws settings in the dev tree -> this home's copy (HL_AWS_CONFIG); public copy: names and paths of the lab's computer replaced	LAYERS' downloader v5 (LIVE4's v4 + the owner's HL gate); patched: DEST, the gate folder and the aws settings from the settings
+bin/home_v1.py	team/LAYERS/homes/roster/bin/home_v1.py	d3301ab21712c791	d3301ab21712c791	16253	exact	the home kit V1.1: vendor, check, release, install, current, github
+bin/path_scan_v1.py	team/LAYERS/homes/roster/bin/path_scan_v1.py	86096d88af352d8c	86096d88af352d8c	3116	exact	the home kit V1.1: no machine path in the code
+bin/isolation/sitecustomize.py	team/LAYERS/homes/roster/bin/isolation/sitecustomize.py	149fea87f9109bef	149fea87f9109bef	2281	exact	the home kit V1.1: every Python process logs a file opened under FORBID
+tests/test_home_kit_v1.py	team/LAYERS/homes/roster/tests/test_home_kit_v1.py	997d6a7379c90ceb	997d6a7379c90ceb	12363	exact	the home kit V1.1's tests

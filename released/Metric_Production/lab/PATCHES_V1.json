@@ -1,0 +1,4 @@
+{
+ "doc": "Metric_Production / lab V1.0 (LAYERS 30 Oct 2026): the only changes made to copied files. None: every path the LAB maker uses comes from its arguments, which lab.sh builds inside this home; the machine paths left in copied files are names never opened (PATH_ALLOW.tsv).",
+ "patches": {}
+}

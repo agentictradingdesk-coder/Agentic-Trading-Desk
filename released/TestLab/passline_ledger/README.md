@@ -1,0 +1,16 @@
+# passline_ledger (PASSLINE_LEDGER_V1_0)
+
+Edition PASSLINE_LEDGER_V1_0, released 2026-12-08T01:48:16Z by the TESTLAB seat. Every step of the test lab's fixed path (flow_one: scope, rules,
+research, contract, architecture, judge, tests before code, owner's yes, build, every test level, verdict, a fresh
+agent's trial, register) passed with an independent review; STATUS.md lists each step and its receipt.
+
+What it does: Keep one append-only parquet ledger in which a check's pass line is stamped before any run, every run of that check is recorded as a try (refused when it started before the newest stamp or with no stamp at all), and the number of tries per check and question is counted from the ledger's rows.
+
+Run: `testlab/.venv/bin/python -B testlab/tools/passline_ledger/src/passline_ledger.py stamp|try|count --ledger LEDGER.parquet --out OUT_DIR [stamp: --check NAME --tool NAME --question ID --line TEXT --numbers V1,V2 --who NAME] [try: --check NAME --tool NAME --question ID --started UTC_ISO --receipt RECEIPT.parquet] (one command, three subcommands: the ask names stamp, try and count; every name and path is an argument, R7 and R13)` from this folder, with `${HOME_DIR}/dev/AI_Trading_Team/testlab/.venv/bin/python`.
+Input: LEDGER.parquet, the one append-only ledger (ask), created by the first stamp when it does not exist. Columns are exactly the ask fields, no others: kind (stamp or try, so one file holds both, ask), check, tool, question, line (the pass line as text, ask; empty on a try), numbers (the pass line as numbers, ask: a list of float64 in the order given by --numbers; empty on a try), who (ask; empty on a try), at_utc (the time from the clock when the row is written, ask), started_utc (the run start time given by --started, ask; missing on a stamp), receipt (path of the receipt file the run wrote, ask; empty on a stamp), fp (sha256 hex of the row fields above, ask and research rows outside and proof). Times: timestamp UTC in microseconds, the full precision of the clock (Python datetime) so nothing is cut, compared exactly as stored with no rounding. Refused means started_utc strictly before the newest at_utc of a stamp for the same check and question, the ask word before; a start equal to the stamp time is not before and is accepted
+Output: stamp and try: the ledger gains one row (ask): one stamp of a pass line, or one accepted run of a check; OUT_DIR/row.parquet holds that same row. A refused try (no stamp, or started before the newest stamp, ask) writes no ledger row, writes OUT_DIR/row.parquet with zero rows and its receipt, since the ask wants parquet and one receipt from each command, and exits non-zero. Any read that finds a row whose fp does not match stops with a non-zero exit (ask) and writes nothing to the ledger. count: OUT_DIR/count.parquet, one row is one check and question with n_tries the number of try rows for it in the ledger (ask: the number of tries per check and question), and no other column
+Real days: no: it reads only the ledger file, its arguments and the clock, never market data or any real day
+
+## How to change
+A change is a new edition, never an edit here: ask the test lab (testlab/k ask passline_ledger <ask file>), the keeper takes the
+tool through every step again, then `python3 -B testlab/keeper/release_testlab.py passline_ledger --version <next>` releases it.

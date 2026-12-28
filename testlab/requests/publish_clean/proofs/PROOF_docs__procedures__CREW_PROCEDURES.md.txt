@@ -1,0 +1,81 @@
+live file: docs/procedures/CREW_PROCEDURES.md
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/docs/procedures/CREW_PROCEDURES.md	2026-12-08 20:20:22
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/docs__procedures__CREW_PROCEDURES.md	2026-12-09 14:38:59
+@@ -1,8 +1,6 @@
+ # The crew's procedures (V1.1, 8 Dec 2026)
+ 
+-.
++Goal of 8 Dec 2026: each crew member has defined procedures and keepers, and the lab runs fully on its own for Tidy, Baker and Maestro.
+ 
+ This page is the one list: every member of the crew, its procedures, and the program (the keeper) that checks them.
+ A keeper is a program with no AI. It checks the procedures on their clocks, applies the known fixes, and turns anything
+@@ -11,28 +9,24 @@
+ 
+ ## 0. Members and abilities (V1.1, 15:19Z 8 Dec 2026)
+ 
+-; 15:03:19Z: the researcher "is a team member with abilities ... that is right now
+-strategy"; 15:17:00Z: its name is Sleuth. A member owns something every day. An ability does one job when its member
++Team members and abilities are split; the researcher (the former STRATEGY seat) is a member with abilities, named Sleuth. A member owns something every day. An ability does one job when its member
+ calls it, and owns no daily work of its own. The source is team.toml [crew_split]; the board draws the crew from it.
+ 
+-the owner's rule:
+-working and have scheduled tasks. If one team member has no active scheduled tasks then it becomes an ability of another
+-member that is only triggered when needed.All
+-Baker's list and Tidy's list each one is an ability." So an ability is any one job a member can do: its own procedures,
++Rule of 8 Dec 2026: a member works actively and has scheduled tasks; a member with no scheduled task becomes an ability of
++another member, called only when needed, and each item of Baker's and Tidy's lists is an ability. So an ability is any one job a member can do: its own procedures,
+ and the former members it calls. Written 15:25Z.
+ 
+ | Member | Its scheduled tasks | Its own abilities | The abilities it calls |
+ |---|---|---|---|
+ | Baker | 05:30 morning check of the nightly build; keeper watch every hour; 17:25 evening review | hourly build watch, check the day is built, check it is built right, fix known faults, investigate a new fault, repair old days, change a build tool, restart a waiting build, clean up | |
+ | Tidy | hourly disk round (:10); 03:30 feed day move; 17:30 evening review | hourly disk round, machine and drives watch, memory alarm, rounds and yeses on time, move feed days off the Mac, investigate | |
+-| Scribe | hourly live check (:02), the UI among the services; 17:20 evening review | hourly live check, investigate an alert, write incidents and pastes | Pixel (screen builder), only for a change the owner asked for |
++| Scribe | hourly live check (:02), the UI among the services; 17:20 evening review | hourly live check, investigate an alert, write incidents and pastes | Pixel (screen builder), only for a change the owner asked for |
+ | Archie | 18:30 evening lessons | evening lessons, file each finished study's lessons, write a trial for a lesson | |
+ | Lab owner | none fixed: works all day as TESTLAB; at night the flow guard wakes it when a case waits 20 min | run the batch of 5 tools, rule on blocks, release finished tools | builders, testers |
+-| Sleuth | none: works with the owner on analysing the market (15:29:24Z) | research, its skills (the-round, model-build-and-test, find-what-is-wrong, ...) | Doc (study), Scout (outside search), Nitpick (checker), Tally (recounter) |
+-| Maestro | 07:30 morning goals, with the owner's morning check-in; 19:00 evening recap | morning goals, flow notes, evening recap, crew changes | |
++| Sleuth | none: works with the owner on analysing the market (15:29:24Z) | research, its skills (the-round, model-build-and-test, find-what-is-wrong, ...) | Doc (study), Scout (outside search), Nitpick (checker), Tally (recounter) |
++| Maestro | 07:30 morning goals, with the owner's morning check-in; 19:00 evening recap | morning goals, flow notes, evening recap, crew changes | |
+ 
+-Sleuth and Maestro work with the owner. Each member has
++Sleuth and Maestro work with the owner. Each member has
+ its own thread and its own home in ${DATA_DRIVE}/LAB_DATA/SEATS (Baker BAKER, Tidy TIDY, Scribe SCRIBE, Archie
+ ARCHIE, Lab owner TESTLAB, Sleuth STRATEGY, Maestro MAESTRO): MEMBER_<NAME>.md (its tasks, abilities, keepers,
+ settings, links), START_PROMPT_<NAME>.md (its thread's start), NOW, DECISIONS, JOURNAL, ROUNDS. One program builds them
+@@ -44,11 +38,11 @@
+ |---|---|---|
+ | Baker | the daily build | |
+ | Tidy | disks, memory, the feed day move | |
+-| Scribe | the live services, checked every hour, the UI among them since 15:24Z (the released UI2 was the UI seat's) | screen builder (Pixel), only for a change the owner asked for |
++| Scribe | the live services, checked every hour, the UI among them since 15:24Z (the released UI2 was the UI seat's) | screen builder (Pixel), only for a change the owner asked for |
+ | Archie | the crew's lessons | |
+ | Lab owner | the test lab: TESTLAB by day, the labowner run at night | builder (builder, builder2-9), tester (tester, tester2-8) |
+ | Sleuth | the research (the STRATEGY seat; its inbox name stays strategy) | study (Doc), outside search (Scout), checker (Nitpick), recounter (Tally) |
+-| Maestro | parked: the owner will come back to it | |
++| Maestro | parked: the owner will come back to it | |
+ 
+ The ids in team.toml [inbox] did not change, so mail, runs and
+ keepers work as before; an ability keeps its keeper checks and reviews its day only on a day it ran. The table in
+@@ -70,7 +64,7 @@
+ | pixel | the screen's test copy | C1, C2, C3, C5 | procedure keeper (`seats/pixel.py`) | this page |
+ | builder, builder2-9 | build test-lab tools | the tool steps B1-B8 (and J1, T2, Y1, B7, T3, V1, X1 with the testers) | the test-lab keeper (`testlab/keeper/keeper.py`, `testlab/k`) and the flow guard S1-S16 | `testlab/PROCEDURE_TOOL_V1.md`, `testlab/FLOW.md` |
+ | tester, tester2-8 | test test-lab tools | the tool steps J1, T2, T3, V1, X1 | the test-lab keeper and the flow guard | same |
+-| TESTLAB (the lab owner by day) | the test lab: the batch of 5, rulings, the lab's programs, releases | run the batch, rule on blocks (k _rule), park a waiting tool (k _waituntil, S15), queue a reopen (S12), change a lab program only through the install gate, release finished tools | its own keeper (8 Dec 2026 19:17-19:19Z): `testlab/keeper/lab_install.py` (install only with a passing test and a proof; INSTALLS.tsv), the flow guard S16 (a lab program changed without it: LIVE_EDITS.tsv and a case), `k _rule` refuses a ruling that does not name a newer ruling on its tool | `${DATA_DRIVE}/LAB_DATA/SEATS/TESTLAB/MEMBER_LABOWNER.md` |
++| TESTLAB (the lab owner by day) | the test lab: the batch of 5, rulings, the lab's programs, releases | run the batch, rule on blocks (k _rule), park a waiting tool (k _waituntil, S15), queue a reopen (S12), change a lab program only through the install gate, release finished tools | its own keeper (8 Dec 2026 19:17-19:19Z): `testlab/keeper/lab_install.py` (install only with a passing test and a proof; INSTALLS.tsv), the flow guard S16 (a lab program changed without it: LIVE_EDITS.tsv and a case), `k _rule` refuses a ruling that does not name a newer ruling on its tool | `${DATA_DRIVE}/LAB_DATA/SEATS/TESTLAB/MEMBER_LABOWNER.md` |
+ | labowner | the night lab owner: rules on cases nobody took in 20 min | the cases of the flow guard (S3-S6, S10-S12); only money and live trading go to the owner | the flow guard (`testlab/keeper/flow_guard.py`) | `.claude/agents/labowner.md` |
+ | every member | | G1 clean up after itself, G2 ask for a new tool | the flow guard S10 (G2); Tidy's rounds (G1) | `docs/procedures/EVERY_SEAT.md` |
+ 
+@@ -86,7 +80,7 @@
+ **What the real days showed (ops/inbox/LEDGER.tsv, 6 Dec 11:50Z to 8 Dec 12:00Z, 271 lines of these seven members):**
+ - 7 Dec 18:45:15Z: the evening reviews of doc, pixel and scout were missed (the crew was halted at their slots). The inbox
+   told maestro; nobody sent them again; the three never reviewed 7 Dec.
+-- 7 Dec : logged, never acted on.
++- 7 Dec : logged, never acted on.
+ - None of the seven had a failed run (66 failed runs were all builders, testers, Maestro and Baker).
+ 
+ | | Procedure | When | Checks |

@@ -1,0 +1,79 @@
+[[decision]]
+what = 'levels 6-25 inside a gap'
+value = 'empty, as feedbook_v2 writes a missing level (an empty price and amount pair). Basis: ruling 1 point 3 "every book_snapshot_25 row inside those breaks has levels 6-25 empty", and ASK.md Meanings decided 1 "| 1. Levels 6-25 inside a gap | empty | Baker; depth5 has 5 levels |"'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_1.md'
+
+[[decision]]
+what = 'which depth5 messages make a book_snapshot_25 row inside a gap'
+value = 'one row per depth5 message whose whole row text (levels 1-5 from the message, levels 6-25 empty) differs from the last book row written for that coin; the first depth5 message of a gap is compared with the last feedbook_v2 row before the gap. Basis: ASK.md Meanings decided 2, written by the lab owner under the owner message "the lab owner defines, the abilities implement": "| 2. One row per depth5 message | only when the top 5 differ from the last row written | Baker |"'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'times of a row made from depth5'
+value = 'timestamp = E x 1000 (microseconds), local_timestamp = recv_wall_ns // 1000. Basis: ASK.md Meanings decided 3, written by the lab owner under the owner message: "| 3. Time | timestamp = E x 1000; local_timestamp = recv_wall_ns // 1000 | Baker |"'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which quotes rows are made inside a gap'
+value = 'one quotes row per depth5 message whose best bid or best ask, price or amount, differs from the last quotes row written for that coin, the same test feedbook_v2 uses at its line 266. Basis: ASK.md Job, written by the lab owner under the owner message: "quotes row when best bid or ask changes; timestamp = E x 1000, local_timestamp = recv_wall_ns // 1000. Outside gaps every byte equals"'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which depth5 rows lie inside a gap stretch'
+value = 'the rows of the gap symbol with from_us <= E x 1000 < to_us; to_us is left out because feedbook_v2 closes a gap at the E x 1000 of the message that restarts the book and writes its own row there (feedbook_v2.py lines 205 and 251-262), and a gap open at the end of the day has to_us = d0 + 86400 s (line 275)'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_2.md'
+
+[[decision]]
+what = 'filled_by and rows_filled of a gaps row'
+value = 'filled_by = depth5 and rows_filled = the count of book_snapshot_25 rows written from depth5 inside that stretch when that count is above 0; otherwise filled_by = NONE and rows_filled = 0, also for every gap of a coin with no depth5 rows on D and for every gap when --depth5 is absent'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_1.md'
+
+[[decision]]
+what = 'gaps file rows'
+value = 'every row and stored column feedbook_v2 writes is kept in its order; only filled_by and rows_filled are appended; no row is added for a coin without a gap'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_2.md'
+
+[[decision]]
+what = 'gap kinds filled'
+value = 'both kind start and kind break rows are filled by the same rule. Basis: ruling 2 point 1 "Kinds: the tool treats both start and break rows by the job rule"'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_2.md'
+
+[[decision]]
+what = 'when --depth5 is refused'
+value = 'REFUSED, exit 2, nothing written, checked before any file is written: the root holds no day=<D> folder, or a depth5 hour file of day D lacks one of the 14 columns symbol, U, u, T, E, b_px_m, b_px_e, b_q_m, b_q_e, a_px_m, a_px_e, a_q_m, a_q_e, recv_wall_ns or holds one with another type. A day=<D> folder with no depth5 folder, or a coin with no depth5 rows, is not refused: its gaps keep filled_by NONE. Basis: ruling 2 point 3 "Example 3 as the tester read it: refused, exit 2, nothing written", and ASK.md Example 3 "--depth5 pointing at a folder that is not a recorder sealed root (no day=D folder layout), or a depth5 file whose columns differ."'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_2.md'
+
+[[decision]]
+what = 'exit codes'
+value = '0 done, 2 refused; feedbook_v2 own refusal of an unsealed feed hour also exits 2 with the same text (feedbook_v2 exits 1 there). Basis: ruling 2 point 3 "(Meanings decided 4)" and ASK.md "| 4. Exit | 0 done; 2 refused | lab |"'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_2.md'
+
+[[decision]]
+what = 'last book row and last quote used by the depth5 filler'
+value = 'the filler keeps its own last row text and last quote, started from the feedbook_v2 engine state before the gap; the engine own last row and last quote are never changed by depth5 rows, so the first feedbook_v2 row after the gap is byte-equal to feedbook_v2. Basis: ASK.md Job, written by the lab owner under the owner message: "Outside gaps every byte equals feedbook_v2", and ruling 1 point 4 "every byte outside the breaks equals feedbook_v2"'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_1.md'
+
+[[decision]]
+what = 'order of the depth5 rows written inside one gap'
+value = 'sorted by recv_wall_ns, then u (the Binance final update id, rising per symbol), the receive-time-first order feedbook_v2 uses at its line 315; written between the last feedbook_v2 row before the gap and its first row after it. Basis: ASK.md Steps inside the tool, written by the lab owner under the owner message: "3. Merge in time order into the day files; write the gaps file with filled_by."'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'day edge of a depth5 row'
+value = 'a depth5 message is a row of day D only when recv_wall_ns lies in [d0, d0 + 86400 s), the arrival-day rule of the feedbook_v2 day file (its line 242), on top of from_us <= E x 1000 < to_us. Basis: ASK.md Output, written by the lab owner under the owner message: "| book_snapshot_25 and quotes day files | csv.gz as today | as Seller | rows inside gaps now from depth5 |"'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'a depth5 message whose price and amount lists differ in length'
+value = 'not used for any row; counted in the manifest as depth5_rows_unequal. Basis: ASK.md Example 3, written by the lab owner under the owner message: "- Worked by: a source not proven in shape is never used."'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'text of a depth5 price or amount'
+value = 'feedbook_v2 dec(m, e), the shortest decimal with no trailing zeros, the same text feedbook_v2 writes for the same value at the coin scale; no rescaling, so no depth5 value can refuse a coin. Basis: ASK.md Job, written by the lab owner under the owner message: "levels 1-5 from depth5 (price = m x 10^e, amount = m x 10^e)", and ruling 1 point 3 "its levels 1-5 equal the depth5 message it came from"'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_1.md'
+
+[[decision]]
+what = 'quote suffix of the symbols'
+value = 'a required --quote argument with no default, for example --quote USDT; the wanted symbols are c + quote for each coin of --coins, and only symbols that end with quote are kept; no quote word is written in src (R7). A command without --quote exits 2 (argparse) and writes nothing. FEEDDAY_V3 line 62 passes --quote USDT when it switches to feedbook_v3, so every byte equals feedbook_v2. Basis: ruling 3 point 1 "The contract gains one required argument, --quote <quote suffix>, for example --quote USDT, with no default."'
+source = 'ruling: testlab/rulings/feedbook_depth5_gaps_3.md'

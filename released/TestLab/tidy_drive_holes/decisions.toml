@@ -1,0 +1,46 @@
+# Meaning decisions of tidy_drive_holes (B5), each from a line of ASK.md (the design and ruling 1).
+
+[[decision]]
+what = "Read a large file or mark it"
+value = "A code file above 2,000,000 bytes is read in pieces; UNKNOWN only when it cannot be read."
+source = '''ask: | 1. Read a large file or mark it | read it in pieces; UNKNOWN only when it cannot be read | the safe side at the lowest cost to Tidy |'''
+
+[[decision]]
+what = "Binary files with a code ending"
+value = "Searched as bytes, as any other."
+source = '''ask: | 2. Binary files with a code ending | searched as bytes, as any other | the same rule |'''
+
+[[decision]]
+what = "Which paths become UNKNOWN when a code file could not be read"
+value = "Every asked path with no reader, also one that the unread file lies inside; a path with a reader keeps its readers."
+source = '''ask: 2. When the list is not empty, every asked path with no reader becomes UNKNOWN, with the first not searched file's name and the count.'''
+
+[[decision]]
+what = "Which files are left out for a path"
+value = "The files inside it, for that path alone; they are searched for the other paths."
+source = '''ask: 3. The skip of files inside a yes path holds for that path alone: such a file is still searched for the other paths.'''
+
+[[decision]]
+what = "A path for which no code file was read"
+value = "UNKNOWN with the reason 'no code searched for this path', judged per path; with at least 1 code file outside it read and none naming it, '-' as today."
+source = '''ask: Reading A. The rule is per path: a path whose search read 0 code files (every code file lies inside it, or no root was searched) is UNKNOWN with the reason "no code searched for this path", and hold refuses it.'''
+
+[[decision]]
+what = "The window of a file read in pieces"
+value = "Pieces of 2,000,000 characters; each window keeps the end of the one before, long enough for the longest searched text (a parent's name, a slash, a name) and the one sign after it, so it finds the same readers as the whole text."
+source = '''ask: 1. code_search: a code file over the size limit is read in pieces (a window that overlaps by the longest searched text), not passed over.'''
+
+[[decision]]
+what = "What counts as a file that could not be read"
+value = "Any error while a code file is looked at, opened or read, also one that comes after some of its pieces were read."
+source = '''ask: When it still cannot be read (no permission, an error), its name is kept in a list "not searched".'''
+
+[[decision]]
+what = "Where the time limit is tested"
+value = "At each folder as today, and between two pieces of a large file, so that one huge file cannot pass the limit unseen."
+source = '''ask: One walk for all paths, as today (505,190 files in 484 s, limit 600 s). Reading large files in pieces must add less than 10 %; count'''
+
+[[decision]]
+what = "Folders the walk does not enter because of the asked paths"
+value = "Only a folder that lies inside every searched path: its files are left out for each of them, so no path is left to search them for."
+source = '''ask: 3. The skip of files inside a yes path holds for that path alone: such a file is still searched for the other paths.'''

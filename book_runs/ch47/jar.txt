@@ -1,0 +1,15 @@
+size of a jar that a good rule fills within a year in 10 of 100 cases: 27.7
+size of a jar that a good rule fills within a year in 5 of 100 cases: 31.9
+size of a jar that a good rule fills within a year in 1 of 100 cases: 41.3
+
+the jar                     stopped within a year, of 100    half of them are stopped by
+right on 54 of 100 days                              9.6                          never
+right on 52 of 100 days                             27.4                        day 619
+right on 50 of 100 days                             52.2                        day 351
+right on 48 of 100 days                             78.0                        day 240
+right on 46 of 100 days                             92.9                        day 179
+
+three bad months in a row
+right on 54 of 100 days                             13.2                       day 1500
+right on 50 of 100 days                             43.5                        day 450
+right on 46 of 100 days                             78.6                        day 210

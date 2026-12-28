@@ -1,0 +1,11 @@
+# PATH_ALLOW.tsv (Daily_Build / downloads V1.0): the only machine paths bin/path_scan_v1.py accepts in this home's code and tables, each with its reason.
+# A line is allowed when it is in that file and holds that text. Each entry was read by hand (LAYERS, 31 Oct 2026).
+file	text	why
+tree/testbed/value_audit/code/extcheck_fetch_v1.py	${DATA_DRIVE}/judge_scratch/extcheck	JUDGE's default root (docstring and EXTCHECK_ROOT's default, copied exactly, pinned 933e3219): downloads.sh pull_f always sets EXTCHECK_ROOT from the settings (F_OUT), so it is never used
+tree/testbed/value_audit/code/extcheck_fetch_v1.py	${DATA_DRIVE}/volat_l0b	EXTCHECK_L0B's default (copied exactly): read only when --coins is absent; downloads.sh pull_f always passes --coins
+tree/testbed/value_audit/registers/ROSTER_YEAR_V1.tsv	${DATA_DRIVE}/judge_scratch/work_UNV/names_8407_binance-futures.txt	the year roster's provenance header (line 1, UNV): names its sources as text; read as a table, never opened
+tests/test_home_kit_v1.py	/Users/someone/data	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Users/someone/slots	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Users/x	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Volumes/ALLOWED/x	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Volumes/X	planted text for the home kit's own tests (path scan and vendor patch)

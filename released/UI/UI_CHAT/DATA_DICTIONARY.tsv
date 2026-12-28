@@ -1,0 +1,9 @@
+file_or_route	field	meaning	type_or_unit	note
+events.jsonl	n	the event's number in the chat, from 1	int	set by uc_store on append
+events.jsonl	at	when it was saved	unix seconds	
+events.jsonl	k	user, start, text, tool, tool_done, done, error	word	uc_events.py
+events.jsonl	t / text / line / id / ok / session	the words, the tool step line, the tool id, whether it worked, the Claude session	text	only the fields of that kind
+meta.json	id, title, created, updated, session, turns	the chat; title = the first 60 characters of the first question; turns = answered turns	json	a chat resumes the session when turns > 0
+state.json	port, token, pid, started	where the runner is; per-start token; mode 600	json	read by UI2's reader only
+GET /state	claude, model, day_from, day_to, port	claude found; the model alias; the first and last allowed day	json	no token
+POST /send	chat, text	chat id ('' = new chat) and the question (up to 100 000 bytes)	json	409 while that chat still answers

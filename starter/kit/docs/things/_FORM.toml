@@ -1,0 +1,26 @@
+# One page for each thing you have: a table, a folder with a file for every day, a set of plans, a list. Copy it to docs/things/<name>.toml,
+# or let a program begin it: python3 tools/index.py new <name> --where "data/prices/{day}.csv" --by <you>
+# Whoever makes the thing writes this page, and somebody else reads it before it counts. How many there are is not here: a program
+# counts that every night (python3 tools/index.py stock).
+what = ""                       # in a few words: "prices by the minute"
+also = []                       # what else people call it: ["minute prices", "chart prices"]
+one_row_is = ""                 # "one minute of one share". In another table with the same name and the same columns it may be a day
+where = ""                      # "data/prices/{day}.csv": {day} is 2026-03-14, {month} 2026-03, {day:%Y%m%d} 20260314, {part} any name
+not_to_be_mistaken_for = ""     # what looks the same and is not, and how they differ. The one that is nearly always forgotten
+good_for = ""                   # and what not: "how a price moved within a day. Share splits are not taken out"
+made_by = ""                    # the program or the person, and from what
+written_by = ""                 # who wrote this page
+replaces = ""                   # the name of an older thing. Its line then says: old, do not use it, now this one
+check = []                      # what must be true of a new file before it gets its place: ["{python}", "tools/check_prices.py", "{file}"]
+
+# A file does not show what is missing from it, so say what should be there. One single file that is always whole needs none of this.
+[there_should_be]
+every = ""                      # "day", "weekday", "week", "month" or "hour"
+from = ""                       # the first one: "2026-01-01"
+to = "yesterday"                # or "today", or a day
+closed = []                     # days on which there is nothing, and nothing is missing: ["2026-12-25"]
+#parts = ["cellar", "ground floor", "first floor"]     a fixed list, instead of the days or together with them ({part}/{day}.csv)
+#count = 252                    only the number is known
+#day_in = "date"                the column that says the day, when the name of the file does not
+#part_in = "coin"               the column that says which one, when a table holds several
+#keys_by = ["{python}", "tools/days_of.py", "{file}"]  a program of yours that prints what is in a file, one on a line

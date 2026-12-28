@@ -1,0 +1,448 @@
+{
+  "approval": "NOT APPROVED; performance successor pending independent review",
+  "author": "OX-DATA",
+  "distributions": {
+    "pyarrow": "25.0.1"
+  },
+  "files": {
+    "/opt/homebrew/bin/lz4": {
+      "sha16": "4b11f9d10b32aa4e"
+    },
+    "knowledge/roster/ROSTER_20261019.csv": {
+      "sha16": "18cbfdbdc56a447c"
+    },
+    "team/LAB3/LAB1/tools/where_v2/where_v2.py": {
+      "sha16": "1418ad698e2c931e"
+    },
+    "team/LAB3/LAB4/code/tardis_root_v2.py": {
+      "sha16": "294ed2e60b72e694"
+    },
+    "team/LAB3/LAB4/proposals/weekly_routes/WEEKLY_ROUTES_HL_V2.tsv": {
+      "sha16": "ac57327b39d9fac1"
+    },
+    "team/LAB3/LAB4/proposals/weekly_routes/code/check_hl_candidate_v2.py": {
+      "sha16": "34aa7a6d83894b34"
+    },
+    "team/LAB3/LAB4/proposals/weekly_routes/code/hl_meaning_v2.py": {
+      "sha16": "0817df82d9eaa505"
+    },
+    "team/LAB3/LAB4/proposals/weekly_routes/code/hl_metric_reference_v2.py": {
+      "sha16": "03ab8607c539a95c"
+    },
+    "team/LAB3/LAB4/proposals/weekly_routes/code/hl_raw_reference_v2.py": {
+      "sha16": "54c8ed3a3fccb6fb"
+    },
+    "team/LAB3/LAB4/proposals/weekly_routes/code/test_hl_candidate_checker_v2.py": {
+      "sha16": "2de429efb8d85853"
+    },
+    "team/LAB3/LAB4/proposals/weekly_routes/code/weekly_build_v5.py": {
+      "sha16": "8553ff72a35896ad"
+    },
+    "team/LAB3/METRICS_HL_CANDIDATE_V2.tsv": {
+      "sha16": "ccc2cb190848e2fc"
+    },
+    "team/LAYERS/scripts/producers_v6/chains_v8.py": {
+      "sha16": "29e51d70ab8614a6"
+    },
+    "team/LAYERS/scripts/producers_v6/chains_v9.py": {
+      "sha16": "f0625f622a846849"
+    },
+    "team/OUTSIDE/DATA/hl_v2_fixes/mac_build/test_store.py": {
+      "sha16": "6e04a9d6b5d71392"
+    },
+    "team/OUTSIDE/DATA/hl_v2_fixes/weekly_validation/test_weekly_validation.py": {
+      "sha16": "43b2630763ef6f25"
+    },
+    "team/OUTSIDE/DATA/producer_build_20261024/build_compliance_v2.py": {
+      "sha16": "22773f1da7762796"
+    },
+    "team/PRODUCERS/code/addon_contract_v1.py": {
+      "sha16": "13f584a326b5138b"
+    },
+    "team/RAWCHECK/code/rawcheck/__init__.py": {
+      "sha16": "7ad2d9a2f2e2a5cd"
+    },
+    "team/RAWCHECK/code/rawcheck/build_register_v8.py": {
+      "sha16": "3bcdfd3f102a6bc3"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF1_V3.agent.jsonl": {
+      "sha16": "6739d28346c8be7c"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF1_V3.md": {
+      "sha16": "025b9259ca89a079"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF1_V3.yaml": {
+      "sha16": "7dd2f98aa5630482"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF2_V3.agent.jsonl": {
+      "sha16": "a918e3f03133524d"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF2_V3.md": {
+      "sha16": "fb38d50d1a3e9602"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF2_V3.yaml": {
+      "sha16": "886e039fd16d8d9d"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF3_V4.agent.jsonl": {
+      "sha16": "3d8b3c71d6b3ce85"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF3_V4.md": {
+      "sha16": "2856bf445da23ef5"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF3_V4.yaml": {
+      "sha16": "673634d6bdb2fdba"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF4_V3.agent.jsonl": {
+      "sha16": "34d7384bb06ccb41"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF4_V3.md": {
+      "sha16": "a641c9676972406a"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/HF4_V3.yaml": {
+      "sha16": "9ca7c0c743039d52"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/PRODUCER_HLFLOWX_V4.agent.jsonl": {
+      "sha16": "bff65971b2462394"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/PRODUCER_HLFLOWX_V4.md": {
+      "sha16": "db95f58019f6e4e0"
+    },
+    "team/RAWCHECK/notes/BUILD/HLFLOWX/PRODUCER_HLFLOWX_V4.yaml": {
+      "sha16": "77d37b192a3dad91"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL1_V3.agent.jsonl": {
+      "sha16": "b581d4e0cf80d087"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL1_V3.md": {
+      "sha16": "30158db7420daa80"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL1_V3.yaml": {
+      "sha16": "03122709e8b65b8a"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL2_V3.agent.jsonl": {
+      "sha16": "0037c7575f11fcc4"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL2_V3.md": {
+      "sha16": "7641ea4a4022a924"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL2_V3.yaml": {
+      "sha16": "526938a4555027bd"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL3_V3.agent.jsonl": {
+      "sha16": "417183dea37706a5"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL3_V3.md": {
+      "sha16": "a71e9bf634def4ad"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL3_V3.yaml": {
+      "sha16": "9665c459a8bfdf08"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL4_V1.agent.jsonl": {
+      "sha16": "89241a9ca48e598f"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL4_V1.md": {
+      "sha16": "ae17ca31d4ddccde"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL4_V1.yaml": {
+      "sha16": "f6b1b78792d23685"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL5_V1.agent.jsonl": {
+      "sha16": "25124ec87fad8b13"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL5_V1.md": {
+      "sha16": "5a0ab7afed915b32"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/HL5_V1.yaml": {
+      "sha16": "35cad265e889095b"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/PRODUCER_HLLIQX_V3.agent.jsonl": {
+      "sha16": "e28fa06c1c871b9a"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/PRODUCER_HLLIQX_V3.md": {
+      "sha16": "09a553b1d757842d"
+    },
+    "team/RAWCHECK/notes/BUILD/HLLIQX/PRODUCER_HLLIQX_V3.yaml": {
+      "sha16": "08fe67675600137f"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM1_V3.agent.jsonl": {
+      "sha16": "9b3124dd9b4d1f8c"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM1_V3.md": {
+      "sha16": "0b70df0d94ac2fbb"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM1_V3.yaml": {
+      "sha16": "5b20802f6fc7e317"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM2_V3.agent.jsonl": {
+      "sha16": "ce0d8ea7f9344fb2"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM2_V3.md": {
+      "sha16": "5f20721401965e2d"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM2_V3.yaml": {
+      "sha16": "2446d11c9a8cf316"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM3_V1.agent.jsonl": {
+      "sha16": "909961fb037ef416"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM3_V1.md": {
+      "sha16": "91c4f325f1f1621f"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM3_V1.yaml": {
+      "sha16": "7acbc378cd21ccb7"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM4_V1.agent.jsonl": {
+      "sha16": "96eef7bfafb0e26d"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM4_V1.md": {
+      "sha16": "7e42ed3ae7353acb"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/HM4_V1.yaml": {
+      "sha16": "1cd782e68d6431fc"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/PRODUCER_HLPOSM_V3.agent.jsonl": {
+      "sha16": "765c3696f1424c38"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/PRODUCER_HLPOSM_V3.md": {
+      "sha16": "47d274c926cbf65c"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSM/PRODUCER_HLPOSM_V3.yaml": {
+      "sha16": "a223146aa7539751"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO1_V3.agent.jsonl": {
+      "sha16": "9bd7da98972b7c58"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO1_V3.md": {
+      "sha16": "f56522fcf447323f"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO1_V3.yaml": {
+      "sha16": "26ecae57986cde7b"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO2_V3.agent.jsonl": {
+      "sha16": "3b47a8edc84e7167"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO2_V3.md": {
+      "sha16": "8f1b3ec311594718"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO2_V3.yaml": {
+      "sha16": "7a9663bdb7e035dc"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO3_V3.agent.jsonl": {
+      "sha16": "68bb1757b1a5bb7b"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO3_V3.md": {
+      "sha16": "7ba72bf7228b5972"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO3_V3.yaml": {
+      "sha16": "654b2a1a744aced2"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO4_V3.agent.jsonl": {
+      "sha16": "22aab0e59ee79561"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO4_V3.md": {
+      "sha16": "df716bd824f3db84"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/HO4_V3.yaml": {
+      "sha16": "0b1c0a4005f80549"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/PRODUCER_HLPOSX_V3.agent.jsonl": {
+      "sha16": "985beba8a85c159f"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/PRODUCER_HLPOSX_V3.md": {
+      "sha16": "c1846d8bc6119708"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPOSX/PRODUCER_HLPOSX_V3.yaml": {
+      "sha16": "581a55a5bf6ecbd5"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPX/HP1_V3.agent.jsonl": {
+      "sha16": "064fe1795da8e4aa"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPX/HP1_V3.md": {
+      "sha16": "8a565f4f46a8de3c"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPX/HP1_V3.yaml": {
+      "sha16": "e917ce8451dad2da"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPX/PRODUCER_HLPX_V3.agent.jsonl": {
+      "sha16": "b56212727fef6acb"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPX/PRODUCER_HLPX_V3.md": {
+      "sha16": "15a503736884df4d"
+    },
+    "team/RAWCHECK/notes/BUILD/HLPX/PRODUCER_HLPX_V3.yaml": {
+      "sha16": "49d499b9ada139c4"
+    },
+    "team/RESEARCH/tools/hl_node_read/hl_node_read.py": {
+      "sha16": "6952fdfa54a8039a"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/ARCH_SUCCESSOR_V2.md": {
+      "sha16": "9833dc385c0cd6fa"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/CARD_BINDINGS_V2.json": {
+      "sha16": "9710a406a8ba453e"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/README_V2.md": {
+      "sha16": "a547facdc11abd00"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/build_hl_day_v2.py": {
+      "sha16": "07a93fc0799dd88b"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/build_hl_period_v2.py": {
+      "sha16": "8c839b6750bac0a5"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/calculation_jobs_v2.py": {
+      "sha16": "fe424ec37eaff8a7"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/exact_release_v2.py": {
+      "sha16": "3de7ec690a5dd46e"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/input_policy_v2.py": {
+      "sha16": "bc442b4315890448"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/liq_extensions_v2.py": {
+      "sha16": "52c8386ccfc8953e"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/metric_runtime/README.md": {
+      "sha16": "28bb6e3a916c33da"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/metric_runtime/__init__.py": {
+      "sha16": "a3953e6f86e243e0"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/metric_runtime/grouping.py": {
+      "sha16": "49af1b146b0ffdb3"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/metric_runtime/inputs.py": {
+      "sha16": "4fdf87bf920040ec"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/metric_runtime/numeric.py": {
+      "sha16": "1a9fdc48bde7399b"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/metric_runtime/parallel.py": {
+      "sha16": "d07f983a88f4ea38"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/metric_runtime/plan.py": {
+      "sha16": "70150935dcd72c74"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/metric_runtime/prepared.py": {
+      "sha16": "29937e3b4830f6b0"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/position_extensions_v2.py": {
+      "sha16": "c29af561868021a0"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/position_jobs_v2.py": {
+      "sha16": "c4248ac98f385d13"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/prod_HLFLOWX_v2.py": {
+      "sha16": "f4995e1eaf4a3d3c"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/prod_HLLIQX_v2.py": {
+      "sha16": "5c17525a2435b2e7"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/prod_HLPOSM_v2.py": {
+      "sha16": "3078fa535ecf8e79"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/prod_HLPOSX_v2.py": {
+      "sha16": "971669e78643910d"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/prod_HLPX_v2.py": {
+      "sha16": "c4a538a39f1f90ab"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/run_hl_producers_v2.py": {
+      "sha16": "939e9906ddd389f7"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/stage_hl_v2.py": {
+      "sha16": "08c74afb29566e17"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/store_policy_v2.py": {
+      "sha16": "f9e9c9553f2ac2c0"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_account_lookup_v2.py": {
+      "sha16": "8380e749afda7e6a"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_calculation_jobs_v2.py": {
+      "sha16": "dfa5fafa317abe3f"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_day_workflow_v2.py": {
+      "sha16": "01d023dd22e7a55e"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_decimal_reconciliation_v2.py": {
+      "sha16": "14ff6f2542360670"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_grouping_v2.py": {
+      "sha16": "7efd9fd9d5ca3ea4"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_input_cache_v2.py": {
+      "sha16": "81903dd4eb65eeff"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_legacy_HLFLOWX_v2.py": {
+      "sha16": "362ddf7c6fe2260c"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_legacy_HLLIQX_v2.py": {
+      "sha16": "a2f62c33681cf4dc"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_legacy_HLPOSM_v2.py": {
+      "sha16": "dc77918397d0497b"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_legacy_HLPOSX_v2.py": {
+      "sha16": "41724a8ec2d58ee1"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_legacy_HLPX_v2.py": {
+      "sha16": "cc951d8eb9741a0f"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_metric_runtime_v2.py": {
+      "sha16": "f7557f6efef74979"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_parallel_runtime_v2.py": {
+      "sha16": "c68641f4375a476d"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_period_v2.py": {
+      "sha16": "2498c8a50671bca0"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_position_card_mutants_v2.py": {
+      "sha16": "52371bd8492221fc"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_position_jobs_v2.py": {
+      "sha16": "d2fb6a1525defbf6"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_prepared_positions_v2.py": {
+      "sha16": "aff6ca394d440a78"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_runtime_hotpaths_v2.py": {
+      "sha16": "dc1d0c526af1ac13"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_selection_stage_v2.py": {
+      "sha16": "f6067cb73da23763"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_shared_package_v2.py": {
+      "sha16": "d83d2fba37eb89df"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_successors_v2.py": {
+      "sha16": "362d6a806ccaae34"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/tests/test_writer_successor_v2.py": {
+      "sha16": "670145e93d809688"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/validation_policy_v2.py": {
+      "sha16": "e3513dd3ea537044"
+    },
+    "team/RESEARCH/tools/hl_node_read/producers/write_hl_v2.py": {
+      "sha16": "910559ee1265b35f"
+    }
+  },
+  "name": "hl_producers_V2_CANDIDATE",
+  "performance_revision": "P13d historical; A45 performance requires own receipt",
+  "releases": {
+    "team/PRODUCERS/code/producer_runtime/RELEASE_producer_runtime_V1_CANDIDATE.json": "08945d894a2c10b6",
+    "team/RESEARCH/tools/hl_node_read/RELEASE_hl_node_read_V1.json": "81999b8c24dea3bc"
+  },
+  "revision": "OWNER_MAC_WEEKLY_BUILD_V1",
+  "revision_reason": "Owner authorized historical production in existing Mac lab_days; weekly validation; exact numerical kernels unchanged",
+  "runtime": {
+    "interpreter": "${HOME_DIR}/dev/venvs/analyst/bin/python3",
+    "numpy": "2.2.6",
+    "python": "3.11.3"
+  },
+  "scope": "52 reading kernels,12 quality companions, canonical day workflow, independent bounded raw checker, cards and explicit LAB4 route supplement",
+  "status": "UNSIGNED_CANDIDATE",
+  "unpinned_other_tools": {}
+}

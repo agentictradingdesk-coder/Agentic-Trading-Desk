@@ -1,0 +1,164 @@
+{
+ "tool": "paper_trading",
+ "version": "V2.0",
+ "status": "LIVE_PAPER_TRADING_V2_1 (REPLAY2 for STRATEGY, 22 Nov 2026): V2_0 (installed 22 Nov 2026) plus the witnessed Nautilus compare (RPV2B-B1, B2)",
+ "owner_seat": "LIVE4",
+ "answers": "what a strategy (a threshold cross of any registered live metric, long or short, with time-limit and opposite-cross exits) would have done on a sealed day: every decision, fill, fee and the net PnL after fees, point in time (known_at)",
+ "use_when": [
+  "you want to paper-trade a live metric on a sealed lab_days day",
+  "you add a tradable metric (one METRICS.tsv row) or an exit rule"
+ ],
+ "not_for": [
+  "real orders (nothing is ever sent to an exchange)",
+  "live paper trading (S1: the live source is a stub)",
+  "stop loss, take profit, trailing stop, give-back (S2, S3)",
+  "computing metrics (the live layer does)"
+ ],
+ "paths": {
+  "note": "~ is the Mac user's home folder. Machine paths live only in settings/; the paths below are where LIVE4 installs it.",
+  "release": "~/volat_release/Live/paper_trading/current",
+  "github": "~/Documents/GitHub/Trading/Live/paper_trading",
+  "settings": {
+   "every_key": "settings/SETTINGS_EXAMPLE.env",
+   "rule": "KEY=VALUE lines, read as text; paper_trading.sh refuses an unknown key"
+  },
+  "out": {
+   "setting": "OUT",
+   "holds": "paper_trading_<command>_<stamp>/ run folders and PAPER_TRADING_HOME_LEDGER_V1.tsv"
+  },
+  "lab_days": {
+   "setting": "LAB_DAYS",
+   "holds": "the live layer's sealed days <root>/day=<D>/ (PRICE, A1, IND_LIVE, METRICS_LIVE, ALARM_LIVE, LATE), read only"
+  },
+  "metrics": {
+   "file": "METRICS.tsv",
+   "holds": "the metric registry: one row per tradable metric (REGISTER.tsv P01)"
+  },
+  "strategies": {
+   "file": "settings/STRATEGIES_EXAMPLE.tsv",
+   "holds": "the strategies format (REGISTER.tsv P03)"
+  },
+  "track": {
+   "setting": "TRACK_DIR",
+   "holds": "trades_closed.tsv (append-only history), trades_open.tsv, strategy_summary.tsv, kept across runs"
+  },
+  "known_lag": {
+   "setting": "KNOWN_LAG_US",
+   "holds": "required: a PRICE bin is known at te + this (us), in replay and live"
+  }
+ },
+ "commands": {
+  "check": {
+   "usage": "bash <release>/paper_trading.sh check <settings>",
+   "does": "python with numpy, pyarrow, pytest; OUT; LAB_DAYS; FORBID; METRICS.tsv loads; the home's fingerprints (bin/home_v1.py check) and the machine-path scan",
+   "writes": "nothing (prints; ends CHECK OK or CHECK FAILED)"
+  },
+  "units": {
+   "usage": "bash <release>/paper_trading.sh units <settings>",
+   "does": "every suite on planted data: home kit, paths, planted path, null and no look-ahead, registry and round trip, mutants, structure guards, agent files guard, a planted day replayed twice byte-identical; ISOLATION; V2_0: referee plants (8 classes x 5 templates and their twins), hand answers, the no-signal and shuffled-label runs, the case adapter, mutants_v2 (one per guard)",
+   "writes": "OUT/paper_trading_units_<stamp>/ (RESULT.txt last line UNITS PASS|FAIL)"
+  },
+  "replay": {
+   "usage": "bash <release>/paper_trading.sh replay <settings> <day folder> <strategies>",
+   "does": "one sealed lab_days day (<root>/day=<D>) through the engine with this home's METRICS.tsv and the strategies file",
+   "writes": "OUT/paper_trading_replay_<stamp>/ (ledger/decisions.jsonl, fills.jsonl, trades.jsonl, now.json; RESULT.txt) and the strategy track (TRACK_DIR, else the run's track/)"
+  },
+  "release": {
+   "usage": "bash <release>/paper_trading.sh release <settings> <NAME>",
+   "does": "units with FORBID; only on UNITS PASS and ISOLATION OK, RELEASE_<NAME>.json",
+   "writes": "a units run folder, RELEASE_<NAME>.json in the home"
+  },
+  "cases": {
+   "usage": "bash <release>/paper_trading.sh cases <settings>",
+   "does": "the reference decision file \"enter every signal\" from the case homes (CASES_DIR, CASE_LIST filtered to the window first): one long decision per try with a signal, decision time = the signal minute label (the minute END), unit = SIGNALS unit_pct_at_signal",
+   "writes": "OUT/paper_trading_cases_<stamp>/ (DECISIONS.parquet, UNIT_REF.parquet, RESULT.txt last line CASES DONE ...)"
+  },
+  "referee": {
+   "usage": "bash <release>/paper_trading.sh referee <settings> <decisions.parquet> [unit_ref.parquet]",
+   "does": "the referee (SCOPE.md): admits each decision row (refuses STAMP_AFTER_DECISION, UNIT_AFTER_DECISION, SELECTION_AFTER_DECISION, DAY_OUTSIDE_WINDOW, UNIT_MISMATCH and the rest, per row), reads the research 3 s prices through lab3 inside the window, fills at the first bin ending after decision + LATENCY_US, and walks every grid point (TARGETS_U before STOP_U, WINDOWS_MIN) by first touch, a tie = the stop, cost from COSTS, the case rules per grid point",
+   "writes": "OUT/paper_trading_referee_<stamp>/referee/ (ADMITTED.parquet, REFUSED.parquet, TRADES.parquet, SUMMARY.parquet, MANIFEST.json written last); last line REFEREE DONE or REFUSED <CODE>"
+  }
+ },
+ "outputs": [
+  {
+   "file": "<RUN>/ledger/now.json",
+   "is": "per strategy: open positions, closed trades, gross, fees, net PnL after fees",
+   "read_by": [
+    "people",
+    "the UI (later)"
+   ],
+   "source": "code/pt_l4_ledger.py:now_summary"
+  },
+  {
+   "file": "<RUN>/ledger/trades.jsonl",
+   "is": "one line per closed trade with both fills, fees and net",
+   "read_by": [
+    "people"
+   ],
+   "source": "code/pt_l3_fills.py:close_trade;code/pt_l4_ledger.py:Ledger.trade"
+  },
+  {
+   "file": "<RUN>/ledger/fills.jsonl",
+   "is": "one line per paper fill",
+   "read_by": [
+    "people"
+   ],
+   "source": "code/pt_l3_fills.py:entry_fill;code/pt_l3_fills.py:exit_fill"
+  },
+  {
+   "file": "<RUN>/ledger/decisions.jsonl",
+   "is": "one line per decision",
+   "read_by": [
+    "people"
+   ],
+   "source": "code/pt_l3_rules.py:Slot.on_obs;code/pt_l3_rules.py:Slot.on_timer"
+  },
+  {
+   "file": "<TRACK>/trades_closed.tsv",
+   "is": "every closed trade, one row, append-only, with strategy_id and strategy_type",
+   "read_by": [
+    "the UI seat",
+    "people"
+   ],
+   "source": "code/pt_l4_track.py:Track.closed"
+  },
+  {
+   "file": "<TRACK>/trades_open.tsv",
+   "is": "the open positions now, rewritten whole each tick",
+   "read_by": [
+    "the UI seat"
+   ],
+   "source": "code/pt_l4_track.py:Track.tick"
+  },
+  {
+   "file": "<TRACK>/strategy_summary.tsv",
+   "is": "per strategy_id over the whole history: n_trades, wins, losses, sum and mean net bps, sum net USD, last exit te",
+   "read_by": [
+    "the UI seat"
+   ],
+   "source": "code/pt_l4_track.py:summarize"
+  }
+ ],
+ "exit_codes": {
+  "0": "done",
+  "2": "refused (settings, inputs, a strategy or a metric refused: REFUSED <word>)",
+  "3": "a check or a suite failed"
+ },
+ "good_run": {
+  "units": "RESULT.txt last line UNITS PASS | <folder>, ISOLATION OK",
+  "replay": "REPLAY DONE: <n> decisions, <n> fills, <n> trades | <folder>"
+ },
+ "dictionaries": {
+  "files_and_fields": "DATA_DICTIONARY.tsv",
+  "extend": "REGISTER.tsv",
+  "card": "TOOL_CARD.md",
+  "metrics": "METRICS.tsv",
+  "guard": "tests/test_register_v1.py",
+  "exits": "code/pt_l3_rules.py",
+  "track_columns": "code/pt_l4_track.py"
+ },
+ "related": [
+  "Live/live_layer (writes the sealed days read here)",
+  "Live/feed"
+ ]
+}

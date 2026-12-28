@@ -1,0 +1,14 @@
+live file: docs/procedures/MAESTRO_PROCEDURES.md
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/docs/procedures/MAESTRO_PROCEDURES.md	2026-12-08 11:51:38
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/docs__procedures__MAESTRO_PROCEDURES.md	2026-12-09 14:39:03
+@@ -1,7 +1,6 @@
+ # Maestro's procedures (V1.0, 8 Dec 2026)
+ 
+-. The lab owner (TESTLAB seat) chose
++The lab owner (TESTLAB seat) chose
+ Maestro: of the members that run every day it failed most, and when it fails nobody else notices.
+ 
+ **Maestro keeps the crew moving.** Every morning each member has a goal, every flow message is answered with a note,

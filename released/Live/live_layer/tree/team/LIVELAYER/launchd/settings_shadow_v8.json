@@ -1,0 +1,37 @@
+{
+  "feed_root": "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2",
+  "roster_csv": "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/knowledge/roster/ROSTER_20261019.csv",
+  "a1_roster_dir": "${DATA_DRIVE}/judge_scratch/work_ARCH/roots/root_year52r/volat-agent/forensics/knowledge/roster",
+  "out_root": "${HOME_DIR}/volat_store/lab_days_live",
+  "state_dir": "${HOME_DIR}/volat_store/livelayer_shadow/state",
+  "spill_dir": "${HOME_DIR}/volat_store/livelayer_shadow/spill",
+  "poll_s": 0.25,
+  "ckpt_s": 60,
+  "max_gap_s": 120,
+  "seal_at_s": 300,
+  "status_s": 60,
+  "w_default_us": 2000000,
+  "batch_s": 0.1,
+  "match_wait_s": 10.0,
+  "seal_nice": 10,
+  "ram_alarm_mb": 2048,
+  "w_floor_us": 2000000,
+  "w_cap_us": 5000000,
+  "python": "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+  "engine": {
+    "live": true,
+    "c22": "<this home>/tree/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4",
+    "c0_mode": "tl",
+    "ind": true,
+    "flow": true,
+    "bands": true,
+    "bands_cache": "${HOME_DIR}/volat_store/livelayer_shadow/pct_cache"
+  },
+  "env": {
+    "LIVELAYER_C22": "<this home>/tree/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4",
+    "LIVELAYER_SCOUT_ALARMS": "<this home>/tree/team/RESEARCH/tools/alarms",
+    "LIVELAYER_LAB3": "<this home>/tree/team/LAB3/code",
+    "LIVELAYER_FEED_CODE": "<this home>/tree/team/FEED/code",
+    "LIVELAYER_E_PX2": "<this home>/tree/team/PRICES/code/e_px2"
+  }
+}

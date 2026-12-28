@@ -1,0 +1,22 @@
+{
+ "agents_may_write": {
+  "baker": [
+   "ops/incidents/*"
+  ],
+  "scribe": [
+   "ops/incidents/*"
+  ],
+  "tidy": [
+   "ops/tidy/*"
+  ]
+ },
+ "never_written_by_agents": [
+  "data/",
+  "ops/HALT",
+  "ops/running/",
+  "ops/MORNING.toml",
+  "released/",
+  "tools/"
+ ],
+ "why": "the running system's write permissions (book chapter 55): who may write where while the night runs; the owner approves this file by its fingerprint in ops/MORNING.toml (R9)"
+}

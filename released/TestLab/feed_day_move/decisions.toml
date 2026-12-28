@@ -1,0 +1,29 @@
+[[decision]]
+what = 'when a day is finished and may move'
+value = 'a folder day=D directly under src, D before today UTC, a real folder and not a link, MANIFEST.tsv present, and the set of manifest hours equal to the set of SEALED_*.ok hours, whatever their number (short days of 10 or 9 hours move); otherwise WAIT (request rule 1, example 2 second edge, design Meanings decided)'
+source = 'cmsg_01KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+
+[[decision]]
+what = 'which results are WAIT and which REFUSED'
+value = 'WAIT: today or not all hours sealed, union missing when need_union, a file of the day held open. REFUSED: not a day YYYYMMDD in src, a manifest file missing, a file in the day folder that is not a manifest file, a SEALED_*.ok or MANIFEST.tsv, a sha16 mismatch on the Mac, dest free minus the day bytes under min_free_gb_dest, a copy that fails verification. SKIPPED: src/day=D is already the link to dest/day=D and dest verifies (request rules 1 to 8, Output result column)'
+source = 'cmsg_01KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+
+[[decision]]
+what = 'when the Mac copy may be freed'
+value = 'only after the copy in dest/day=D.partial has the same file list, the same size per file, every manifest sha16 recomputed on the dest file with the cache off, and the .ok and MANIFEST.tsv bytes equal, then renamed to dest/day=D; then src/day=D is renamed to .day=D.moving, the link is made and MANIFEST.tsv read through it equals the copy, and only then .moving is deleted; no hold before freeing (request rules 7 to 10, design Meanings decided)'
+source = 'cmsg_01KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+
+[[decision]]
+what = 'the link kind'
+value = 'a symbolic link at src/day=D to the absolute path dest/day=D (design Meanings decided)'
+source = 'cmsg_01KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+
+[[decision]]
+what = 'the receipt form'
+value = 'parquet FEEDMOVE_UTCSTAMP.parquet with the asked columns and types, not TSV, plus the printed last line (design Meanings decided, the owner no text, parquet)'
+source = 'ruling: testlab/rulings/feed_day_move_4.md'
+
+[[decision]]
+what = 'a day whose union stays missing'
+value = 'WAIT each run and the next day still goes on; after 3 runs of WAIT for the union on the same day the reason says so, for Tidy to tell LAYERS (design Meanings decided, lesson L-028)'
+source = 'cmsg_01KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'

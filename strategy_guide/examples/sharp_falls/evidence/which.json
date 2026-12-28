@@ -1,0 +1,79 @@
+{
+ "check": "which",
+ "made": "2026-12-24 09:07",
+ "rule": "7cc0fa4ac0f8",
+ "prices": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+ "tries": 1,
+ "marks": {
+  "4": [
+   "holds",
+   "72 names, and it does not hang on one of them"
+  ]
+ },
+ "says": [
+  "The same trades, sorted by what kind of name it was, in three parts of the same size, after costs.",
+  "                                       trades  separate times  average percent  could be off by  as a condition",
+  "little traded                              81              42            +2.04             1.88  turnover(20) <= 1.628e+07",
+  "between little traded and much traded      81              36            +2.57             1.19  1.628e+07 < turnover(20) <= 5.651e+07",
+  "much traded                                82              41            +4.25             1.68  turnover(20) > 5.651e+07",
+  "calm                                       81              37            +2.98             1.48  wild(20) <= 2.091",
+  "between calm and wild                      81              37            +3.33             1.19  2.091 < wild(20) <= 2.948",
+  "wild                                       82              43            +2.56             2.15  wild(20) > 2.948",
+  "cheap                                      81              42            +2.83             1.84  close <= 24.37",
+  "between cheap and expensive                82              37            +3.20             1.38  24.37 < close <= 72.24",
+  "expensive                                  81              38            +2.85             1.46  close > 72.24",
+  "72 names made trades, 61 of them ended with a win. Without the best one (SADE62) the average is +2.86 percent.",
+  "Your trade would be 0.02 percent of a day's trading in the smallest names (9 of 10 are below that). Over 1 percent you start to move the price yourself."
+ ],
+ "result": {
+  "groups": 9,
+  "rows": [
+   [
+    "little traded",
+    81,
+    2.036361
+   ],
+   [
+    "between little traded and much traded",
+    81,
+    2.573591
+   ],
+   [
+    "much traded",
+    82,
+    4.246033
+   ],
+   [
+    "calm",
+    81,
+    2.981392
+   ],
+   [
+    "between calm and wild",
+    81,
+    3.331751
+   ],
+   [
+    "wild",
+    82,
+    2.563613
+   ],
+   [
+    "cheap",
+    81,
+    2.826975
+   ],
+   [
+    "between cheap and expensive",
+    82,
+    3.196424
+   ],
+   [
+    "expensive",
+    81,
+    2.845544
+   ]
+  ],
+  "names": 72
+ }
+}

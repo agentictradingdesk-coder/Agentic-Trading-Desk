@@ -1,0 +1,4 @@
+# KNOWN_NEWS_GAPS_V1 (LAYERS, 16 Oct 2026, PAPER F258) = the draft KNOWN_NEWS_GAPS_V1_DRAFT.tsv dc00e2e79c0941df with ONLY the ruled rows, each ruled by ARCH 15:31:42Z (GDELT 404 at the source, job 13324 receipt team/ARCH/notes/receipts/q_13324/PROBE.tsv 09a5ee97f7f0fab5; a re-pull cannot help); the V31B news guard counts these slots present; the readers keep them empty (prod_reader_news_v1 MISSING, prod_Z2_v2 STAMP_MISSING). A new gap = a new list and ARCH's ruling.
+slot	status	why	ruling
+20260126030000	MISSING	the manifest row: MISSING, no sha, no rows	ARCH 15:31Z KNOWN GAP: GDELT 404 (13324 09a5ee97f7f0fab5)
+20260509233000	MISSING	the manifest row: MISSING, no sha, no rows	ARCH 15:31Z KNOWN GAP: GDELT 404 (13324 09a5ee97f7f0fab5)

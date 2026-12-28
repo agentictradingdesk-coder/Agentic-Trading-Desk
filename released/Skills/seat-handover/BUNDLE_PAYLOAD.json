@@ -1,0 +1,118 @@
+{
+  "files": [
+    {
+      "bytes": 3983,
+      "path": "ARCHITECTURE.md",
+      "sha256": "90639b955c5c2b12610479cfd6b0ddbb177dc4a10463eaab00d8f291c27c0671"
+    },
+    {
+      "bytes": 555,
+      "path": "CHANGELOG.md",
+      "sha256": "8f02436b6ba5c3726965e1de62b040fc2d74b3a90b31262d844e61871c149bdb"
+    },
+    {
+      "bytes": 1340,
+      "path": "DATA_DICTIONARY.tsv",
+      "sha256": "a31655a55dbb906d085229bda1d50e6148fb4ddb52d735931812f41dc0aa38d5"
+    },
+    {
+      "bytes": 4885,
+      "path": "README.md",
+      "sha256": "63d76b7c9c58fc62c8007776b24d11018d730ee7f2bf52c1e9d0b9cb965b332e"
+    },
+    {
+      "bytes": 2511,
+      "path": "RELEASE_CHECKLIST.md",
+      "sha256": "9930ab319c045d31f489bc795bc642ef60b098e9a8678e185d80bd044a91da14"
+    },
+    {
+      "bytes": 1534,
+      "path": "RUN_PROOF.md",
+      "sha256": "5a19f9e8569358134071b5137ca8e227e8ebf66f7187a4aaee822cf9d21b6fec"
+    },
+    {
+      "bytes": 1042,
+      "path": "SCOPE.md",
+      "sha256": "7697d9f2cce86856eab2a29de13b489164d21b5024938b9664ec8709f82236aa"
+    },
+    {
+      "bytes": 399,
+      "path": "SEATS.tsv",
+      "sha256": "bead30ecc6edeb33fca72ae728b5d8b5d2a9a79fd389e0e32ab4b4e9406c070b"
+    },
+    {
+      "bytes": 12475,
+      "path": "SKILL.md",
+      "sha256": "3c120e15c3d40fb43aa6413748be38b5df809eb234cddcba8cdabef742ea1b28"
+    },
+    {
+      "bytes": 573,
+      "path": "prompts/CHANGELOG.tsv",
+      "sha256": "5836c92a62f1696d22ef5a9b2753503d475291a41d5f045675a575462bc18591"
+    },
+    {
+      "bytes": 4504,
+      "path": "prompts/HANDOVER_V2.md",
+      "sha256": "892ca41ae204f58c13274aaaf46de4102b19d2e5cd363baf6495921967854ce3"
+    },
+    {
+      "bytes": 3311,
+      "path": "prompts/README.md",
+      "sha256": "4830fe3f2f0d216dc6ed24c1d9b2e88dcbae9db439d6fa588650cf0dd646a05f"
+    },
+    {
+      "bytes": 5190,
+      "path": "prompts/TAKEOVER_V2.md",
+      "sha256": "eb7f5d8b13dc2872ff16935984a4960ec8f64dddbf58362a6f0ea1e79559ff09"
+    },
+    {
+      "bytes": 76762,
+      "path": "scripts/handover_v1.py",
+      "sha256": "4e1daa345b970af47fff221a1a75a7f265681e7b965a7de859238c49b310ad72"
+    },
+    {
+      "bytes": 5448,
+      "path": "scripts/mutants_handover_release_gpt.py",
+      "sha256": "f924f23031421a195ba55182f797bfa205a8b80fa34c77aba97c41d3886573c5"
+    },
+    {
+      "bytes": 6130,
+      "path": "scripts/mutants_handover_v1.py",
+      "sha256": "df62ba3d332853510927f9cea1f50cd6b582b17bc8a600af1991822eac06315b"
+    },
+    {
+      "bytes": 10072,
+      "path": "scripts/test_handover_diagnostics_gpt.py",
+      "sha256": "1cc61d0693e8316eadd2801a9e1cfddda1926566e0944c188271c1a0162fd391"
+    },
+    {
+      "bytes": 17714,
+      "path": "scripts/test_handover_release_gpt.py",
+      "sha256": "d7dfb3430a4304bde5b710a3bec53325af6f46d0ad04e119331d272cbae31af7"
+    },
+    {
+      "bytes": 4581,
+      "path": "scripts/test_handover_runner_status_gpt.py",
+      "sha256": "210bd23b0769d0d90ec4902db248e95e6859505bd0c93b3afc4f21c0b9e55339"
+    },
+    {
+      "bytes": 38785,
+      "path": "scripts/test_handover_v1.py",
+      "sha256": "eff6b8c8163156797f852f5aee17946405859a4f72bd4238b22cbaa7ef5f84ff"
+    },
+    {
+      "bytes": 4377,
+      "path": "scripts/test_verify_bundle.py",
+      "sha256": "af1aca29854f663c43e390f642a7ee23fbb6fe8b2bfd594daf9c1ff19ef1194d"
+    },
+    {
+      "bytes": 5123,
+      "path": "scripts/verify_bundle.py",
+      "sha256": "498766043c7000ec7e7439c4434c47e0ee4e9078ab1cda5b098bf27303aebff1"
+    }
+  ],
+  "kind": "HANDOVER_PAYLOAD_V1",
+  "scope": "Mac-host cooperative seat handover and metadata takeover; M7, broad M8 and direct cross-VM writers deferred",
+  "utc": "2026-11-05T11:11:09Z",
+  "version": "1.5"
+}

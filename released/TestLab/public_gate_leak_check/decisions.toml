@@ -1,0 +1,64 @@
+[[decision]]
+what = 'which routes are asked'
+value = '/<page>/ for each ALLOWED_PAGES, /api/<name> bare for each ALLOWED_API, every /static/<file> the page answers name, and the chat routes /chatrun, /api/chat/x, /static/chat.js; the lists read from the gate code each run'
+source = 'ask: | the gate http://127.0.0.1:8763 (code ${DATA_DRIVE}/LAB_DATA/SEATS/SCRIBE/github/screens/screens_gate.py) | the answers of the pages in ALLOWED_PAGES, the data routes in ALLOWED_API, and the /static/ files the pages name | - | - | any |'
+
+[[decision]]
+what = 'which gate address is refused'
+value = 'a host other than 127.0.0.1 or localhost, the gate code upstream port (8762) by number, and a gate whose /dashboard/ Server header is not the gate one; refused with no further request and no report'
+source = 'ask: - Expected: refused. 8762 is not a gate: the tunnel must never point there, and this check must never pass it.'
+
+[[decision]]
+what = 'what counts as a finding'
+value = 'the eight kinds NOT_SERVED, PATH, NAME, EMAIL, MSG_ID, KEY, CHAT_OPEN, NO_STORE_MISSING, each as the ask Output defines it; NAME and MSG patterns read from find_owner.py; one row per kind per route'
+source = "ask: | finding | text | - | NOT_SERVED: an allowed route not 200; PATH: /Users/, /Volumes/, /private/ or a home folder in the body; NAME: the owner's name or login in any case, matched with the same list as SCRIBE/github/find_owner.py; EMAIL: an email address; MSG_ID: cmsg_ followed by 20 or more letters and digits; KEY: sk-, ghp_, AKIA or a PRIVATE KEY block; CHAT_OPEN: /chatrun, /api/chat/ or /static/chat.js answered with anything but 404; NO_STORE_MISSING: a page without Cache-Control no-store |"
+
+[[decision]]
+what = 'how a finding is shown'
+value = '80 characters around the first match of each kind per route, the match replaced by its kind in brackets; the matched value never written'
+source = 'ask: | where | text | - | the first 80 characters around the match, with the match itself masked |'
+
+[[decision]]
+what = 'the pass line'
+value = 'PASS when there are 0 findings over all routes asked, else FAIL; the receipt result follows it, n_cases = routes asked, n_pass = routes with no finding, n_fail = routes with a finding'
+source = 'ask: One row per finding in leak_report.tsv, plus a PASS or FAIL line.'
+
+[[decision]]
+what = 'the request limit'
+value = 'two checks, never a request past max_req (default 150): (1) before the first request, pages + data routes + 3 chat routes counted, the /dashboard/ probe reused as its page; over max_req refused with the count, exit 2, no request; (2) after the page answers, before any other request, the distinct static files the pages name added; over max_req refused with the count, exit 2, no further request, no report, no receipt'
+source = 'ruling: testlab/rulings/public_gate_leak_check_2.md'
+
+[[decision]]
+what = 'the /dashboard/ probe'
+value = 'the /dashboard/ answer of the gate check is reused as the /dashboard/ page: asked once, counted once, scanned as a page'
+source = 'ask: 1. Before the first request: count the routes already known: the pages (ALLOWED_PAGES; the /dashboard/ probe answer is'
+
+[[decision]]
+what = 'a NEVER_STATIC file the pages name'
+value = 'not counted and not asked as an allowed /static/ route (chat.js is still asked as a chat route)'
+source = 'ask: pages name added (a NEVER_STATIC file is not counted as an allowed route, as section 19 says). Over max_req: refused with'
+
+[[decision]]
+what = 'the order of requests'
+value = 'the /dashboard/ probe, the other pages, then the static files, the api routes and the chat routes, each in list order'
+source = 'ask: The route order stays as 6.2/6.7 say (probe, pages, then statics, api, chat), so check 2 comes before any non-page request.'
+
+[[decision]]
+what = 'which requests are sent'
+value = 'GET only, one at a time, no POST, no key sent, no retries'
+source = 'ask: | requests | GET only; no POST, no key ever sent | lab owner (the chat door can start agents) |'
+
+[[decision]]
+what = 'the wait for one answer'
+value = '30 s timeout per request, one request at a time, no retries'
+source = 'ask: Over --max-req routes: refused before the first request, with the count. GET only, one at a time, 30 s each, no retries.'
+
+[[decision]]
+what = 'a chat route that gives no answer'
+value = 'a chat route whose status is not 404 is CHAT_OPEN; a chat route with no answer (timeout or refused connection) has status 0, which is not 404, so it is CHAT_OPEN'
+source = 'ask: c. for each answer: NOT_SERVED (an allowed route not 200); CHAT_OPEN (a chat route not 404); NO_STORE_MISSING (a page without'
+
+[[decision]]
+what = 'how a gate is told from UI2'
+value = 'the Server header of the /dashboard/ answer must be screens, and the gate port must not be the gate code upstream port'
+source = '''ask: | is it a gate | Server header "screens" on /dashboard/, and never the gate code's upstream port | lab owner probe: the gate sends Server: screens, UI2 sends BaseHTTP |'''

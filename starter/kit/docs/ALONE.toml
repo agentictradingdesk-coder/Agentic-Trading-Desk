@@ -1,0 +1,42 @@
+# Why may it run alone? One page (book chapter 62; tools/alone.py). Only the owner changes it, and only the owner signs it.
+#
+# "Nothing has gone wrong so far" is not a reason. After 20 quiet days you can be fairly sure of one thing only: it goes wrong less often
+# than once a week. So write down what can go wrong at worst, and why it cannot be worse than that. Then:
+#   python3 tools/alone.py check      is the page whole?
+#   python3 tools/alone.py sign       every proof once more, and then your word
+#   python3 tools/alone.py prove      every morning, by the clock (a step for the keeper stands in tools/proc/procedures/caretaker.toml)
+# Until it is signed, and on every day on which one proof is missing, tools/alone.py says no to everything that makes things bigger.
+# starter/examples/three_weeks in the kit's own folder has a page that is filled in.
+
+# The sentence on top: whatever goes wrong, what is the worst of it? Everything below has to prove this one sentence. Not "it is safe",
+# because nobody can check that.
+claim = ""
+at_most = ""                 # with a number: money, letters sent, orders printed, hours lost
+first_day = ""               # 2027-02-06
+last_day = ""
+time_zone = "UTC"            # for example "Europe/London": the day begins at midnight where you live
+minutes = 10                 # one proof may take this long
+
+# What nobody can answer. It is said first and aloud, and you sign it with the rest.
+open = []
+
+# What it may do while you are away. One rule for all three: what makes things smaller may happen by itself, what makes them bigger
+# waits for you. The names are yours; a program asks for them: python3 tools/alone.py may <name>
+[may]
+by_itself = []               # always, also when this page is no longer good: "stop-a-job", "back-to-yesterday"
+on_a_good_day = []           # would need your yes, except on a day on which this page is good: "send-the-order"
+only_you = []                # always waits: "change-a-price", "start-a-new-job"
+
+# One block for each reason.
+#[[because]]
+#id = "purse"
+#because = "There are only 200 dollars in the account"
+#kind = "it cannot"                  # "it cannot" or "it is locked in". Two other kinds are written down and crossed out, because
+#                                    # nothing may rest on them: "it does not want to", "somebody says so"
+#proof = ["python3", "tools/my_purse.py"]     # a command of yours: exit 0 when it is true. [] = only you can renew it
+#                                    # three are there already: tools/knock.py (every locked door, tried for each agent), tools/key_check.py, and
+#                                    # ["python3", "tools/big_button.py", "tried", "7"]: pressed this week, and everything stood still
+#good_for_days = 1                   # 1: only on the day on which it was done
+#unless = "somebody puts more in"    # what would make it false?
+#answer = "that needs the key to the bank, and the key is in the safe"        # or "open": then it goes on the list that you sign
+#looked = "5 February, Nitpick: the key is in the safe"                       # who went there and looked, and what they saw

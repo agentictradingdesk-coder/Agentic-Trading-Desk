@@ -1,0 +1,54 @@
+[[decision]]
+what = 'main_up'
+value = 'OK when one TCP connect to host:ssh_port succeeds within 3 s; DOWN otherwise; detail = connect time in ms. Cited: ASK.md Job 1 (one TCP connect to its SSH port, 3 s timeout) and lab owner ruling 1 point 3 (detail the connect time in ms)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'recorder late'
+value = 'each of the three parts (part_main, part_trade, part_book, last line of today health file) is judged alone; the oldest last row decides the age; DOWN when that age is over 90 s at the round time, or any line in any part conns has frames 0; detail names the part, e.g. "book 114 s", or the part and the line with 0 frames. Cited: ruling 2 point 3, ASK.md Meanings decided 1 and Job 2'
+source = 'ruling: testlab/rulings/mac_watchdog_2.md'
+
+[[decision]]
+what = 'paper quiet'
+value = 'DOWN when run.log mtime is over 300 s old at the round time and its last line is not a known idle line (the idle lines are a settings list); detail = age in s. Cited: ASK.md Meanings decided 2 and Job 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'live late'
+value = 'DOWN when the largest as_of_us inside all day=YYYYMMDD/*.last.json of today (UTC) is over 180 s old at the round time; the newest export is the one with the largest as_of_us, not the newest mtime; detail = age in s. Cited: ruling 2 point 1, ASK.md Meanings decided 3 and Job 4'
+source = 'ruling: testlab/rulings/mac_watchdog_2.md'
+
+[[decision]]
+what = 'at the threshold'
+value = 'an age equal to the threshold is OK (90, 300, 180 s); DOWN only when over it; age = floor(round time - reading time) in whole seconds. Cited: ASK.md Job 2 (at most 90 s old) and Meanings decided 1-3 (over 90 s old)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which day'
+value = 'the files read are those of the UTC day of the round time: health_YYYY-MM-DD.jsonl and export day=YYYYMMDD; a missing file of today makes that check DOWN with detail missing. Cited: ASK.md Data it reads (days allowed: today; utc row stamps)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'since'
+value = 'the time of the last good reading the check can see (recorder: the oldest part last row utc; paper: run.log mtime; live: the largest as_of_us; main_up: the round time of the last successful connect kept in the state file); the round time when no good reading is seen; a state file keeps since across rounds. Cited: ruling 1 point 1'
+source = 'ruling: testlab/rulings/mac_watchdog_1.md'
+
+[[decision]]
+what = 'checks that cannot be read'
+value = 'when main_up is DOWN (no ssh is run) or the one ssh command fails or passes 10 s, recorder, paper and live are written DOWN with detail "not read" in stdout and the status json, since kept from the state file; they write no log row and call no alert, and the state file keeps their last judged state; only main_up DOWN, or an "ssh" row DOWN when the host answers but ssh fails, logs and alerts (one power loss = one alert); once readable again each check is judged normally and alerts on its own change against its last judged state. The ssh row is a log and alert row only (stdout and status json keep the four rows of answers.toml). Cited: ruling 2 point 2'
+source = 'ruling: testlab/rulings/mac_watchdog_2.md'
+
+[[decision]]
+what = 'when to alert'
+value = 'one tsv log row and one call of the settings alert command (empty = log only) per check (main_up, recorder, paper, live, ssh) whose judged state differs from the state file; a first round with no state file counts every DOWN check as a change and an OK check as no change; a repeated DOWN calls nothing; a not read row is never a change. Cited: ruling 1 point 2 and ruling 2 point 2'
+source = 'ruling: testlab/rulings/mac_watchdog_1.md'
+
+[[decision]]
+what = 'alert call limit'
+value = 'the alert command is run without a shell, with the row words check state since detail as arguments, cut at alert_timeout_s (settings, default 2 s) so a round stays under 15 s; a failed or cut call is written to stderr and the round goes on. Cited: ASK.md Accepted when 3 (a round under 15 s) and Job (calls the alert command named in its settings)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'refusal'
+value = 'settings whose alert command is not in the settings allow_list, with any read path not equal to or inside the four read paths, with an unknown key, or with a host or ssh_user that is not a plain name (letters, digits, dot, dash, underscore, not starting with a dash) are REFUSED: exit 2, no connect, no ssh, no alert call, nothing written. Cited: ruling 1 point 4, ASK.md Example 3 and Meanings decided 5'
+source = 'ruling: testlab/rulings/mac_watchdog_1.md'

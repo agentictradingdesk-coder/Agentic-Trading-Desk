@@ -1,0 +1,9 @@
+{
+  "name": "strategy-guide",
+  "description": "From a trading idea to a strategy, or to an honest no. It asks the twelve questions that have to be answered, answers them with your own prices, counts every try, and keeps the last part of the prices locked for one final test.",
+  "author": { "name": "Agentic Trading Desk" },
+  "homepage": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk/tree/main/strategy_guide",
+  "repository": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk",
+  "license": "MIT",
+  "keywords": ["strategy", "backtest", "research", "data analysis", "statistics"]
+}

@@ -1,0 +1,18 @@
+{
+ "area": "Learning_Loop",
+ "edition": "CLASSIFY_LINE_V2_1",
+ "files": {
+  "ARCHITECTURE.md": "ce79b8cce35a7140",
+  "README.md": "0ff9ec08b92fd078",
+  "SCOPE.md": "25b3b983d453336b",
+  "TOOL_CARD.md": "19c961fa0956b28b",
+  "tree/team/SCOUT/pack_kit/classify_line_v2/classify_line_v2.py": "9b148b9a9c3b99e6",
+  "tree/team/SCOUT/pack_kit/classify_line_v2/tests/test_classify_line_v2.py": "f207d3bd6b2afcc6"
+ },
+ "owner": "SCOUT",
+ "released_by": "SCO-A160",
+ "staged_by": "SCO-A160",
+ "tool": "classify_line",
+ "utc": "2026-11-06T18:38:53Z",
+ "public_copy": "names and paths were made neutral, so the sums were made again"
+}

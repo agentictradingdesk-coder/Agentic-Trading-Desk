@@ -1,0 +1,53 @@
+{
+ "contract_version": 1,
+ "status": "Live/live_inputs LIVE_LIVE_INPUTS_V0_12 (released; values not yet compared with research live, README): shown as TEST. Columns from its DATA_DICTIONARY.tsv; cadence below in numbers from LIVE4's draft note (hb/LIVE4.txt 2026-11-02T19:37:14Z)",
+ "store": "live_inputs",
+ "owner": "LIVE4",
+ "setting": "U2_LIVE_INPUTS",
+ "producer": "~/volat_release/Live/live_inputs/current (OUT)",
+ "owner_doc": "Live/live_inputs DATA_DICTIONARY.tsv, README.md",
+ "ui_readers": [
+  "team/UI2/code/u2_readers/live_cadence.py",
+  "team/UI2/code/u2_readers/live_now.py"
+ ],
+ "files": [
+  {
+   "glob": "day=*/export_*.tsv",
+   "min_count": 1,
+   "max_age_s": 180
+  },
+  {
+   "glob": "day=*/TICKS_*.tsv",
+   "min_count": 1,
+   "max_age_s": 180
+  },
+  {
+   "glob": "day=*/GAPS.tsv",
+   "min_count": 0
+  }
+ ],
+ "notes": [
+  "export_HH.tsv, tab separated, no header: code, coin (or MARKET), as_of_us, known_at_us, value (NaN when empty), stale, side (empty), empty_reason.",
+  "known_at_us is the moment the value was published.",
+  "TICKS_HH.tsv, no header: tick_us, producer, count, compute_ms, published_us. Compute per tick = sum of compute_ms per tick_us. C1_fine rows are the 5 s tick.",
+  "Cadence: C1.S01, S08 and X1.COST.S01 5 s; C1.S02, S09, A1.S03, S04, S07 30 s; the rest 60 s.",
+  "It stops for a few minutes at each restart while it reloads; a gap is an empty stretch, never a held value.",
+  "V0_12 (3 Nov): GAPS.tsv per day, the minutes the process wrote nothing and why, never backfilled; read by the UI (u2_readers/live_now.gaps)."
+ ],
+ "cadence_s": {
+  "5": [
+   "C1.S01",
+   "C1.S08",
+   "X1.COST.S01"
+  ],
+  "30": [
+   "C1.S02",
+   "C1.S09",
+   "A1.S03",
+   "A1.S04",
+   "A1.S07"
+  ],
+  "rest": 60
+ },
+ "cadence_note": "The contract note in numbers; the register METRICS_V1 goes first, this holds for codes it does not list (X1.CTXP.*). On 2 Nov 20:25Z the register agrees on every code it lists."
+}

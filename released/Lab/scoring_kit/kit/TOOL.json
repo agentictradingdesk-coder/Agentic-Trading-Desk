@@ -1,0 +1,21 @@
+{
+  "name": "scoring_kit",
+  "version": "0.3",
+  "approved_seal_utc": "2026-06-01T00:00:00Z",
+  "entrypoint": "scoring_kit_v0_3.py",
+  "cards": [
+    "anchor",
+    "onset"
+  ],
+  "commands": [
+    "check",
+    "run",
+    "read",
+    "selftest",
+    "units",
+    "replay"
+  ],
+  "owner": "STRATEGY",
+  "status": "review candidate",
+  "python": "3.11"
+}

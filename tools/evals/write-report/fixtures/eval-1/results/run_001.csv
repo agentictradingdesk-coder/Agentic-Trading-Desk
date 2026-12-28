@@ -1,0 +1,3 @@
+study,coin,month,measure,value,unit,n_events,source
+eval-1,BTC,ALL,bounce_within_15m,58.0,pct,412,data/tables
+eval-1,BTC,ALL,bounce_ordinary,52.0,pct,5000,data/tables

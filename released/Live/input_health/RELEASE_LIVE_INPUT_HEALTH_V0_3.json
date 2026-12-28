@@ -1,0 +1,31 @@
+{
+ "release": "LIVE_INPUT_HEALTH_V0_3",
+ "tool": "Live/input_health",
+ "owner": "LIVE4",
+ "built_by": "LIVE4 lane STRAT",
+ "built_utc": "2026-11-06T22:34:12Z",
+ "why": "GPT REVIEW 05875c8073ae5efc M1-M7 fixed with tests (strategy layer step 1); one review rule of the owner",
+ "paper_only": true,
+ "files": {
+  "ARCHITECTURE.md": "8e2df8f5e6a33b80",
+  "CHANGELOG.md": "17ced485ad3d3a0c",
+  "DATA_DICTIONARY.tsv": "b20e7431197d7d7c",
+  "README.md": "89ef953161d64d23",
+  "REGISTER.tsv": "0f053436ddff01c2",
+  "TOOL.json": "96f0dc8a1da2d86f",
+  "TOOL_CARD.md": "6e9f92e0492a7871",
+  "code/contract.py": "9aa916deb1da1547",
+  "code/health_core.py": "09c61f18e05508fd",
+  "contracts/INPUT_CONTRACT_V1.tsv": "182d4768f656a213",
+  "contracts/INPUT_CONTRACT_V2.tsv": "436d58d480b8adcf",
+  "input_health.sh": "b197cda2a7650ad7",
+  "settings/SETTINGS_EXAMPLE.env": "1bca02c24e473e80",
+  "strategies/EXAMPLE.json": "021637dec7515c82",
+  "tests/mutants.py": "9def851b27d88c6a",
+  "tests/oracle_check.py": "11e8a3c9025c6e2d",
+  "tests/test_health_core.py": "1449f16cf425824f",
+  "tests/test_register_v1.py": "3f0967ad1a917375",
+  "tests/test_review_m1_m7.py": "9441e04de185f5e3"
+ },
+ "public_copy": "names and paths were made neutral, so the sums were made again"
+}

@@ -1,0 +1,34 @@
+{
+ "doc": "intel_day_tool V1.0 (QUANT 30 Oct 2026): the only changes made to copied files. Each old text occurs exactly once in the dev source; bin/home_v1.py vendor refuses otherwise. Every change replaces a machine path by a setting token @KEY@.",
+ "patches": {
+  "tree/team/RESEARCH/tools/intel_dashboard/settings/intel_day_v3.json": [
+   {
+    "old": "\"lab_root\": \"${HOME_DIR}/volat_store/lab_days\"",
+    "new": "\"lab_root\": \"@LAB_DAYS@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings with this machine's path from settings/SETTINGS_<machine>.env (LAB_DAYS)"
+   },
+   {
+    "old": "\"out_dir\": \"${HOME_DIR}/volat_store/intel_days_v3\"",
+    "new": "\"out_dir\": \"@INTEL_OUT@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings with this machine's path from settings/SETTINGS_<machine>.env (INTEL_OUT)"
+   },
+   {
+    "old": "\"news_root\": \"${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/news_class_v1\"",
+    "new": "\"news_root\": \"@NEWS_ROOT@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings with this machine's path from settings/SETTINGS_<machine>.env (NEWS_ROOT)"
+   },
+   {
+    "old": "\"root\": \"${HOME_DIR}/volat_store/live_hl/days\"",
+    "new": "\"root\": \"@LIVE_HL@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings with this machine's path from settings/SETTINGS_<machine>.env (LIVE_HL)"
+   }
+  ],
+  "tree/team/RESEARCH/tools/intel_dashboard/tests/test_intel_day_v3.py": [
+   {
+    "old": "S['v3'].get('live_overlay', {}).get('root') == '${HOME_DIR}/volat_store/live_hl/days'",
+    "new": "S['v3'].get('live_overlay', {}).get('root') == '@LIVE_HL@'",
+    "why": "the test reads the home settings, whose live root is the token (the run settings get the path)"
+   }
+  ]
+ }
+}

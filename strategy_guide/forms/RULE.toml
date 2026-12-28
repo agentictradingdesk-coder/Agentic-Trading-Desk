@@ -1,0 +1,47 @@
+# The rule, one part for each question on the map. "words" is for people, "if" is for the programs.
+# Everything an "if" may say: python3 guide.py words        An empty "if" means: always.
+
+[trade]
+direction = "buy"             # "buy" wins when the price rises, "sell first" wins when it falls
+
+[event]                       # 1. What happens exactly?
+words = ""
+if = ""                       # for example: change(1) <= -8 and volume_ratio(20) >= 2
+why_this_try = ""             # why this rule and not the one before, written before you look (it goes into TRIES.tsv)
+
+[why]                         # 2. Why does it pay, and who is on the other side?
+words = ""
+other_side = ""
+then_also = ""                # if the reason is right, what else must be true?
+then_also_if = ""             # the same for the program: the trades where this is true must do better than the rest
+
+[when]                        # 3. When does it work, and when not?
+words = ""
+if = ""                       # for example: market(change(50)) > 0
+
+[which]                       # 4. Which ones?
+words = ""
+if = ""                       # for example: turnover(20) >= 5000000
+
+[enter]                       # 6. When do you get in?
+words = ""
+at = "next open"              # "next open" or "next close"
+
+[leave]                       # 7. When do you get out, winning or losing?
+words = ""
+after_steps = 5
+stop_percent = 0              # out when it is this far against you, 0 is no stop
+target_percent = 0            # out when it is this far for you, 0 is no target
+
+[cost]                        # 8. What does it cost?  Fee, half the gap between buyers and sellers, and what slips away.
+words = ""
+percent_per_side = 0.0
+borrow_percent_a_year = 0.0   # only for "sell first": the price of borrowing
+
+[size]                        # 9. How much in each trade, and how many at once?
+words = ""
+percent_of_money_per_trade = 0
+at_once = 0
+
+[stop_using]                  # 12. When do you stop using it?
+words = ""

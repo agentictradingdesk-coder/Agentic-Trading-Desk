@@ -1,0 +1,9 @@
+# Architecture of edition 0.3
+
+The entry point checks the release inventory, interpreter, package versions and one settings file. Code and test dependencies are local. Callers supply Parquet data and a new destination. A card declares its input columns, clocks, question and table formats. Add a module to scorecards, tests and a new release inventory to add a card. The writer requires no change for a new table name.
+
+The shared reader opens the full input set, examines the clock statistics on every file before loading rows, and retains those descriptors for reading and hashing. Each card validates relationships after reading. The anchor uses the portable fair scorer and two numerical routines from the identified upstream sources. The onset card derives labels and open-minute rosters separately from the forecast. Its action and probability ledgers have separate denominators.
+
+An exclusive directory claim gives one writer ownership of a run. Each payload is created exclusively. A deterministic ledger records run identity. COMPLETE.json is renamed into place last. Consumers use read to check its checksum, file roster, hashes and release identity. A crash can leave an incomplete run. Retry with a fresh folder. File hashes establish identity under the trusted release hash. They do not authenticate a malicious publisher or establish the truth of upstream clocks.
+
+Identity covers the release files, settings bytes, interpreter, version-locked packages, file-backed imported modules, evaluator and prediction files, and the recorder admission when configured. Built-in modules come from the interpreter. A regenerated release inventory denotes a different edition for verification. Receipts record the underlying hash separately from paths. Tests and replay take their data from the declared fixture or replay origin.

@@ -1,0 +1,65 @@
+{
+ "contract_version": 2,
+ "status": "V2 1 Nov 2026: LAYERS ruling (hb/LAYERS.txt 2026-11-01T08:57:22Z, PASS WITH ITEMS, RULINGS_V1.md 27)",
+ "store": "lab_days",
+ "owner": "LAYERS",
+ "setting": "U2_LAB_DAYS",
+ "producer": "LAYERS daily build (lab3 edition 3 writers)",
+ "owner_doc": "team/LAB3/LAB3_ARCH_V1.md section 14; FORMAT.json at the store root",
+ "ui_readers": [
+  "team/UI2/code/u2_lab3day.py (through tree/team/LAB3/code/lab3: days, tb, bins, catalog, asof)",
+  "team/UI2/code/u2_faces/dashboard.py day_builds()"
+ ],
+ "days": {
+  "pattern": "day=<D>",
+  "ignore": [
+   ".aside_",
+   ".lock"
+  ],
+  "due_hours": 3,
+  "late": "WARN",
+  "no_gaps_days": 7,
+  "check_last": 2
+ },
+ "parts": {
+  "format_file": "FORMAT.json",
+  "format_equals": {
+   "edition": 3,
+   "store": "lab_days"
+  },
+  "index": "index.json",
+  "index_require": [
+   "aside",
+   "built_utc",
+   "code_sha16",
+   "day",
+   "format",
+   "inputs",
+   "part",
+   "readings"
+  ],
+  "must_have": [
+   "PRICE"
+  ],
+  "ignore": [
+   ".aside"
+  ]
+ },
+ "notes": [
+  "index keys: AT LEAST these 8 (every part holds them); parts carry more (PRICE bins, rows, sources; PCT tables; BAND bands, of_part; BASE seal, coins): extra keys are allowed (LAYERS 1b).",
+  "The DAY is complete when LAYERS' marker notes/built/BUILT_<D>.ok exists (built_marker_v2, 131 parts); a part's index.json covers that part only (LAYERS 2).",
+  "A day can be BUILT with named holes (FU/MISSING_HOURS_<D>.tsv, later HOLES_<D>.tsv, ruling 27): the UI names them; the check does not fail on them (path to add when LAYERS fixes it).",
+  "A late day is a WARN (a recorder hole can delay a day, LAYERS 1d); a missing older day in 7 FAILs.",
+  "LAYERS runs this check in the night chain after the marker, before done (daily_chain V1.2)."
+ ],
+ "roots": {
+  "built": {
+   "default": "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAYERS/notes/built"
+  }
+ },
+ "marker": {
+  "root": "built",
+  "file": "BUILT_<D>.ok",
+  "late": "WARN"
+ }
+}

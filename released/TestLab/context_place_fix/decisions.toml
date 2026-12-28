@@ -1,0 +1,24 @@
+[[decision]]
+what = "which minute is the last in every price picture window"
+value = "minute t itself: the window holds minutes t-W .. t and includes the close of minute t (t = minute END, its close is known at t)"
+source = "ruling: testlab/rulings/context_place_fix_3.md"
+
+[[decision]]
+what = "net and the path points of the window"
+value = "path_stats and numbers take the window ending at minute k (x[k-W..k]) and net = x[k] - x[k-W], instead of lag 1"
+source = "ruling: testlab/rulings/context_place_fix_3.md"
+
+[[decision]]
+what = "rank columns (rank, crank, erank)"
+value = "recomputed with V0_1's frozen rank FR from the new values, with the same rank days as V0_1 per window"
+source = "ruling: testlab/rulings/context_place_fix_3.md"
+
+[[decision]]
+what = "the volatility, liquidity and events groups"
+value = "left as V0_1 unless the same one-minute lag is proven there; the check and its result go in the receipt"
+source = "ruling: testlab/rulings/context_place_fix_3.md"
+
+[[decision]]
+what = "the first minute of a day"
+value = "its window crosses midnight and uses the previous day's last minutes; NaN only when the previous day is not allowed"
+source = "ruling: testlab/rulings/context_place_fix_3.md"

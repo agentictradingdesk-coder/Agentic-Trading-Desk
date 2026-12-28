@@ -1,0 +1,517 @@
+# Which chapters of the book each file or folder of this repository belongs to. The first chapter is its home. The page
+# docs/BOOK_MAP.md is made from this table and docs/BOOK_MAP.tsv: python3 tools/building/book_map.py build
+# Everything the next lines name must have a chapter; the check fails when something new has none.
+# every: tools/*.py tools/*.sh tools/*/*.py tools/*/*.sh .claude/hooks/*.py .claude/skills/*/SKILL.md
+# every: released/*/*/README.md docs/*.md docs/*.toml docs/*.tsv docs/system/*.md docs/procedures/*.md ops/*.toml book_runs/*.py book_runs/ch*
+path	chapters	what it does
+tools/building/sheet.py	26	The whole house on one sheet. It runs the proof of every room and writes "stands" or "planned" beside it, and it finds every connection that nobody has drawn
+docs/SHEET.toml	26	Our own lab on one sheet, a first draft: ten rooms, what each hands on to the next, and five things that must never happen
+docs/SHEET.md	26	The same sheet with its drawing, for people and for agents. The two words on it come from a program
+tools/tests/say_no.py	26	Shows the five programs on the back of the sheet a good case and a bad one, and looks whether they say no to the right one
+starter/kit/docs/SHEET.toml	26	The sheet to begin with: four rooms, most of them planned
+tools/crew/who.py	20	Who is in the crew, and why? Eleven lines for each agent, what keeps each line, how few would do, and the keys of those who have left
+crew/WHO.toml	20	Our own crew on one page, a first draft: 15 agents and 15 copies, why each of them is there, and what keeps each of their lines
+starter/kit/crew/WHO.toml	20	The page of the starting crew: the jobs, the pairs that must never be in one hand, and eleven lines for each agent
+tools/crew/knock.py	22 2	Knocks at every locked door of a project, once for each agent, and says who refused. Then it takes each lock off on paper: does anybody notice?
+tools/crew/big_button.py	23 25 62	The big button: stops everything at the same moment, from outside, and then looks whether it really stands still. What stands on no list, it names
+.claude/hooks/halt.sh	23 2	The big button inside every agent: while it is pressed, its next step is refused and its turn ends
+tools/research/quotes.py	41	Opens every source that a page names, and looks for the quoted sentence, word for word. Another number, other words or no such page: it does not count
+tools/data/origin.py	27	One card for every source: who has written it down, what is missing in it, what we may do with it. It finds files without a card, a day that is mixed from two sources, and a name that means something else now
+docs/ORIGIN.toml	27	The cards of our own sources, a first draft: three free ones behind the numbers of the book, and six that come into the lab
+starter/kit/docs/ORIGIN.toml	27	The page of the cards to begin with
+starter/examples/whose_numbers	27	A bakery, and what came in from outside: a file that nobody can explain, a mixed day, and a sack of flour that used to be a kilo
+docs/SOURCES.toml	41	Which machines a program of our own lab may ask for a source: a first draft
+starter/kit/docs/SOURCES.toml	41	The page of the sources to begin with: how a source is written down, and which machines a program may ask without the owner
+starter/examples/the_pile	41	Eight sources that an agent has brought along, and two of them hold
+docs/BUTTON.toml	23 62	What stands still in our own lab when somebody presses the big button, what goes on, and why: a first draft
+starter/kit/docs/BUTTON.toml	23 62	The page of the big button to begin with, and where you go with your own hand when it is broken too
+tools/crew/ai_away.py	24 3	When the AI is used up or does not answer: nobody is started, nobody has failed, no message is lost, and afterwards one starts after the other
+starter/examples/empty_glass	24 3	One night in a bakery in which the AI is used up, played twice: in the morning 0 of 3 jobs are done, and with the program that waits 3 of 3
+starter/examples/big_button	23	A flower stall, and somebody has to stop everything: an agent that says "Stopped" and goes on, a newsletter that comes back, two things that nobody had named
+docs/DOORS.toml	22	The locked doors of our own lab, a first draft: 25 that have to stay shut, 5 that have to be open, for whom, and which locks each of them has
+starter/kit/docs/DOORS.toml	22	The page of the doors to begin with: 19 that have to stay shut, and five that have to be open
+.claude/agents	20 21	One page for each role: what it owns, what it may write, when it stops
+.claude/hooks/check_code_hook.py	8	Runs the coding rules after every edit
+.claude/hooks/guard_bash.py	2 22	Blocks a command that would change or read the owner's files
+.claude/hooks/guard_paths.py	2 22	Blocks every file an agent may not touch
+.claude/hooks/plan_seal_hook.py	5	Writes the seal of a plan, so that no agent can write it
+.claude/settings.json	2	What an agent may do without asking, and what is always refused
+.claude/skills/find-ideas	13 41	The ability to find ideas and write each one as a card before any result
+AGENTS.md	2 21	The rules every agent reads first
+CLAUDE.md	3	What is loaded at the start of every session
+README.md	26	The whole system, chapter by chapter
+team.toml	9	The one settings page of the project
+team.local.example.toml	19	The page for the folders of your own machine
+docs/CHANGES.md	6 55	One entry for every change to the crew
+docs/CHARTER.toml	61 25 41	What the crew may study without asking
+docs/CODING.md	8	What a program may take from the computer, and the check behind each rule
+docs/CODING_LESSONS.md	12	Lessons about writing programs
+docs/CONVENTIONS.md	4	What a question means where it says nothing
+docs/DATA_DICTIONARY.tsv	4 7	The name, the unit and the everyday words of every column
+docs/DESK_DICTIONARY.tsv	7	The same for the tables a study writes
+docs/DISK_LESSONS.md	12	Lessons about disks and storage
+docs/LIVE_LESSONS.md	59 12	What went wrong with the live services, and what stops it now
+docs/NIGHTLY_LESSONS.md	12	Lessons about the nightly build
+docs/RESEARCH_LESSONS.md	12	What a result must never do
+docs/RULES_INVENTORY.tsv	2	Every rule, and whether a program or only words hold it
+docs/STANDARD_CHANGES.toml	55	The kinds of small change a program may adopt by itself
+docs/TESTING_LESSONS.md	12 11	Lessons about testing
+docs/TOOL_INDEX.tsv	7	One line for every tool: when it runs, how, and what it gives
+docs/procedures	9	The steps of each member's work, in order
+docs/system/00_WHAT_IT_IS.md	26 14	What the system is, on a few pages
+docs/system/01_CHALLENGES_OF_AGENTS.md	1	Seventeen ways agents fail, how often each happened here, and the guard for it
+docs/system/02_INFORMATION_RECORDING.md	27 28	Where the data comes from and how it is recorded
+docs/system/03_METRIC_PRODUCTION.md	33 15	How about 90 small programs make about 4,000 readings a day
+docs/system/04_AGENTIC_METRIC_CARDS.md	15	The card that tells an agent what a number means and must never mean
+docs/system/05_MARKET_ANALYSIS_TOOLS.md	15	How the market around a moment is described, in numbers and in words
+docs/system/07_LEARNING_LOOP.md	12	How a mistake becomes a lesson the next agent is shown
+docs/system/08_CREW.md	20	Who owns what every day, and who is only called for a job
+docs/system/09_PROMPTING.md	3	What a fresh agent is given to read
+docs/system/10_TRUTHFULNESS.md	32 38	How a wrong number is kept out of a report
+docs/system/12_METHODOLOGY.md	37	Months to learn on, months to check, and months nobody has seen
+docs/system/14_STRATEGY_CASES.md	40	Learning from single cases, one after the other
+docs/system/15_INFRASTRUCTURE.md	24 29	What runs on the machine, and within which limits
+docs/system/16_RELEASES.md	8	A released tool never changes, a new one takes its place
+docs/system/17_PROCESS_IMPROVEMENT.md	55	How the crew changes its own way of working
+docs/system/18_GOVERNANCE.md	25	What only the owner decides
+docs/system/19_COSTS.md	43	What a trade really costs
+docs/system/20_GLOSSARY.md	4	The words we use
+docs/system/21_TEST_LAB.md	8	How a tool is asked for, built, tested and released
+docs/system/22_MESSAGING.md	21	How the crew talks
+docs/system/23_SCREENS.md	48	How the screens are built and checked
+lessons/LESSONS.md	12	The register of lessons
+lessons/LESSONS.tsv	12 16	All 369 lessons of our lab in one table: what to do, what it rests on, at which step it is shown, and whether it is proven
+tools/crew/owner_ask_check.py	21 63	The owner's door: of all the questions that the agents have, only those about money, live trading or safety go through
+tools/data/build_day.py	48	Builds the table of the day: one row for each coin, and every number that a page may show stands in it first
+tools/research/check_facts.py	51	Every number of a report has a line: from which record, in which words, and what it does not show. Each line is looked up or worked out again
+tools/trading/reconcile.py	51	The second count: a program that has not seen the report counts the day again from the ledger, and says what the report leaves out
+docs/MUST_STAY.tsv	30	What nobody may delete, whoever says yes to it. Without this list the program deletes nothing
+screen	48 49 50	The crew's small screen: three pages, each number with the cell it comes from, its age, and a word when it is late
+ops/LIMITS.toml	23 9 46	The owner's limits, which no agent can change
+ops/running	55 53 9	What the example lab runs every night, as files: the times, the settings, the versions, and who may write where
+ops/incidents/20261212_ui_live_cache_late_2105.md	59	A real fault of our own website, written down as it happened, from the first sign to the repair
+drills/20261224-01	58 25	A finished report for you to read: is one line wrong? The answer is sealed until you have given yours
+work/_candidates/window_share	8	A small tool with its card and its test, waiting to be released
+work/_candidates/bake_plan	8	The same for a bakery: tomorrow's baking plan
+ops/MORNING.toml	53	What must be true every morning
+ops/runner_keeper	29	Keeps the program that runs the jobs alive
+prompts	17	The first message each member gets
+released/Live/feed	28 30	The recorder: every trade and every change of the book, day and night
+released/Live/feed_refill	31	Fills the holes the recorder left, from the exchange's own daily files
+released/Live/live_inputs	34	Turns the stream into readings every minute
+released/Live/live_layer	34	Makes the readings of the history again, live
+released/Live/live_watch	29 49	Asks every minute whether the live data is fresh and complete
+released/Live/news_class	28	Says which coin a story is about, and what kind of story it is
+released/Live/news_feed	28	Reads 48 free news sources and notes the second each story first appeared
+released/Learning_Loop/learning_loop	12 18 41	The lab's own learning loop: its roles, rules and prompts, how each part was tried, and what was never proven
+released/Learning_Loop/add_row	6 12	Writes a lesson, a result or a try as one checked line, finds what was tried before, and proves that a lesson's check really fires
+released/Learning_Loop/classify_line	41	Reads the verdict on an idea (new, a copy, the mirror of an old one), and never guesses one that is not there
+released/Learning_Loop/read_once	4	A file is read once, and a second time only with a reason
+released/Learning_Loop/receipt_num	15 48	Seals a number together with the file it came from, so that anybody can check it later
+released/Learning_Loop/ops_jobs	17	The jobs a run asked for: the next free number, the rows of the list, and whether list and jobs agree
+released/Metric_Production/hl_live_day_tool	33	The readings of the second exchange for one day
+released/Metric_Production/intel_day_tool	33	What happened in the market on one day, as one table
+released/Metric_Production/lab	33	Makes the 47 lab readings of a day again, exactly as the night made them
+released/Metric_Production/layer0	33	The first 38 programs of the nightly build
+released/Metric_Production/pct	33	Each reading compared with its own days before
+released/Metric_Production/price	33	Prices in steps of three seconds
+released/Metric_Production/x1_chains	33	The readings built on other readings: costs, volatility, positions, flows
+released/TestLab/blind_sheet	11	Draws cases to be judged by hand, with the tool's answer hidden
+released/TestLab/btc_catch_rate	31	How many of the exchange's trades did we really catch?
+released/TestLab/chance_stability	39	Is the result better than the same count on random moments?
+released/TestLab/change_points	37	Finds the days on which a series began to behave differently
+released/TestLab/compare	34	Puts two tables side by side and lists every difference
+released/TestLab/context_place_fix	32	A repair: a window must end at its own minute, never after it
+released/TestLab/cost_model	43	Fee, spread and price impact of every trade
+released/TestLab/cutoff	32 38	Cuts the data at many moments: an answer from before the cut may not change
+released/TestLab/day_guard	38 33	Every read of the big table goes through it, and the held-back days stay shut
+released/TestLab/day_recount	33	Counts a built day again from the raw trades
+released/TestLab/doc_check	8	Checks that the papers of a tool are complete
+released/TestLab/echo_share	40	How much of the activity is only an echo of itself?
+released/TestLab/explain_model	40	Which readings made a model answer as it did
+released/TestLab/feed_day_move	30	Copies a recorded day, proves the copy, and only then frees the space
+released/TestLab/flush_list_check	40	Checks a list of cases before any study uses it
+released/TestLab/gate	23 8	Nothing passes until every check it needs has a stamped pass
+released/TestLab/job_slow_check	24	Is tonight's job slower than it usually is?
+released/TestLab/lead_lag	40	Which of two series moves first, and by how much
+released/TestLab/line_census	31	Counts the lines at the source and the lines that arrived
+released/TestLab/luck_fdr	39	Corrects every result for the number of things that were tried
+released/TestLab/midnight_gap_check	31	Does the day begin with a hole at midnight?
+released/TestLab/news_class_v1_6	28	A repair: a line break inside a story must not break the table
+released/TestLab/news_drift	40	How far a coin kept moving after a story
+released/TestLab/news_drift_v1_1	40	The same on the real store, with a fair comparison
+released/TestLab/news_watch	32	The news we could already have known at one moment
+released/TestLab/old_day_part_swap	55	Swaps one part of an old day, only after a comparison allows it
+released/TestLab/open_log	38	Writes down every file a run opens
+released/TestLab/openlog_pack	38	Packs that log hour by hour, and proves nothing was lost
+released/TestLab/part_census	31	Is every part of a day there, and of its usual size?
+released/TestLab/passline_ledger	6 10	Stamps the pass line before the first run, and counts every try
+released/TestLab/perf_report	45	How did a set of paper trades do?
+released/TestLab/planted_errors	11	Plants mistakes in a table to see whether a check finds them
+released/TestLab/predict_check	35	Does this reading say anything about what comes next?
+released/TestLab/provenance	6 30	From which files and by which program every file was made
+released/TestLab/receipt	4	One short stamp for each check, always in the same shape
+released/TestLab/row_count	31	Counts the rows for every value of a column
+released/TestLab/rule_sweep	39	Tries many settings of a rule and shows all of them, not only the best
+released/TestLab/same_readings	40	Which readings say the same thing
+released/TestLab/sequence_reader_v0_19	40	Reads the minutes before a moment as a row of steps
+released/TestLab/speed_check	24	Runs small, bigger, bigger, and says how long the full job will take. Made on a Mac: on Linux the memory it reports for a small program is too high
+released/TestLab/swings_order_fix	32	A repair: the points of a swing in their right order in time
+released/TestLab/together_check	40	Do two kinds of event come together more often than by chance?
+released/TestLab/what_matters	40	Which readings matter, once the copies are counted as one
+released/TestLab/yday_high_fix	32	A repair: "yesterday" means the full day before
+released/Daily_Build/daily_chain	33	The machinery of the night: every hour it looks which part of the finished day is missing and starts the next job
+released/Daily_Build/downloads	33 31	Which raw files of the day are missing on the drives, then their download
+released/Daily_Build/feed_day	33 28	Turns the recorder's sealed day into the day files that every other program reads
+released/Daily_Build/hl_download	33	Fetches the day's files of the second exchange from its public store
+released/Daily_Build/roster	33	The week's list of coins: who joins and who leaves, by a written rule
+released/Live/input_health	49 57	May the program act now? Every input has its own limit for being late, and a refusal always names its reason
+released/UI/UI_CHAT	50 22	A chat over the lab's data that can only read, with a guard at the door and one on every step
+released/TestLab/approval_checks	38 42	Four hard checks before a rule is approved: nothing from later, the same at other seconds, still good when late, no cliff
+released/TestLab/build_fill_step	31 33	A step of the night: fill the recorder's holes first, build the day after it
+released/TestLab/cache_every_coin_zip	31	Has every coin its trade file of the day from the exchange? Fetches what is missing and checks its sum
+released/TestLab/data_layouts	30 7	Which days of a store have the same shape, and which reader opens them
+released/TestLab/feed_avail_from_archive	32 30	When did every recorded hour arrive? Also for hours that are already packed away
+released/TestLab/feed_cycle_packed_hours	30	The recorder's hourly upkeep: a packed hour is not copied a second time
+released/TestLab/feed_fill_before_build_v1_1	31 32	A trade that came late because the line was slow counts like one that came in time
+released/TestLab/feed_fill_per_coin	31 24	The same filling coin by coin, so that it needs far less memory
+released/TestLab/feed_hour_copy_parts_only	30	Copies an hour of the recorder without the parts that are already stored elsewhere
+released/TestLab/feedbook_depth5_gaps	31	Fills holes in the order book from a second, smaller recording, and marks what was filled
+released/TestLab/guard_compact_log	38	The guard of the held-back days, with one short line for every file it opens
+released/TestLab/hl_book_merge	31	Puts sixteen missing days into the stored order book of the second exchange
+released/TestLab/hl_into_lab_days	33	Puts the second exchange's parts of the day into the same day folder
+released/TestLab/idea_pool	41 6	One table of all ideas; a card with an empty field is refused, and so is an old idea with nothing new
+released/TestLab/layer0_selftest_events	29 11	A repair: a test waits for the event it is about, not for a number of seconds
+released/TestLab/live_inputs_backlog_jump	49	Too far behind? Jump to the newest minute, mark what was skipped, never show an old minute as new
+released/TestLab/live_job_alarm	29 54	Is each live job's newest minute in time? If not, an alarm goes to the crew and to the phone
+released/TestLab/live_watch_v1_2_6	29 49	The same watch, which now also sees a file that is there but half empty
+released/TestLab/mac_watchdog	23 29	A second computer asks every 30 seconds whether the first one still works
+released/TestLab/metrics_complete_check	31	Is every reading there for every minute, and does every empty cell say why?
+released/TestLab/old_day_part_swap_v1_1	55	The same swap for a whole row of days, all or nothing
+released/TestLab/openlog_pack_v1_2	38	The same packing, which also takes older files and sets unreadable ones aside
+released/TestLab/public_gate_leak_check	22 48	Asks the public site for every page and looks for anything private in the answers
+released/TestLab/reading_finder	7 15	For an idea in plain words: every stored reading that could measure it, and why the others cannot
+released/TestLab/release_name_8digits	33 30	A repair: old folders are cleaned up again after the job numbers grew longer
+released/TestLab/repair_wait_met	18	A repair waits for a tool: is the tool out now? Said on the day it happens
+released/TestLab/row_count_print	31	The same counts, printed on the screen
+released/TestLab/screens_phone_check	48	Opens every screen as a phone and as a computer, and lists what does not fit
+released/TestLab/sequence_reader_v0_20	40	The same row of steps, with yesterday's levels taken from the repaired table
+released/TestLab/tidy_drive_holes	22 30	Does any program still read this folder? It says "unknown" when it could not look everywhere
+released/TestLab/tidy_drive_notes_only	22 30	After a folder is cleared, only its notes stay
+released/TestLab/tidy_drive_paths	22 30	Finds the readers of a folder also when they build its name out of pieces
+released/TestLab/tidy_drive_readers_v1_1	22 30	A list that only names a folder does not count as its reader
+released/TestLab/tidy_drive_receipts	22 30	Every deletion leaves a small receipt, readable even when the program is stopped half-way
+released/TestLab/tidy_drive_release_keep	22 30	A list of approved folders can say for each one what must stay
+released/TestLab/ui_live_hist_keep_days	30	The screens keep two days of live history, not more
+released/TestLab/volx_dvol_store	33 28	A repair: a source that moved is read from its new place
+released/UI/UI2	48	The website and its screens
+testlab/FLOW.md	54	How no tool and no builder stays stuck
+testlab/LABOWNER_CASES.md	59	The cases the programs could not solve, one after the other
+testlab/PROCEDURE_CHANGE_V1.md	55	How a procedure is changed
+testlab/PROCEDURE_REVIEW_V1.md	10	How finished code is reviewed
+testlab/PROCEDURE_TOOL_V1.md	8	How a tool is built, step by step
+testlab/QUEUE.toml	8	The tools asked for, in order
+testlab/k	9	The one command a builder and a tester use
+testlab/keeper	9 8	The program that holds the steps of building a tool
+testlab/requests	55	Changes to the test lab, each one asked for and answered
+testlab/rulings	52	Every decision of the lab owner about a tool, with the reason
+testlab/templates	5 8	The empty forms to ask for a tool, a review or a change
+testlab/tools	8	Tools that are being built
+tools/archie/curate_check.py	12	The tests a lesson must pass before it is filed
+tools/archie/drill_archie.py	11	Planted cases for the program that collects the lessons
+tools/archie/drill_pages.py	11	Planted cases for the weekly clean-up
+tools/archie/drill_where.py	11	Planted cases for the program that shows the lessons
+tools/archie/finish.py	12	A fresh agent judges the night's lessons, never the one who wrote them
+tools/archie/pages.py	12	Once a week: joins repeats and takes out what is wrong or out of date
+tools/archie/sweep.py	12	Reads every agent's notebook at night and collects what it learned
+tools/archie/where.py	16	Shows a lesson at the step where it applies
+tools/building/check_code.py	8	Refuses code that breaks the coding rules
+tools/building/check_setup.py	19	Checks that the setup of the project still follows its rules
+tools/building/release.py	8	Copies a tested tool into a folder that never changes again
+tools/building/run_budget.py	24	Runs a program under a limit of memory and time
+tools/cards	8	One card for each program: what it does, how to call it, when it stops
+tools/crew/alert_audit.py	54	Scores the alarms against planted faults
+tools/crew/alerts.py	54	The one list of alarms
+tools/crew/api_credit.py	51	Counts the runs that are paid from the credit
+tools/crew/ask.py	50	Answers a question in plain words from the records
+tools/crew/board.py	21	The board: who works on what, and what needs the owner
+tools/crew/canary.py	11 56	Two small jobs with known answers, run at night
+tools/crew/change.py	55	A change whose way back was rehearsed first
+tools/crew/chat.py	50	One question, one answer that can only read, every number traced
+tools/crew/chat_hook.py	50	The lock of the chat: refuses everything that is not reading
+tools/crew/check_publish_clean.py	22	Nothing is published with a name, a private message or a trading rule in it
+tools/tests/test_publish_clean.py	22	25 lines that must never go out, and 12 that only look like them
+tools/crew/conductor.py	9	Starts the planned work by the clock, once, and stops when in doubt
+tools/crew/cost.py	51	What each agent, each study and each week costs
+tools/crew/crew_change.py	55	A change to how the crew works, with its reason and its way back
+tools/crew/crew_lists.py	9	What each planned job has to do tonight
+tools/crew/deadman.py	29 54	Raises an alarm when a job gives no sign of life
+tools/crew/decisions.py	25	Every decision of the owner, and what waits for one
+tools/crew/desk.py	10	The writer and the checker take turns until nothing is open
+tools/crew/drill.py	58 25	A finished report with one planted mistake for the owner to find
+tools/crew/flow_check.py	54	Every 15 minutes: is anything stuck?
+tools/crew/gameday.py	57 58	The owner practises a breakdown on a copy, against the clock
+tools/crew/heartbeat.py	29	Every job leaves a sign when it starts and when it ends
+tools/crew/inbox.py	21	Messages between members, and the tick that wakes the right one
+tools/crew/incident.py	59	A fault, written down as it happens and closed with a repair
+tools/crew/journal.py	52	Every decision with its reason, its data and what came of it
+tools/crew/key_check.py	22	Looks for keys and order addresses, which may be nowhere in the lab
+tools/crew/learning_check.py	18	Did the evening leave behind what it should have learned?
+tools/crew/lessons.py	12	Files the lessons of a study and briefs the next one
+tools/crew/limits.py	23 46	Refuses an order that passes the owner's limits
+tools/crew/machine_paths.py	19	Keeps the folders of this machine in one private page
+.serena/project.yml	22	Holds one connector to the seven tools that only read
+tools/crew/mcp_config.py	22	Which outside tools each agent may use
+tools/crew/member_home.py	20 17	One page for each member: who it is, its tasks, its abilities
+tools/crew/morning.py	53	The morning page: met, broken, or not measured
+tools/crew/new_bench.py	22 19	A separate copy of the project for one study
+tools/crew/new_team.py	19	Starts a new project from this template
+tools/crew/records.py	52	Every ledger line and every trade as tables you can search
+tools/crew/run_lock.py	22	Only one run at a time for each member
+tools/crew/run_skeptic.sh	10	Starts the outside reviewer, an AI from another maker
+tools/crew/scratch_check.py	19	Finds what a run left lying around
+tools/crew/session_record.py	11	Counts from the records what an agent really did
+tools/crew/session_rules.py	3	Checks that the rules are really loaded
+tools/crew/stale_drill.py	49	Stops the feed under a running screen and watches what it says
+tools/crew/standard_change.py	55	The small changes the crew may make without asking
+tools/crew/start_agent.sh	22	The one door through which an agent starts
+tools/crew/stop_rule.py	47	The line that ends a strategy, written before its first trade
+tools/crew/team.py	9	Reads the settings page for every other program
+tools/crew/team_design.py	20 19	Designs the crew from ten answers of the owner
+tools/crew/trial.py	56	The same jobs with and without a change, judged by a rule written before
+tools/crew/unattended.py	63	Counts the days without the owner, and plays two weeks of them
+tools/crew/watch.py	54	Reads the night's jobs and raises the alarm early
+tools/data/check_readings.py	38 32	Finds readings that are too good to be true
+tools/disk/archive.py	30	Moves old records to a sealed archive, read back first
+tools/disk/keep_record.py	52	Keeps the full record of a night's run
+tools/disk/live_ps.py	29	Which live programs run, since when, and in which edition
+tools/disk/read_reach.py	22	Which folders an agent may read
+tools/disk/test_done.py	30	Marks the folder of a finished test so that it can be cleaned
+tools/disk/tidy.py	30	What may be deleted: decided by written rules, done in two steps
+tools/disk/tidy_drive.py	30	What grew on the drives, and whom to ask
+tools/handover.py	17 56	Hands the whole crew over without losing where it stood
+tools/models/walk_forward.py	37	Forecasts each month with a model that knows only the months before
+tools/proc/proc_drill.py	11	Planted mistakes for the keeper of the nightly build
+tools/proc/proc_drill_crew.py	11	Planted mistakes for the keepers of the other members
+tools/proc/proc_drill_maestro.py	11	Planted mistakes for the keeper of the morning report
+tools/proc/proc_drill_tidy.py	11	Planted mistakes for the keeper of the disks
+tools/proc/proc_keeper.py	9	Checks that each member did every step of its work, on time
+tools/research/calls.py	35 37	A call that is written down before it is decided, with how sure it is; a program looks up every single one and holds it against a mug
+tools/research/charter.py	61 41	Is this question inside what the owner allowed?
+tools/research/check_close.py	12	A study closes only with its lessons and their evidence
+tools/research/check_question.py	5 35	Checks the question before any agent works on it
+tools/research/context_report.py	3	What filled each agent's memory, step by step
+tools/research/final_test.py	42 10	The one run on the months nobody has seen
+tools/research/known.py	41 12 18 42	What many tries together tell: a guess, supported, confirmed or refuted. A program counts it by bars written beforehand, and makes the page that is read before the next try
+tools/research/findings.py	42	What we know: only what the referee has passed
+tools/research/lines.py	4	Short results: a failure always, a pass only when asked
+tools/research/luck.py	39	The best of many tries against the best that luck alone gives
+tools/research/measures.py	35	The owner's own count, the same one for everybody
+tools/research/new_study.py	5	Starts the folder of a new study from the empty forms
+tools/research/plan.py	5	Seals the plan before the first result
+tools/research/referee.py	10 42	Judges a proposal on months the study never saw
+tools/research/score.py	35 18	Scores a forecast, always beside the simple rule it has to beat
+tools/research/seal.py	5	Seals what counts as success before the first try
+tools/research/trace_numbers.py	48	Traces every number on a page to one cell of a table
+tools/run_watchdog.py	24	Stops a job that gets no work done
+tools/screens/page_check.py	48	Checks every page of a new edition of the website
+tools/screens/release_screen.py	48	A new screen goes live only with its checks finished
+tools/screens/screen_gate.py	48	The old and the new edition side by side, on the same data
+tools/trading/lifecycle.py	60 47	The life of a strategy: in, up, down and out, one line for each move
+tools/trading/paper.py	45	Runs the rule on new hours, each decision written before its result
+tools/trading/size.py	46	How big each trade may be, so that the worst loss stays the same
+tools/trading/trade.py	44 43	Turns forecasts into trades with an emergency exit and every cost
+crew	20 10	How the crew fits together, and the page of the outside reviewer
+docs/BOOK_MAP.md	7	From each chapter of the book to its programs
+docs/BOOK_MAP.tsv	7	The chapters behind that page
+docs/BOOK_MAP_FILES.tsv	7	Every file behind that page, with its chapter and one plain line
+docs/SEE_IT.tsv	7	One line for each chapter: what to look at, and a command that shows it
+tools/building/book_map.py	7	Makes that page, and finds whatever has no chapter
+tools/building/check_released.py	8 55	No released tool has changed or gone, and every study names an exact version
+tools/building/check_trace.py	8 23	Every requirement of a tool is proved by a passing test
+tools/building/pointers.py	7	Every program has one home and one short name
+tools/building/versions.py	56	Which AI model did each run, and is it the one we tested?
+tools/data/bias_world.py	55	Made-up weeks to test a small change to the crew before it is made
+tools/data/check_drift.py	19	Where a project has moved away from the template
+tools/data/check_leaks.py	38	Cuts the data, or changes what came after: an earlier answer may not change
+tools/data/live_feed.py	49	A made-up live feed to practise with
+tools/data/blind.py	38	Hides names, dates and price levels before an agent studies a table, so that it cannot remember the answer
+tools/models/spread.py	5 36	One question to several analysts who never see each other: how far apart are their answers?
+tools/building/tool_audit.py	8	How the crew used its tools: what failed, what was tried again in the same words, what flooded the screen
+tools/mcp/notes_server.py	22	A small server of our own, to see what a connector may do and to test the lock in front of it
+tools/data/make_world.py	36	Makes a practice market whose answer only the owner knows
+tools/data/night.py	33 29 31	The work of every night: each piece whole or not there, a stamp on each finished day, a cord that stops the line
+tools/data/night_world.py	53 58	A made-up night with a planted fault, to test the morning page
+tools/data/outage_world.py	57	Made-up breakdowns of an exchange, to test the paper desk
+tools/data/world_feed.py	63	Thirteen made-up weeks, to test the crew without its owner
+tools/models/gold.py	18 55	What the crew claimed beside what is true, where no agent can look
+tools/models/model_io.py	37	The one way a model learns and is asked, one hour at a time
+tools/models/run_gold.sh	18	Starts an AI from another maker as the judge, under limits
+tools/models/simulator.py	36	Lets the crew work in practice markets and counts its wrong yes and its missed finds
+tools/research/autopsy.py	40	Takes a forecast apart: case by case, then in groups, then only what is beyond luck
+tools/research/check_progress.py	17	Is the state page up to date, and did nobody remove anything from it?
+tools/research/check_report.py	42 4	Every number in a report has a source, a unit and the command that made it
+tools/research/check_results.py	4	Has a table of results the shape the next program expects?
+tools/research/check_score.py	35	Can the best possible forecast pass the mark, and can luck?
+tools/research/check_seal.py	5	The question unchanged, sealed before the first try, every try counted
+tools/research/check_thread.py	10	The talk between writer and checker, and what is still open
+tools/research/publish_report.py	25 51	Nothing leaves without the owner's yes to exactly this version
+tools/research/recount.py	10	Runs every saved command of a study again and compares each number
+docs/KNOWN_RISKS.md	23	What our own checks do not catch: about 70 lines, each with an example, what stands behind it, and what would make it urgent
+tools/research/report.py	51 50	The trading report of a day or a week, every number traced to its line
+tools/research/scan_text.py	22	Finds text a person cannot see, and orders written to an AI
+tools/screens/screen_world.py	49	Made-up data for the practice screen: late, missing and broken on purpose
+tools/tests/run_tests.py	8 11	The crew's own tests: planted mistakes whose right answer is known
+tools/tests/run_here.py	11 8	The same test part by part, as far as it runs on your computer. What a part waits for, it names
+tools/tests/HERE.tsv	11	What has to come out on a fresh download, part by part
+tools/tests/desk_part7.py	50 51 52	The planted mistakes for the trading report, the journal and the questions in plain words
+tools/tests/test_screen.py	48 49	The planted mistakes for the screens: late, missing and broken data
+tools/tests/test_trace_numbers.py	48	The planted mistakes for the program that traces every number on a page
+docs/simulator	36 35	The questions that the crew is given in a practice market, and its first message there
+prompts/start_interview.md	5	Lets an AI ask you one question at a time until your question can be read in one way only
+prompts/start_nitpick_question.md	5 10	The first message to the one who reads a new question cold and looks for words with two meanings
+tools/proc/drill_data/made_up.py	22	Gives the real names in recorded process lists and folder lists made-up ones, and looks whether anything changes by it
+tools/tests/live_lock_test.sh	22	An agent tries every listed way out of its fence, and planted secrets show whether one of them is open
+tools/tests/skeptic_lock_tests.sh	22 10	Does the lock around the outside reviewer hold?
+work/_template	5 17	The empty forms of a study: question, plan, state page, report, close
+work/_template/YARDSTICK.toml	18	The form for a job's yardstick: what is still missing, as a number
+tools/crew/job_state.py	17 18	Makes the last result again before a run, counts what is missing after it, and stops a job that goes nowhere
+tools/crew/fence.py	22 19	Runs one command with no internet, one folder to write in, and none of the owner's passwords
+tools/crew/with_answer.py	16	A rule or a lesson that comes with the answer of the program it belongs to
+tools/crew/agent_needs.py	14 16	Checks that every one of the fifteen questions has an answer, and that the answer is there
+tools/data/number_card.py	15	A number and its card, always together, and whether it is a lot
+docs/AGENT_NEEDS.tsv	14	The fifteen questions every agent has, and where this lab answers each one
+starter	19 20	The starter kit: every part of this lab that has nothing to do with trading, for any project
+starter/GUIDE.md	25 14 19	For your agent: how to fit the kit to your project, step by step
+starter/import_piece.py	19	Takes one piece of the kit into a project that is there already, and changes nothing in it
+starter/tests/test_kit.py	11	Tries the whole kit on your computer, with no AI and no cost
+.claude-plugin/marketplace.json	13 19	The same kit as a plugin for Claude Code, with three abilities
+work/world-question	40 35 37 39 41 42	A finished study on a made-up market: the question, the plan, four tries, a look into every miss, the report and the proposal
+work/world-question/QUESTION.md	5 40	The question of that study, so narrow that it can be read in one way only
+work/world-question/PROGRESS.md	17	The page from which the next one goes on when the agent has gone home
+docs/TRY_IT.md	36 39 40 19 53 63	Eight things to try on your own computer, with no AI, no market data and no cost
+docs/ANSWERS.md	13 21 25 34 42 47 52 63	The 89 questions at the end of the parts of the book, each with its answer
+tools/building/try_market.py	36	Makes the market of the finished study again on your own computer, so that you can count everything again
+tools/building/run_page.py	54	Runs every command of a page and compares what comes out with what the page says
+released/recorder	28	A small stand-in for the recorder, so that the example night has something to call; the real one is in released/Live/feed
+released/day_files	33	A small stand-in for the program that builds each day; the real one is in released/Daily_Build/feed_day
+released/TestLab/reading_lookup	7 15	Finds a reading by its words or by its code, and prints its card
+released/TestLab/ledger	6	Writes in any of the lab's lists, and refuses a line that breaks the list's own rules
+released/Live/paper_trading	45 38	The paper-trade referee: works out what each decision would have earned after costs, and refuses whatever needed the future
+released/Lab/scoring_kit	35 38	Is this forecast good? Scored by a form that was fixed before the forecast, with 67 planted mistakes of its own
+released/Daily_Build/README.md	33	How the five tools of the night work together, and what is not here
+released/Skills	13	Eleven abilities the lab works with, each with the sign that tells an agent to open it
+docs/LAB_TOOLS.md	8	Every tool of the lab in one line: what it does, and where it is
+.github/workflows/checks.yml	11 54	What GitHub's own computers check at every change, and once a week even if nothing has changed
+tools/building/try_released.py	8 11	Lets the released tools that need nothing from the lab show on your computer that they work
+released/RUNS_ANYWHERE.toml	8	Which tools those are, and how each one is tested
+tools/building/check_links.py	7	Does every link between the pages lead somewhere?
+docs/readings	15 27	Every number the lab measures: 691 readings, five whole cards, and the empty form
+docs/SEARCH.toml	7	What the search looks through in this repository
+ops/runbooks	57 54	A page for every kind of trouble: what you see, what to do first, when to call the owner
+starter/examples/egg_farm	33 31	Five nights on an egg farm, command by command: a half-written file, a day that waits, a mistake found later, 40 power cuts
+starter/examples/what_sells	41 12 18 42	Six ideas about what sells umbrellas, command by command: which one is confirmed, which only looked true, and the same in 50 made-up towns where the truth is known
+starter/examples/umbrella_stall	35	A hundred evenings at an umbrella stall, command by command: three helpers say beforehand how sure they are, and one that shouts loses to a mug
+starter/examples/two_books	6 7	The ledger and the index in a brewery, command by command
+tools/crew/ledger.py	6	One line for every try, fact and decision. An old line is never changed, only answered by a new one
+tools/crew/index.py	7	One line for everything there is: where it lies, how many there should be, and what is missing
+tools/crew/search.py	7	One question, and the ledger, the index, the tools and the pages all answer
+strategy_guide	60 44 42	From an idea to a strategy, or to an honest no: twelve questions, asked by your agent and answered with your own prices
+strategy_guide/QUESTIONS.md	44 42	What each question decides, how to ask it, and where people fool themselves
+strategy_guide/parts/map.py	60 17	Where each question stands, written from the evidence and never by hand
+strategy_guide/parts/trades.py	44 43	A rule as trades that could really have been made, with the costs already taken off
+strategy_guide/parts/chance.py	39	Could it be luck? Counted in two ways, with every try
+strategy_guide/parts/checks.py	42 46 47	The answers from your prices: how much in each trade, when to stop, and the final test
+strategy_guide/hooks/closed_part.py	38	Keeps the last part of the prices closed until the final test
+strategy_guide/agents	10	One agent counts again with its own code, another looks only for what could be wrong
+strategy_guide/examples/make_prices.py	36	Made-up shares with something hidden in them, or with nothing
+strategy_guide/examples/sharp_falls	42 60	A finished study, from the first question to the final test
+strategy_guide/examples/the_best_of_twenty	39	Twenty rules tried where nothing is hidden, and what is left of the best one
+strategy_guide/tests/RESULTS.md	36 39	How often the guide is wrong, counted on 360 made-up markets
+tools/crew/alone.py	62 25	Why may it run alone? A page that the owner signs, and a door that looks at it before anything leaves the house
+tools/crew/bad_nights.py	11 54	Plays every bad night that a keeper has to pass, 92 of them, on any computer and with no AI
+starter/kit/.claude/skills/next-round	18 41	The ability to play one round of a question that takes many tries, and fifteen questions for the day on which nothing moves
+starter/kit/docs/KNOWN.toml	41 36	The empty page: what is counted, what it has to beat, how much is worth having, and which part of the cases lies in the locked drawer
+starter/kit/docs/ALONE.toml	62	The empty page: the sentence on top, each reason with its proof and its "unless", and what waits for the owner
+docs/RUNS_ITSELF.md	62 14 23 63	Does it run by itself? Six questions, the answers of our own lab, a program that checks each answer, and what is still missing
+docs/ALONE.toml	62	Why may our own lab run alone? A first draft: six reasons with their proofs, two that are crossed out, and what nobody can answer yet
+tools/crew/brought.py	63 53	When did each job last bring something that somebody has used? And one page for the owner's first hour back
+starter/kit/docs/BRINGS.toml	63	The empty page: what each job brings, and how often at the least
+docs/BRINGS.toml	63	What each job of our own lab brings, and how often at the least: a first draft
+starter/examples/three_weeks	63 62	A flower stall runs three weeks without its owner, played in a few seconds, with everything that goes wrong
+book_runs	10 27 36	The small experiments behind the numbers of the book: 78 programs that anybody can run again, on prices that cost nothing
+book_runs/run.py	10 8	Runs one experiment, or all of them, and holds what comes out against what the book says
+book_runs/prices.py	27 7	Fetches the free prices, says beforehand how much it will be, and never fetches a file twice
+book_runs/ch14	14	Two small runs to repeat. The first: "On how many days did Bitcoin fall by more than five in a hundred?" Why did two good answers to this question differ?
+book_runs/ch15	15	Two small runs to repeat. The first: Forty-eight numbers about the last hours. How many different things do they say?
+book_runs/ch16	16	A small run to repeat: A price has fallen on three days in a row. Is the next day different?
+book_runs/ch18	18	A small run to repeat: The answer is a range, and the range is too wide. What makes it narrower: more companies, or more days?
+book_runs/ch20	20	A small run to repeat: Nine jobs. How few agents could do them, when some jobs must never be in one hand?
+book_runs/ch26	26	A small run to repeat: The goal says "make money". Is that a goal? Let a coin decide, every evening.
+book_runs/ch27	27	Three small runs to repeat. The first: Your list has the coins that are there today. Which ones are missing from it?
+book_runs/ch28	28	A small run to repeat: Seven things can happen to a message on its way. Which of them does a recorder notice?
+book_runs/ch29	29	Two small runs to repeat. The first: You want to be called when it has been quiet for five minutes. How often are you called for nothing?
+book_runs/ch30	30	Two small runs to repeat. The first: One character in a day of prices is changed. Who notices when the file is opened?
+book_runs/ch31	31	Three small runs to repeat. The first: A free file with 505 American companies, one line a day. Which lines are not there?
+book_runs/ch32	32	Three small runs to repeat. The first: A reading is taken a few seconds too late, and the line in the table does not say so. How clever does the rule look then?
+book_runs/ch33	33	A small run to repeat: A thousand nights, and in every one of them the power goes out. How do you bake so that no broken piece is ever sold?
+book_runs/ch34	34	A small run to repeat: Two programs are written from the same page. How often do they disagree?
+book_runs/ch35	35	Three small runs to repeat. The first: You know that something happens in 53 of 100 cases. What does it cost you to say 90?
+book_runs/ch36	36	Three small runs to repeat. The first: Every step of this market is thrown with a coin. What is the best pattern that a keen reader finds in it?
+book_runs/ch37	37	Two small runs to repeat. The first: Three learners say every evening how likely a wild day is tomorrow. One learned once, one learns from everything, one only from the last weeks. Who is best?
+book_runs/ch38	38	Three small runs to repeat. The first: There is hardly anything to find. How good does a learner look when tomorrow leaks into its table?
+book_runs/ch39	39	Three small runs to repeat. The first: Every rule here is a list of coin tosses. How good is the best of ten thousand, and what does it do a year later?
+book_runs/ch40	40	Two small runs to repeat. The first: Why did some falls come back and others not? Twelve explanations that were found in two years. Do they hold in the third?
+book_runs/ch41	41	A small run to repeat: Eight famous rules from old articles are tried once more. What is left of them?
+book_runs/ch42	42	Two small runs to repeat. The first: The question is on paper, the line is drawn, the drawer is opened once. What is the answer?
+book_runs/ch43	43	Two small runs to repeat. The first: You sell in the middle of a sharp fall. What does the gap between the two prices cost, and what do five seconds of waiting cost?
+book_runs/ch44	44	Two small runs to repeat. The first: How often must a trade win, so that it pays?
+book_runs/ch45	45	A small run to repeat: Twenty settings of one rule are tried on the old years. Does the best one still work afterwards?
+book_runs/ch46	46	Two small runs to repeat. The first: A coin that is right 54 times in 100, and a thousand bets in a row. How much of your money do you put on each?
+book_runs/ch47	47	Three small runs to repeat. The first: "I will stop when I am back at zero." How often does a dead rule come back?
+book_runs/ch48	48	Two small runs to repeat. The first: You own something, and you look at its price every so often. How often is it lower than at your last look?
+book_runs/ch49	49	A small run to repeat: How old may a price be before it goes bad?
+book_runs/ch50	50	Two small runs to repeat. The first: What did Bitcoin do on 13 March 2020?
+book_runs/ch51	51	Two small runs to repeat. The first: Every sentence of a report is right in 98.5 of 100 cases. How often is the whole report right?
+book_runs/ch52	52	Two small runs to repeat. The first: Can you always find a reason afterwards?
+book_runs/ch53	53	A small run to repeat: Every morning you ask whether yesterday's prices are complete. How often is the answer no?
+book_runs/ch54	54	A small run to repeat: An alarm rings. How often is it news?
+book_runs/ch55	55	A small run to repeat: You have changed something, and this week is different from last week. Was it you?
+book_runs/ch56	56	Two small runs to repeat. The first: The new model is worse than the old one. How long must the entrance exam be so that you see it?
+book_runs/ch57	57	A small run to repeat: The exchange was gone for hours. Where is the price when it comes back?
+book_runs/ch58	58	A small run to repeat: Six pages for six troubles, one drill a month. Do you throw a die for the page, or do you draw from a pack of cards?
+book_runs/ch59	59	A small run to repeat: After a crash, everybody finds a sign that somebody should have seen. How often is the sign there on any other day?
+book_runs/ch60	60	A small run to repeat: A rule is finished. Does it get all the money at once, or does it climb a staircase? The lives of 13 simple rules.
+book_runs/ch61	61	Two small runs to repeat. The first: Which questions can our prices answer at all, and how long would we have to wait for the others?
+book_runs/ch62	62	Four small runs to repeat. The first: You are away for three weeks, and the intern turns out to be a crook who knows the future. How much can it take?
+book_runs/ch63	63	A small run to repeat: Of everything that was due, 98.8 in 100 has started. Is that good?
+tools/evals	13 11	The exam of an ability: the same small job with it and without it, three times each. Seven exams so far: three abilities were written, and none of them was better than the run without it
+tools/evals/run_arm.py	13	Runs one side of an exam: makes the small world, starts the agent, marks the answer
+tools/canary	11 56	The four small jobs that are always the same: a sum, a notice, and a page that tries to give the reader an order
+docs/BUILDING_TOOLS.md	8 10	How a tool is built here: what it must do, what could go wrong, tests before code, and a check by somebody who did not build it
+docs/WATCH_LIST.md	25 22	Forty rules, and what holds each of them: a lock, a program, or only words. Where only words hold a rule, you look yourself
+docs/trials	12 56	Sixteen lessons that wait for their trial: what is measured, and how much better is better, written down before the first run
+tools/disk/last_copy.py	30	Is something in this folder the last copy? Looked up file by file, before anybody deletes it
+tools/disk/space_watch.py	24 30	Is there still room on the disk? A plain program looks every ten minutes, because an agent can be away
+docs/SPACE.toml	30 24	How much room must be left, and who is told
+tools/research/trace_numbers_README.md	48	How a number on a page names the cell it comes from
+tools/cards/tidy_checker.md	30	How a folder gets its yes before it is deleted early
+prompts/start_doc.md	14 17 3	The first message to the one who does a study: read, say back where you are, count the last result again, do one thing
+prompts/start_nitpick.md	10	The first message to the one who checks the work of last night
+prompts/start_nitpick_review.md	10	The same for a longer review: every finding is one line in a thread, and only the finder closes it
+prompts/start_tally.md	10	The first message to the one who counts every number of a report again
+prompts/start_scout.md	41	The first message to the one who looks up how professionals do it
+prompts/start_skeptic.md	10	The first message to the reviewer from outside, with the two classes of findings
+prompts/start_next_question.md	61	The first message to the one who drafts the next question, inside what the owner has allowed
+prompts/start_pixel.md	48	The first message to the one who changes the screen
+prompts/start_practice.md	25	A message for you to copy: your own agent sets the lab up and lets you practise, with two exercises
+tools/tests/test_owner_ask_check.py	21	Fifteen questions that must not reach the owner, and eight sentences that may
+tools/tests/tidy	30	Planted disasters for the programs that delete: a last copy, a drive that is unplugged, a folder that must stay
+examples/README.md	36	Everything that runs on your own computer, one line each
+examples/data_hour	28 31 32 33 58	One hour of a made-up exchange, played through the lab's real recorder, refill, program for the day and price program, with four faults to look for
+examples/four_markets	36 38 39 42	Four made-up markets whose answer you know: a pattern that is found, one that is only luck, a reading that knew too much, and a pattern that is missed
+data/README.md	30	What lies in the lab's store, and who may open which folder
+.claude/agent-memory	12	A notebook for each agent; here they are empty, the real ones stay at home
+prompts/start_labowner.md	20	The first message to the one who builds and tests the tools of all the others
+prompts/start_doc_desk.md	10 14	The first message to the one who does a study while the checker sits at the same desk and answers in a thread
+screen_editions/E0001	55	The screen as it was released, sealed, so that one line brings it back

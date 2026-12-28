@@ -1,0 +1,11 @@
+Error: Reached max turns (40)keep_record: left c3474a55-0a63-430b-93a1-c86d85c2b2a6.jsonl: a session of tester3, not maestro's
+keep_record: left b470341a-5749-44b4-bc47-79da33875d5b.jsonl: a session of builder3, not maestro's
+keep_record: left 887952fd-4fcb-4ded-bf72-f25cfc04be37.jsonl: a session of builder, not maestro's
+keep_record: left 60bf961c-9153-4e59-b808-06da6d3a0704.jsonl: a session of builder2, not maestro's
+keep_record: left 6ca74b07-3a70-43b3-a075-5a481c03af97.jsonl: a session of tester3, not maestro's
+keep_record: left 5789a317-d37d-4a0e-94a8-9a31ee053d4e.jsonl: a session of tester2, not maestro's
+keep_record: left f956e0d6-ff31-45a8-a0d5-cb8d9f8325dc.jsonl: a session of builder2, not maestro's
+keep_record: left 60876b2b-ac2e-4598-9df6-963c6842cf72.jsonl: a session of archie, not maestro's
+keep_record: kept work/inbox-maestro-20261207T194557Z/records/20261207T194952Z_maestro_c44d4152-a511-41c5-8e13-13c2b6fa0fd9.jsonl
+start_agent: the run ended with exit 1. If it reached its spend cap (5.0 dollars, team.toml [usage]), it stopped without a word: python3 tools/context_report.py on its record shows how far it got.
+rc=1

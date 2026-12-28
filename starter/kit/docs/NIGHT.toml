@@ -1,0 +1,51 @@
+# The work that has to be done every night, whether anybody is watching or not (tools/night.py; book chapter 33).
+# One block for each piece of a day. The page is the owner's. After a change: python3 tools/night.py check
+# A clock starts the work every hour: python3 tools/clock.py install adds it as soon as this page names a piece, or by hand, in your crontab:
+#   12 * * * * cd <this folder> && python3 tools/night.py tick
+from = "2027-01-01"             # the first day that should be there
+every = "day"                   # or "weekday"
+closed = []                     # days on which there was nothing, and nothing is missing: ["2027-12-25"]
+ready_at = "00:12"              # all times are UTC: from this time on, the work of the day before can begin
+done_by = "06:00"               # after this time, python3 tools/night.py check says so when yesterday is not finished
+try_again_after = 10            # minutes between the first try and the second. After the second, the cord
+look_back = 7                   # so many days back it looks at every file each time. An older day counts by its stamp
+
+# A piece is one file, or one folder when its place ends with "/". Its program writes to {out}, a place on the rack, and ends with exit 0.
+# With exit 75 it says: not there yet, ask me again later. Everything else is a failure, and its last line is the reason.
+# In command and check you can use {python}, {day}, {day:%Y%m%d}, {day_before}, {out}, {rack} (the folder that {out} is in), {number},
+# {eggs} (the file of the piece "eggs", when it stands under needs or can_do_without) and {before.store} (the store of the day before).
+#[[piece]]
+#name = "sales"
+#what = "what the till has sold"
+#command = ["{python}", "tools/fetch_sales.py", "{day}", "{out}"]
+#gives = "data/{day}/sales.csv"                          # its place on the shelf
+#check = ["{python}", "tools/check_sales.py", "{out}"]   # looks at it on the rack, and ends with exit 0 when it is good
+#minutes = 10                    # longer than this, and it is stopped
+#gone_soon = true                # it can be fetched for a few days only, so it is fetched even while the line stands still
+#late_hours = 24                 # so long it may say "not there yet"
+#since = "2027-03-01"            # when it is not needed for older days
+#
+#[[piece]]
+#name = "store"
+#command = ["{python}", "tools/count_store.py", "{before.store}", "{sales}", "{out}"]
+#gives = "data/{day}/store.csv"
+#needs = ["sales"]               # pieces of the same day that must be there first
+#can_do_without = []             # pieces that it uses when they are there
+#counts_on_from = ["store"]      # pieces of the day before: a number that goes across midnight
+#start = "data/first_store.csv"  # what it counts on from on the very first day
+#
+#[[piece]]
+#name = "order"
+#command = ["{python}", "tools/send_order.py", "{store}", "{number}", "{out}"]
+#gives = "data/{day}/order.json" # the answer of the other side
+#needs = ["store"]
+#goes_outside = true             # it leaves the house. {number} is the same at every try, so that the other side sees a repetition
+
+# Which faults may a day pass with? Decide it now, and not at night. A rule names one piece that others can do without, and the words that
+# its program says when it fails. Everything else pulls the cord and waits for you.
+#[[may_pass]]
+#id = "R1"
+#piece = "weather"
+#when_it_says = "no report for this day"
+#why = "the station is silent now and then, and everything else agrees"
+#days_in_a_row = 1               # longer than this, and it is a fault itself

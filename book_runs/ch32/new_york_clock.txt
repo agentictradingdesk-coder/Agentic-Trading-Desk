@@ -1,0 +1,4 @@
+New York 4 hours behind, 801 days. The busiest minutes: 14:00, in New York 10:00, 2.8 times the middle; 14:01, in New York 10:01, 2.5 times the middle; 13:35, in New York 09:35, 2.4 times the middle; 13:31, in New York 09:31, 2.4 times the middle; 13:33, in New York 09:33, 2.4 times the middle; 13:32, in New York 09:32, 2.4 times the middle
+   09:30 to 10:00 in New York: 2.11, an hour earlier: 1.33, an hour later: 1.82
+New York 5 hours behind, 410 days. The busiest minutes: 15:00, in New York 10:00, 2.7 times the middle; 14:31, in New York 09:31, 2.7 times the middle; 14:30, in New York 09:30, 2.7 times the middle; 14:35, in New York 09:35, 2.7 times the middle; 14:32, in New York 09:32, 2.6 times the middle; 14:45, in New York 09:45, 2.5 times the middle
+   09:30 to 10:00 in New York: 2.21, an hour earlier: 1.33, an hour later: 1.73

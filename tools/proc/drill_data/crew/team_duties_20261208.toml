@@ -1,0 +1,140 @@
+[[inbox.duty]]
+name = "hourly_live"
+title = "hourly check of the live services"
+member = "scribe"
+every_hour_at = 2
+text = """Hourly check of the live services (the owner, 6 Dec 2026: Scribe checks once an hour). Follow your role file's
+job for one round: python3 tools/live_ps.py, alone, then each service's own log and health files. Write an incident
+only for something new since your last hourly file in ops/scribe/. Hand back one line per service (running or not,
+lag, last alert, memory against budget), the incidents written, and the pastes waiting for the owner."""
+
+[[inbox.duty]]
+name = "evening_review_scribe"
+member = "scribe"
+daily_at = "17:20"
+title = "evening review of its day"
+text = """Evening review of your day. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/scribe/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/scribe/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send scribe archie "learnings: scribe <YYYY-MM-DD>" --file
+   .claude/agent-memory/scribe/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_tally"
+member = "tally"
+daily_at = "17:35"
+title = "evening review of its day"
+text = """Evening review of your day. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/tally/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/tally/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send tally archie "learnings: tally <YYYY-MM-DD>" --file
+   .claude/agent-memory/tally/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_nitpick"
+member = "nitpick"
+daily_at = "17:40"
+title = "evening review of its day"
+text = """Evening review of your day. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/nitpick/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/nitpick/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send nitpick archie "learnings: nitpick <YYYY-MM-DD>" --file
+   .claude/agent-memory/nitpick/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_doc"
+member = "doc"
+daily_at = "17:45"
+title = "evening review of its day"
+text = """Evening review of your day. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/doc/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/doc/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send doc archie "learnings: doc <YYYY-MM-DD>" --file
+   .claude/agent-memory/doc/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_pixel"
+member = "pixel"
+daily_at = "17:50"
+title = "evening review of its day"
+text = """Evening review of your day. If this is your only run today, hand back
+"Result: no runs today" and stop.
+1. python3 tools/session_record.py members --since <YYYY-MM-DD>T00:00Z, alone: read your own block (your runs, your refused
+   steps). Read your lines of today in ops/inbox/LEDGER.tsv (failed, held, missed) and your hand-backs of today.
+2. Your notebook (.claude/agent-memory/pixel/MEMORY.md): add what today taught you that your next run needs (a path, a
+   trap, a faster way), each with the file that shows it; correct what turned out wrong; never copy what your role file
+   or a lessons page (docs/*_LESSONS.md) already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/pixel/review_<YYYYMMDD>.md, and
+   send them to Archie: python3 tools/inbox.py send pixel archie "learnings: pixel <YYYY-MM-DD>" --file
+   .claude/agent-memory/pixel/review_<YYYYMMDD>.md. A learning is what cost time or was a mistake and can be avoided next
+   time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_review_scout"
+member = "scout"
+daily_at = "17:55"
+title = "evening review of its day"
+text = """Evening review of your day. If you wrote no note in notes/scout/ today other than
+this review, hand back "Result: no runs today" and stop.
+1. Read your notes of today in notes/scout/ (their dates are in their names), your answers in notes/scout/outbox/sent/
+   and notes/scout/outbox/refused/ of today, and each tool refusal you met today as your notes name it.
+2. Your notebook (.claude/agent-memory/scout/MEMORY.md): add what today taught you that your next search needs (a good
+   source, a trap, a faster way), each with the note that shows it; correct what turned out wrong; never copy what your
+   role file already says.
+3. Write your learnings, one per line, each with its evidence file, in .claude/agent-memory/scout/review_<YYYYMMDD>.md, and
+   send them to Archie through your outbox (you have no shell): write notes/scout/outbox/review_<YYYYMMDD>.md with the
+   lines "To: archie", "Subject: learnings: scout <YYYY-MM-DD>", a blank line, then the learnings. The inbox sends it
+   after your run. A learning is what cost time or was a mistake and can be avoided next time; never a summary of the day.
+Hand back "Result: N learnings sent to Archie, notebook updated"."""
+
+[[inbox.duty]]
+name = "evening_lessons"
+member = "archie"
+daily_at = "18:30"
+title = "evening lessons"
+text = """Evening lessons (19:30 CET). Your run holds the members' learnings
+today (messages "learnings: <member> <date>"). For each learning: open its evidence file. Drop it when the file does not
+show it, when it is only a summary of the day, or when a lessons page (docs/DISK_LESSONS.md, docs/LIVE_LESSONS.md,
+docs/NIGHTLY_LESSONS.md, docs/RESEARCH_LESSONS.md, docs/CODING_LESSONS.md, docs/TESTING_LESSONS.md) or the member's role already says it; otherwise keep it.
+1. Write lessons/JOURNAL/<YYYY-MM-DD>.md: one line per learning: KEPT or DROPPED, the member, the learning, its
+   evidence file, and the reason.
+   Drop also a learning about the team's set-up rather than the work (a sandbox or permission refusal, a fault of the
+   step keeper or of a tool's settings): write it in the journal as SET-UP, for the owner to fix; it is not a lesson.
+2. File each kept one in the register, provisional (the owner, 7 Dec 2026, 14:10Z: one path for every lesson):
+   python3 tools/lessons.py learn <member> keep|change|stop "<the lesson>" <its evidence file>. A lesson reaches a
+   lessons page only once it is adopted after a paired trial (docs/trials/<name>.md, tools/trial.py); you never add a row
+   for a provisional lesson.
+3. For the oldest provisional coding or testing lesson with no trial yet, write its trial file docs/trials/<L-NNN>.md
+   from docs/trials/_TEMPLATE.md: the change, why, and what is measured with its margin, BEFORE any run (tools/trial.py
+   checks the order). The runs are made by the lesson drill program (testlab/tools/lesson_drill), never by you.
+Send no message (Maestro reads your journal at 20:00 CET). Hand back "Result: N kept (ids), M dropped, K set-up, trial
+written for L-NNN or none"."""

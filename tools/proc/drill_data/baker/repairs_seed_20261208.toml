@@ -1,0 +1,50 @@
+# FROZEN for the Baker drill (TESTLAB, 9 Dec 2026): Baker's repair list exactly as the lab owner seeded it on 8 Dec 08:44Z
+# (session transcript line 6991). Cases C20-C24 were written on this list; Baker's live list (ops/baker/repairs.toml) moves on
+# (item 2 held at 13:11Z, item 6 added 13:11Z/14:20Z), so the drill no longer reads it.
+# Baker's data repairs (procedure P6, docs/procedures/BAKER_PROCEDURES.md). Owned by Baker: after each step Baker changes the
+# item's step, evidence, updated and next. The procedure keeper reads it every day at 10:15Z (checks R1-R4) and sends Baker a
+# case when the list is broken, two items are at work, a step's file is missing, an item at work has not moved for 3 days, or a
+# held item has waited 7 days (to raise again in the morning file).
+# step: queued | held | plan | test_run | compared | swapped | done. One item at a time in plan, test_run, compared or swapped.
+# Seeded 8 Dec 2026 by the lab owner from LAYERS' list (${HOME_DIR}/volat_lab/SEATS/LAYERS/NOW_LAYERS.md lines 17-22).
+
+[[item]]
+id = 1
+name = "HL book merge"
+step = "held"
+waiting_on = "STRATEGY, then the owner"
+said = "LAYERS 5 Dec 21:09Z: merge into numbers/HLBOOK_<C>.parquet HELD until STRATEGY's step page; the owner runs the table write"
+evidence = "/Volumes/SEAGATE8/volat_archive/hl_books_tardis_gap_20261205"
+updated = "2026-12-05T21:09:58Z"
+next = "when STRATEGY's step page is there: plan the merge; the owner runs the table write"
+
+[[item]]
+id = 2
+name = "ZEC positions (X1.POSX), 55 late days"
+step = "compared"
+evidence = "${DATA_DRIVE}/judge_scratch/work_LAYERS/test_roots/posx_late_20261205/COMPARE_ALL.txt"
+updated = "2026-12-06T15:59:00Z"
+next = "swap the 55 days' X1.POSX parts into the lab days (55 of 55 built rc 0; compare: 0 changed, 0 emptied, only ZEC S13 and S14 filled). No build command swaps an old day's part (daily_chain has none): Baker's plan, then a tool request (P7), before any swap"
+
+[[item]]
+id = 3
+name = "ZEC flow (FLOWX), 10 Sep to 30 Oct 2025"
+step = "queued"
+updated = "2026-12-06T09:50:00Z"
+next = "add /Volumes/Expansion/volat_archive/gap_um to the aggTrades roots and rebuild FLOWX chained in a test root; the FLOWX folder is a producer change (x1_chains home, release steps)"
+
+[[item]]
+id = 4
+name = "SOL book tick rule (BOOKX tick 0.01)"
+step = "held"
+waiting_on = "the owner"
+said = "LAYERS 6 Dec: the SOL tick rule proposal (99.9% grid) was asked of the owner; no answer yet"
+updated = "2026-12-06T09:50:00Z"
+next = "the owner's answer, then a producer change (x1_chains home, release steps)"
+
+[[item]]
+id = 5
+name = "Context hours (LAB.context_hours)"
+step = "queued"
+updated = "2026-12-06T09:50:00Z"
+next = "a tool change (P7): the lab reads context_hours from layer 0 group WORDS (family CONTEXT-HOURS), and the lab days' BASE has no WORDS group"

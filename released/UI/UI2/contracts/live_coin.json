@@ -1,0 +1,27 @@
+{
+ "contract_version": 1,
+ "status": "Live/live_inputs LIVE_LIVE_INPUTS_V0_10_2: shown as TEST (values not yet compared with research live)",
+ "store": "live_coin",
+ "owner": "LIVE4",
+ "setting": "U2_LIVE_COIN",
+ "producer": "Live/live_inputs COIN_OUT",
+ "owner_doc": "Live/live_inputs DATA_DICTIONARY.tsv",
+ "ui_readers": [
+  "team/UI2/code/u2_readers/live_now.py"
+ ],
+ "files": [
+  {
+   "glob": "day=*/export_*.tsv",
+   "min_count": 1,
+   "max_age_s": 180
+  },
+  {
+   "glob": "day=*/TICKS_*.tsv",
+   "min_count": 1,
+   "max_age_s": 180
+  }
+ ],
+ "notes": [
+  "the coin context readings (X1.CTCA to X1.CTCI), every coin each minute. Same 8 columns as export_inputs, no header, no contract line; last column the empty reason. Cadence 60 s (every code seen 60 s apart, 3 Nov 08:45Z); names settings/LIVE_CTX_NAMES_V1.tsv."
+ ]
+}

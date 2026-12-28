@@ -1,0 +1,52 @@
+live file: testlab/keeper/scheduler.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/scheduler.py	2026-12-08 20:03:51
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/testlab__keeper__scheduler.py	2026-12-09 14:38:49
+@@ -1,11 +1,8 @@
+ #!/usr/bin/env python3
+ """The test lab's scheduler (TESTLAB, 8 Dec 2026).
+ 
+-
++Tools are built five at a time, by five builders in parallel, and tested in parallel by the testers; a batch takes at
++most an hour, then the next five. Each tool, unless there are many mistakes, is built within an hour.
+ 
+ What it fixes (measured 8 Dec 14:40Z with k times): a step done by a free member takes 1 to 11 minutes (B1-B6 and J1 of
+ tick_step_lines); the same steps waited 1.5 to 3.5 hours elsewhere (R0 83-104 min, T2 213, B7 211, J1 152, B6 197) because
+@@ -14,7 +11,7 @@
+ The rule
+ - SEATS tools at a time (schedule.toml). A tool in the batch has its own builder and its own tester: neither has another tool
+   in the batch. Every other open tool waits in the queue: nobody is woken for it, and k take refuses it.
+-- A tool leaves the batch when it is finished, waits for the owner (Y1), is HELD, or stays blocked BLOCK_GRACE_MIN minutes. The
++- A tool leaves the batch when it is finished, waits for the owner (Y1), is HELD, or stays blocked BLOCK_GRACE_MIN minutes. The
+   next tool of the queue enters in the same minute: nobody waits for the slowest of the batch.
+ - The queue's order: schedule.toml "first", then the tool with the fewest steps left, then the oldest.
+ - Entering, a tool keeps its own builder and tester when they are free; otherwise it gets a free one. The member whose step is
+@@ -72,7 +69,7 @@
+ 
+ 
+ def card_safe(k):
+- """The crew's tick runs the guard with a Python that has no polars (8 Dec stopped
++    """The crew's tick runs the guard with a Python that has no polars (8 Dec stopped
+     the scheduler after it wrote cutoff's crew and before it woke tester5). The state is written first by keeper.save, so a
+     card that cannot be written is left for the member's next save."""
+     if getattr(k, "_card_safe", False):
+@@ -157,7 +154,7 @@
+     if t["held"]:
+         return "HELD"
+     if t["owner"]:
+-        return "waits for the owner's yes (Y1)"
++        return "waits for the owner's yes (Y1)"
+     if t["blocked"] and rec.get("blocked_since") and mins(rec["blocked_since"], now) >= c["block_grace_min"]:
+         return f"blocked {c['block_grace_min']:.0f}+ min (the lab owner's case stays open; it comes back first when answered)"
+     return None
+@@ -278,7 +275,7 @@
+     print("The queue, in order:")
+     for n in order(cand, ts_, c):
+         t = ts_[n]
+- state = ("HELD" if t["held"] else "waits for the owner's yes (Y1)" if t["blocked: the lab owner"
++ state = ("HELD" if t["held"] else "waits for the owner's yes (Y1)" if t["blocked: the lab owner"
+                  if t["blocked"] else "waits for a seat")
+         print(f"  {n:<24} step {t['cur']['id'] if t['cur'] else '-':<3} {t['left']:>2} steps left  {state}")
+     done = [x for x in b.get("left", []) if x["why"] == "finished"]

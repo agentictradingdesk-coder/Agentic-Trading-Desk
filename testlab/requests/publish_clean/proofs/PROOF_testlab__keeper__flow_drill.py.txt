@@ -1,0 +1,65 @@
+live file: testlab/keeper/flow_drill.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/flow_drill.py	2026-12-09 07:33:44
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/testlab__keeper__flow_drill.py	2026-12-09 14:38:08
+@@ -1,8 +1,7 @@
+ #!/usr/bin/env python3
+ """Proof drill of the flow guard (TESTLAB seat, 8 Dec 2026).
+ 
+-. This drill is the "make sure it works": it builds a throw-away copy of the lab in a temp folder, plants every
++This drill is the "make sure it works": it builds a throw-away copy of the lab in a temp folder, plants every
+ kind of stuck the flow guard answers (testlab/FLOW.md), runs copies of the real flow_guard.py and keeper.py on it, and checks
+ each answer. The copy has its own fake inbox (it only records what would be sent), its own ledger and its own helpers, so the
+ real lab, its members and its mail are never touched. One line per check, then ALL PASS or the failures (exit 1). The copy is
+@@ -24,9 +23,9 @@
+ TL = os.path.dirname(KDIR)
+ VENV_PY = os.path.join(TL, ".venv", "bin", "python")
+ COPY = ["keeper.py", "flow_guard.py", "flow.toml", "flow_one.toml", "flow_two.toml", "RULES.md"]
+-YES_LINE = ("Owner's yes for this tool (thread message, "
++YES_LINE = ("Owner's yes for this tool (thread message, the owner "
+             "20:44:15Z, his word \"yes\"): \"reply 'yes analysis' to let the 12 analysis tools run on the 116 allowed real days\"")
+-OWNER = ""
++OWNER = ""
+ OUT = []
+ FAILS = []
+ 
+@@ -92,7 +91,7 @@
+     h7 = tool("drill_s7", 14, status="All steps passed (drill)\n")
+     open(os.path.join(h7, ".keeper", "real_run_request"), "w").write("drill")
+     open(os.path.join(h7, ".keeper", "t3_run_request"), "w").write("drill")   # 8 Dec 11:10Z: T3 made outside the sandbox
+-    tool("drill_held", 7, blocked="HELD by the owner (drill)")
++    tool("drill_held", 7, blocked="HELD by the owner (drill)")
+     # S12 (8 Dec 11:12Z): a queued reopen runs when its tool is at T2 with the file locked, never before
+     for nm, pos in (("drill_s12", 7), ("drill_s12early", 4), ("drill_s12refused", 7)):
+         h12 = tool(nm, pos, {"tester": "drillt"}, blocked="T2: waits for the reopen of tests/test_x.py" if nm == "drill_s12" else None,
+@@ -182,8 +181,8 @@
+         say(rc == 0, f"run 1: the guard ran (rc {rc})" + ("" if rc == 0 else ": " + out[-600:]))
+         cases = state(D).get("cases", {})
+         say(any("drill_s4: blocked" in k for k in cases), "S4 a blocked tool opens a lab owner case")
+-        say(not any("drill_held" in k for k in cases), "a tool HELD by the owner is left alone")
+-        # 16:36Z, TESTLAB: Y1 removed by the owner (keeper.Y1_OFF): every tool at Y1 passes by itself
++        say(not any("drill_held" in k for k in cases), "a tool HELD by the owner is left alone")
++        # 16:36Z, TESTLAB: Y1 removed by the owner (keeper.Y1_OFF): every tool at Y1 passes by itself
+         s = tstate(D, "drill_y1no")
+         say(s["pos"] == 9 and not any("drill_y1no" in k for k in cases),
+             f"S6 Y1 removed by the owner: a tool at Y1 with no yes in its ask passes by itself, no case (now at step {s['pos']}, B7 = 9)")
+@@ -250,14 +249,14 @@
+         # run 5: the night lab owner's drafts are applied (good ones) or refused (bad ones), and the cases close
+         dr = os.path.join(D, "testlab", "rulings", "drafts")
+         open(os.path.join(dr, "drill_s4__NONE__a.md"), "w").write(
+- f"By the night lab owner (labowner), drill. Source: ({OWNER}).\nQuestion: the time column."
++            f"By the night lab owner (labowner), drill. Source: the owner ({OWNER}).\nQuestion: the time column."
+             "\nDecision: minute_t.\nWhat to do: go on.\n")
+         open(os.path.join(dr, "drill_s5__B5__b.md"), "w").write(
+- f"By the night lab owner (labowner), drill. Source: ({OWNER}).\nDecision: the contract "
++            f"By the night lab owner (labowner), drill. Source: the owner ({OWNER}).\nDecision: the contract "
+             "changes.\nWhat to do: back to B5.\n")
+         open(os.path.join(dr, "drill_s4__NONE__bad.md"), "w").write("I think the column is minute_t.\n")
+         open(os.path.join(dr, "drill_s4b__NONE__c.md"), "w").write(
+- f"By the night lab owner (labowner), drill. Source: ({OWNER}).\nDecision: seconds.\n")
++            f"By the night lab owner (labowner), drill. Source: the owner ({OWNER}).\nDecision: seconds.\n")
+         open(os.path.join(dr, "NO_TOOL_NAME.md"), "w").write("drill\n")
+         guard(D)
+         s4, s5 = tstate(D, "drill_s4"), tstate(D, "drill_s5")

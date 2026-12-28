@@ -1,0 +1,270 @@
+{
+ "a36": "C01: heat_offer_v2 c14e05a3 pinned (BUILD1 V2_3 removed it wrongly); C02: release.check refuses a value pin that leaves out an operative semantic column; every table pin here carries them",
+ "by": "LAB1 (labcore V2_6 cycle: lab3/write.py no_prev D-1 once; owner as in RELEASE_labcore_V2_5.json)",
+ "changes_from_V2_1": "law.py 04a2f0fe and METRICS_V1 84fb1937 (LAB1 17:16:21Z), gates.py aae13278 (A15-03 WITHDRAWN), tick_stores.py 9b0cf099 (A15-04, QUANT), FUNCTIONS_V1 rows outcome_allowed + value_at_checked re-hashed; A15-02: lab3 reader closure pinned, context V1_2 and profile V1_3 named as child releases; interpreter path pinned (LAB1 17:21:57Z MUST 1)",
+ "files": {
+  "team/LAB3/LAB4/proposals/metric_traps/METRIC_TRAPS_V3.tsv": {
+   "role": "metric status/traps read by labcore.briefs (through metric_brief)",
+   "schema_sha16": "c03c1771724ced99",
+   "value_columns": [
+    "code",
+    "never_read_as",
+    "read_it_as",
+    "empty_means",
+    "status",
+    "proof",
+    "card"
+   ],
+   "value_sha16": "baed7b2b9d7d2877"
+  },
+  "team/LAB3/METRICS_V1.tsv": {
+   "role": "metric cards read by labcore.briefs (through metric_brief)",
+   "schema_sha16": "e3053554c78e0cda",
+   "value_columns": [
+    "code",
+    "layer",
+    "kind",
+    "unit",
+    "unit_text",
+    "scope",
+    "scope_text",
+    "step",
+    "step_s",
+    "window",
+    "file_col",
+    "card_sha16",
+    "meaning",
+    "use_may",
+    "use_never",
+    "read_as",
+    "empty_when",
+    "source",
+    "store",
+    "clock",
+    "exact_k",
+    "base_code",
+    "comp_status",
+    "meaning_status",
+    "build",
+    "search",
+    "name_status",
+    "ext_status"
+   ],
+   "value_sha16": "8cd5ecbda19e74f5"
+  },
+  "team/LAB3/code/lab3/__init__.py": {
+   "role": "lab3 reader loaded by labcore.prices (lab3.days / lab3.bins closure, A15-02)",
+   "sha16": "e3b0c44298fc1c14"
+  },
+  "team/LAB3/code/lab3/asof.py": {
+   "role": "lab3 reader loaded by labcore.prices (lab3.days / lab3.bins closure, A15-02)",
+   "sha16": "d511d6af57eb9d3a"
+  },
+  "team/LAB3/code/lab3/binfmt.py": {
+   "role": "lab3 reader loaded by labcore.prices (lab3.days / lab3.bins closure, A15-02)",
+   "sha16": "ebc5f60e969069e9"
+  },
+  "team/LAB3/code/lab3/bins.py": {
+   "role": "lab3 reader loaded by labcore.prices (lab3.days / lab3.bins closure, A15-02)",
+   "sha16": "23bf4d116e47c415"
+  },
+  "team/LAB3/code/lab3/days.py": {
+   "role": "lab3 reader loaded by labcore.prices (lab3.days / lab3.bins closure, A15-02)",
+   "sha16": "eb8236dbe13d67cc"
+  },
+  "team/LAB3/code/lab3/labgroups.py": {
+   "role": "lab3 reader loaded by labcore.prices (lab3.days / lab3.bins closure, A15-02)",
+   "sha16": "6d59a8d98274ef2f"
+  },
+  "team/LAB3/code/lab3/law.py": {
+   "role": "THE seal table read by labcore.gates.load_law",
+   "sha16": "c54e24bdd9b0debe"
+  },
+  "team/LAB3/code/lab3/rows.py": {
+   "role": "lab3 reader loaded by labcore.prices (lab3.days / lab3.bins closure, A15-02)",
+   "sha16": "747414c711bbd499"
+  },
+  "team/LAB3/code/lab3/write.py": {
+   "role": "lab3 reader loaded by labcore.prices (lab3.days / lab3.bins closure, A15-02)",
+   "sha16": "4b7329b4ffebfe0e"
+  },
+  "team/RESEARCH/LEAD/skills/reading-metrics/scripts/metric_brief.py": {
+   "role": "metric brief rules called by labcore.briefs",
+   "sha16": "77d2f63edd3b07bf"
+  },
+  "team/RESEARCH/tools/alarm_stamp/STAMP_CATALOG_V1.tsv": {
+   "role": "the stamp catalogue alarm_stamp reads (V2_3 C1 binding)",
+   "schema_sha16": "1cc2b66193910365",
+   "value_columns": [
+    "code",
+    "store",
+    "clock",
+    "exact_k",
+    "scope",
+    "meaning",
+    "unit",
+    "level",
+    "block"
+   ],
+   "value_sha16": "447aaab5de954f04"
+  },
+  "team/RESEARCH/tools/alarm_stamp/alarm_stamp.py": {
+   "role": "stamp reader loaded by labcore.stores (V2_3 C1 binding)",
+   "sha16": "5dfc98dd92bbecf4"
+  },
+  "team/RESEARCH/tools/entry_card/heat_offer_v2.py": {
+   "role": "eagerly imported by alarm_stamp and used for LEVELS/FIELDS at import (OX-SKEPTIC A36-C01)",
+   "sha16": "c14e05a3975186be"
+  },
+  "team/RESEARCH/tools/freeze_judge/WINDOWS_V1.tsv": {
+   "role": "THE window table read by labcore.gates (BUILD / CHECK / BLIND)",
+   "schema_sha16": "a89a97ec67af40b0",
+   "sha16": "31f8898701705888"
+  },
+  "team/RESEARCH/tools/labcore/FUNCTIONS_V1.tsv": {
+   "role": "labcore registry (one row per public function, sha16 of its source)",
+   "schema_sha16": "6b891cb91cdb1561",
+   "value_columns": [
+    "function",
+    "module",
+    "sha16"
+   ],
+   "value_sha16": "a6077513b72de260"
+  },
+  "team/RESEARCH/tools/labcore/README.md": {
+   "role": "labcore contract text",
+   "sha16": "964fa40d12b55a06"
+  },
+  "team/RESEARCH/tools/labcore/__init__.py": {
+   "role": "labcore module",
+   "sha16": "aa84aeb6a1797239"
+  },
+  "team/RESEARCH/tools/labcore/_rows.py": {
+   "role": "labcore module",
+   "sha16": "6a9894ef5405e5a5"
+  },
+  "team/RESEARCH/tools/labcore/briefs.py": {
+   "role": "labcore module",
+   "sha16": "b1ad0fd9168649d8"
+  },
+  "team/RESEARCH/tools/labcore/costs.py": {
+   "role": "labcore module",
+   "sha16": "fc2ae669d6e5d182"
+  },
+  "team/RESEARCH/tools/labcore/gates.py": {
+   "role": "labcore module",
+   "sha16": "aae13278ad4f4209"
+  },
+  "team/RESEARCH/tools/labcore/ids.py": {
+   "role": "labcore module",
+   "sha16": "125206de9ef290f8"
+  },
+  "team/RESEARCH/tools/labcore/jobgate.py": {
+   "role": "labcore module",
+   "sha16": "afdd139291f92c29"
+  },
+  "team/RESEARCH/tools/labcore/lookahead.py": {
+   "role": "labcore module",
+   "sha16": "844c7c3aff7408e0"
+  },
+  "team/RESEARCH/tools/labcore/prices.py": {
+   "role": "labcore module",
+   "sha16": "fc4fb3a6fa304d15"
+  },
+  "team/RESEARCH/tools/labcore/release.py": {
+   "role": "labcore module",
+   "sha16": "9ee1e0ea3dd6b004"
+  },
+  "team/RESEARCH/tools/labcore/settings.py": {
+   "role": "labcore module",
+   "sha16": "5ff377a0a5688d4b"
+  },
+  "team/RESEARCH/tools/labcore/stores.py": {
+   "role": "labcore module",
+   "sha16": "048ee7cfee92036e"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_a04_v1.py": {
+   "role": "labcore test",
+   "sha16": "a80e7e4a1088874e"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_a15_03_withdrawn.py": {
+   "role": "labcore test (A15-03 withdrawn row)",
+   "sha16": "c44ffb9abfb470b4"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_labcore_review02_v1.py": {
+   "role": "labcore test",
+   "sha16": "6849af44b405a057"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_labcore_v1.py": {
+   "role": "labcore test",
+   "sha16": "d999622ff7b794a0"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_move_v1.py": {
+   "role": "labcore test",
+   "sha16": "98f5a4873fbc8c8e"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_release_v1.py": {
+   "role": "labcore test",
+   "sha16": "f9d95dadc5e555a8"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_release_v23.py": {
+   "role": "labcore test (V2_3 value pins + closure)",
+   "sha16": "a247e55bbf0cc95e"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_skeptic02_v1.py": {
+   "role": "labcore test",
+   "sha16": "71d528ea7cca418c"
+  },
+  "team/RESEARCH/tools/labcore/tests/test_tick_stores.py": {
+   "role": "labcore test",
+   "sha16": "1a1741ab76b6bf23"
+  },
+  "team/RESEARCH/tools/labcore/tick_stores.py": {
+   "role": "labcore module",
+   "sha16": "9b0cf099d6983a9a"
+  },
+  "team/RESEARCH/tools/labcore/times.py": {
+   "role": "labcore module",
+   "sha16": "4633d101604fe585"
+  },
+  "team/RESEARCH/tools/labcore/waves.py": {
+   "role": "labcore module",
+   "sha16": "f61b22c588ee6b9a"
+  }
+ },
+ "not_pinned_run_inputs": {
+  "BACKFILL_GATE.txt": "live state read by labcore.jobgate, never pinned",
+  "cost table": "named by each run settings (s.cost.table) and pinned by that run settings sha16; labcore.costs reads it",
+  "lab_days, research_days, tick stores": "data vintage of each run (its own input manifest), never certified by a library release",
+  "ledger, TRIES_TYPES_V1, OPENS_V1, LOOKS_V1": "run inputs and state of the CHECK authorization (labcore.gates); named per call"
+ },
+ "release": "V2_6",
+ "releases": {
+  "team/RESEARCH/tools/alarm_context/RELEASE_context_V1_6.json": "e988cd44d5e4d230",
+  "team/RESEARCH/tools/alarm_profile/RELEASE_profile_V1_7.json": "58d93883355296fc"
+ },
+ "replaces": "team/RESEARCH/tools/labcore/RELEASE_labcore_V2_5.json",
+ "rule": "FROZEN: any change to a pinned file is labcore V3. labcore.release.check(this file) runs at the start of every labcore use and refuses on any missing file, sha16 or schema difference, or another python / numpy (OX-SKEPTIC A04-02 rule 2).",
+ "run_with": "${HOME_DIR}/dev/venvs/analyst/bin/python3 (the framework python3.11 has numpy 2.4.6 and is refused)",
+ "runtime": {
+  "interpreter": "${HOME_DIR}/dev/venvs/analyst/bin/python3",
+  "numpy": "2.2.6",
+  "python": "3.11.3"
+ },
+ "signoff": "SIGNOFF_V1: LAB1 rerun + outside approvals (A03 OX-CODE2, A04 OX-SKEPTIC) + STRATEGY row, on this manifest only",
+ "still_unbound": "the other tools in unpinned_other_tools (alarm_stamp, alarms a01/a02, entry_card) have no release yet: named, not certified by this release (A15-02 stays open for them)",
+ "tests_result": "labcore tests 80 passed (R5 on V2_6); lab3 tests same as on write.py a0a15f95 (write_days_lab2 L7 pre-existing, quarantine and research_days_v2 ALL OK)",
+ "text_changes": [
+  "team/LAB3/LAB4/proposals/metric_traps/METRIC_TRAPS_V3.tsv",
+  "team/LAB3/METRICS_V1.tsv",
+  "team/RESEARCH/tools/alarm_stamp/STAMP_CATALOG_V1.tsv",
+  "team/RESEARCH/tools/labcore/FUNCTIONS_V1.tsv"
+ ],
+ "tool": "labcore",
+ "unbind_removed": {},
+ "unpinned_other_tools": {
+  "team/RESEARCH/tools/alarms/a01_onset_v2.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+  "team/RESEARCH/tools/alarms/a02_climax_v3.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)"
+ },
+ "written_utc": "2026-10-25T03:21:04Z"
+}

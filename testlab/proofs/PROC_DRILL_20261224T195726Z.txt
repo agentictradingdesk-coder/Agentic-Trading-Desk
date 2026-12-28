@@ -1,0 +1,103 @@
+PROC DRILL (Baker) 2026-12-24T19:57:26Z, keeper source /tmp/work/pub/tools/proc
+Each case: a temp copy of the build's folders seeded from a made-up day (tools/proc/drill_data/baker/made_up_day);
+one planted failure; the real keeper run with the clock set; fakes for the tick, the hole filer and the inbox.
+
+PASS  C01 healthy day: every check ok, no fix, no case
+PASS  C01 healthy day: 12 checks ran
+PASS  C01 healthy day: nothing set aside
+PASS  C02 real 7 Dec night: W1 says TICK_SILENT
+PASS  C02 real 7 Dec night: W2 says RUNNERS_DOWN
+PASS  C02 real 7 Dec night: W4 waits: W1's fix has the tick running (11 Dec: a running tick is not a stalled day)
+PASS  C02 real 7 Dec night: the build's tick was started
+PASS  C02 real 7 Dec night: runner keeper not loaded -> a case to baker
+PASS  C02 real 7 Dec night: no case for the tick or the day (their fix is running)
+PASS  C03 day failed: B3 says DAY_FAILED
+PASS  C03 day failed: restart_day done
+PASS  C03 day failed: state folder set aside
+PASS  C03 day failed: go marker set aside too (NB20)
+PASS  C03 day failed: no case (the fix ran)
+PASS  C04 half restart: go marker set aside
+PASS  C04 half restart: no case
+PASS  C05 holes missing: B4 says HOLES_MISSING
+PASS  C05 holes missing: the hole filer was called for the day
+PASS  C05 holes missing: no case
+PASS  C06 roster missing: W3 says ROSTER_MISSING
+PASS  C06 roster missing: the build's tick was started
+PASS  C06 roster missing: before 02:00Z the roster is not judged
+PASS  C07 swap not clean: B2 says SWAP_NOT_CLEAN
+PASS  C07 swap not clean: one case to baker with the evidence
+PASS  C07 swap not clean: no second case within 6 h
+PASS  C07 swap not clean: a new case after 6 h
+PASS  C08 recorder hour 23: W6 says RECORDER_HOUR_23
+PASS  C08 recorder hour 23: a case to baker
+PASS  C09 supervisor running: restart refused
+PASS  C09 supervisor running: nothing set aside
+PASS  C09 supervisor running: a case to baker
+PASS  C10 fix runs out: the fix ran twice, not three times
+PASS  C10 fix runs out: then one case saying the fix ran out
+PASS  C11 supervisor gone: W4 says DAY_STALLED
+PASS  C11 supervisor gone: restart: state and go set aside
+PASS  C12 building fine: no failure, no fix, no case
+PASS  C12 building fine: after 10:00Z not built = DAY_LATE, a case
+PASS  C13 clock: P1 hourly, P2 from 06:30Z until passed
+PASS  C14 broken check: CHECK_BROKE logged and the next check still ran
+PASS  C14 broken check: a case to baker
+PASS  C15 adopt: an action that is not a known fix is refused
+PASS  C15 adopt: a failure that already has a row is refused
+PASS  C15 adopt: a failure no drill case names is refused
+PASS  C15 adopt: a row that breaks a drill case is refused (C07 wants a case for SWAP_NOT_CLEAN)
+PASS  C15 adopt: refused proposals leave the playbook as it was
+PASS  C15 adopt: a good proposal is adopted: one row added, a twin kept, the proposal marked
+PASS  C16 leftovers: G1 runs on Sunday at 06:45Z and asks Tidy once
+PASS  C16 leftovers: the ask names the old aside and the old fix log, not the fresh aside
+PASS  C16 leftovers: nothing deleted
+PASS  C16 leftovers: not on a Monday
+PASS  C18 tick held: W1 says TICK_HELD
+PASS  C18 tick held: the case names the tick's pid
+PASS  C18 tick held: the tick is not started again
+PASS  C20 repairs real list: P6 not before 10:15Z
+PASS  C20 repairs real list: P6 runs once at 10:15Z
+PASS  C20 repairs real list: R2-R5 pass
+PASS  C21 two at work: R2 says REPAIR_TOO_MANY
+PASS  C21 two at work: a case to baker
+PASS  C31 hl copy: B6 says HL_COPY_MISSING
+PASS  C31 hl copy: the HL copy filer was called for the day
+PASS  C31 hl copy: no case
+PASS  C31 hl copy: hlnotbuilt: B6 is not a failure and the filer is not called
+PASS  C31 hl copy: hlinlane: B6 is not a failure and the filer is not called
+PASS  C22 no evidence: R3 says REPAIR_NO_EVIDENCE for item 2
+PASS  C23 stalled and held: 9 Dec: not stalled yet (2.8 days)
+PASS  C23 stalled and held: 10 Dec: R4 says REPAIR_STALLED for item 2
+PASS  C23 stalled and held: 10 Dec: no held item too long yet
+PASS  C23 stalled and held: 13 Dec: R5 names items 1 and 4
+PASS  C24 broken list: R1 says REPAIRS_BROKEN naming the step
+PASS  C24 broken list: R2-R5 skip
+PASS  C25 resume waiting: W7 says RESUME_WAITING
+PASS  C25 resume waiting: the build's tick was started
+PASS  C25 resume waiting: no case (its fix is running)
+PASS  C26 resume not needed: resq: W7 ok
+PASS  C26 resume not needed: resq: the tick not started
+PASS  C26 resume not needed: resfresh: W7 ok
+PASS  C26 resume not needed: resfresh: the tick not started
+PASS  C27 late every hour: two DAY_LATE cases an hour apart
+PASS  C27 late every hour: the case says what the build waits on and asks Baker to make it move
+PASS  C28 hl wait: hlwait: B5 ok
+PASS  C28 hl wait: hlwait: the line says WAIT and until 13:24Z, and no case
+PASS  C28 hl wait: hlpast: B5 HL_OR_INTEL_MISSING
+PASS  C28 hl wait: hlgone: B5 HL_OR_INTEL_MISSING
+PASS  C29 restarted swap gate: clean gate: B2 ok
+PASS  C29 restarted swap gate: clean gate: the line names J20274314 found by the gate, and no case
+PASS  C29 restarted swap gate: unclean gate: B2 SWAP_NOT_CLEAN
+PASS  C29 restarted swap gate: no gate: B2 SWAP_NOT_CLEAN
+PASS  C30 tick stopped: 12:13Z: W1 ok
+PASS  C30 tick stopped: 12:13Z: the newest tick run is 12:12Z, stopped_ticks 0
+PASS  C30 tick stopped: 13:25Z: W1 TICK_STOPPED
+PASS  C30 tick stopped: 13:25Z: a case naming file_build_day_v9.py and 1 tick(s)
+PASS  C30 tick stopped: 13:25Z: the tick is not run again
+PASS  C30 tick stopped: 14:30Z: W1 TICK_STOPPED
+PASS  C30 tick stopped: 14:30Z: a case naming file_build_day_v9.py and 2 tick(s)
+PASS  C30 tick stopped: 14:30Z: the tick is not run again
+PASS  C30 tick stopped: a run whose only line is a step stop (STOP roster: ...) is not TICK_STOPPED
+PASS  C30 tick stopped: a STOP / line at the end of a run that did its steps is one run, not a stopped tick
+
+97 of 97 checks pass, 73.7 s

@@ -1,0 +1,15 @@
+33 holes of ten minutes or more, 143 hours together, 2.3 in the middle case
+the first price is the last one, to 0.01 in 100: 25 of 33, to 0.1: 32. The largest step: 0.21
+    1 minutes later: moved by 0.50 in 100 in the middle case, ordinary 0.03. By 1 or more in 5 of 33, ordinary 0.1 of 100. The largest +5.7
+    5 minutes later: moved by 0.52 in 100 in the middle case, ordinary 0.08. By 1 or more in 5 of 33, ordinary 0.8 of 100. The largest +7.4
+   15 minutes later: moved by 0.44 in 100 in the middle case, ordinary 0.13. By 1 or more in 5 of 33, ordinary 3.0 of 100. The largest +5.8
+   60 minutes later: moved by 0.62 in 100 in the middle case, ordinary 0.25. By 1 or more in 9 of 33, ordinary 10.5 of 100. The largest +6.1
+   from the lowest to the highest price of the first quarter of an hour: 1.15 in 100, ordinary 0.33
+   08 Feb 2018, gone for 33.5 hours: first price +0.08, after 5 minutes +7.40, after 15 minutes +5.76, after 60 minutes +6.12
+   26 Jun 2018, gone for 10.0 hours: first price +0.00, after 5 minutes -0.52, after 15 minutes -0.18, after 60 minutes -0.29
+   15 May 2019, gone for 10.0 hours: first price +0.00, after 5 minutes +0.80, after 15 minutes -0.71, after 60 minutes +0.19
+   15 Aug 2019, gone for 8.0 hours: first price -0.09, after 5 minutes +0.07, after 15 minutes -0.17, after 60 minutes -0.35
+   04 Jul 2018, gone for 7.6 hours: first price +0.00, after 5 minutes +0.25, after 15 minutes +0.82, after 60 minutes +0.65
+   06 Sep 2017, gone for 7.0 hours: first price +0.00, after 5 minutes +0.40, after 15 minutes +0.00, after 60 minutes +0.01
+the companies, 618,502 nights: 1 in 100 or more away from the evening price in 10.8 of 100. The largest fall: -31.0 (BBY, 2014-01-16)
+an exit 2 in 100 below the evening price: reached on 80,555 days, already jumped over in the morning on 8,954 (11 of 100). Then it sold 3.71 lower on average, and one time in ten 6.25 or more

@@ -1,0 +1,70 @@
+# The book, one line per chapter. here: how much of the chapter is in this repository (all, part, none). any_project: do its
+# programs carry over to another project (yes, part, no). The page docs/BOOK_MAP.md is made from this table and
+# docs/BOOK_MAP_FILES.tsv: python3 tools/building/book_map.py build
+# The name of the book, and the line below it. They stand here and nowhere else:
+# book: How not to go broke with AI
+# below: And how to build AI systems that cannot fail
+chapter	part	part_name	title	agent_gets	here	still_to_come	any_project	written
+1	1	The pieces	Why agents fail	a counted list of failures, each with its guard	all		yes	yes
+2	1	The pieces	What an agent is	fences instead of requests	all		yes	yes
+3	1	The pieces	What the agent sees, and what it costs	a short pile to read, and a hand-over note	all		yes	yes
+4	1	The pieces	How agents read information	tables for programs, short answers for agents	all		yes	yes
+5	1	The pieces	The brief and the plan	the question, its words, and what counts as done	all		yes	yes
+6	1	The pieces	The ledgers	one line for every try	all		yes	yes
+7	1	The pieces	Data indexes and search	one line for everything there is, and what is missing	all		yes	yes
+8	1	The pieces	Tools, not code	tested tools, each with a card	all		yes	yes
+9	1	The pieces	Programs	a program that holds the steps, and one settings page	all		yes	yes
+10	1	The pieces	The skeptic and the referee	a line written down before the work begins	all		yes	yes
+11	1	The pieces	Testing the crew	jobs with known answers	all		yes	yes
+12	1	The pieces	Learnings	lessons that passed a test, and when each one applies	all		yes	yes
+13	1	The pieces	Abilities	one box for each kind of work	all		yes	yes
+14	2	The whole system	The full picture	the fifteen questions every agent has, and where each one is answered	all		yes	yes
+15	2	The whole system	Numbers with a card	a card that comes with every number: what it means, and what it must never mean	all		yes	yes
+16	2	The whole system	The right thing at the right moment	the rule that arrives in the second in which it is needed	all		yes	yes
+17	2	The whole system	Where are we?	one page for where the job stands, and a program that makes the last result again	all		yes	yes
+18	2	The whole system	Are we getting closer?	a yardstick that a program counts, and a run that does not start when nothing moves	all		yes	yes
+19	2	The whole system	The workbench	the whole system on one sheet	all		yes	yes
+20	2	The whole system	The crew	a page with eleven lines about itself, and something that keeps each of them	all		yes	yes
+21	2	The whole system	Who has the keys?	the keys it needs and no others, and a slip for whatever it needs from another desk	all		yes	yes
+22	3	When it must not fail	A safe workshop	keys, locks, and nobody who says yes to strangers	all		yes	yes
+23	3	When it must not fail	When it must not fail	what must never happen, and two different doors in front of it	all		yes	yes
+24	3	When it must not fail	When it must be in time	how long an answer is good for	all		yes	yes
+25	3	When it must not fail	Your part, and your first week	what only you can say yes to	all		yes	yes
+26	4	The data	What we are building	the map, and what no agent may do	all		yes	yes
+27	4	The data	Where it comes from	a card for every source	all		yes	yes
+28	4	The data	The recorder	a list of holes, each with a name	all		no	yes
+29	4	The data	Day and night	a sign of life: is it quiet, or deaf?	all		yes	yes
+30	4	The data	Sealing and storing	a seal: only finished files may be read	all		part	yes
+31	4	The data	Is anything missing?	a label on every day: complete, or what is missing	all		part	yes
+32	4	The data	Time	"known since" on every number	all		part	yes
+33	4	The data	Building each day	one stamp: the day is finished	all		yes	yes
+34	4	The data	Live and history	an address on every number	all		no	yes
+35	5	The research	What a good call is	the form of a call with how sure it is, and a program that looks up every single one	all		yes	yes
+36	5	The research	A practice market	made-up markets whose answer is known	all		part	yes
+37	5	The research	Learning over time	every forecast with its date	all		yes	yes
+38	5	The research	Leaks	the list of leaks, with a check for each	all		part	yes
+39	5	The research	Luck	the number of tries beside every result	all		yes	yes
+40	5	The research	The autopsy	a card for each case	all		part	yes
+41	5	The research	Where ideas come from	a card for each idea, with the line "Dead if", and sources that a program has opened	all		yes	yes
+42	5	The research	The answer	the page written before, and all verdicts	all		yes	yes
+43	6	The decisions	The costs	the bill, already taken off every number	all		part	yes
+44	6	The decisions	A rule	when in, when out, and the emergency exit	part	only an example rule is here, the lab's own rules stay private	no	yes
+45	6	The decisions	On paper first	the list that must be ticked before any money	all		no	yes
+46	6	The decisions	How much	limits it can read and not change	all		part	yes
+47	6	The decisions	When to stop	the four ways a strategy ends	all		part	yes
+48	7	What you see	A page you can trust	three questions: what was wanted, what was sent, what was seen	part	the newest edition of the website	part	yes
+49	7	What you see	When data is late	a best before date on every number	all		yes	yes
+50	7	What you see	Questions in plain words	the form with six lines	all		yes	yes
+51	7	What you see	The weekly report	seven lines, always the same ones	all		yes	yes
+52	7	What you see	Why did we do that?	the reason on every slip	all		yes	yes
+53	8	Running without you	What must be true every morning	ten lines: met, broken, or not measured	all		yes	yes
+54	8	Running without you	Checks that never sleep	beside every alarm, what to do now	all		yes	yes
+55	8	Running without you	Changes you can undo	the way back for every change	all		yes	yes
+56	8	Running without you	The day the intern changes	the folder itself, and an exam for every new head	all		yes	yes
+57	8	Running without you	When the exchange is down	a page for every kind of trouble	all		part	yes
+58	8	Running without you	Drills for you	a pack of drills, and what each one found	part	a drill that the owner has answered	yes	yes
+59	8	Running without you	What happened here?	the report, and a repair with a test	all		yes	yes
+60	8	Running without you	A strategy's life	one line for each rule: where it stands	part	a first strategy in it	part	yes
+61	8	Running without you	The next question	the list of questions the crew may choose from	part	a first study that the crew chose by itself	yes	yes
+62	8	Running without you	Why may it run alone?	the proof behind every "it is safe"	part	the owner's name under the page of our own lab	yes	yes
+63	8	Running without you	Weeks without you	the count of days without the owner	part	the first two weeks, played and then real	yes	yes

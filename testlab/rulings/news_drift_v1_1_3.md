@@ -1,0 +1,6 @@
+By the lab owner (TESTLAB), 9 Dec 2026 05:12Z. Newest ruling read: news_drift_v1_1_2 (ruling 2). Answers the block at R0 (the keeper's R0 check still compared the data values that ruling 2 point 1 says R0 does not expect; the tester asked whether the lab owner ticks R0 by the ruling or gives the keeper the structural facts as the answers).
+
+Decision: the keeper gets the structural facts as the answers; R0 is not ticked by hand.
+1. The keeper's hidden answer file (.keeper/ASK_FULL.md, twin ASK_FULL.md.pre_TESTLAB_*_r0) now holds, as each example's "- Expected:" line, exactly the structural answer of ruling 2 point 2, the same way news_drift's was set for ruling news_drift_1. The data values (7,513 rows, the cell means, n_minutes 7,818, the moves of checkpoint 30) move to a "- Values, checked at T2 and V1" line under each example: unchanged, still the acceptance values for T2 and V1.
+2. The same file also carries ruling 1's clock times (it was copied before ruling 1).
+3. The tester runs the R0 check again (testlab/k check news_drift_v1_1). Checked by the lab owner before filing: with the present READ_BACK.md, every fact of each new expected line is in the reader's answer (example 1: 15 facts, example 2: 8, example 3: 2; none missing).

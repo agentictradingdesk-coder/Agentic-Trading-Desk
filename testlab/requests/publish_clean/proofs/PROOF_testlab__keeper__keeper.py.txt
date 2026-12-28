@@ -1,0 +1,332 @@
+live file: testlab/keeper/keeper.py
+change: comments, docstrings and text only
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/keeper.py	2026-12-09 14:21:49
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/testlab__keeper__keeper.py	2026-12-09 14:40:06
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""The step keeper, V2 (7 Dec 2026; a trial for the owner, not a released tool). No AI in it: it keeps the order.
++"""The step keeper, V2 (7 Dec 2026; a trial for the owner, not a released tool). No AI in it: it keeps the order.
+ V2: lives in the team's folder (testlab/); a member takes a tool (K take), the keeper finds the tool from the member's desk
+ (testlab/.desk/<member>), messages the member whose step opens through the team's inbox, and runs a dispute about a wrong
+ test (K dispute / K keep) without the owner unless the two members disagree.
+@@ -21,7 +21,7 @@
+   K show <name>                    one planted fault that survived (after K check at step T3)
+   K sendback "<why>"               the tester sends the tool back to the builder (step T3)
+   K check                          look at the current step: tick it, or say what is missing
+-  K blocked "<reason>"             the agent cannot go on: the tool waits for the owner
++  K blocked "<reason>"             the agent cannot go on: the tool waits for the owner
+   K waituntil <UTC> "<what for>"   the step waits for a time (data of a day not yet whole): the tool leaves the batch and
+                                    the step's member is woken at that time; UTC like 2026-12-09T10:00Z, within 48 h
+   K page                           the card as a page for a person
+@@ -70,7 +70,7 @@
+         pass
+     return out
+ PLACES = ("lab_tools", "shared_base", "libraries", "outside")
+-KINDS = ("known", "planted", "property", "recount", "speed", "real")   # real: , see REAL GATE below
++KINDS = ("known", "planted", "property", "recount", "speed", "real")   # real: , see REAL GATE below
+ COINS = ("BTC", "ETH", "SOL", "HYPE", "XRP", "DOGE", "BNB", "USDT")
+ TEXT_OUT = (".txt", ".csv", ".tsv", ".json", ".md")
+ MAX_ROUNDS = 3
+@@ -104,9 +104,9 @@
+     return AS or os.environ.get("KEEPER_WHO", "")
+ 
+ 
+-BUILDERS = ("builder", "builder2", "builder3", "builder4", "builder5", "builder6", "builder7", "builder8", "builder9")    # ;    # ): two builders
++BUILDERS = ("builder", "builder2", "builder3", "builder4", "builder5", "builder6", "builder7", "builder8", "builder9")    # ;    # ): two builders
+ TESTERS = ("tester", "tester2", "tester3", "tester4", "tester5", "tester6", "tester7", "tester8")
+-PINNED_TESTERS = ("tester3", "tester4")   # 7 Dec 20:59Z: they test only STRATEGY's tools (priority 1); balance_tester sends them nothing    # tester3: 18:46Z, for STRATEGY's tools;       # 
++PINNED_TESTERS = ("tester3", "tester4")   # 7 Dec 20:59Z: they test only STRATEGY's tools (priority 1); balance_tester sends them nothing    # tester3: 18:46Z, for STRATEGY's tools;       # 
+ 
+ 
+ def role(w):
+@@ -128,8 +128,7 @@
+ 
+ 
+ def batch():
+- """The tools in the batch (testlab/keeper/scheduler.py), or None when the scheduler is off: then every open tool moves, as before."""
++    """The tools in the batch (testlab/keeper/scheduler.py), or None when the scheduler is off: then every open tool moves, as before."""
+     if not os.path.exists(SCHED_CFG):
+         return None
+     try:
+@@ -224,8 +223,7 @@
+ 
+ 
+ def code_of_pack(folder):
+- """9 Dec 2026: the code a review brings, from REQUEST.md's '## The code' (the first existing path).
++    """9 Dec 2026: the code a review brings, from REQUEST.md's '## The code' (the first existing path).
+     (path or None, faults)."""
+     got = sections(read(os.path.join(folder, "REQUEST.md"))) if os.path.isfile(os.path.join(folder, "REQUEST.md")) else {}
+     txt = got.get("The code", "")
+@@ -382,7 +380,7 @@
+         return                                         # 8 Dec 16:22Z, TESTLAB: the door tick runs X1 itself; the owner got
+                                                        # "waits for the owner: step X1" for every finished tool, nothing to do
+     if w == "blocked") or not st or st["id"] != "Y1"):
+- w = "labowner"                                 # 8 Dec 16:22Z, TESTLAB: , only money
++        w = "labowner"                                 # 8 Dec 16:22Z, TESTLAB: , only money
+                                                        # live trading go to him; a block or a dispute is the lab owner's.
+                                                        # Only Y1 (his yes before real days) still goes to the owner.
+     if (role(w) == before and w == "owner") or not os.path.exists(INBOX):
+@@ -463,7 +461,7 @@
+ 
+ 
+ def needs_review(s, st):
+-    """Design steps (parts 1 to 7 of the one list) are ticked only after an independent review."""
++    """Design steps (parts 1 to 7 of the one list) are ticked only after an independent review (design rule of 7 Dec 2026)."""
+     return s.get("flow") in ONES and st.get("part", 99) <= 7 and st["who"] in ("builder", "tester")
+ 
+ 
+@@ -596,7 +594,7 @@
+ 
+ 
+ def written_outside(h, s, st):
+- """The enforcer: every file that changed in the tool's home
++    """The enforcer: every file that changed in the tool's home
+     since this step opened must be one this step may write, whoever or whatever wrote it (a hook sees only the agent's own
+     actions; a script run by the agent is caught here)."""
+     snap = s.get("snap", {}).get(st["id"])
+@@ -660,7 +658,7 @@
+ 
+ 
+ def tool_env_bin(cwd):
+- """7 Dec 2026 20:50Z (import the desk's analysis packages and make them work): a tool whose
++    """7 Dec 2026 20:50Z (import the desk's analysis packages and make them work): a tool whose
+     .keeper/env holds the word "analysis" runs its tests, checks and mutation in testlab/.venv_analysis (alphalens,
+     statsmodels, ruptures, vectorbt, quantstats, tick, pyunicorn, shap), so the tools already built keep their own env."""
+     d = os.path.abspath(cwd)
+@@ -841,7 +839,7 @@
+ 
+ def owner_needed(s):
+     """Steps 3 and 7 need the owner's own yes (the owner, 7 Dec 2026, 14:47Z) for a strategy tool and for any tool on real
+-    days. A test-lab check tool on no real day has the owner's ask as its target."""
++    days. A test-lab check tool on no real day has the owner's ask as its target (a queued order)."""
+     return real_days(s) or (s.get("crew") or {}).get("builder", "").startswith("strategy")
+ 
+ 
+@@ -856,7 +854,7 @@
+ def check_decisions(h, s):
+     """Every design decision (a threshold, which inputs, a window, a sort) names its source: a judge receipt (receipts row R<n>
+     that passed, at J1, T2 or V1) or the owner's message id (cmsg_...). A test-lab check tool on no real day may also name
+- its ask (ask: <the line>)."""
++    its ask (ask: <the line>), as ordered on 7 Dec 2026."""
+     p = os.path.join(h, "decisions.toml")
+     if not os.path.exists(p):
+         return ["decisions.toml is missing: one [[decision]] per design decision (what, value, source)"]
+@@ -884,7 +882,7 @@
+         elif (src.startswith("ruling: testlab/rulings/") and os.path.isfile(rf := os.path.join(LAB, src.split(":", 1)[1].strip().split()[0]))
+               and (not owner_needed(s) or lab_owner_ruling(read(rf)))):
+             pass                                      # the keeper's technical ruling on a dispute (the owner, 16:20Z: never ask him), or a
+-                                                      # lab owner ruling citing the owner's word (8 Dec 2026 06:50Z: the lab owner defines)
++                                                      # lab owner ruling citing the owner's word (8 Dec 2026 06:50Z: the lab owner defines)
+         else:
+             # 8 Dec 2026: the message now names every source the check accepts (midnight_gap_check's builder blocked at B6,
+             # not knowing a lab owner ruling is one)
+@@ -911,9 +909,9 @@
+                     "for a tool on the research stores; a tool that reads other real days (the recorder's sealed hours, the "
+                     "kept built days) splits its own real days in two by time: halves = '<first stretch> // <second stretch>', "
+                     "each with its first and last day (rulings midnight_gap_check_4, btc_catch_rate_3)")
+-    # 8 Dec 2026 19:4xZ TESTLAB (midnight_gap_check blocked at J1: its target is the lab owner's design, which the owner's messages
++    # 8 Dec 2026 19:4xZ TESTLAB (midnight_gap_check blocked at J1: its target is the lab owner's design, which the owner's messages
+     # AA5rd and TefRD start but do not define, so naming them would be a false source; and 'ask' is refused on a real-day tool).
+-    # : the lab owner defines, the abilities implement
++    # : the lab owner defines, the abilities implement
+     # 11:11Z: only money and live trading go to him. So, as for the design decisions at B6, a lab owner ruling of this tool
+     # that cites the owner's message may be the target's source.
+     ts = c.get("target_source") or ""
+@@ -1084,7 +1082,7 @@
+     before = home_files(h)
+     rc, out, secs = run(cmd, h, timeout)
+     left = sorted(home_files(h) - before)
+- for x in left:                                     # : they clean up after themselves (rule R16)
++    for x in left:                                     # : they clean up after themselves (rule R16)
+         try:
+             os.remove(os.path.join(h, x))
+         except OSError:
+@@ -1112,7 +1110,7 @@
+ 
+ 
+ def check_reopen(h, s):
+-    """A locked test reopened on the owner's word: only that file may change; then it is locked again."""
++    """A locked test reopened on the owner's word: only that file may change; then it is locked again."""
+     r = s["reopen"]
+     names, hyp = test_names(h)
+     miss = [n for n in names if n.startswith("SYNTAX")]
+@@ -1232,7 +1230,7 @@
+ 
+ 
+ def scan_speed(h):
+- """Rule R15 (read and write as fast as possible), what a parser can see in src/: a parquet read
++    """Rule R15 (read and write as fast as possible), what a parser can see in src/: a parquet read
+     that names no columns, a read inside a loop, a Python loop over rows."""
+     miss = []
+     # 9 Dec 2026 TESTLAB (sequence_reader_v0_18 B7 block, ruling 10): guard_v9g reads ONE file of ONE allowed coin-day per call and
+@@ -1380,7 +1378,7 @@
+ 
+ 
+ MUT_LEAVE_OUT_MAX = 30   # 9 Dec 2026 TESTLAB: tests left out of the planted-fault copy because they fail there before any fault
+-MUT_SAMPLE = 60   # 8 Dec 2026 14:25Z, TESTLAB: planted faults run one
++MUT_SAMPLE = 60   # 8 Dec 2026 14:25Z, TESTLAB: planted faults run one
+                   # tool at a time in the lab, and explain_model planted 560 faults at ~23 s each (3.6 h). Each tool now runs a
+                   # fixed random sample of at most this many, drawn with the code hash as seed (the same code, the same sample).
+                   # 15:51Z: the seed is src_hash (src/ only), so a tester's new tests keep the same sample.
+@@ -1506,12 +1504,12 @@
+     try:
+         # 8 Dec 00:50Z: ten mutation runs at once (each a pool of workers) froze WDBLACK reads for every seat (load ~39).
+         # A waiting run holds its turn up to 25 min; each run at most 3 workers.
+-        # 8 Dec 09:42Z: ONE slot for the whole lab (the owner's rule: one heavy job at a time). At 09:35Z two runs at once, one
+-        # mutant worker at 25 GB and growing, pushed swap from 2 to 25 GB and took 30 GB of the Mac's disk; the owner stopped it.
++        # 8 Dec 09:42Z: ONE slot for the whole lab (the owner's rule: one heavy job at a time). At 09:35Z two runs at once, one
++        # mutant worker at 25 GB and growing, pushed swap from 2 to 25 GB and took 30 GB of the Mac's disk; the owner stopped it.
+         # Each worker is also capped in memory and time by mutmut_run.py.
+         import fcntl
+         slot, t0 = None, time.time()
+-        # 8 Dec 2026 14:29Z, TESTLAB: only the keeper's own runner
++        # 8 Dec 2026 14:29Z, TESTLAB: only the keeper's own runner
+         # waits for the slot. A member's check tries once: busy -> at once the runner is asked (slot_wait) and the member's
+         # run ends, instead of sitting up to 25 min inside it (49 times at T3 on 7-8 Dec).
+         max_wait = 1500 if os.path.basename(sys.argv[0]) == "t3_runner.py" else 0
+@@ -1585,7 +1583,7 @@
+     shutil.rmtree(keep, ignore_errors=True)
+     if surv:
+         run([sys.executable, "-B", os.path.join(KDIR, "mutmut_run.py"), "_keep", keep, *surv], work, 300)
+- shutil.rmtree(work, ignore_errors=True)            # : clean up after themselves (the results are read)
++    shutil.rmtree(work, ignore_errors=True)            # : clean up after themselves (the results are read)
+     untested = sorted(m.group(1) for m in re.finditer(r"^\s*(\S+): no tests\s*$", res, flags=re.M))
+     pick = set(mut_sample(h, work, hh)) if os.path.isfile(os.path.join(h, ".keeper", "mut_sample.txt")) else set()
+     other = sorted(m.group(1) + ": " + m.group(2) for m in re.finditer(r"^\s*(\S+__mutmut_\d+): (?!survived|no tests)(.+?)\s*$", res, flags=re.M)
+@@ -1695,8 +1693,7 @@
+     return r
+ 
+ 
+-# 8 Dec 2026 15:08Z, TESTLAB: one planted-fault slot per seat of the batch, 2 workers each, every worker capped at
++# 8 Dec 2026 15:08Z, TESTLAB: one planted-fault slot per seat of the batch, 2 workers each, every worker capped at
+ # MUTMUT_MEM_CAP_GB (4) by mutmut_run.py: at most 10 workers, 40 GB, on the 64 GB Mac (the 09:42Z rule was one slot).
+ MUT_SLOTS = 5
+ MUT_WORKERS = "2"
+@@ -1753,7 +1750,7 @@
+     # One run of every test, under coverage, with a result per test (V2: the trial ran the tests five times per check).
+     outside = None
+     if not guard_log_writable():
+-        # 8 Dec 2026 14:33Z, TESTLAB: a member's check never runs
++        # 8 Dec 2026 14:33Z, TESTLAB: a member's check never runs
+         # T3 inside its own run. Builders and testers share five API slots, and a run held its slot while its tests and
+         # planted faults ran (up to 45 min; tester5's run held slot 1 for an hour). The keeper's runner makes the whole T3
+         # run outside (one tool at a time) and wakes the member; the member's run ends at once.
+@@ -1874,8 +1871,7 @@
+ 
+ 
+ 
+-# REAL GATE.
++# REAL GATE.
+ # 1. B5: the card's real_sample names the real input exactly as the lab stores it (absolute paths of the lab's own stores,
+ #    "; " between them): never a folder made by hand, never inside the tool's home or a scratch folder. The keeper reads
+ #    each parquet file and keeps its columns, types and 5 real rows as receipts (real_sample_schema/rows.parquet).
+@@ -1893,7 +1889,7 @@
+     ps = real_paths(s)
+     if not ps:
+         return ['K set real_sample "<absolute path of the real input store>, <another>" (the lab\'s own stores as they are; '
+- 'no hand-made folder) - the REAL GATE, ']
++                'no hand-made folder) - the REAL GATE, the owner']
+     miss, schema, rows = [], [], []
+     for x in ps:
+         q = os.path.abspath(x)
+@@ -1924,7 +1920,7 @@
+     srcs = [read(p) for p in files(h, "tests") if "def test_real_" in read(p)]
+     if not srcs:
+         return miss + ["no test_real_*: a test must run the tool on the real_sample stores as they are (real columns, real "
+- "types, the guard's clock) - the REAL GATE, "]
++                       "types, the guard's clock) - the REAL GATE, the owner"]
+     if ps and not any(any(x in src or os.path.basename(x.rstrip("/")) in src for x in ps) for src in srcs):
+         miss.append("the test_real_* tests do not read any real_sample store (no path or file name of it in the test file)")
+     if real_days(s) and not any(re.search(r"open_numbers|86400|00:00", src) for src in srcs):
+@@ -1933,7 +1929,7 @@
+     return miss
+ 
+ 
+-GUARD_LOG = "${DATA_DRIVE}/LAB_DATA/ONE_PLACE/guard_log/OPENLOG_V9"  # moved to guard_log 9 Dec 2026 11:49Z
++GUARD_LOG = "${DATA_DRIVE}/LAB_DATA/ONE_PLACE/guard_log/OPENLOG_V9"  # moved to guard_log 9 Dec 2026 11:49Z
+ 
+ 
+ def code_hash(h):
+@@ -2073,10 +2069,9 @@
+           "T1": ("claims",), "J1": ("claims", "measure", "chance_line", "halves", "target_source", "judge", "judge_line", "chance_band"),
+           "T2": ("cutoff", "judge_planted", "judge_shuffled", "real_sample"), "T3": ("survivor_reasons", "real_sample"), "V1": ("real_first", "real_second")}
+ AUTO = ("Y1",)            # the keeper's own steps: checked as soon as they open (V1 too when the tool reads no real day)
+-# Y1 removed by the owner (TESTLAB 16:35Z): answered to
+-# before real days' step out of the lab, so no tool waits for you again?
+-Y1_OFF = ""
++# Y1 removed by the owner (8 Dec 2026): the 'your yes before real days' step no longer waits for anyone.
++# The step stays in the flow (every tool keeps its positions) and passes by itself, naming his message.
++Y1_OFF = ""
+ 
+ 
+ def auto_step(s, nxt):
+@@ -2086,12 +2081,12 @@
+ 
+ def auto_detail(s, nxt):
+     if nxt["id"] == "Y1" and Y1_OFF:
+- return f"Y1 removed by the owner ({Y1_OFF})"
++        return f"Y1 removed by the owner ({Y1_OFF}, the owner)"
+     return "real days: " + s["card"].get("real_days", "")[:120]
+ 
+ 
+ def where_block(member, role, step):
+- """9 Dec 2026: the held
++    """9 Dec 2026: the held
+     lessons Archie placed on this step (lessons/WHERE.tsv: builder:B7, tester:T2, the member, or all), shown with the step's
+     own text. Never stops the keeper: any fault gives no block."""
+     try:
+@@ -2109,7 +2104,7 @@
+     f = flow(s)
+     st = current(s, f)
+     if s["blocked"]:
+-        return f"BLOCKED, waits for the owner: {s['blocked']}"
++        return f"BLOCKED, waits for the owner: {s['blocked']}"
+     if st is None:
+         return "All steps are ticked."
+     out = [f"STEP {st['id']} ({s['pos'] + 1} of {len(f['step'])}), for the {assignee(s, st['who']).upper()}: {st['name']}."
+@@ -2299,7 +2294,7 @@
+         return 0
+     if cmd == "ask" and len(a) == 3 and re.fullmatch(TOOLNAME, a[1]) and os.path.isfile(a[2]):
+         print("REFUSED: a request is now a folder holding REQUEST.md (the requester's) and DESIGN.md (the lab owner's), "
+- "from testlab/templates/: see testlab/PROCEDURE_TOOL_V1.md (-06:50Z)")
++              "from testlab/templates/: see testlab/PROCEDURE_TOOL_V1.md ")
+         return 1
+     if cmd == "ask" and len(a) == 3 and re.fullmatch(TOOLNAME, a[1]) and os.path.isdir(a[2]):   # anyone: hand a tool to the keeper
+         if os.path.exists(os.path.join(TL, "tools", a[1])) or os.path.exists(os.path.join(TL, "asks", a[1] + ".md")):
+@@ -2407,7 +2402,7 @@
+               + (f" Block replaced: {was[:200]}" if was else ""))
+         return 0
+     if cmd == "_rule" and len(a) in (3, 4) and re.fullmatch(TOOLNAME, a[1]) and os.path.isfile(a[2]):   # the lab owner (TESTLAB) only
+- h = os.path.join(TL, "tools", a[1])       # : the lab owner defines, the abilities implement
++        h = os.path.join(TL, "tools", a[1])       # : the lab owner defines, the abilities implement
+         s = load(h)
+         f = flow(s)
+         ids = [x["id"] for x in f["step"]]
+@@ -2419,7 +2414,7 @@
+             print(f"REFUSED: {a[1]} has an open block, and this ruling does not answer it (it names no block and no "   # cleared
+                   f"question). Read it first, then answer it in the ruling:\n  {was}")                     # a block it never read
+             return 1
+-        # 8 Dec 2026 19:2xZ, TESTLAB's own keeper part 2: two of TESTLAB's rulings that
++        # 8 Dec 2026 19:2xZ, TESTLAB's own keeper part 2: two of TESTLAB's rulings that
+         # day crossed the night lab owner's (written before the other's ruling was filed, never naming it). A ruling filed
+         # after this draft was last written must be named in it (its file name or "ruling N"), so the newer one was read.
+         os.makedirs(os.path.join(TL, "rulings"), exist_ok=True)
+@@ -2459,7 +2454,7 @@
+             s["steps"].setdefault(a[3], {"opened": now(), "closed": None, "checks": 0})["closed"] = None
+             if a[3] == "V1" and s.get("verdict_failed"):   # 8 Dec 2026 20:1xZ TESTLAB (flush_list_check: V1 "FAIL" 5 of 7 was its
+                 # judge stopping on a missing file, ruling 7 reopened V1, and k check still answered "A FAIL stays a FAIL"): a
+-                # lab owner ruling that reopens V1 is the owner reading the FAIL; the FAIL is kept in
++                # lab owner ruling that reopens V1 is the owner reading the FAIL; the FAIL is kept in
+                 # verdicts_cleared with the ruling, and its receipts stay; the halves then run again on the changed judge or code.
+                 s.setdefault("verdicts_cleared", []).append({"verdict": s["verdict_failed"], "ruling": os.path.relpath(dst, TL), "at": now()})
+                 s["verdict_failed"] = None
+@@ -2518,7 +2513,7 @@
+         rc, out = show_survivor(h, a[1])
+         print(out)
+         return rc
+-    if cmd == "_reopen" and len(a) == 3:                            # the owner's word only: the door runs it (refused to agents by the hook)
++    if cmd == "_reopen" and len(a) == 3:                            # the owner's word only: the door runs it (refused to agents by the hook)
+         if not a[1] or any(x not in s["locks"] for x in a[1].split(",")):   # one file, or several joined by commas
+             print(f"not a locked test: {a[1]}")
+             return 1

@@ -1,0 +1,89 @@
+[[decision]]
+what = 'very-large+ (the flush word)'
+value = 'a last-minute forced word of very large, huge or extreme, in that order (very large < huge < extreme); large and below are not very-large+ (the ask the owner said go to, and PICK_RULE.md point 1 and 3)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN'
+
+[[decision]]
+what = 'flush minute (C1 rebuild)'
+value = 'a coin minute where sell_bn or sell_hl is very-large+, or mkt_sell is very-large+ and either the coin own sell_bn or sell_hl is at least large in the same minute or mkt_sell is printed in at least 10 measured coins in that minute (PICK_RULE.md point 1, named in the ask)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN'
+
+[[decision]]
+what = 'episode and t0 (C1, C2)'
+value = 'flush minutes of one coin, sorted by minute, joined when the gap from the previous flush minute is 5 minutes or less (inclusive); t0 is the close of the first flush minute of the episode (PICK_RULE.md point 2; ask input: t0 = close of the first-hit minute)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN'
+
+[[decision]]
+what = 'room_before and kept'
+value = 'room_before = mean of the 60 one-minute moves move_pct(k) = 100 x |ln close(k) - ln close(k-1)| (a log move in percent of price; guard_v9g.prices already returns ln price, close(k) = the last 3 s bin of minute k, the bin ending at its close) between consecutive closes inside the closes t0-61 .. t0-1 minutes, that is k = t0-60 .. t0-1, so the first move is from close(t0-61) to close(t0-60) and no close before t0-61 is read; divided by cost, which is read as stored in percent of price (0.17 means 0.17 %, never turned into a fraction), so room_before is percent over percent: e.g. a mean move of 0.34 % on a 0.17 coin is 2 costs; kept when room_before >= 0.35 (inclusive). Never exp(), never close(k)/close(k-1) - 1 (ask input: room_before.py words; rulings 3 points 1-3 and 4)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN | ruling: testlab/rulings/flush_list_check_3.md'
+
+[[decision]]
+what = 'rescued'
+value = 'a flush is rescued when some one-minute move within the 3 minutes after t0 has move_pct(k) / cost >= 3 (inclusive), with move_pct(k) = 100 x |ln close(k) - ln close(k-1)| from guard_v9g.prices (ln price, close = last 3 s bin of the minute) and cost as stored in percent of price; e.g. a 0.51 % move of a 0.17 coin is exactly 3 costs; rescue_t is the first such minute (ask input: rescue2.py words; rulings 3 points 1-3 and 4)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN | ruling: testlab/rulings/flush_list_check_3.md'
+
+[[decision]]
+what = 'C1 pass line'
+value = 'PASS when the rebuilt list has the same flushes at the same t0 as EVENTCLOCK_MAG, 0 differences; every difference is a row with its reason (ask C1)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN'
+
+[[decision]]
+what = 'C2 sample, window and pass line'
+value = 'the 5 named flushes HYPE_321 ETH_794 ZEC_618 BTC_748 ETH_451 plus 5 drawn from the other kept flushes with the stamped seed; minutes t0-10 .. t0+5; PASS when every one of the 10 has t0 as the first very-large+ minute of its episode, no very-large+ minute in the 10 minutes before t0 (else listed as selling already running) and its side test passes (decision C2 side). Price in costs from t0 at minute m, signed = 100 x (ln close(m) - ln close(t0)) / cost, with ln close from guard_v9g.prices (last 3 s bin of the minute) and cost as stored in percent of price (ask C2; ruling testlab/rulings/flush_list_check_2.md point 2; ruling testlab/rulings/flush_list_check_3.md point 3)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN | ruling: testlab/rulings/flush_list_check_2.md | ruling: testlab/rulings/flush_list_check_3.md'
+
+[[decision]]
+what = 'C2 forced selling dollars per minute'
+value = 'Binance, HL and market forced selling dollars per minute are bn_l.v1, hl_l.v1 and mk_l.v1 of the numbers store NUM_COIN_dim6_forced.parquet (folder guard_v9g.NUM), read with guard_v9g.open_numbers for the flush coin and day, only the columns needed; MAIN stays the source of the forced word per minute (ruling 2 point 1, replacing ruling 1 dollars from MAIN)'
+source = 'ruling: testlab/rulings/flush_list_check_2.md'
+
+[[decision]]
+what = 'C2 side (forced-selling side is _l)'
+value = 'the _l columns (long positions forced out) are the forced-selling side. Tested, not assumed: on the 10 C2 flushes, at t0, every very large or bigger word on FLUSHALL_ROOM2 sell_bn / sell_hl / mkt_sell must come with a non-empty bn_l / hl_l / mk_l .mark of the same word in the numbers store; otherwise that flush fails C2 with the parts named in side_note, and the tool never switches to _s (ruling 2 point 2)'
+source = 'ruling: testlab/rulings/flush_list_check_2.md'
+
+[[decision]]
+what = 'C3 sample and pass line'
+value = '10 very-large+ forced minutes not at any t0, drawn with the stamped seed from the allowed coin-days; reasons: inside an earlier episode, room_before < 0.35, window touches a closed day, other (listed); PASS when 0 minutes are without a reason (ask C3; the order when more than one reason fits is in ARCHITECTURE.md section 19)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN'
+
+[[decision]]
+what = 'C4 sample and pass line'
+value = 'per coin and per part (bn, hl, mk) the 10 kept flushes with the smallest forced dollars of that part at t0 (bn_l.v1, hl_l.v1, mk_l.v1 through guard.open_numbers), each beside the store own .p10 and .p90 of that same column at t0, read as stored and never recomputed, printed as the coin usual band (the word own reference is not stored, ruling 2 point 3); a flush word agrees only when judged against the input WORD_BANDS.parquet (word, ratio_from, ratio_to, copied from the forced word definition of the table, never set by this tool); PASS when every one agrees, each disagreement listed; HYPE_321 gets its own note. With no WORD_BANDS input, C4 is FAIL with the note "no word definition given", never a band of the builder (ask C4: "beside the coin usual forced $ for that hour (the word own reference)"; ruling 1 point 4, ruling 2 point 3)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN | ruling: testlab/rulings/flush_list_check_2.md'
+
+[[decision]]
+what = 'C5 pass line'
+value = 'room_before recounted by separate code for all kept flushes and compared with the room_before value the list was kept with, read as stored from FLUSHALL_ROOM2.parquet in work/strategy_handoff/flush10_20261207/ (flush_id, room_before: the values each flush was kept with, lab owner ruling 1 point 3), sha16 114867ebfe0a8d9d checked before use like the other files; EVENTCLOCK_MAG own room_before column is never read, one source per reading (ruling 2 points 4-5); closes for the recount come only from guard_v9g.prices; PASS when |recount - stored value| <= 1e-9 for every kept flush (an explicit absolute difference), and for the 44 rescued the recounted rescue minute equals rescue_t. No other condition. A kept flush with no stored value is a fail row (ask C5: "Pass = equal to 1e-9; the 44 rescued: rescue minute recounted."; rulings testlab/rulings/flush_list_check_1.md and flush_list_check_2.md)'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN | ruling: testlab/rulings/flush_list_check_2.md'
+
+[[decision]]
+what = 'input stamps checked before use'
+value = 'sha16 (first 16 hex of sha256): EVENTCLOCK_MAG 3b8f5c3b73f42eaf, EVENTCLOCK b17998a205a80f66, FLUSHALL_ROOM2 114867ebfe0a8d9d, FLOOR_RULE_20261207T203258Z.txt e30d771e482857fb, FLUSH_KEEP_V2_20261207T203258Z.parquet c6c7f38d5e9fb243; any mismatch stops the run before any check with an error, a non zero exit and no result tables (ask input, addendum, ruling 1 point 3, ruling 2 point 4)'
+source = 'ruling: testlab/rulings/flush_list_check_2.md'
+
+[[decision]]
+what = 'C6 own forced dollars and minutes'
+value = 'own forced $ of a minute = bn_l + hl_l of the EVENTCLOCK.parquet row read as stored (sha16 b17998a205a80f66, ruling 2 point 4; flush_id, m, bn_l, hl_l; one row per flush_id x m, lab owner ruling 1 point 2); minute k is the row with m = k of that flush_id, so minute 0 is the first-hit minute closing at t0, and the coin comes from EVENTCLOCK_MAG through flush_id; own3 = own forced $ summed over m = 0, 1, 2. An m the rule needs (-10..2) with no EVENTCLOCK row is never filled with 0: that flush is a C6 fail row with status minute_missing (FLOOR_RULE_20261207T203258Z.txt sha16 e30d771e482857fb lines 3-5, under the addendum the owner said yes to at 20:32:36Z; ruling testlab/rulings/flush_list_check_1.md)'
+source = 'cmsg_01OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO'
+
+[[decision]]
+what = 'C6 small (floor)'
+value = 'per coin, over all that coin flushes in EVENTCLOCK_MAG, floor = the 10th percentile of own3; small = own3 < floor (strictly below, as the rule says "below") (FLOOR_RULE line 4: "Per coin, flushes below that coin 10th percentile of this sum are DROPPED (flag small=True)"). How the percentile falls between two flushes is not in the rule: ARCHITECTURE.md section 19, for the judge at B7'
+source = 'cmsg_01OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO'
+
+[[decision]]
+what = 'C6 late and keep'
+value = 'late = some minute in -10..-1 has own forced $ strictly greater than minute 0; keep = not small and not late. keep is a study column, never a cut: C1..C5 and flush_entry still run on all 2,735 (FLOOR_RULE lines 5-6; addendum: "keep is a study column, not a cut")'
+source = 'cmsg_01OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO'
+
+[[decision]]
+what = 'C6 pass line'
+value = 'PASS when the recount and FLUSH_KEEP_V2_20261207T203258Z.parquet (sha16 c6c7f38d5e9fb243) have the same flush_ids as EVENTCLOCK_MAG and equal small, late and keep for every flush, 0 differences (the three columns the addendum names; own3 is shown beside its recount for reading, not judged); every difference is a row with its reason. Both sha16 (rule and keep list) are checked before use and a mismatch stops the run (addendum C6: "recompute small, late and keep ... compare with the study list. Expect 0 differences", "Check both sha16 before use")'
+source = 'cmsg_01OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO'
+
+[[decision]]
+what = 'the list is not used on a fail'
+value = 'any FAIL in C1..C6 is written as it is in summary.parquet and the receipts; the tool never softens, re-picks or fixes the list (ask rules: "If C1-C5 fail, the list is NOT used and the failure goes to STRATEGY and the owner as it is")'
+source = 'cmsg_01NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN'

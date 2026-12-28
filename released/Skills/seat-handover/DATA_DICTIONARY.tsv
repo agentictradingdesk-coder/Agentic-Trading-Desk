@@ -1,0 +1,17 @@
+artifact	owner	meaning	authority_or_limit
+SEATS.tsv	release	seat home and board mapping	exact payload pin
+STATE.json	seat	current bounded task projection	tool writes only
+STATE_EVENTS.jsonl	seat	full hashed state event chain	not a backup of separate obligation tables
+DECISIONS.tsv	seat	dated decisions and supersession	all IN_FORCE decisions remain visible
+OPS.tsv	seat	write-ahead intents and results	ambiguous intent means IN_DOUBT, no blind resubmit
+INBOX.tsv	seat	request identity disposition	SEEN is not DONE
+AGENTS_LIVE.tsv	seat	recorded child lifecycle	recorded status needs reconciliation
+WAKEUPS.tsv	seat	recorded promised wakes	does not install scheduler
+STATE_LOG.tsv	seat	audit summaries and signon/off	separate from full state events
+SMOKE_RECEIPT.txt	seat	state/task/command/dependency result	rc0 and expected output required
+ACTIVE_AGENT	seat	current logical owner identity	local cooperative fencing
+.readback_ok.*	seat	recent checked readback	bound to STATE and live IDs
+.gate_token.*.json	seat	first-action admission	consumed once; shared action intent prevents reissue
+BUNDLE_PAYLOAD.json	release	exact payload bytes and scope	no circular acceptance entry
+ACCEPTANCE.json	reviewer	exact acceptance record	external full hash required
+BUNDLE.json	release	payload/acceptance pointer and status	status alone is not authority

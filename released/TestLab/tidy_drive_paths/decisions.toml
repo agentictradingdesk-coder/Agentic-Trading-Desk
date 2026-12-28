@@ -1,0 +1,121 @@
+# Meaning decisions of tidy_drive_paths (B5), each from a line of ASK.md (request and design).
+
+[[decision]]
+what = "A written path that goes through a link"
+value = "READER when os.path.realpath of the path as it is written, up to the last name, is the asked folder; a path that does not exist gives nothing. The same when the file names the parent folder (its Decision 1)."
+source = "ruling: testlab/rulings/tidy_drive_paths_1.md"
+
+[[decision]]
+what = "A relative path run from another working folder"
+value = "When no start folder gives the asked folder: UNSURE when the path's names equal the end of the asked folder's path and the same file names the folder it must start from; else nothing. A start folder / counts as named (its Decision 2)."
+source = "ruling: testlab/rulings/tidy_drive_paths_1.md"
+
+[[decision]]
+what = "A backslash in a written path"
+value = "Before a sign that is no letter and no digit it stands for that sign, in every name of the path; the last name is searched in its plain and its shell spelling. The text column keeps the line as written (its Decision 3)."
+source = "ruling: testlab/rulings/tidy_drive_paths_1.md"
+
+[[decision]]
+what = "A shell brace list in a written path ({look,see})"
+value = "Each name of the list is put in its place and each path so made is judged like any other: one that gives the folder = READER. A list inside a list, a list that holds a call or a pattern, or more than 64 paths from one place: a missing value, so UNSURE when the written names round it fit. A list has a comma, no quote, no blank but one written with a backslash, and no $ right before it; {name} stays a value that cannot be worked out (its Decision 1)."
+source = "ruling: testlab/rulings/tidy_drive_paths_3.md"
+
+[[decision]]
+what = "What a match is"
+value = "The folder's full path, a path below it, or a relative path that resolves to it; never its last word alone."
+source = '''ask: | 1. What a match is | the folder's full path, a path below it, or a relative path that resolves to it; never its last word alone | the seat, 13 Dec 06:46Z |'''
+
+[[decision]]
+what = "A path built from a variable"
+value = "Worked out when the variable is set in the same file; else UNSURE."
+source = '''ask: | 2. A path built from a variable | worked out when the variable is set in the same file; else UNSURE | the seat: "a variable-built path that cannot be resolved stays a possible reader, named as UNSURE" |'''
+
+[[decision]]
+what = "How a variable is worked out"
+value = "From plain settings of that name in the same file, one name set from another at most five deep. Any one value that gives the folder makes the file a READER. Else, when a value is missing and the written names before the last one equal the folder's own (or none are written), UNSURE; when they differ, nothing."
+source = '''ask:    b. starts with a variable or a base expression ($B/x, ${B}/x, f"{B}/x", B + "/x", os.path.join(B, "x"), Path(B) / "x", .joinpath("x")): worked out from plain settings of that name in the same file (NAME=path, NAME = "path", ${NAME:-path}, one name set from another, at most five deep). One value for all: judge it as in a. No value, or several different ones: every value that gives the folder = READER; else, when one value is missing and the written names before the last one equal the folder's own = UNSURE; when they differ = nothing.'''
+
+[[decision]]
+what = "From where a relative path is tried"
+value = "From the file's own folder, each folder above it up to the code root, and each drive root in reach; READER when one gives the folder, else nothing."
+source = '''ask:    c. a relative path with a slash (look/x, ../look, volat_lab/look): tried from the file's own folder, from each folder above it up to the code root, and from each drive root in reach = READER when one gives the folder; else nothing.'''
+
+[[decision]]
+what = "A name in a list, joined in a loop"
+value = "UNSURE when the same file names the parent folder, else nothing."
+source = '''ask: | 5. A name in a list, joined in a loop | UNSURE when the same file names the parent folder, else nothing | the safe side of 1, without the plain word |'''
+
+[[decision]]
+what = "Whether UNSURE refuses a hold"
+value = "Yes, until the yes names in unsure_seen the READERS file that showed it, with the same path, reader, kind UNSURE, line and sha16. No yes settles a READER."
+source = '''ask: 6. Hold, for a keep = notes row: any READER = REFUSED "code names it"; UNKNOWN = REFUSED as today; an UNSURE reader = REFUSED "UNSURE: ..." unless unsure_seen names a READERS file in ops/tidy/checks that holds the same path, reader, kind UNSURE, line and sha16. A changed reader = REFUSED "d.py changed after it was settled". The receipt keeps the name of the READERS file accepted.'''
+
+[[decision]]
+what = "What a disk record is"
+value = "A data file (.tsv, .json, .csv, .ipynb) under a reader_skip_records entry; every other file under it is still searched."
+source = '''ask: 1. Walk: the code roots once, as today -> the list of code files. Left out before opening: code_skip names (as today), code_skip_paths (new: an absolute path and all below it), and a data file (.tsv, .json, .csv, .ipynb) under a reader_skip_records entry. A program or settings file (.py, .sh, .toml, .yaml, .yml, .plist, .js, .mjs) under a record entry is still searched. The printed search line adds how many record files were left out.'''
+
+[[decision]]
+what = "A path with an UNSURE reader, no READER, and a search that was not whole"
+value = "UNKNOWN, as today for every path with no reader: an UNSURE file is only a possible reader, and a settled one must not let a folder go while some code was not read."
+source = '''ask: 5. Answer per folder: READER rows, UNSURE rows, NONE, or UNKNOWN (as today: root not read, file not read, time passed). One READERS file for the search, sorted.'''
+
+[[decision]]
+what = "A worker that ends badly"
+value = "Its files count as not read, so a path with no READER is UNKNOWN, never NONE."
+source = '''ask: 7. Work sharing: the file list in parts of 200 files, read by code_search_workers (default 8) copies of the tool started by subprocess, the list in on stdin, the answer out on stdout. No multiprocessing queue or lock (Tidy's sandbox may refuse them). code_search_workers = 1 does the same in one process. A worker that ends badly makes its files "not read" = UNKNOWN, never NONE.'''
+
+[[decision]]
+what = "A sign-off or evidence table that names the folder"
+value = "A READER: it names the folder as the evidence of a release."
+source = '''ask: | 7. A sign-off or evidence table (RESEARCH/LEAD/SIGNOFF_V1.tsv line 87 names work_EXTREV/DECIDE_V1_0_1) | a READER: it names the folder as the evidence of a release, not as a row of a disk list | read 13 Dec |'''
+
+[[decision]]
+what = "An expression in the middle of a path or in part of a name"
+value = "Worked out like one at the start; when a value is missing, the written names before and after it are compared with the folder's own: they fit = UNSURE, they differ = nothing."
+source = '''ask: The next edition of tools/disk/tidy_drive.py, whose code search names as a reader of a folder only a file that holds the folder's path, and names apart, as UNSURE, a file that builds a path it cannot work out.'''
+
+[[decision]]
+what = "An expression with no name or no plain setting ($(cmd), {}, %s, ~, a call, an index), and a path object made from two parts"
+value = "It is a base that cannot be worked out, so its value is missing: UNSURE when the written names fit."
+source = '''ask: | 2. A path built from a variable | worked out when the variable is set in the same file; else UNSURE | the seat: "a variable-built path that cannot be resolved stays a possible reader, named as UNSURE" |'''
+
+[[decision]]
+what = "A name with a plain setting and another one that is not plain (a call, for NAME in, import, a function's argument), or with more than 64 values"
+value = "Each plain value is tried; the other counts as a missing value, so the file is READER or UNSURE, never nothing when the written names fit."
+source = '''ask: - A base set in an if/else: several values; each one is tried (step 3b).'''
+
+[[decision]]
+what = "A word of a shell list without quotes (for X in look see, X=(look see))"
+value = "Judged as the bare word in quotes: UNSURE when the same file names the parent folder, else nothing."
+source = '''ask: | 5. A name in a list, joined in a loop | UNSURE when the same file names the parent folder, else nothing | the safe side of 1, without the plain word |'''
+
+[[decision]]
+what = "When a file names the parent folder"
+value = "When the same rules give READER or UNSURE for the parent, by a written path that does not go on into another asked folder."
+source = '''ask:    d. the bare word in quotes: UNSURE only when the same file also names the folder's parent (by a or b) outside any other asked name; else nothing.'''
+
+[[decision]]
+what = "Window size, how far a path is read back, and what a large file needs from its whole text"
+value = "Windows of 2,000,000 bytes (the constant of today); a path is read back at most 4,096 bytes in every file, and one with no start by then has a missing start. Settings, mentions of the parent and the sha256 of a file of more than one window that has a place come from a second reading of the same open file."
+source = '''ask: - Two windows of a large file: the overlap must hold the longest written path and its variable (the holes edition's rule), and the settings of variables are kept from the whole file, not from one window.'''
+
+[[decision]]
+what = "When the workers start and how the limit ends them"
+value = "The first part of 200 files is read by the tool itself; workers start when the walk goes on, take 200 files at a time, and are killed at code_search_seconds. Answers that came in by then are kept."
+source = '''ask: - Full run (ten folders): under 300 s at 8 workers, proven with the load written beside it. code_search_seconds stays 600: past it, UNKNOWN. Workers take normal priority, never background.'''
+
+[[decision]]
+what = "What stays of the old search code"
+value = "Class NameFinder stays whole: use_reason keeps today's matching with it."
+source = '''ask: | live code | ${HOME_DIR}/dev/AI_Trading_Team/tools/disk/tidy_drive.py | the base, byte for byte; every change sits on top of it |'''
+
+[[decision]]
+what = "The new settings when missing or wrong"
+value = "Missing: no record list, no skipped path, 8 workers. A wrong type or a path that is not absolute refuses the command before the search, as record_entries of v1_1 does."
+source = '''ask: Missing keys: no record list, no skipped path, 8 workers. Each is the safe side, so the file can be installed before the settings.'''
+
+[[decision]]
+what = "An old job script that names the folder"
+value = "A READER; old job folders are left out only by the setting code_skip_paths."
+source = '''ask: | 8. An old job script that names the folder | a READER; whether old job folders are searched is a setting (code_skip_paths), never a guess of the tool | the seat: only true readers; the tool cannot know that a script is finished |'''

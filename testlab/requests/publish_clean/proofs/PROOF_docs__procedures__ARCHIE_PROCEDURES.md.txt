@@ -1,0 +1,69 @@
+live file: docs/procedures/ARCHIE_PROCEDURES.md
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/docs/procedures/ARCHIE_PROCEDURES.md	2026-12-09 08:34:27
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/docs__procedures__ARCHIE_PROCEDURES.md	2026-12-09 14:39:00
+@@ -1,6 +1,6 @@
+ # Archie's procedures (V1.0, 9 Dec 2026, by the lab owner, TESTLAB seat; live: sweep, tests, duty 02:00Z, keeper C5)
+ 
+- (thread): "it should collect the learnings
++ (thread): "it should collect the learnings
+ from all notebooks of all agents and then curate them and then add them to learnings if they pass the tests and they make
+ sense and they are properly curated and it should do that by topic".
+ 
+@@ -31,7 +31,7 @@
+ - Archie (an AI seat) curates each candidate: its topic, the lesson as one rule, the evidence line it rests on.
+ - The test program `tools/archie/curate_check.py` (no AI) and one fresh agent judge each curated lesson. Archie never
+   judges its own lessons.
+-- A lesson that passes every test goes on its topic page. No owner's adopt is needed ( above). The
++- A lesson that passes every test goes on its topic page. No owner's adopt is needed ( above). The
+   owner may still retire any row (`tools/lessons.py retire`).
+ 
+ ## P1 Nightly sweep and curation (inbox duty `nightly_lessons`, daily 02:00Z; outside the 23:20-00:15Z quiet window)
+@@ -71,15 +71,14 @@
+ A failure is a case to Archie with its evidence; a second failure the same day goes to the lab owner.
+ 
+ ## What changes
+-- team.toml (the owner's file; words above are the go): duty `nightly_lessons` daily 02:00Z for archie
++- team.toml (the owner's file; words above are the go): duty `nightly_lessons` daily 02:00Z for archie
+   `evening_lessons` folds into it.
+ - `.claude/agents/archie.md`: the job above; "the owner adopts" becomes "the tests adopt".
+ - `tools/archie/sweep.py`, `tools/archie/curate_check.py` (drill `tools/archie/drill_archie.py`), the keeper's check A2
+   (procedure C5, drill `tools/proc/proc_drill_crew.py` case C16, 16 of 16 planted faults caught).
+ 
+ ## V1.1 changes (9 Dec 2026, after the first run on Baker's and Tidy's notebooks)
+-- **Each agent is told what held and why**. `curate_check.py inform D` writes `D/FEEDBACK_<member>.md` and sends it to the notebook's
++- **Each agent is told what held and why**. `curate_check.py inform D` writes `D/FEEDBACK_<member>.md` and sends it to the notebook's
+   owner: each entry with its file and line, then HELD (page and id, the evidence line, what the fresh agent said), DID NOT HOLD
+   (each failed test and its reason) or NOT A LESSON (Archie's reason). The agent writes one dated line in its notebook about it;
+   a rule that did not hold comes back when the agent writes the entry again with the file that shows it.
+@@ -93,25 +92,24 @@
+ - First run (9 Dec, 17 entries of Baker and Tidy): 3 lessons, 1 held (CODING CA001), 2 did not (one rule of 41 words, one the
+   fresh agent found its evidence line did not show); 14 were the seat's own notes or set-up; about 2 minutes and $0.30.
+ 
+-## V1.2 changes (9 Dec 2026)
++## V1.2 changes (9 Dec 2026)
+ - **Every hour, not at night** ("every time there is a new learning"). The keeper (archie C5-C8, at :15, :30, :45, :00, 00-22Z)
+   sweeps every notebook when no batch is open (`work/archie/<YYYYMMDDTHHMM>/`), sends Archie the next 25 candidates whenever
+   Archie is idle (the inbox folds waiting messages into one run, so one message at a time), and starts `finish.py` once all
+-  are curated. The nightly duty is gone from team.toml. Cap: 32 Archie runs a day (the owner's yes for the spend, 07:12:27Z).
++  are curated. The nightly duty is gone from team.toml. Cap: 32 Archie runs a day (the owner's yes for the spend, 07:12:27Z).
+ - **More sources.** The sweep also reads the incident files (ops/incidents, by their writer), the keeper cases (ops/<member>/cases,
+   reports/cases) and each distinct guard refusal (ops/GUARD_LOG.tsv, with its count). An incident or case file can be its own evidence.
+ - **Repeats, at each check.** A lesson whose rule a live page row already says, from an entry dated after that row and not
+   from that row's own evidence, is a REPEAT of that row (Archie can also write REPEAT with repeat_of). Tests: C1 evidence,
+   R2 the row is live and this is a later, other time, R3 form, C4 the fresh agent agrees it is the same mistake. A held repeat
+   goes to `lessons/REPEATS.tsv` (never onto a page); the agent's note says "made again", which rule, and how many times.
+-- **The second repeat changes the step, not a new program**. `inform` sends one change request to the owner of the step where the rule
++- **The second repeat changes the step, not a new program**. `inform` sends one change request to the owner of the step where the rule
+   applies (Maestro for crew members, the lab owner for builder/tester steps), with every time's evidence.
+ - **Shown at the right time.** Each held lesson names where it applies (applies_to: all, a member, member:duty, builder:STEP,
+   tester:STEP); `lessons/WHERE.tsv` keeps it. `tools/archie/where.py` puts the matching rules into the keeper's step text
+   (testlab/k status, keeper.py where_block) and into every crew run's TASK.md (tools/inbox.py task_lessons). At most 12 rules,
+   the step's own first.
+-- **Weekly clean-up**. On Sundays (archie C9, hourly at :40 until closed) `tools/archie/pages.py audit`
++- **Weekly clean-up**. On Sundays (archie C9, hourly at :40 until closed) `tools/archie/pages.py audit`
+   lists rows that say the same thing (SAME), rows whose evidence file is gone (GONE) and rules broken twice or more (BROKEN);
+   Archie decides MERGE, RETIRE or KEEP with a reason; `pages.py apply` asks a fresh agent about each merge and retirement and
+   does only what it agrees with: a merged row is appended under "## Clean-up by Archie (date)", the old and retired ids go to

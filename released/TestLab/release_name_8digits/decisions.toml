@@ -1,0 +1,63 @@
+# Meaning decisions of the contract (B5). Every one comes from the design's "Meanings decided" in ASK.md or from a lab owner ruling.
+
+[[decision]]
+what = 'which job numbers are accepted'
+value = 'exactly 5 or exactly 8 digits; every other length gives an empty list'
+source = '''ask: | 2. Which job numbers are accepted | exactly 5 or 8 digits. Other lengths give an empty list. work_DB2 also holds test runs with 9-digit numbers, such as y797124675261204, and those must stay | the request, Examples 1 and 2; the folder names in work_DB2, 19 Dec |'''
+
+[[decision]]
+what = 'does the sweep at the start of a run see 8-digit names'
+value = 'no; its own pattern stays as it is, 5-digit names only'
+source = '''ask: | 3. May the first run also sweep older days | no. Line 2777 stays as it is. The sweep would also clear the cache and links of days that are kept on purpose (4, 5, 9, 16, 17 and 18 Dec). Older days go through Tidy, with a yes file for each list | the request, last point; ops/labowner/20261219T105553Z_for_testlab.md |'''
+
+[[decision]]
+what = 'the base, and which file in it changes'
+value = 'the base is an argument; the file is the one run_day file named in VENDOR.tsv whose text holds every place to change exactly once, else a refusal before any write; both orders with layer0_selftest_events give the same bytes'
+source = 'ruling: testlab/rulings/release_name_8digits_2.md'
+
+[[decision]]
+what = 'the number of self-test lines'
+value = 'stays that of the base (117 in LAYER0_V1_2_4); the 8-digit cases go inside the lines selftest_cut20() has now, and the sweep line keeps 2 PASS rows, 3 folders and 300 bytes'
+source = 'ruling: testlab/rulings/release_name_8digits_2.md'
+
+[[decision]]
+what = 'what the edge example must say'
+value = '3 folders removed, as before the change: 5-digit job numbers still work'
+source = 'ruling: testlab/rulings/release_name_8digits_1.md'
+
+[[decision]]
+what = 'the real sample'
+value = 'release_paths() only, for 20261218 and y20274663261218 on the real work_DB2: 19 paths; if they are gone, the newest built day, counted in the test; release_day() never on real folders'
+source = '''ask: | 5. Real sample | read only: release_paths() for D 20261218 and name y20274663261218 on the real work_DB2. It must return 19 paths, the cache and 18 links_ folders, counted by listing on 19 Dec at about 11:08Z. release_day() is never called on real folders. If the folders are gone by then, use the newest built day and count its folders in the test | the listing of the 18 Dec folders, 19 Dec |'''
+
+# Design decisions of B6 (ARCHITECTURE.md, section 17).
+
+[[decision]]
+what = 'how the edition is made'
+value = 'a list of exact text changes, each old text in the file exactly once, on a full copy of any base; the folder checks, the copy and the fingerprint are imported from the released lse_stage.py'
+source = 'ruling: testlab/rulings/release_name_8digits_2.md'
+
+[[decision]]
+what = 'what the self-test plants for the names that must be refused'
+value = 'a cache folder for job numbers of 4, 6, 7 and 9 digits on their own day, so that a pattern accepting any length makes the self-test fail'
+source = 'ruling: testlab/rulings/release_name_8digits_2.md'
+
+[[decision]]
+what = 'the planted 8-digit day'
+value = 'made from the last planted day with the shift() of the run_day file, so no date is typed in src (R7)'
+source = '''ask: R1 and R2 (one line of the running program changes, no second cleaner), R6 (tests that remove anything run on planted trees only), R7 (no new constant beyond the two lengths of a job number), R9, R10, R12 (see meaning 6), R13, R15, R16. R3 does not apply: the tool writes no data, only the log line it writes today.'''
+
+[[decision]]
+what = 'does a later step read what is removed'
+value = 'no reader found for the remake command and the next day build; the code lines are in ARCHITECTURE.md 6.9'
+source = '''ask: | 7. Does a later step still need what is removed | the function's own text says nothing reads it again. The builder checks this once more in LAYER0_V1_2_4 for the remake command and for the next day's build, and writes the code lines in the tool's card. If a reader is found: stop and ask the lab owner | run_day_v48.py, text of release_paths() |'''
+
+[[decision]]
+what = 'the time limit'
+value = '300 s for one staging, and for one release_day() call'
+source = '''ask: - One unit (one release_day() call on one day): not measured; about 19 folders. Full run: the same, once a night. Limit: 300 s.'''
+
+[[decision]]
+what = 'rule R12 for the folder names'
+value = 'set aside for folder names in work_DB2 only'
+source = '''ask: | 6. Rule R12 (no data from June 2026 on) | set aside for this tool only, for folder names in work_DB2. They hold no market data | same answer as supervisor_status_whole, meaning 7 |'''

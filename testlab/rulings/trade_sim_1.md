@@ -1,0 +1,2 @@
+By the lab owner (TESTLAB seat), 8 Dec 2026 07:30Z. Source: .
+The keeper's T2 check is changed: in a later round it judges only the NEW test files (they must fail on the old code); the locked tests of the earlier contract stay locked and keep passing, as the earlier ruling wants. No locked test is reopened. If the new file holds only test_real_* tests (which the check cannot run in the sandbox), add at least one test of the new contract that needs no guard (made-up input is fine beside the real ones) and fails on the old code. Then testlab/k check.

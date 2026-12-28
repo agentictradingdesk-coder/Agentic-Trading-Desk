@@ -1,0 +1,387 @@
+"""TEST2 oracle_v1 (22 Oct 2026): ARCH_LIVE_LAYER_V3 716edd7fed95a3b3 and the cards (C0 77a1bcd5, A01 cc22a745, A02 5ac4318a) read as
+code, in the interface of livelayer_iface_v1. NOT THE PRODUCT and never a source of values: it exists so every L-T test can prove itself
+(its control PASSES on the oracle, its planted mutants FAIL) before LIVE4's engine exists. When the engine lands, the same tests run on it.
+Where the document leaves a choice the oracle names it ORACLE CHOICE (the real tests read the producer's rule instead):
+  - an A1 step k (as_of t_k = 5 s x k) sums liquidation USD (p x q) with RECEIVE time in [t_k - 5 s, t_k); a PRICE bin j (te = 3 s x j)
+    holds trades with EXCHANGE time in [te - 3 s, te): close = the last trade by (t_ex, id), tl = its time, n = the count.
+  - a STALE input step is not clean for the alarms (no fire on it; A02's quiet run restarts), V3 s2 'a stale input never fires'.
+C0 = c22's driver._sweep re-stepped as a stream (sweep every 3.2 s on the grid t0 + k x 3.2 from the UTC midnight at or before start,
+a coin fed when a new close arrived and 20 s passed; the trigger itself is c22's T.make(VARIANT, ALARM), imported by sha).
+A01 = the card with G1..G5 (equal to SCOUT's a01_onset_v2.find on the same arrays: test_oracle_v1.py). A02 = the card with G6, G7, both
+settings on one state (equal to a02_climax_v3.find_episode)."""
+import collections, hashlib, json, math, os, pickle, sys, time
+import numpy as np
+
+US = 1_000_000; A1_US = 5 * US; BIN_US = 3 * US; DAY_US = 86_400 * US; SWEEP_S = 3.2
+CARD = {'C0': '77a1bcd5c4ef398e', 'A01': 'cc22a745e126fbc6', 'A02': '5ac4318af95d7805'}
+W = 12; LOOK = 4320; COVER = 0.9; FLOOR = 20000.0; Q = 99.9; REFR = 180; CAP = 720
+A02_SETTINGS = (('card_G3_Q15', 3.0, 0.10, 15), ('main_G2_Q30', 2.0, 0.10, 30))
+KEEP_BINS = 200          # closed buckets kept for LATE corrections (bounded: 10 min of PRICE, 16 min of A1)
+
+
+class Alarms:
+    """A01 + A02 as one module (V3 s2), streaming one 5 s step at a time for one coin."""
+
+    def __init__(self, a02=A02_SETTINGS, mutant=None, n_start=0):
+        self.a02 = [(tag, g, d, int(round(qs / 5))) for tag, g, d, qs in a02]; self.mutant = mutant
+        self.n = n_start; self.last_fire = None; self.metrics = []
+        self.x = {1: collections.deque(maxlen=W), -1: collections.deque(maxlen=W)}
+        self.ring = {1: np.full(LOOK, np.nan), -1: np.full(LOOK, np.nan)}; self.pos = 0
+        self.prevS = {1: np.nan, -1: np.nan}; self.prevbar = {1: None, -1: None}
+        self.ep = {1: None, -1: None}
+
+    def _bar(self, side):
+        if self.n < LOOK:
+            return None
+        v = self.ring[side][np.isfinite(self.ring[side])]
+        if len(v) < COVER * LOOK:
+            return None
+        return max(float(np.percentile(v, Q)), FLOOR)
+
+    def step(self, k, x_long, x_short, stale_long=False, stale_short=False):
+        """-> [(alarm, setting, forced, k, onset_k, S_or_peak, bar_or_kP)] fired at k"""
+        out = []; cand = []; S = {}
+        for side, xv, st in ((1, x_long, stale_long), (-1, x_short, stale_short)):
+            clean = (xv is not None) and math.isfinite(xv) and (not st or self.mutant == 'fire_on_stale')
+            if self.mutant == 'zero_history' and not clean and not st:
+                xv, clean = 0.0, True
+            self.x[side].append(float(xv) if clean else np.nan)
+            xs = self.x[side]
+            Sk = float(sum(xs)) if len(xs) == W and all(math.isfinite(v) for v in xs) else np.nan
+            if self.mutant == 'sum_drift' and math.isfinite(Sk):
+                Sk = Sk * (1 + 1e-12)
+            S[side] = Sk
+            b = self._bar(side)
+            pb, pS = self.prevbar[side], self.prevS[side]
+            prev_above = pb is not None and math.isfinite(pS) and pS > pb
+            if b is not None and math.isfinite(Sk) and Sk > b and not prev_above:
+                cand.append((side, Sk, b))
+            self.prevS[side], self.prevbar[side] = Sk, b
+            self.metrics.append((k, side, Sk, b))
+        for side in (1, -1):
+            self.ring[side][self.pos] = S[side]
+        self.pos = (self.pos + 1) % LOOK; self.n += 1
+        fired = {}
+        for side, Sk, b in sorted(cand, key=lambda c: -c[0]):                 # G3: LONGS first
+            if self.last_fire is None or k - self.last_fire > REFR:             # G2: more than 180 steps
+                out.append(('A01', 'card', side, k, k, Sk, b)); self.last_fire = k; fired[side] = True
+        for side in (1, -1):                                                    # A02 on A01's episodes
+            xs = list(self.x[side])[-3:]
+            f15 = float(sum(xs)) if len(xs) == 3 and all(math.isfinite(v) for v in xs) else np.nan
+            f60 = S[side]; e = self.ep[side]
+            if fired.get(side):                                                  # G7: the next onset ends the old episode
+                e = dict(k0=k, start=f60, peak=-1.0, kP=-1, maxf60=-np.inf, run={t: 0 for t, _, _, _ in self.a02},
+                         done={t: False for t, _, _, _ in self.a02})
+                if not (math.isfinite(f60) and f60 > 0):
+                    e = None
+                self.ep[side] = e
+            elif e is not None and k >= e['k0'] + CAP:
+                e = self.ep[side] = None
+            if e is None:
+                continue
+            if math.isfinite(f60):
+                e['maxf60'] = max(e['maxf60'], f60)
+            if math.isfinite(f15) and f15 >= e['peak']:
+                e['peak'], e['kP'] = f15, k
+                for t in e['run']:
+                    e['run'][t] = 0
+                continue
+            for tag, g, d, q in self.a02:
+                if e['kP'] >= 0 and math.isfinite(f15) and f15 <= d * e['peak']:
+                    e['run'][tag] += 1
+                else:
+                    e['run'][tag] = 0
+                done = any(e['done'].values()) if self.mutant == 'a02_shared_fired' else e['done'][tag]
+                if not done and e['run'][tag] >= q and e['maxf60'] >= g * e['start']:
+                    e['done'][tag] = True
+                    tg = tag
+                    if self.mutant == 'a02_tag_swap':
+                        tg = [t for t, _, _, _ in self.a02 if t != tag][0]
+                    out.append(('A02', tg, side, k, e['k0'], e['peak'], e['kP']))
+        if self.mutant == 'refr_reset_midnight' and (k * A1_US) % DAY_US == 0:
+            self.last_fire = None
+        return out
+
+
+class C0Stream:
+    """c22's driver._sweep (exact_k) as a stream for one coin: the same trigger object fed at the same sweep times."""
+
+    def __init__(self, T, variant, st, t0_s, mutant=None):
+        self.T = T; self.tr = T.make(variant, st); self.c = st['cadence_s']; self.t0 = t0_s
+        self.k = 0; self.lastfed = -1e18; self.q = collections.deque(); self.px = None
+        self.mutant = mutant; self.variant = variant; self.st = st; self.last_add = None
+
+    def add(self, t_s, px):
+        if self.mutant == 'c0_reset_on_gap' and self.last_add is not None and t_s - self.last_add > 30:
+            self.tr = self.T.make(self.variant, self.st)
+        self.last_add = t_s
+        self.q.append((t_s, px))
+
+    def sweep_until(self, t_end_s, inclusive):
+        """run sweeps t = t0 + k x 3.2 with t < t_end (or <= when inclusive) -> [(t, side, mode, S)]"""
+        out = []
+        while True:
+            t = self.t0 + self.k * SWEEP_S
+            if t > t_end_s or (t == t_end_s and not inclusive):
+                break
+            new = False
+            while self.q and self.q[0][0] <= t:
+                self.px = self.q.popleft()[1]; new = True
+            if new and t - self.lastfed >= self.c:
+                self.lastfed = t
+                for side, mode, S in self.T.as_list(self.tr.update(t, self.px), self.tr):
+                    out.append((t, side, mode, S))
+            self.k += 1
+        return out
+
+
+class Engine:
+    def __init__(self, cfg, mutant=None):
+        self.cfg = dict(cfg); self.mutant = mutant
+        self.coins = list(cfg['coins']); self.w = dict(cfg.get('w_us', {'trade': 250_000, 'liq': 250_000}))
+        if mutant == 'no_wait':
+            self.w = {'trade': 0, 'liq': 0}
+        self.start = int(cfg['start_us']); self.clock = cfg.get('clock', 'replay'); self.now = self.start
+        self.wm = {'trade': self.start, 'liq': self.start}
+        self.bins = {c: {} for c in self.coins}; self.steps = {c: {} for c in self.coins}
+        self.next_j = self.start // BIN_US + 1; self.next_k = self.start // A1_US + 1
+        self.asused = {}; self.order = collections.deque()
+        self._values = []; self._fires = []; self._late = []; self.silent_until = None
+        self.alarms = {c: Alarms(cfg.get('a02', A02_SETTINGS), mutant) for c in self.coins}
+        self.c0 = None
+        c22 = cfg.get('c22')
+        if c22:
+            if c22 not in sys.path:
+                sys.path.insert(0, c22)
+            from cusum import trigger as T, signed as SG
+            mid = (self.start // DAY_US) * DAY_US / US
+            t0 = self.start / US if mutant == 'c0_grid_start' else mid
+            self.c0 = {c: C0Stream(T, SG.VARIANT, dict(SG.ALARM), t0, mutant) for c in self.coins}
+            self._c0args = (T, SG.VARIANT, dict(SG.ALARM), t0)
+        self.c0_mode = cfg.get('c0_mode', 'tl'); self.c0_done_s = None; self.retained = []
+
+    # ---- input
+    def feed(self, stream, rows, watermark_us):
+        for r in rows:
+            if self.mutant == 'keep_all_rows':
+                self.retained.append(dict(r))
+            if stream == 'trade':
+                key = r['t_ex_us']; j = key // BIN_US + 1                       # te = the first multiple of 3 s after key
+                if self.mutant == 'lookahead_price':
+                    j = (key - US) // BIN_US + 1                                 # a trade 1 s into the next bin counts in this one
+                b = self.bins[r['coin']]
+                if j < self.next_j:
+                    if j > self.next_j - KEEP_BINS:
+                        b.setdefault(j, []).append(r); self._correct('PRICE', r['coin'], j)
+                    else:
+                        self._late.append(dict(code='PRICE', coin=r['coin'], k=j, v=None, known_at_us=self.now, dropped=True))
+                    continue
+                b.setdefault(j, []).append(r)
+            else:
+                key = r['t_vis_us'] if self.mutant == 'bin_by_arrival' else r['t_recv_us']
+                k = key // A1_US + 1                                          # [t_k - 5 s, t_k)
+                if self.mutant == 'lookahead_a1':
+                    k = (key - US) // A1_US + 1
+                s = self.steps[r['coin']]
+                if k < self.next_k:
+                    if k > self.next_k - KEEP_BINS:
+                        s.setdefault(k, []).append(r); self._correct('A1', r['coin'], k)
+                    else:
+                        self._late.append(dict(code='A1', coin=r['coin'], k=k, v=None, known_at_us=self.now, dropped=True))
+                    continue
+                s.setdefault(k, []).append(r)
+        self.wm[stream] = max(self.wm[stream], int(watermark_us))
+
+    # ---- values
+    @staticmethod
+    def price_of(rows):
+        if not rows:
+            return (None, None, 0)
+        last = max(rows, key=lambda r: (r['t_ex_us'], r['id']))
+        return ((last['t_ex_us'] // 1000) * 1000, float(last['px']), len(rows))
+
+    @staticmethod
+    def a1_of(rows):
+        s01 = sum(float(r['p']) * float(r['q']) for r in rows if r['side'] == 'SELL')
+        s02 = sum(float(r['p']) * float(r['q']) for r in rows if r['side'] == 'BUY')
+        return s01, s02
+
+    def _known(self, t0_wall):
+        if self.clock == 'wall' or self.mutant == 'wallclock_known_at':
+            return self.now + int((time.perf_counter() - t0_wall) * US) + (int(time.time() * US) % 7 if self.mutant == 'wallclock_known_at' else 0)
+        return self.now
+
+    def _emit_value(self, code, coin, k, v, as_of, stale, t0w):
+        row = dict(code=code, coin=coin, k=k, as_of_us=as_of, v=v, known_at_us=self._known(t0w), stale=bool(stale))
+        if self.silent_until is None or as_of > self.silent_until:
+            self._values.append(row)
+        self.asused[(code, coin, k)] = v; self.order.append((code, coin, k))
+        while len(self.order) > KEEP_BINS * len(self.coins) * 3:
+            self.asused.pop(self.order.popleft(), None)
+
+    def _correct(self, kind, coin, k):
+        if kind == 'PRICE':
+            v = self.price_of(self.bins[coin][k]); key = ('PRICE', coin, k)
+            if self.mutant == 'overwrite_late':
+                for row in self._values:
+                    if row['code'] == 'PRICE' and row['coin'] == coin and row['k'] == k:
+                        row['v'] = v
+                return
+            if self.asused.get(key) != v:
+                self._late.append(dict(code='PRICE', coin=coin, k=k, v=v, known_at_us=self.now))
+        else:
+            s01, s02 = self.a1_of(self.steps[coin][k])
+            for code, v in (('A1.S01', s01), ('A1.S02', s02)):
+                if self.mutant == 'overwrite_late':
+                    for row in self._values:
+                        if row['code'] == code and row['coin'] == coin and row['k'] == k:
+                            row['v'] = v
+                    continue
+                if self.asused.get((code, coin, k)) != v:
+                    self._late.append(dict(code=code, coin=coin, k=k, v=v, known_at_us=self.now))
+
+    def advance(self, now_us):
+        self.now = max(self.now, int(now_us)); t0w = time.perf_counter()
+        wt = self.w['trade']; wl = self.w['liq']
+        while self.next_j * BIN_US + wt <= self.now:
+            j = self.next_j; te = j * BIN_US; stale = self.wm['trade'] < te
+            if self.mutant == 'block_on_stale' and self.wm['liq'] < te:
+                break
+            for c in self.coins:
+                b = self.bins[c]; v = self.price_of(b.get(j, []))
+                self._emit_value('PRICE', c, j, v, te, stale, t0w)
+                if self.c0 is not None and v[2] > 0:
+                    t_known = v[0] / US if self.c0_mode == 'tl' else (te + wt) / US
+                    if not (self.mutant == 'c0_drop_late' and stale):
+                        self.c0[c].add(t_known, v[1])
+                for old in [x for x in b if x <= j - KEEP_BINS]:
+                    if self.mutant != 'keep_all_rows':
+                        del b[old]
+            self.next_j += 1
+            if self.mutant == 'slow':
+                time.sleep(1.05)                                                  # a bin that takes longer than the 1 s target
+        if self.c0 is not None:
+            if self.c0_mode == 'tl':
+                t_end = (self.next_j - 1) * BIN_US / US; inc = False             # every close with tl < the last computed te is known
+            else:
+                t_end = self.now / US; inc = True
+            for c in self.coins:
+                for t, side, mode, S in self.c0[c].sweep_until(t_end, inc):
+                    as_of = int(round(t * US))
+                    if self.silent_until is not None and as_of <= self.silent_until:
+                        continue
+                    self._fires.append(dict(alarm='C0', card=CARD['C0'], setting='ALARM', coin=c, side=1 if side == 'LONG' else -1,
+                                            as_of_us=as_of, t=t, S=S, mode=mode, warm_up=int(t < self.start / US + 7200),
+                                            compute_us=self._known(t0w), write_us=self._known(t0w)))
+        while self.next_k * A1_US + wl <= self.now:
+            k = self.next_k; tk = k * A1_US; stale = self.wm['liq'] < tk
+            for c in self.coins:
+                s = self.steps[c]; rows = s.get(k, []); s01, s02 = self.a1_of(rows)
+                if self.mutant == 'value_ulp' and s01 > 0:
+                    s01 = float(np.nextafter(s01, np.inf))
+                self._emit_value('A1.S01', c, k, s01, tk, stale, t0w); self._emit_value('A1.S02', c, k, s02, tk, stale, t0w)
+                for a, tag, forced, kk, k0, x1, x2 in self.alarms[c].step(k, s01, s02, stale, stale):
+                    if self.silent_until is not None and tk <= self.silent_until:
+                        continue
+                    t_in = max([r['t_ex_us'] for r in rows] or [tk])
+                    self._fires.append(dict(alarm=a, card=CARD[a], setting=tag, coin=c, side=-1 if forced == 1 else 1, forced=forced,
+                                            as_of_us=tk, k=kk, onset_k=k0, x1=x1, x2=x2, t_ex_input_us=t_in, input_complete_us=tk + wl,
+                                            compute_us=self._known(t0w), write_us=self._known(t0w), n_rows=len(rows), stale=stale))
+                for old in [x for x in s if x <= k - KEEP_BINS]:
+                    if self.mutant != 'keep_all_rows':
+                        del s[old]
+            self.next_k += 1
+
+    # ---- outputs
+    def values(self):
+        return list(self._values)
+
+    def fires(self):
+        return sorted(self._fires, key=lambda f: (f['as_of_us'], f['coin'], f['alarm'], f['setting']))
+
+    def late(self):
+        return list(self._late)
+
+    def metrics(self):
+        """V3 s2 METRICS: A01's 60 s sum and its 6 h p99.9 line per coin, side and step"""
+        out = []
+        for c, a in self.alarms.items():
+            for k, side, Sk, b in a.metrics:
+                if self.silent_until is None or k * A1_US > self.silent_until:
+                    out.append(dict(code='A01.S', coin=c, k=k, side=side, v=Sk)); out.append(dict(code='A01.bar', coin=c, k=k, side=side, v=b))
+        return out
+
+    def add_coin(self, coin, at_us):
+        """a coin joins the roster mid-day: its A01 history before at_us is NOT VALID (ABSENT), as the build's arrays from D-1 00:00"""
+        self.coins.append(coin); self.bins[coin] = {}; self.steps[coin] = {}
+        n0 = 0 if self.mutant == 'fresh_ring_6h' else max(0, (at_us // A1_US + 1) - (self.start // A1_US + 1))
+        self.alarms[coin] = Alarms(self.cfg.get('a02', A02_SETTINGS), self.mutant, n_start=n0)
+        if self.mutant == 'zero_history':
+            self.alarms[coin].ring[1][:] = 0.0; self.alarms[coin].ring[-1][:] = 0.0; self.alarms[coin].n = LOOK
+        if self.c0 is not None:
+            self.c0[coin] = C0Stream(*self._c0args, self.mutant)
+
+    # ---- restart
+    def checkpoint(self):
+        st = {k: v for k, v in self.__dict__.items() if k not in ('_values', '_fires', '_late', 'c0', '_c0args')}
+        st['c0_state'] = None if self.c0 is None else {c: (s.tr, s.k, s.lastfed, list(s.q), s.px) for c, s in self.c0.items()}
+        if self.mutant == 'no_ring_restart':
+            st['alarms'] = {c: Alarms(self.cfg.get('a02', A02_SETTINGS), n_start=self.alarms[c].n) for c in self.coins}
+        return pickle.dumps(st)
+
+    def restore(self, blob):
+        st = pickle.loads(blob); c0s = st.pop('c0_state')
+        self.__dict__.update(st)
+        if c0s is not None and self.c0 is not None:
+            for c, (tr, k, lf, q, px) in c0s.items():
+                s = self.c0[c]; s.tr, s.k, s.lastfed, s.q, s.px = tr, k, lf, collections.deque(q), px
+
+    def restart_from_record(self, record, now_us):
+        """a NEW engine: start at D-1 00:00 of now (V3 s3.7, G4), the record's rows replayed, outputs up to now not emitted"""
+        cfg = self.cfg; mutant = self.mutant
+        c = dict(cfg); d = (now_us // DAY_US) * DAY_US - DAY_US
+        c['start_us'] = max(d, int(cfg['start_us']))
+        e = Engine(c, mutant=mutant); e.silent_until = now_us
+        lo = now_us - (3600 * US if mutant == 'ring_1h' else 10 ** 18)
+        for stream in ('trade', 'liq'):
+            rows = [r for r in record if r['_stream'] == stream and r['_key'] >= max(lo, c['start_us'])]
+            e.feed(stream, rows, now_us)
+        e.advance(now_us)
+        return e
+
+    # ---- day end, sizes, blocks
+    def seal(self, day, root):
+        import datetime as dt
+        lo = int(dt.datetime.strptime(day, '%Y%m%d').replace(tzinfo=dt.timezone.utc).timestamp()) * US; hi = lo + DAY_US
+        parts = {'PRICE': [r for r in self._values if r['code'] == 'PRICE' and lo <= r['as_of_us'] < hi],
+                 'A1': [r for r in self._values if r['code'].startswith('A1') and lo <= r['as_of_us'] < hi],
+                 'ALARM_LIVE': [f for f in self.fires() if lo <= f['as_of_us'] < hi],
+                 'LATE': [r for r in self._late if lo <= (r['k'] * (BIN_US if r['code'] == 'PRICE' else A1_US)) < hi]}
+        out = {}
+        for p, rows in parts.items():
+            dd = os.path.join(root, 'day=%s' % day, p); os.makedirs(dd, exist_ok=True)
+            b = ''.join(json.dumps(r, sort_keys=True, default=str) + '\n' for r in rows).encode()
+            with open(os.path.join(dd, 'rows.jsonl'), 'wb') as f:
+                f.write(b)
+            out[p] = hashlib.sha256(b).hexdigest()[:16]
+        return out
+
+    def state_size(self):
+        z = {'price_buckets_rows': sum(len(v) for b in self.bins.values() for v in b.values()),
+             'a1_buckets_rows': sum(len(v) for s in self.steps.values() for v in s.values()),
+             'a01_ring': sum(len(a.ring[1]) + len(a.ring[-1]) for a in self.alarms.values()),
+             'a02_open_episodes': sum((a.ep[1] is not None) + (a.ep[-1] is not None) for a in self.alarms.values()),
+             'asused_index': len(self.asused), 'c0_queue': 0 if self.c0 is None else sum(len(s.q) for s in self.c0.values()),
+             'retained_rows': len(self.retained)}
+        return z
+
+    def blocks(self):
+        b = [dict(code='PRICE', step_s=3, kind='CLOCK', dtype='tl:<i8,px:<f8,n:<i4', inputs='trades S2', card=''),
+             dict(code='A1.S01', step_s=5, kind='CLOCK', dtype='<f8', inputs='forceOrder S3', card=''),
+             dict(code='A1.S02', step_s=5, kind='CLOCK', dtype='<f8', inputs='forceOrder S3', card=''),
+             dict(code='C0', step_s=3.2, kind='ROWS', dtype='fire', inputs='PRICE', card=CARD['C0']),
+             dict(code='A01', step_s=5, kind='ROWS', dtype='fire', inputs='A1.S01,A1.S02', card=CARD['A01']),
+             dict(code='A02', step_s=5, kind='ROWS', dtype='fire', inputs='A1.S01,A1.S02,A01', card=CARD['A02'])]
+        if self.mutant == 'catalog_drift':
+            b[1]['step_s'] = 3
+        return b

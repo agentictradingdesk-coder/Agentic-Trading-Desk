@@ -1,0 +1,60 @@
+{
+  "feed_root": "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2",
+  "roster_csv": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/settings/data/coin_roster/ROSTER_20261019.csv",
+  "a1_roster_dir": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/settings/data/a1_roster",
+  "out_root": "${HOME_DIR}/volat_store/lab_days_live",
+  "state_dir": "${HOME_DIR}/volat_store/livelayer_shadow/state",
+  "spill_dir": "${HOME_DIR}/volat_store/livelayer_shadow/spill",
+  "poll_s": 0.25,
+  "ckpt_s": 60,
+  "max_gap_s": 120,
+  "seal_at_s": 300,
+  "status_s": 60,
+  "w_default_us": 2000000,
+  "batch_s": 0.1,
+  "match_wait_s": 10.0,
+  "seal_nice": 10,
+  "ram_alarm_mb": 2048,
+  "w_floor_us": 2000000,
+  "w_cap_us": 5000000,
+  "python": "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+  "engine": {
+    "live": true,
+    "c22": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/tree/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4",
+    "c0_mode": "tl",
+    "ind": true,
+    "flow": true,
+    "bands": true,
+    "bands_cache": "${HOME_DIR}/volat_store/livelayer_shadow/pct_cache"
+  },
+  "env": {
+    "LIVELAYER_C22": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/tree/team/BED/scripts/cusum/frozen_c22_7e2a11d33f0ed7f4",
+    "LIVELAYER_SCOUT_ALARMS": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/tree/team/RESEARCH/tools/alarms",
+    "LIVELAYER_LAB3": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/tree/team/LAB3/code",
+    "LIVELAYER_FEED_CODE": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/tree/team/FEED/code",
+    "LIVELAYER_E_PX2": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/tree/team/PRICES/code/e_px2"
+  },
+  "export_dir": "${HOME_DIR}/volat_store/livelayer_shadow/export",
+  "bands_seed": "${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_4_1/history/PCT24_SEED_20261105.arrow",
+  "outside_roots": [
+    "${HOME_DIR}/dev/TradingPlatform_repo",
+    "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/knowledge",
+    "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/team",
+    "${HOME_DIR}/volat_store/lab_days",
+    "${DATA_DRIVE}/judge_scratch",
+    "${DATA_DRIVE}/research",
+    "${DATA_DRIVE}/playground",
+    "${HOME_DIR}/volat_release/Metric_Production",
+    "${HOME_DIR}/volat_release/Daily_Build",
+    "${HOME_DIR}/volat_release/Alarm",
+    "${HOME_DIR}/Documents/GitHub"
+  ],
+  "live_roots": [
+    "${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/_feed_ssd/feed_v2"
+  ],
+  "own_roots": [
+    "${HOME_DIR}/volat_store/lab_days_live",
+    "${HOME_DIR}/volat_store/livelayer_shadow"
+  ],
+  "seed_days": "${HOME_DIR}/volat_store/livelayer_shadow/seed_days"
+}

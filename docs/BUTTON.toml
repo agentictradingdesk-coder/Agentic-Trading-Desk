@@ -1,0 +1,67 @@
+# What has to stand still in this lab when somebody presses the big button, and what goes on? (book chapters 23 and 62; tools/big_button.py)
+#
+# FIRST DRAFT of 24 December 2026, written for the public copy from what our public files say about our programs. Our Lab owner has not
+# corrected it yet, and nobody has pressed this button in the lab. What runs only for our own strategies is not named here: it stands on the
+# lab's own page. On the day this page goes in, the first command is "check": it names every program of the lab that stands on neither list.
+#   python3 tools/big_button.py                    what it stops, what goes on, and what of it runs now
+#   python3 tools/big_button.py check              does anything of this lab run that this page does not name?
+#   python3 tools/big_button.py press "<why>"      press it. Every Monday on purpose, too
+# What each word means stands on top of the page for any project: starter/kit/docs/BUTTON.toml
+
+places = ["~/volat_release", "~/volat_lab", "~/dev/TradingPlatform/volat-agent"]     # the lab works in these folders too
+
+[[still]]
+what = "every agent, and the owner's own sessions with Claude Code"
+program = ["claude", "codex"]
+words = ["tools/start_agent.sh", "tools/run_watchdog.py", "tools/run_skeptic.sh"]
+by_hand = "close their windows. Without a window: look for claude in the Activity Monitor. What runs on claude.ai is stopped there"
+
+[[still]]
+what = "the crew's mail, its duties, its jobs and its keepers"
+words = ["tools/inbox.py", "tools/conductor.py", "tools/proc/proc_keeper.py"]
+by_the_clock = true                  # the mail and the jobs look for ops/HALT themselves, and end
+by_hand = "launchctl list | grep tradinglab. For each of them: launchctl bootout gui/$(id -u)/<its name>"
+
+[[still]]
+what = "paper trading"
+words = "tools/paper.py"
+by_the_clock = true                  # it looks for ops/HALT before every decision. It goes on settling the trades that are open: on paper only
+by_hand = "launchctl bootout gui/$(id -u)/com.tradinglab.paper"
+
+[[still]]
+what = "the work of the night, and the long calculations"
+words = ["tools/night.py", "runner_keeper.py", "runner_native.sh"]
+by_the_clock = true                  # its keeper comes every two minutes, sees ops/HALT, and starts none of them again
+by_hand = "launchctl bootout gui/$(id -u)/com.volat.runner_keeper. Then look for runner_native.sh in the Activity Monitor"
+
+[[still]]
+what = "the build of the day, and the archive"
+words = ["feed_day.sh", "feed.sh archive-yesterday"]
+stop = ["sh", "-c", "for j in build archive; do launchctl bootout gui/$(id -u)/com.tradinglab.$j; ! launchctl print gui/$(id -u)/com.tradinglab.$j || exit 1; done"]
+start = ["sh", "-c", "for j in build archive; do launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.tradinglab.$j.plist; done"]
+by_hand = "launchctl bootout gui/$(id -u)/com.tradinglab.build, and the same for com.tradinglab.archive. A day that was not built is built the next morning"
+
+[[goes_on]]
+what = "the recorders"
+words = ["feed_v17_2_main.py", "feed_v17_hl_main.py", "feed_v17_3_avail.py", "feed_gatekeeper", "feed.sh seal-hour"]
+because = "an hour of the order book that nobody records can never be bought again, and they send nothing out"
+
+[[goes_on]]
+what = "the news, as they come in"
+words = ["news_feed.py", "news_feed.sh", "news_class.sh"]
+because = "they only write down what the world says"
+
+[[goes_on]]
+what = "the live layer, which works out the numbers of this minute"
+words = ["livelayer_v1_shadow"]
+because = "it only reads and writes numbers. What runs live is stopped on the owner's word alone"
+
+[[goes_on]]
+what = "those who only look, and call the owner"
+words = ["tools/deadman.py", "tools/watch.py", "tools/morning.py", "live_watch.sh", "feed_health", "memwatch"]
+because = "on such a day they are needed most"
+
+[[goes_on]]
+what = "the screens"
+words = ["u2_server.py", "tools/board.py"]
+because = "they only show. On the day on which everything stands still you want to see it"

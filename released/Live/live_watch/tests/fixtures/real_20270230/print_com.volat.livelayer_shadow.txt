@@ -1,0 +1,82 @@
+gui/501/com.volat.livelayer_shadow = {
+	active count = 1
+	path = ${HOME_DIR}/Library/LaunchAgents/com.volat.livelayer_shadow.plist
+	type = LaunchAgent
+	state = running
+
+	program = /Library/Frameworks/Python.framework/Versions/3.11/bin/python3
+	arguments = {
+		/Library/Frameworks/Python.framework/Versions/3.11/bin/python3
+		-B
+		${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_3_6/code/livelayer_v1_shadow_v18.py
+		--settings
+		${HOME_DIR}/volat_release/Live/live_layer/launchd/settings_shadow_LIVE_LIVE_LAYER_V1_3_6.json
+	}
+
+	working directory = ${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_3_6/code
+
+	stdout path = ${HOME_DIR}/volat_store/livelayer_shadow/logs/shadow.out.log
+	stderr path = ${HOME_DIR}/volat_store/livelayer_shadow/logs/shadow.err.log
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.eIuehkSkUK/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		OMP_NUM_THREADS => 1
+		PYTHONDONTWRITEBYTECODE => 1
+		LIVELAYER_REAL_ROOT => ${HOME_DIR}/volat_store/lab_days_live
+		LIVELAYER_LAB_DAYS => ${HOME_DIR}/volat_store/lab_days
+		XPC_SERVICE_NAME => com.volat.livelayer_shadow
+	}
+
+	domain = gui/501 [100023]
+	asid = 100023
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	pid = 27417
+	immediate reason = speculative
+	forks = 5952
+	execs = 2
+	initialized = 1
+	trampolined = 1
+	started suspended = 0
+	proxy started suspended = 0
+	checked allocations = 0 (queried = 1)
+	checked allocations reason = no host
+	checked allocations flags = 0x0
+	last exit code = (never exited)
+
+	resource coalition = {
+		ID = 351642
+		type = resource
+		state = active
+		active count = 1
+		name = com.volat.livelayer_shadow
+	}
+
+	jetsam coalition = {
+		ID = 351643
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.volat.livelayer_shadow
+	}
+
+	spawn type = interactive (4)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	job state = running
+	sanitizer flags = 0x0
+
+	properties = keepalive | runatload | inferred program
+}

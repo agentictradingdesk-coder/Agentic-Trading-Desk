@@ -1,0 +1,145 @@
+# SHAPE_TURN: the card (edition 1)
+
+Producer SHAPE_TURN: 792 metrics in 4 settings (one per window, each over the 198 inputs). Built on SHAPE_SLOPE (registers/CARD_SHAPE_SLOPE_V1.md): its points, its empty rules and its least-squares slope. Input: any producer's values; the input is a setting. Test inputs: the 8 that A1 makes. Status: defined, built and tested by the JUDGE lane, 4 Oct 2026 (PAPER F258, brief registers/BRIEF_SHAPES_V1.md); every OPEN choice is applied with its option A and listed for the JUDGE (part 3).
+
+## 1. Purpose and meaning
+
+**What it is.** Whether the input's slope flipped its sign inside a fixed trailing window of 2, 5, 15 or 60 minutes: the window is cut into an early and a late half, each half gets its least-squares slope (SHAPE_SLOPE's), and when the two slopes have opposite signs the value is the late half's slope; else 0. One number per coin (a coin input) or for the market (a market input), at each of the 1,440 minute ends of a day and at a moment the caller names.
+
+**What it is used.** Did the input just turn: the number the shape word TURNED_UP, TURNED_DOWN or NO_TURN is cut.
+
+**How to read it.**
+- Above 0: it was falling in the early half and rises in the late half (turned up); the size is the late half's speed, in the input's unit per minute. Below 0: it turned down. 0: no turn (the halves slope the same way, or one half is exactly flat). Empty is never 0.
+- 0 says nothing about the slope itself: a steady rise reads 0 here and a large SLOPE.
+- Thin where the input is mostly 0: a half of zeros has slope 0 and no sign, so most windows read 0.
+- At a fire it is the turn of the last full minute.
+
+**Who reads it.** Left out of this copy: which of our strategies and labels read these settings, and how. (The empty lines keep the line numbers that other documents name.)
+
+
+
+
+
+**The five decisions.** Left out of this copy: which setting helps with the entry, the side, fade or ride, the exit and the why. Every card has to say it for all five. (The empty lines keep the line numbers.)
+
+
+
+
+
+
+
+
+
+**The settings.**
+
+| Setting | Window | Halves (minute ends) | Value | Inputs | Metrics |
+|---|---|---|---|---|---|
+| S01 | 2 m | 2 and 2, sharing m0 - 1 | the late slope at a flip, else 0 | the 198 inputs | ES.<input>__TURN_2m |
+| S02 | 5 m | 3 and 3 | the same | the 198 inputs | ES.<input>__TURN_5m |
+| S03 | 15 m | 8 and 8 | the same | the 198 inputs | ES.<input>__TURN_15m |
+| S04 | 60 m | 31 and 31, sharing m0 - 30 | the same | the 198 inputs | ES.<input>__TURN_60m |
+
+Every TURN row of REST_CLASSES_V1 (e4721f099c15a968, class shape, family TURN) is in exactly one setting: 4 x 198 = 792. The inputs are listed in registers/SETTINGS_SHAPE_TURN_V1.tsv: 190 resolve to a basic number; 8 are NOT FOUND, inputs with no producer, whose metrics stay empty until one exists: ef_range_300s, ef_range_300s_fix, mkt_breadth, mkt_breadth_n, mkt_mkt_funding, mkt_mkt_oi_n, mkt_mkt_spread, mkt_mkt_taker. The record names TURN 5m, 15m and 60m among the readings that existed before 27 Jul 2026 (BUILD_EXPECTATIONS line 56); 2m is in REST_CLASSES and is built the same way.
+
+**The scale and the limits.** Filled by the test run (T6).
+
+## 2. Inputs and outputs
+
+As SHAPE_SLOPE part 2: the same input (the day rows of D and D-1 of one setting of a producer), the same 8 test inputs (A1 S01 to S06, S12, S13), the same outputs (a value at each of the 1,440 minute ends of D and at a moment, decimal with at most 6 decimals, or empty with its reason) and the same 8 stamps (producer SHAPE_TURN with SHAPE_SLOPE, the input layer and the stamper; known_at = the latest known_at of the w + 1 points; max_staleness 60 s; stale only through a stale input reason).
+- Beside, switched off: none (the B options of part 3 are described, not built).
+- Empty reasons: passed through from the input NO_ROSTER, NO_FILE, TRADES_HOLE, THIN_FEED, BAD_INPUT, ALL_COINS_EMPTY; the shape's own FEW_POINTS
+- Flags: the newest point's flags pass through, here A1's USDC_MISSING, DUPLICATE_ROW, NO_RATE_BASE, BAD_INPUT
+
+## 3. Where the information comes from, and how it is processed
+
+**Source.** As SHAPE_SLOPE: the input producer's day rows of D and D-1, read once; the old code (shapes.py of words_frozen_20260912_v6) is never a source.
+
+**Processing.** Each line is a requirement; its ruling is in brackets. w is the window in minutes; m0 the minute end valued; h = w / 2 rounded down (1, 2, 7, 30).
+1. Per coin or market, as SLOPE rule 1.
+2. The points: the w + 1 minute ends m0 - w to m0, every one needed: a window across 00:00 reads D-1; the newest point empty passes its reason and stale through, no flag; any other point empty or with no row gives FEW_POINTS, not stale (SLOPE rules 2 to 5).
+3. The halves: the late half is the h + 1 minute ends m0 - h to m0; the early half the h + 1 minute ends m0 - w to m0 - w + h. For an even w they share the middle minute end m0 - w/2; for an odd w they are the first and the last h + 1 points (OPEN H).
+4. a = the early half's slope, b = the late half's slope, each SLOPE rule 6 on its points: the early is SLOPE with a window of h minutes ending at m0 - (w - h), the late SLOPE with h minutes ending at m0; exact (built on SLOPE).
+5. The value: b when a and b have strictly opposite signs (a < 0 < b, turned up; a > 0 > b, turned down), else 0. An exact 0 has no sign (OPEN T, OPEN B).
+6. Rounded once, half away from 0, to 6 decimals; shown without trailing zeros (SLOPE rule 7).
+7. Flags: the newest point's; known_at: the latest known_at of the w + 1 points; an empty value: as_of (SLOPE rules 9, 10).
+8. The day call: every setting at each of the 1,440 minute ends of D (SLOPE rule 11).
+9. The read at e: the value of m0, the last full minute end at or before e; nothing after m0 is read; as_of = m0 (SLOPE rule 12; the record, STAMPING_ARCHITECTURE_V1 line 31: TURN reads the minute rows, the last the one before the fire minute).
+10. The input's day is read once per call; no clock, no randomness, no file written.
+
+**OPEN choices** (no record decides; A is applied, B is for the JUDGE):
+
+| Id | Choice | A (applied) | B |
+|---|---|---|---|
+| H | the two halves | the window cut at its middle moment; the middle minute end in both halves when w is even | the slope of the whole window now against the slope of the same window one window earlier (2w + 1 points) |
+| T | the number | the late half's slope at a flip, else 0: its sign is the word, its size the new speed | the sign alone: 1 turned up, -1 turned down, 0 no turn |
+| B | the flat band | none: only an exact 0 has no sign | a band the owner sets: a slope inside it has no sign |
+| S | the halves' slopes | least squares (SLOPE's A) | the two end points of each half (SLOPE's B) |
+| W, N, P, R, G, U | as SHAPE_SLOPE | SLOPE's A | SLOPE's B |
+
+## 4. Edge cases
+
+Each case is a small planted input and its exact answer (registers/EDGES_SHAPE_TURN_V1.tsv holds them as data). The plant grammar, the day, m, the roster and the default input (ef_dl_liq_min_usd, A1 S12) are SHAPE_SLOPE's (its part 4): 'mins:BTC:sell:a,b,c' gives the input a, b, c at m - 2, m - 1, m and 0 elsewhere; a 'series' case gives the input's values straight to the shape (no A1 underneath), said in its note.
+
+**Shared input cases** (N3: the producer uses no floor; its own edges are E3, E4, E6 to E9):
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| N1a | input empty NO_FILE | coin input ef_liq_long_60s; BTC's USDT file of D missing | every setting empty NO_FILE, not stale |
+| N1b | input empty TRADES_HOLE | coin input ef_liq_long_5s; BTC's trades stop 61 s before m | every setting empty TRADES_HOLE, stale |
+| N1c | input empty THIN_FEED | roster BTC, thin | empty THIN_FEED, stale |
+| N1d | input empty BAD_INPUT | coin input ef_liq_long_30s; a BTC row with no price at -4 | empty BAD_INPUT, not stale |
+| N1e | input empty ALL_COINS_EMPTY | BTC stopped, ETH thin | empty ALL_COINS_EMPTY, stale |
+| N1f | input empty NO_ROSTER | no roster file | empty NO_ROSTER |
+| N2 | input 0 | no rows | 0 in every window |
+| N4 | across 00:00 | m 00:00; mins 1000, 0, 1000 (23:58 and 23:59 of D-1, 00:00) | 2 m 1000 (turned up across midnight); the others 0 |
+| N5 | read at a fire | mins 1000, 0, 1000; a row of 5,000 dollars at +20; fire at +30 | 1000, the value of m; known_at -2 |
+| N6 | too little history | m 00:01; the rows of D-1 not given | every setting FEW_POINTS, not stale |
+| N7 | some coins unseen | ETH stops at -61; mins BTC 1000, 0, 1000 and ETH 0, 0, 500 | 1000: the market reads 1000, 0, 1000 (ETH out at m) |
+| N8 | arrives after e | mins 1000, 0, 1000; a row stamped -10 received at +30 | 1000: unchanged |
+
+**The shape's own cases:**
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| E1 | turned up | mins 1000, 0, 1000 | 2 m 1000; 5, 15, 60 m 0 (their early halves are flat); known_at -2 |
+| E2 | turned down | mins 0, 1000, 0 | 2 m -1000 |
+| E3 | early half exactly flat | mins 500, 500, 1000 | 2 m 0: a = 0 has no sign |
+| E4 | late half exactly flat | mins 1000, 0, 0 | 2 m 0 |
+| E5 | same sign | mins 0, 500, 1500 | 2 m 0 |
+| E6 | 5 m halves of 3 | mins 3000, 2000, 1000, 0, 1000, 2000 | 5 m 1000; 2 m 0 (rises in both halves) |
+| E7 | the step between the 5 m halves | mins 3000, 2000, 1000, 5000, 6000, 7000 | 5 m 1000: the jump from j 2 to j 3 is in neither half |
+| E8 | 15 m halves of 8 | 700, 600, ..., 0 at m - 15 to m - 8, then 100, ..., 800 | 15 m 100; 2, 5, 60 m 0 |
+| E9 | 60 m halves share m - 30 | 100 x the distance from m - 30, at m - 60 to m | 60 m 100; 15 m 0 |
+| E10 | rounding up | 7 dollars at m - 15, 1 dollar at m | 15 m 0.083333 (1/12) |
+| E11 | rounding, turned down | 7 dollars at m - 8, 1 dollar at m - 7 | 15 m -0.083333 |
+| E12 | no flat band | series 0.000001, 0, 5 | 2 m 5: a tiny fall still has a sign |
+| E13 | an older point empty | series TRADES_HOLE, 0, 1000 | 2 m FEW_POINTS, not stale |
+| E14 | last minute of D | m 23:59; mins 1000, 0, 1000 | 2 m 1000 |
+| E15 | flags pass | USDC missing, no rate base, the row of m repeated (2000 at m) | 2 m 2000, flagged DUPLICATE_ROW, NO_RATE_BASE, USDC_MISSING on BTC |
+| E16 | an older flag | the row of m - 2 repeated (2000 there) | 2 m 1000, no flag |
+| E17 | coin input at a fire | ef_liq_long_5s; mins 1000, 0, 1000; 5,000 dollars at +28; fire at +30 | BTC 1000: the minute rows |
+| E18 | fire on a minute end | mins 1000, 0, 1000; fire at +0 | 1000: the two calls agree |
+| E19 | a full day | market input | 1,440 rows per setting |
+| E20 | a full day | coin input ef_liq_long_5s | 1,440 rows for BTC |
+
+## 5. Test cases (run in the test step)
+
+| Test | What runs | Passes when |
+|---|---|---|
+| T1 Edge cases | each case planted as raw liquidation files (plant_A1_v1.py) and read through A1's day() and at(), or as a series, then through prod_SHAPE_TURN_v1 (prove_SHAPE_TURN_v1.py) | every setting the case is about gives its exact answer, flags and stated stamps |
+| T2 Two readings | each case through the independent reading (oracle_SHAPE_TURN_v1.py, on the input reading of oracle_SHAPE_SLOPE_v1.py), checked by edges_check_shape_v1.py | it equals the hand answer |
+| T3 Real day | 17 Sep 2026: the 8 test inputs (A1's day rows of 17 and 16 Sep), every coin and the market, every setting at every minute end | every row equals the reading's recompute on the same rows, written apart from the producer |
+| T4 Stamps and empties | every row of T3 through stamp_rows | the 8 stamps filled; empty never 0; known_at never after as_of |
+| T5 Same bytes | day() run twice on the same rows | the same hash |
+| T6 Levels | from T3 | the scale per input written into part 1 (not run in edition 1) |
+| Breaks | one rule of the producer changed in memory (prove_SHAPE_TURN_v1.py --break) | every break fails some case |
+
+**Results (the JUDGE lane, 4 Oct 2026, on the files of this edition):**
+- T2: edges_check_shape_v1.py --selftest: SELFTEST: ALL EXPECTATIONS HOLD; EDGES SHAPE_TURN: 32 cases, 4 settings: PASS.
+- T1: 32 cases planted and run through prod_SHAPE_TURN_v1 (root judge_scratch/plants_SH_TURN_r1): PASS in 13.4 s.
+- Breaks, each caught: B1 an exact 0 counted as a sign (rule 5): 6 failures; B2 the early half ends at m0 - h, not m0 - (w - h) (rule 3): 2 (E7, E10); B3 the early slope given, not the late (rule 5): 18; B4 the read at e takes the minute end after e (rule 9): 5.
+- T3, 17 Sep 2026: the 8 test inputs from A1's day rows of 17 and 16 Sep: 1,670,400 values against the reading run on the same rows: 0 differ. The values are not mostly 0: the market's long input turns at 582, 431, 714 and 769 of its 1,440 minute ends (2, 5, 15, 60 m); the coins' 60 s long input at 1,845, 511, 2,113 and 8,274 of 69,120. at(e) at 5 moments for up to 3 coins of each input: 400 of 400 reads equal the day row of the last full minute.
+- T4: 1,670,400 rows stamped, 0 bad; the stamper refuses a value beside a reason and a known_at after as_of.
+- T5: day() twice gives the same hash for each of the 8 inputs.
+- Time: day() for the 8 inputs 9.2 s, 1,670,400 rows; a coin input with 48 coins 1.5 to 1.6 s.
+- T6: not run in edition 1.

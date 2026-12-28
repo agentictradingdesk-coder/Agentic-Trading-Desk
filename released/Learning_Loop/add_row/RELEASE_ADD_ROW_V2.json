@@ -1,0 +1,33 @@
+{
+ "area": "Learning_Loop",
+ "edition": "ADD_ROW_V2",
+ "files": {
+  "ARCHITECTURE.md": "8ca5f33da21241d6",
+  "CHANGELOG.md": "69f78fa560d13999",
+  "README.md": "4386d3119fbe88e7",
+  "SCOPE.md": "51ff9c5ebf971275",
+  "TOOL_CARD.md": "d8084cfbad4080e7",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/DIFF.txt": "3c0e72a8c4816900",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/KNOWLEDGE_DIFF.txt": "b29dbd42e1053553",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/RECEIPT.md": "4d3521a97cd0c11c",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/TEST_LOOP_CODE.txt": "0db3a3ab4e01ca01",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/add_row.py": "0070bde14e76c9c8",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/checks_run.py": "30e02d9823582e88",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/common.py": "a506d34391054d02",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/lint.py": "2be425121df86dc5",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/loop_check.py": "b85babf7fdb47b18",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/loop_find.py": "064ea1879ffb1175",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/loop_init.py": "10f3cd7c2f28a0ce",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/preflight.py": "81d212582325047e",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/seed_runs.py": "f8d5bce49aa35374",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/test_knowledge.py": "f96e33adac339212",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/test_loop.py": "3c2e9dc0f0151b03",
+  "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code/test_scripts.py": "5662b11c1bb10be3"
+ },
+ "owner": "SCOUT",
+ "released_by": "SCO-A166R",
+ "staged_by": "SCO-A166R",
+ "tool": "add_row",
+ "utc": "2026-11-06T23:12:38Z",
+ "public_copy": "names and paths were made neutral, so the sums were made again"
+}

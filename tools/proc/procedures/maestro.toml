@@ -1,0 +1,33 @@
+# Maestro's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/MAESTRO_PROCEDURES.md.
+# (after ). Maestro's own work (the morning report
+# the flow messages, the evening recap, P5 cases) stays its inbox duties in team.toml; the keeper runs the checks below.
+# No fix rows: every failure is a case.
+seat = "maestro"
+
+[[procedure]]
+id = "P1"
+name = "morning report"
+every = "day"
+at = "08:30"
+checks = ["D1"]
+
+[[procedure]]
+id = "P2"
+name = "a note for every flow message"
+every = "hour"
+at_minute = 50
+checks = ["F1"]
+
+[[procedure]]
+id = "P3"
+name = "evening recap"
+every = "day"
+at = "20:30"
+checks = ["E1"]
+
+[[procedure]]
+id = "P4"
+name = "Maestro's own runs"
+every = "hour"
+at_minute = 55
+checks = ["M1", "M2", "M3"]

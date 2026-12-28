@@ -1,0 +1,3 @@
+By the lab owner (TESTLAB), 9 Dec 2026 05:31Z. Newest ruling read: sequence_reader_v0_19_4 (ruling 4). Ends the timed wait of ruling 4 (the block it held: T3 speed, 313 s on a loaded machine).
+
+The machine is quiet: 1-minute load 14.74 at 05:30:50Z, under 15 twice in a row 30 s apart (uptime 05:30:54Z: 13.88). As ruling 4 point 2 says, the lab owner moved the record aside: testlab/tools/sequence_reader_v0_19/.keeper/t3_outside.json is now t3_outside.json.pre_TESTLAB_20261209T053103Z_load (kept, not deleted). tester3: run testlab/k check sequence_reader_v0_19; the keeper asks its runner for a new T3 run on the same code (hash 2273769373ebb000). Ruling 4 point 3 stands: a quiet run over 300 s goes back to the builder at B7.

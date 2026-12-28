@@ -1,0 +1,29 @@
+[[decision]]
+what = 'what an edge is, and which way it points'
+value = 'one file a stamped output was built from, the program or one input it read: from = that file path, to = the output path. The program is in the trace because the ask says list everything an output was built from and every output built on a file'
+source = 'ask: Build the provenance trace for the test lab. When a file turns out bad we must know at once every output built on it.'
+
+[[decision]]
+what = 'depth'
+value = 'an edge that touches the given file has depth 1; an edge reached through n-1 other outputs has depth n. Each file is visited once (a breadth-first walk), so an edge gets its smallest depth and a loop in the ledger ends the walk instead of repeating'
+source = 'ask: through other outputs, to any depth; and given one output, list everything it was built from. It marks an output as stale'
+
+[[decision]]
+what = 'which stamp of an output is traced when the same output was stamped more than once'
+value = 'only the latest stamp of that output path (largest time_utc) gives its edges and its recorded fingerprints, as answers.toml key_columns says; the one recorded is that stamp'
+source = "ask: when an input's fingerprint today differs from the one recorded. Output, in parquet: one row per edge found (from, to,"
+
+[[decision]]
+what = 'when an edge is stale'
+value = 'an input edge is stale when the from file fingerprint today differs from the input_fp recorded in the latest stamp, or the from file no longer exists. The ask names only an input fingerprint, so a program edge is listed with stale false (the judge may revisit, ARCHITECTURE.md section 19). Stale is per edge and does not spread down the chain: a deeper output whose recorded inputs did not change is not stale by the ask words, as answers.toml output_row fixes at B5; every transitive dependent is still listed by the down trace with its depth. Spreading stale down is left open for the judge (ARCHITECTURE.md 2.4 and section 19)'
+source = "ask: when an input's fingerprint today differs from the one recorded. Output, in parquet: one row per edge found (from, to,"
+
+[[decision]]
+what = 'fingerprint'
+value = 'the first 16 lowercase hex of the sha256 of the file bytes, the form the receipt tool takes for input_fp'
+source = 'ask: ledger the output path and fingerprint, the program path and fingerprint, the version, the run id, the time, and the path'
+
+[[decision]]
+what = 'how the ledger is append-only'
+value = 'LEDGER_DIR is a folder; each stamp writes one new parquet file under a name not yet used, and no file in it is ever changed or removed'
+source = 'ask: Part 1, the stamp: a small function any tool calls when it writes an output, which records in one append-only parquet'

@@ -1,0 +1,37 @@
+{
+  "by": "LAB1 (owner of labcore)",
+  "data_vintage": "none (library: planted data only)",
+  "modules_sha16": {
+    "__init__.py": "aa84aeb6a1797239",
+    "_rows.py": "6a9894ef5405e5a5",
+    "briefs.py": "ffb5b9e7d80b2a60",
+    "costs.py": "fc2ae669d6e5d182",
+    "gates.py": "13106acd4858ae7e",
+    "ids.py": "125206de9ef290f8",
+    "jobgate.py": "54d24b379884da05",
+    "lookahead.py": "844c7c3aff7408e0",
+    "prices.py": "fc4fb3a6fa304d15",
+    "settings.py": "5ff377a0a5688d4b",
+    "stores.py": "048ee7cfee92036e",
+    "tick_stores.py": "26c6a6f25438c3c2",
+    "times.py": "4633d101604fe585",
+    "waves.py": "f61b22c588ee6b9a"
+  },
+  "open_findings": [],
+  "registry_sha16": {
+    "FUNCTIONS_V1.tsv": "6282772a1019b5cf"
+  },
+  "release": "V1",
+  "rule": "TOOL_DESIGN V4.4 0e: any module sha16 change voids this PASS; every importer reruns its tests before a labcore landing (BUILD2 13:34:35Z rule)",
+  "signoff": "step 2 of SIGNOFF_V1 (LAB1 PASS); steps 4-6 (outside APPROVALs, STRATEGY row) pending",
+  "tests_result": "labcore/tests 58 passed (LAB1 rerun, python 3.11, taskpolicy -b nice 10)",
+  "tests_sha16": {
+    "test_labcore_review02_v1.py": "6849af44b405a057",
+    "test_labcore_v1.py": "d999622ff7b794a0",
+    "test_move_v1.py": "a3ef3384c51080cd",
+    "test_skeptic02_v1.py": "71d528ea7cca418c",
+    "test_tick_stores.py": "eccba0250c9818b4"
+  },
+  "tool": "labcore",
+  "written_utc": "2026-10-23T13:45:55Z"
+}

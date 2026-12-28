@@ -1,0 +1,39 @@
+# Tidy's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/TIDY_PROCEDURES.md.
+# . Tidy's own runs (P1 hourly round, P6 the move itself, P8 evening review) are inbox duties in
+# team.toml; the keeper runs the checks below on their clocks. No fix rows yet: every failure is a case.
+seat = "tidy"
+
+[[procedure]]
+id = "P3"
+name = "memory alarm"
+every = "minute"
+log_every_min = 60
+checks = ["A1"]
+
+[[procedure]]
+id = "P2"
+name = "machine and drives watch"
+every = "hour"
+at_minute = 5
+checks = ["M1", "M2", "M3", "M4", "D1", "D2", "D3"]
+
+[[procedure]]
+id = "P4"
+name = "Tidy's rounds on time"
+every = "hour"
+at_minute = 40
+checks = ["R1", "R2"]
+
+[[procedure]]
+id = "P5"
+name = "yeses and holds on time"
+every = "hour"
+at_minute = 45
+checks = ["H1", "H2"]
+
+[[procedure]]
+id = "P6"
+name = "the feed day move ran"
+every = "day"
+at = "04:30"
+checks = ["F1"]

@@ -1,0 +1,29 @@
+# What does each job bring, and how often at the least? (book chapter 63; tools/brought.py). Only the owner changes this page.
+#
+# Do not ask whether a job is running. Ask when it last brought something that somebody has used. One block for each job; one red line
+# makes the whole page red, and there is no total: the jobs that come every hour would hide the one that comes once a week.
+#   python3 tools/brought.py          the page
+#   python3 tools/brought.py check    for the keeper, every morning (a step for it stands in tools/proc/procedures/caretaker.toml)
+#   python3 tools/brought.py home     the page for your first hour back
+# Once a month, stop one job on purpose and count the days until somebody asks.
+time_zone = "UTC"
+
+# Three ways to see that something was used. Take the first one that fits:
+#   made and used_in   files, and the files in which somebody names them. The newest one that another file names counts.
+#                      Without used_in the newest file counts, and the page cannot know whether anybody read it
+#   last               a command of yours that prints a time, and then what it was: 2027-02-06T07:10:00Z table of the day
+#   by hand            python3 tools/brought.py used <who> <what> --by <name>
+# "None" is an answer too: python3 tools/brought.py none <who> "<where it looked, and why there was nothing>"
+
+#[[job]]
+#who = "doc"
+#brings = "an answer; a no counts too"
+#every_hours = 170                       # leave some room: 25 for every day, 170 for every week
+#made = "work/*/REPORT.md"
+#used_in = "work/*/checks/*.md"          # Tally's page names the report that it has counted again
+
+# What the house did by itself, for the page of your first hour back. The door's own list (tools/alone.py do) is always there. Each file
+# has a time at the start of every line; "only" are the words that a line must have.
+[[did]]
+file = "ops/proc/log.tsv"
+only = "FIX|CASE"

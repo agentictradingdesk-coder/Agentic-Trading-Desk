@@ -1,0 +1,6 @@
+patterns tried: 500. The five best:
+if Zcash falls on a Friday and Quillstone has fallen on the Thursday: 11 times, higher the next day 10 of 11, 91 in 100
+if Solana falls on a Monday and Quillstone has fallen on the Friday: 13 times, higher the next day 11 of 13, 85 in 100
+if Solana falls on a Wednesday and Marrowby has fallen on the Tuesday: 11 times, higher the next day 9 of 11, 82 in 100
+if Zcash falls on a Friday and Marrowby has fallen on the Thursday: 11 times, higher the next day 9 of 11, 82 in 100
+if Copperfen falls on a Wednesday and Lanternhill has fallen on the Tuesday: 14 times, higher the next day 11 of 14, 79 in 100

@@ -1,0 +1,6 @@
+2023, 365 days:  6 falls of 5 in 100 or more, on Saturdays 0, on Sundays 0
+2023, 365 days: 22 falls of 3 in 100 or more, on Saturdays 0, on Sundays 0
+2024, 366 days: 11 falls of 5 in 100 or more, on Saturdays 1, on Sundays 0; 2024-03-16 -6.0
+2024, 366 days: 38 falls of 3 in 100 or more, on Saturdays 2, on Sundays 3; 2024-03-16 -6.0; 2024-04-13 -4.8; 2024-07-07 -4.1; 2024-08-04 -4.2; 2024-08-11 -3.6
+2025, 243 days:  4 falls of 5 in 100 or more, on Saturdays 0, on Sundays 2; 2025-03-09 -6.4; 2025-04-06 -6.1
+2025, 243 days: 20 falls of 3 in 100 or more, on Saturdays 0, on Sundays 3; 2025-01-19 -3.1; 2025-03-09 -6.4; 2025-04-06 -6.1

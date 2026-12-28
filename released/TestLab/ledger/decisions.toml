@@ -1,0 +1,91 @@
+# ledger: the meanings the contract rests on. No real day is read, so each source is a whole line of ASK.md.
+
+[[decision]]
+what = "how long a ledger may be, and how fast find is"
+value = "find answers in 1 s on 20,000 lines and 5 MB of sources, 3 s when a source changed"
+source = "ask: 1. Accepted 4 is for 20,000 lines (not 5,000) and 5 MB of sources: find in 1 s."
+
+[[decision]]
+what = "what an empty ledger shows"
+value = "no row in sources.parquet and no line in the database: no line, no result, no note"
+source = "ask: 2. A settings folder whose sources.parquet has no row and whose database is empty shows no line, no result and no note: that is how a blind run gets its ledger."
+
+[[decision]]
+what = "how the list and show speak"
+value = "as ideas.py prints them, the words of a ledger (its tables, fields, states) taken from its settings"
+source = "ask: 3. The list (no words) and show speak as the research seat's ideas.py does (STEPS/tools/ideas.py as it stands at 10:19Z)."
+
+[[decision]]
+what = "the state of a line"
+value = "the state field of the last line written under it, STATE_NONE when there is none; when the state field is in the line's own table, the line's own"
+source = "ask: A state (WORKS, NO, ...) is the one written in the last line under it."
+
+[[decision]]
+what = "what one found idea is"
+value = "one line of the deepest table whose children hold the state (the parent of the state's table); with no such parent, or no state, a line of the deepest table; 8 at most, and 5 notes at most"
+source = "ask: 4. find: IDEAS (the ledger's own lines, 8 at most, each the line of the deepest table that has children's state) and NOTES (the sources, 5 at most). Each source file is read again only when its size or time changed."
+
+[[decision]]
+what = "the mark, and what check proves"
+value = "the first 16 letters of the sha256 of the mark of the line before and this line's fields, one chain over all tables; check names the first line that does not fit, says how many lines there are, and compares the search index with the lines"
+source = "ask: 3. mark = the first 16 letters of the sha256 of the line before's mark and this line's fields, one chain over all tables; triggers of the database refuse update and delete. check walks the chain, names the first line that does not fit and how many lines there are, and proves the search index is that of the lines."
+
+[[decision]]
+what = "a line cut off the end in the database itself"
+value = "found by check too: the database also holds the order of all the lines, each with its table, its id and its mark, so check names a line that is in the order and not in its table, or the other way round"
+source = "ask: 1. A line of a ledger cannot be changed or taken away through the tool, and a change made round it (in the database itself) is found by check, by name of the line."
+
+[[decision]]
+what = "the newest line cut off together with its row in the order"
+value = "found while the count is left alone: the lines are numbered 1, 2, 3 without a gap and sqlite itself keeps the highest number it ever gave, so check names the number that is missing. Who rewrites that count and every mark as well is not found by the database alone; check prints the newest mark and the number of lines so that a caller can keep them elsewhere"
+source = "ask: 1. A line of a ledger cannot be changed or taken away through the tool, and a change made round it (in the database itself) is found by check, by name of the line."
+
+[[decision]]
+what = "what the search reads, and which of the found lines come first"
+value = "as ideas.py: sqlite's full text search, porter; a found line's own fields count 3, the fields of the lines above and under it count 1; in a note the title counts 2, the text 1"
+source = "ask: - ${DATA_DRIVE}/LAB_DATA/ONE_PLACE/PROCESS_V1/STEPS/tools/ideas.py: one ledger, its tables fixed in the code. Its way of searching (sqlite's own full text search, porter; first all the words, then any; words that mean the same) and of showing is the start of the code."
+
+[[decision]]
+what = "the order of the printed lines"
+value = "as ideas.py: the list by at then id, show by id, open by state then id, the lines under a line in the order they were written"
+source = "ask: 3. The list (no words) and show speak as the research seat's ideas.py does (STEPS/tools/ideas.py as it stands at 10:19Z)."
+
+[[decision]]
+what = "which number a new id gets"
+value = "one more than the highest number among the ids of that table, and of that parent when the form holds the parent, that have the form of id_form; 1 when there is none"
+source = "ask: - tables.parquet: table, parent (empty for the first), id_form (\"N{n}\" for a first table, \"{parent}.{n:02d}\" for one with a parent; empty = no id of its own, only a count)."
+
+[[decision]]
+what = "nothing found with all the words"
+value = "any of them, and the page says so"
+source = "ask: | 2. Nothing found with all the words | any of them, and the page says so | ideas.py |"
+
+[[decision]]
+what = "words that mean the same"
+value = "each word of the question stands for its group in same.parquet"
+source = "ask: | 3. Words that mean the same | each word of the question stands for its group | ideas.py |"
+
+[[decision]]
+what = "a source that is not there"
+value = "one line says so, the rest is searched"
+source = "ask: | 5. A source that is not there | one line says so, the rest is searched | nothing hidden |"
+
+[[decision]]
+what = "a database that is not there"
+value = "made by the first line; find on none says the ledger is empty"
+source = "ask: | 6. A database that is not there | made by the first line; find on none says the ledger is empty | ideas.py |"
+
+[[decision]]
+what = "which lines load takes"
+value = "only into an empty table; id and at kept; a line that breaks a rule is loaded and named; new ids go on after the highest"
+source = "ask: 5. load TABLE FILE: lines of an older ledger from a parquet file, id and at kept, only into a TABLE that is empty; a line that breaks a rule is loaded and named. Afterwards new ids go on after the highest."
+
+[[decision]]
+what = "check on a ledger that is gone"
+value = "no database file at DB_PATH, or one with no table in it: FAIL, no ledger at that path, exit 1, and no file is made; the ledger's tables with no line still give PASS, 0 lines"
+source = "ask: 1. check on no database file at DB_PATH, or on one with no table in it: \"FAIL  no ledger at <DB_PATH>\", exit 1, and no file is made. A database that has the ledger's tables and no line still gives PASS, 0 lines."
+
+[[decision]]
+what = "a number with commas, for top"
+value = "groups of three are read whole (1,000 is 1000, -12,500.5 is -12500.5); any other comma ends the number (12,5 is 12; 1,0000 is 1; 0,500 is 0, as no number in groups starts with 0)"
+source = "ask: 2. top: a number written in groups of three with commas is read whole: \"1,000\" is 1000, \"-12,500.5\" is -12500.5. Anything else reads as today: \"12,5\" is 12, \"1,0000\" is 1."

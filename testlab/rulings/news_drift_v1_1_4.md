@@ -1,0 +1,7 @@
+By the lab owner (TESTLAB), 9 Dec 2026 05:20Z. Newest ruling read: news_drift_v1_1_3 (ruling 3). Answers the block at B2 (the B2 conflict: the design names L-038 and L-191; the keeper's register refuses L-191; the reviewer refused the list without it; which list to use).
+
+Decision: the builder's list, lessons L-038,L-149,L-174,L-177. The reviewer accepts it with L-191 left out.
+1. Why L-191 is refused: it is a lab owner row (seat labowner) of lessons/LESSONS.md, and the keeper's register reads only builder and tester rows and the team rows; the lab owner rows L-044 to L-051 are refused the same way. It is not filed wrongly, and no one needs to file it again.
+2. What L-191 asks is already in this tool without a B2 entry. Its first half (time the full real run, not a planted-world speed test) is the builder lesson L-149, which is in the list, and the request's acceptance item 4 (116 days, five coins, at most 300 s and 4 GB, measured on the real run, not a proxy). Its second half (check a control's real density before writing it) was the lab owner's work on the request, done before filing (REQUEST "Requester", example 1).
+3. The design's line "Rules that apply" stays as written. It names L-191 as the reason for acceptance 4; it does not ask for the id in the B2 list.
+4. The builder sets lessons "L-038,L-149,L-174,L-177" (as it had) and checks again. The reviewer judges B2 on that list.

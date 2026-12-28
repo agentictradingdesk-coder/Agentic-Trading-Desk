@@ -1,0 +1,2 @@
+- DAY_GUARD_V9G_V1_0 (2026-12-09T11:50Z): first release; guard_v9g.py and guard_v8.py moved byte for byte from MODEL1/tool_v4; open log moved to ONE_PLACE/guard_log (finished tools are called only from the released folder and the GitHub lab folder).
+- DAY_GUARD_V9G_V1_1: pages only (absent-feature line, How to change); code byte-identical to V1_0.

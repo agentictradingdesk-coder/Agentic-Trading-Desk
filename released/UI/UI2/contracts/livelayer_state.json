@@ -1,0 +1,60 @@
+{
+ "contract_version": 2,
+ "status": "V2 1 Nov 2026: LIVE4 ruling (hb/LIVE4.txt 2026-11-01T08:59:13Z 4: PASS WITH ITEM)",
+ "store": "livelayer_state",
+ "owner": "LIVE4",
+ "setting": "U2_LIVE_STATE",
+ "producer": "the live layer shadow (team/LIVELAYER)",
+ "owner_doc": "ARCH_LIVE_LAYER_V3 (checkpoint, transport, seal)",
+ "ui_readers": [
+  "team/UI2/code/u2_livesnap.py (shadow_ckpt_{A,B}.pkl, tx/tx_*.bin: pickles read with the live layer's own classes)",
+  "team/UI2/code/u2_faces/dashboard.py day_builds() (seal/seal_*.log)"
+ ],
+ "files": [
+  {
+   "glob": "shadow_ckpt_*.pkl",
+   "min_count": 1,
+   "max_age_s": 180
+  },
+  {
+   "glob": "tx/tx_*.bin",
+   "min_count": 1,
+   "max_age_s": 180
+  },
+  {
+   "glob": "seal/seal_*.log",
+   "min_count": 1,
+   "max_age_s": 172800
+  }
+ ],
+ "notes": [
+  "LIVE4 ruling on the pickle risk: a plain export file for the UI (JSON with contract_version), written by the shadow, as its own edition on the owner's word. Until then the UI's copied class files must equal the live layer's (same_files).",
+  "Known pair, reviewed 1 Nov by UI: livelayer_v1_feed_v5.py differs in one line only (the UI copy names FEED_CODE_DEFAULT as a path; the live layer imports it from ll_l1_paths). A new live layer edition that changes any of these files FAILs here until UI recopies or records the pair.",
+  "Checkpoints every 60 s in slots A and B, so 180 s = 3 missed (LIVE4 4)."
+ ],
+ "roots": {
+  "ui_code": {
+   "setting": "U2_LIVE_CODE"
+  },
+  "live_code": {
+   "default": "${HOME_DIR}/volat_release/Live/live_layer/current/code"
+  }
+ },
+ "same_files": [
+  {
+   "a": "ui_code",
+   "b": "live_code",
+   "files": [
+    "livelayer_v1_a1_v3.py",
+    "livelayer_v1_feed_v5.py",
+    "livelayer_v1_out_v3.py"
+   ],
+   "known_pairs": {
+    "livelayer_v1_feed_v5.py": [
+     "d0f1d11479d9f199",
+     "f7cfae0ec5595e83"
+    ]
+   }
+  }
+ ]
+}

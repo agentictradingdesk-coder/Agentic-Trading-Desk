@@ -1,0 +1,6 @@
+Bitcoin, 1 in 100 in a minute, 7.7 years: 2,569 rings, 906 events. 65 of 100 rings are no news. The busiest day 171 rings, the ten busiest 36 of 100, the biggest event 143, the middle one 1
+Bitcoin, 2 in 100 in a minute, 7.7 years: 296 rings, 124 events. 58 of 100 rings are no news. The busiest day 43 rings, the ten busiest 54 of 100, the biggest event 33, the middle one 1
+Solana, 1 in 100 in a minute, 5.1 years: 8,539 rings, 1,961 events. 77 of 100 rings are no news. The busiest day 278 rings, the ten busiest 21 of 100, the biggest event 284, the middle one 1
+Solana, 2 in 100 in a minute, 5.1 years: 963 rings, 380 events. 61 of 100 rings are no news. The busiest day 60 rings, the ten busiest 36 of 100, the biggest event 47, the middle one 1
+the companies, 5 in 100 lower: 3,843 rings on 841 of 1,259 days. The busiest: 2016-06-24 173, 2015-08-24 115, 2016-06-27 77. The ten busiest hold 18 of 100
+the companies, 10 in 100 lower: 444 rings on 291 of 1,259 days. The busiest: 2016-06-24 14, 2014-11-28 10, 2016-01-25 7. The ten busiest hold 14 of 100

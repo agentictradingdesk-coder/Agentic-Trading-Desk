@@ -1,0 +1,13 @@
+# A MADE-UP night: which program makes which readings, and what each one needs. The lab's own list has the same shape and stays at home.
+producer	readings	reads	needs_first	days_before	needs_whole_day	in its own words
+PRICE	6	trades	-	0	no	the price of every three seconds, from the trades of the day
+SPREAD	4	book_ticker, quotes	-	0	no	how far the best buyer and the best seller are apart, minute by minute
+DEPTH	5	book_snapshot_25	-	0	no	how much money waits within one percent of the price
+FORCED_SALES	3	liquidations	-	0	yes	what was sold because it had to be: a share of the whole day
+USUAL_VOLUME	2	trades	-	14	yes	what is normal at this hour, from the 14 days before
+LOUD_OR_QUIET	2	-	USUAL_VOLUME	0	no	the volume of now beside the usual one
+HOLDING_COST	4	derivative_ticker, hyperliquid derivative_ticker	-	1	no	what it costs to hold a position, and what it cost yesterday at this hour
+BIG_PICTURE	6	trades	PRICE	30	yes	where the price stands within its last 30 days
+NEWS	3	headlines	-	0	no	how many headlines name the coin
+ONE_TABLE	30	-	PRICE, SPREAD, DEPTH, FORCED_SALES, USUAL_VOLUME, LOUD_OR_QUIET, HOLDING_COST, BIG_PICTURE, NEWS	0	yes	one row per coin and minute, a column for every reading
+OLD_SCRIPT	12	?	?	0	?	made in the first week; nobody remembers what it reads

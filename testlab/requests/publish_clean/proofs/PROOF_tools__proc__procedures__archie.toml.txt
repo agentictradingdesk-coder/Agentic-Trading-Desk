@@ -1,0 +1,31 @@
+live file: tools/proc/procedures/archie.toml
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/procedures/archie.toml	2026-12-09 08:33:23
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__procedures__archie.toml	2026-12-09 14:29:10
+@@ -1,6 +1,5 @@
+ # Archie's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/CREW_PROCEDURES.md.
+-# . The member's own work stays its role file and its inbox duties in team.toml; the keeper runs the
++# . The member's own work stays its role file and its inbox duties in team.toml; the keeper runs the
+ # checks below. Checks: tools/proc/seats/archie.py (shared ones in crew_common.py).
+ seat = "archie"
+ 
+@@ -36,7 +35,7 @@
+ 
+ [[procedure]]
+ id = "C5"
+-name = "every new notebook entry curated, tested, filed and its owner told, within the hour"
++name = "every new notebook entry curated, tested, filed and its owner told, within the hour "
+ every = "hour"
+ at_minute = 15
+ from_hour = 0
+@@ -87,7 +86,7 @@
+ 
+ [[procedure]]
+ id = "C9"
+-name = "the weekly clean-up of the topic pages: audited on Sunday, decided by Archie, checked by a fresh agent, applied"
++name = "the weekly clean-up of the topic pages: audited on Sunday, decided by Archie, checked by a fresh agent, applied "
+ every = "hour"
+ at_minute = 40
+ from_hour = 0

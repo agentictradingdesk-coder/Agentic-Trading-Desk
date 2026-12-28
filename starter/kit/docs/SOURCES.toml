@@ -1,0 +1,20 @@
+# Which sources count in this project? (book chapter 41; tools/quotes.py) Only the owner changes this page.
+#
+# A model invents an article, and everything about it is possible: the name, the journal, the year. So a source counts only when a program has opened it
+# and has found in it the sentence for which it is quoted. An agent writes it on one line, in its plan or its report:
+#     - source: https://example.org/some/article says "the sentence, copied word for word"
+#     - source: library/article.pdf says "for what you have saved as a file"
+#   python3 tools/quotes.py check             is every quoted sentence found? For everybody. It opens nothing
+#   python3 tools/quotes.py open              you, or the clock once an hour: opens what is new. Agents are not let out
+# Whether the sentence means what somebody wants to hear is still work for the one who checks.
+
+look_in = ["work/*/PLAN.md", "work/*/REPORT.md"]          # the pages whose sources are looked up
+
+# The machines that a program may ask without you. An agent writes the addresses, and an address can carry something out of the house: so there is a
+# list, and what is not on it waits for you. No machines on which anybody can open a page of their own. Take the "#" away, and write yours.
+hosts = [
+#    "arxiv.org", "doi.org", "pmc.ncbi.nlm.nih.gov", "docs.python.org",
+]
+
+shelf = "library"            # sources that you have saved as files: PDF, web page or text. Nothing outside this folder is opened
+good_for_days = 365          # after so many days a source is opened again

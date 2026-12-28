@@ -1,0 +1,16 @@
+file	text	why
+tools/proc/proc_drill_maestro.py	15:55: RUN_FAILED, the account's credit	test string of a drill; no quote of a person
+tools/proc/seats/tidy.py	night lab owner's ruling of 9 Dec 2026	lab owner is a seat; no quote
+tools/research/referee.py	the owner's call of 3 Dec 2026	date of a decision; no quote
+tools/archie/drill_where.py	(lab owner, TESTLAB seat, 9 Dec 2026)	lab owner is a seat
+tools/archie/drill_pages.py	(lab owner, TESTLAB seat, 9 Dec 2026)	lab owner is a seat
+tools/archie/pages.py	(lab owner, TESTLAB seat, 9 Dec 2026)	lab owner is a seat
+tools/tests/run_tests.py	the owner, 6 Dec 2026 08:03Z: purge now	test fixture in the parsed yes format
+tools/crew/conductor.py	the owner's budget of 3 Dec 2026 20:24Z	date of a decision; no quote
+tools/crew/stale_drill.py	the owner's words of 3 Dec 2026	date of a decision; no quote
+.claude/hooks/guard_bash.py	Maestro's "start no agent"	a member's rule, no person quoted
+docs/REVIEW_FIXES_P3_20261203.md	keeps the owner's words	a wording kept in a test question, not a quote of a person
+work/_template/REPORT.md	-	the empty bullet of a form
+CARD_WORDS_V*.md	"SKIP when none is positive"	the name of the best plan when no plan pays; hindsight, no rule for a trade
+.serena/project.yml	- .	a list with one folder in it: this one
+tools/crew/PUBLISH_ALLOW.tsv	"SKIP when none is positive"	this list quotes the lines that it allows

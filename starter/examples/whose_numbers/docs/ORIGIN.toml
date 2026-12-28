@@ -1,0 +1,62 @@
+# Where does it come from? The cards of a small bakery with three shops. (book chapter 27; tools/origin.py)
+look_in = ["data/in/**"]
+
+[source.till]
+holds       = "what each shop has sold, one line for every hour"
+files       = ["data/in/till/{day}.csv"]
+written_by  = "the tills themselves. The company that runs them puts them together at night"
+complete    = "a shop that is open has a line for every hour. A line is missing when the till had no connection"
+known_since = "the next morning at six"
+says        = 'contract, point 4: "for your own business"'
+read_on     = 2026-03-02
+ends        = 2031-12-31
+after       = "we keep what we have"
+may         = { study = "yes", ai = "yes, but nobody there may keep it", act = "yes", results = "yes", show = "no", sell = "no", train = "no" }
+
+[source.bank]
+holds       = "what customers have paid, one line for every hour"
+files       = ["data/in/bank/{day}.csv"]
+written_by  = "our bank"
+complete    = "it counts every payment. An hour in which nobody has paid has no line"
+known_since = "the same evening"
+says        = 'terms, page 2: "the account holder may use the statements"'
+read_on     = 2026-03-02
+ends        = "nobody has said so"
+after       = "we keep what we have"
+may         = { study = "yes", ai = "yes, without the customers' names", act = "yes", results = "yes", show = "no", sell = "no", train = "no" }
+columns     = { shop = "branch", money = "amount" }       # what our words are called in its files
+
+[source.mill]
+holds       = "what flour and butter cost, one line whenever a price changes"
+files       = ["data/in/mill/prices.csv"]
+written_by  = "the mill"
+complete    = "they write to us whenever a price changes. We would not notice a letter that got lost"
+known_since = "a month before the price begins"
+says        = 'letter of 2 March: "please do not show our prices to others"'
+read_on     = 2026-03-02
+ends        = "nobody has said so"
+after       = "we ask for a new list"
+may         = { study = "yes", ai = "yes", act = "yes", results = "no", show = "no", sell = "no", train = "no" }
+
+# what we make of it: a day has one source, and the second one is there to disagree
+[[table]]
+name       = "sales"
+files      = "data/days/{day}.csv"
+from       = "till"
+beside     = "bank"
+key        = ["shop", "hour"]
+value      = ["money"]
+may_differ = 0.5            # in 100
+
+[[series]]                  # a price that is suddenly many times as high: does the name still mean the same?
+file  = "data/in/mill/prices.csv"
+name  = "product"
+when  = "day"
+value = "price"
+times = 3
+days  = 100
+
+[names]
+written = 2026-03-02
+why     = "all the shops that we had on that day"
+list    = ["Harbour", "Market", "Station"]

@@ -1,0 +1,3 @@
+# Which released version of each tool the running system runs (book chapter 55). Never "latest".
+recorder = "1.0.0"
+day_files = "1.0.0"

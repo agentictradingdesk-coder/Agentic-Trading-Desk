@@ -1,0 +1,72 @@
+{
+ "check": "when",
+ "made": "2026-12-24 09:07",
+ "rule": "7cc0fa4ac0f8",
+ "prices": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+ "tries": 1,
+ "marks": {
+  "3": [
+   "holds",
+   "it wins in rising and falling, wild and calm times"
+  ]
+ },
+ "says": [
+  "The same trades, sorted by the time they were made in, after costs.",
+  "                               trades  separate times  average percent  could be off by  as a condition",
+  "the market rose over 50 steps      73              39            +2.38             1.76  market(change(50)) > 0",
+  "the market fell over 50 steps     120              37            +2.82             1.56  market(change(50)) <= 0",
+  "the market is wild                142              33            +2.51             1.44  market(wild(20)) > 1.782",
+  "the market is calm                102              48            +3.58             1.45  market(wild(20)) <= 1.782",
+  "2021                               99              19            +3.55             0.86",
+  "2022                               45              22            +3.01             2.54",
+  "2023                               87              28            +2.26             1.93",
+  "2024                               13               6            +2.97             3.53"
+ ],
+ "result": {
+  "groups": 4,
+  "rows": [
+   [
+    "the market rose over 50 steps",
+    73,
+    2.378351
+   ],
+   [
+    "the market fell over 50 steps",
+    120,
+    2.821922
+   ],
+   [
+    "the market is wild",
+    142,
+    2.50673
+   ],
+   [
+    "the market is calm",
+    102,
+    3.58456
+   ]
+  ],
+  "years": [
+   [
+    "2021",
+    99,
+    3.549881
+   ],
+   [
+    "2022",
+    45,
+    3.008099
+   ],
+   [
+    "2023",
+    87,
+    2.255239
+   ],
+   [
+    "2024",
+    13,
+    2.967105
+   ]
+  ]
+ }
+}

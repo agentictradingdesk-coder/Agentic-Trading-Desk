@@ -1,0 +1,102 @@
+{
+ "tool": "pct",
+ "area": "Metric_Production",
+ "owner": "LAYERS",
+ "edition": "the name of RELEASE_PCT_V<x>_<y>.json in the home (README.md); dev home holds unreleased V1.2 rows (CHANGELOG.md)",
+ "answers": "part PCT (PCT24, PCTX) and the BAND parts of one built day (SCOPE.md)",
+ "entry": "pct.sh",
+ "install": "~/volat_release/Metric_Production/pct/current/",
+ "commands": {
+  "check": {
+   "usage": "bash pct.sh check settings/SETTINGS_MAC_MINI.env",
+   "exit": "0, 3"
+  },
+  "units": {
+   "usage": "bash pct.sh units settings/SETTINGS_MAC_MINI.env",
+   "exit": "0, 3"
+  },
+  "run": {
+   "usage": "bash pct.sh run settings/SETTINGS_MAC_MINI.env <D> [stage|write|both]",
+   "writes": "PCT_STAGE/<D>; LAB_DAYS/day=<D>/PCT, BAND.*",
+   "exit": "0, 2, 3"
+  },
+  "same": {
+   "usage": "bash pct.sh same settings/SETTINGS_MAC_MINI.env <D> <reference lab_days>",
+   "writes": "<run folder>/BASELINE.tsv, same.log",
+   "exit": "0 PASS, 3 FAIL"
+  },
+  "submit": {
+   "usage": "bash pct.sh submit settings/SETTINGS_MAC_MINI.env <claim> <D>",
+   "writes": "one job in QUEUE/IN",
+   "exit": "0, 2"
+  },
+  "partday": {
+   "usage": "bash pct.sh partday <part-day settings> <D> <HH> [stage|write|both]",
+   "writes": "the part day's PCT_STAGE/<D>; its LAB_DAYS/day=<D>/PCT, BAND.* (never the nightly's roots)",
+   "needs": "LAB_DAYS/day=<D>/PART_DAY.json {day, cut_hour}; LAB_DAYS and PCT_STAGE not the nightly's",
+   "exit": "0, 2, 3, 4"
+  }
+ },
+ "dry": "none",
+ "settings_keys": [
+  "PYTHON",
+  "LAB_DAYS",
+  "PCT_STAGE",
+  "OUT",
+  "TMP",
+  "FORBID",
+  "READ_ROOTS",
+  "QUIET",
+  "PAR",
+  "MEM_MB",
+  "PCT24_ROOT",
+  "PCTX_ROOT",
+  "LAB3_ROOT",
+  "L0B_ROOT",
+  "QUEUE",
+  "MAX_JOB_MIN"
+ ],
+ "inputs": [
+  "LAB_DAYS/day=<D>/BASE.<G>, X1.<G> and the 30 days before D",
+  "PCT_STAGE/<D>/"
+ ],
+ "outputs": [
+  "LAB_DAYS/day=<D>/PCT",
+  "LAB_DAYS/day=<D>/BAND.BASE.<G>",
+  "LAB_DAYS/day=<D>/BAND.X1.<G>",
+  "PCT_STAGE/<D>/PCT24.<G>.arrow",
+  "OUT/<run folder>/",
+  "OUT/PCT_LEDGER_V1.tsv"
+ ],
+ "tests": {
+  "run": "bash pct.sh units settings/SETTINGS_MAC_MINI.env (runner job)",
+  "files": [
+   "tests/test_pct_split_v3.py",
+   "tests/test_pct_entry_v1.py",
+   "tests/test_home_kit_v1.py",
+   "tree/team/LAYERS/scripts/pct_v2/test_pct_day_v3.py"
+  ]
+ },
+ "files": {
+  "card": "TOOL_CARD.md",
+  "data": "DATA_DICTIONARY.tsv",
+  "design": "ARCHITECTURE.md",
+  "changes": "CHANGELOG.md",
+  "copies": "VENDOR_PLAN.tsv, VENDOR.tsv, PATCHES_V1.json",
+  "producers": "producers/PCT, producers/BAND"
+ },
+ "sources": [
+  "README.md",
+  "SCOPE.md",
+  "CHANGELOG.md",
+  "pct.sh",
+  "settings/SETTINGS_EXAMPLE.env",
+  "tests/",
+  "team/LAYERS/notes/final_v1/ARCH_pct.md"
+ ],
+ "open": [
+  "same by cmp_parts_v2",
+  "a test mode of run",
+  "ARCH_pct.md section 19 Q1-Q3"
+ ]
+}

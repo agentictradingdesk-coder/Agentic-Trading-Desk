@@ -1,0 +1,33 @@
+# L5_V1.yaml: LIQX coins with a liquidation of any size, the LOW short card (METRIC_AUDIT, 18 Oct 2026; BUILD_DEFINITION_WORKPACKAGES_V2
+# section 2: a LOW item writes kind, id, producer, item, tier, name, status, means, formula, inputs, why_low). No S number yet.
+# Edition 2 (before review): edition only, with L2 to L4 (no change of content).
+# Edition 3: X7 Binance in the name (REVIEW_LEAD_EDGE1_V1 8dd9867d); the seen rule and the window as L2 edition 3 when built.
+kind: build_metric
+id: L5
+producer: LIQX
+item: 'coins with a liquidation of any size (A2.CB1)'
+tier: LOW
+name: the count of the roster coins seen with at least one Binance futures liquidation row of the side in the last 60 s, any size, MARKET (not built)
+status:
+  drafter: METRIC_AUDIT
+  reviewer: TREE
+  edition: 3
+  signed: false
+means: 'How broad the forced closes are; 12 says twelve coins had at least one long liquidation in the last minute, whatever the dollars.'
+formula: >-
+  When built (A2.CB1, BASIC_A2_V2 3e524898 line 169; RESEARCH_TOOLS_V1 aad3cc38 section 3.5): at a 5 s point u, per side, the count
+  of the roster coins seen at u (CARD_A1_V5 rule 5) with at least one liquidation row of the side (USDT + USDC) stamped in (u - 60 s,
+  u] and received by u, any dollars, with the coverage (the coins seen) beside; no coin seen gives A1's market reasons. Planted
+  (RESEARCH_TOOLS_V1 3.5): coin A two rows (0.5 and 10 dollars), B none, C one row gives 2; a row at u + 1 ms is out; no rows gives 0.
+inputs:
+  - kind: reader
+    ref: prod_reader_liquidations_v6
+    exists: true
+    stream: liquidations (binance-futures, USDT and USDC), A1's reader, the rows of L2's pass
+    rule_in_force: rows stamped in (u - 60 s, u] and received by u (A1 rule 1); coins seen by A1 rule 5
+    stale_rule: A1 rule 16 (the market's liquidation stream silent over 960 s)
+    days: "D's raw; the CARRY of D-1 (L2's seconds with a row per coin and side)"
+why_low: >-
+  BUILD_ITEMS_V4 9d424de3 row L5 tier LOW; A2.CB1 'adds LITTLE: equal to ours at 99.72% to 99.93% of steps; at most 5 coins more (24
+  Sep 2025 17:33: 8 against 3)' (BASIC_A2_V2 line 172, J15872, J15873): A2's dollar-floored counts already say it. It waits until L2
+  to L4 are signed and a reader names it; then it is a by-product of L2's pass (one bincount by side).

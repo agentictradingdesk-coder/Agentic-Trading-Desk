@@ -1,0 +1,13 @@
+live file: tools/proc/procedures/maestro.toml
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/procedures/maestro.toml	2026-12-08 11:51:38
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__procedures__maestro.toml	2026-12-09 14:25:16
+@@ -1,6 +1,5 @@
+ # Maestro's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/MAESTRO_PROCEDURES.md.
+-# (after ). Maestro's own work (the morning report
++# (after ). Maestro's own work (the morning report
+ # the flow messages, the evening recap, P5 cases) stays its inbox duties in team.toml; the keeper runs the checks below.
+ # No fix rows: every failure is a case.
+ seat = "maestro"

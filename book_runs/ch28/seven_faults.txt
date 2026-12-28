@@ -1,0 +1,11 @@
+hours without a fault, and a mark all the same: 0 0 0 0 of 6
+noticed, of 300                     writes all down            + numbers  + clocks, heartbeat  + sender, check sum
+One is lost                                       0                  300                  300                  300
+From now on all are lost                          0                    0                  300                  300
+It comes twice                                    0                  300                  300                  300
+Two change places                                 0                  300                  300                  300
+The line falls behind                             0                    0                  300                  300
+It is changed on the way                          0                    0                    0                  300
+It belongs to somebody else                       0                    0                    0                  300
+It only pretends to be real                       0                  300                  300                  300
+kinds it always notices, of 8                     0                    4                    6                    8

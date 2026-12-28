@@ -1,0 +1,17 @@
+proof for testlab/keeper/flow_guard.py (20261209T120153Z): release watch every tick, per-tool release log
+300a301,310
+>     # 9 Dec 2026: every tick the release
+>     # watch lists tested tools that are not released (a lab owner note each, a fixed one tried again) and calls of a tool from a
+>     # work folder (docs/procedures/RELEASE_PROCEDURES.md)
+>     if not dry:
+>         for what in ("held", "callers"):
+>             try:
+>                 subprocess.run([PY, "-B", os.path.join(KDIR, "release_watch.py"), what], cwd=LAB, env=ENV, timeout=60,
+>                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+>             except (OSError, subprocess.TimeoutExpired) as e:
+>                 log(now, "helper", f"release_watch {what} could not run ({e})", dry)
+313c323
+<             spawn([PY, "-B", os.path.join(KDIR, "release_testlab.py"), t], os.path.join("flow_guard", "release.log"),
+---
+>             spawn([PY, "-B", os.path.join(KDIR, "release_testlab.py"), t], os.path.join("flow_guard", f"release_{t}.log"),
+flow drill on a copy with the staged guard: ALL PASS (/private/tmp/claude-501/s/177851468168/scratchpad/fgd.VoPW/testlab/proofs/FLOW_DRILL_20261209T120110Z.txt)

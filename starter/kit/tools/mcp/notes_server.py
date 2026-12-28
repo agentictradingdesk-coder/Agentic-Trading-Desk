@@ -1,0 +1,1 @@
+../../../../tools/mcp/notes_server.py

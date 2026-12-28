@@ -1,0 +1,5 @@
+strategy_id	strategy_type	metric	coins	cross	threshold	side	exits	size_usd	fee_bps	slippage_bps
+# RUN PROOF only (ship job on a real sealed day): proves the tool runs on real data; no row is a finding or a recommendation
+EX_A1	A1.threshold_cross	A1.S01	ALL	up	20000	long	opposite_cross;time_limit:hold_s=300	1000	5	2
+EX_A01	A01.threshold_cross	A01.S.side+1	ALL	up	50000	short	time_limit:hold_s=120	1000	5	2
+EX_PX_BTC	PRICE.threshold_cross	PRICE.px	BTC	up	100000	long	opposite_cross;time_limit:hold_s=600	1000	5	2

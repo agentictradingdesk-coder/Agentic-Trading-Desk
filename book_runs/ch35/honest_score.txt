@@ -1,0 +1,14 @@
+it happens in 53 of 100 cases
+   says  50: 0.2500 on average
+   says  53: 0.2491 on average
+   says  60: 0.2540 on average
+   says  70: 0.2780 on average
+   says  90: 0.3860 on average
+   says 100: 0.4700 on average
+it happens in 70 of 100 cases
+   says  50: 0.2500 on average
+   says  60: 0.2200 on average
+   says  70: 0.2100 on average
+   says  80: 0.2200 on average
+   says  90: 0.2500 on average
+   says 100: 0.3000 on average

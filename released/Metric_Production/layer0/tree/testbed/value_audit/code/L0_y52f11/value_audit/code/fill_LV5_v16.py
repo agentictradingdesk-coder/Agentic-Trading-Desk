@@ -1,0 +1,482 @@
+#!/usr/bin/env python3
+"""fill_LV5_v16.py (BED for the JUDGE, 8 Oct 2026; E1 edition 3, the JUDGE 16:32:56Z (2); PAPER F258): EDITION 16 = fill_LV5_v3.py eafc582b4eef93a4 (PREP_LVF_E1's edition in force; editions 4 to 15 are LYD's, for other families, and are not in it), first written under the name fill_LV5_v4.py (16c535f2aa49d8dc), which LYD's edition 4 holds (work_LYD/speed/a4v4/fill_LV5_v4.py 689b8e93d95ac96b); only this head differs from that file. ONE change: at_many_E1 takes an E1 edition with market_rows_b (prod_E1_v3, CARD_E1_V6 rules 23 to 27: the market on Binance): its own _run (six values: the Binance reads and their clock hours beside) and market_rows_b at the fire seconds, as its at(e) does; an E1 edition without market_rows_b (prod_E1_v2) is called exactly as in edition 3. Nothing else. EDITION 3 FOLLOWS.
+fill_LV5_v3.py (LYD for the JUDGE, 6 Oct 2026, board wq): EDITION 3 = fill_LV5_v2.py 871c200513f536f0 with ONE change: at_many_D4 passes mode='at' to D4's _run when its _run takes it (prod_D4_v2, the clock edition: its default mode 'day' keeps only the clock steps and dropped the fire seconds, job 8677); edition 1 of D4 has no mode and is called as before. Nothing else. EDITION 2 FOLLOWS.
+fill_LV5_v2.py (INV2, board wq, 6 Oct 2026; the JUDGE 21:01:05Z (1) YES). PAPER F258. EDITION 2 = edition 1 (fill_LV5_v1.py
+a05ce4b1e6c3fd00) with ONLY: MOD and every producer import through edition_loader_v1 (the newest passed edition in
+registers/PRODUCER_EDITIONS.tsv; never a pinned version); A2's A1 is the A1 its A2 edition imports; E1: market_rows and manifest
+from the edition, else its edition 1 (V1) inside it [FOR JUDGE 21:5xZ (2)]. EDITION 1'S TEXT FOLLOWS (unchanged; its edition names
+are now resolved by the loader).
+fill_LV5_v1.py (the JUDGE lane LV5, LEVELS edition 5, 5 Oct 2026 11:5xZ). PAPER F258. THE FILL BY at_many FOR EVERY FIRES-BASE FAMILY
+(the owner's ruling of 10:53Z, OWNER_RULINGS_20261005_RULED_V2.md 4e2f678c75f811eb: OPEN P A and OPEN N A): each input producer's value
+at every engine CUSUM EXHAUSTION fire second of a day AND at every booked position's identity second ('.positions_off' beside, switched
+off), ONE PASS PER PRODUCER PER DAY: the producer's own point function run once over all those seconds (the function its at(e) runs on
+one second), never the old record or old code. The file form is fill_LV4_v1.py's (d9dbc710ca6adb96), read by prod_LEVELS_v5.Source:
+<out>/<P>_<key>/<D>.pkl.gz, key = the sha16 of the producer's files (name@sha16, KEY.txt beside), holding dict(day, list='engine_exh',
+secs (the engine fire seconds and the position seconds, sorted, once each), fires (engine: [(sec, coin, window, t)]), positions
+([(sec, coin, known_at)] or None: the positions list does not cover the day), rows={setting: {sec_us: row}} (Y3, a per-fire producer:
+{fid: row}), manifest, producer, edition, check); a day whose engine file is missing: secs None.
+  the families (the editions built on the l0b days, MANIFEST_20260917_r5):
+  A2 S01 S02           prod_A2_v1   fill_LV4_v1.at_many_A2 (A1's own _run over the roster at the seconds, A2's count_row)
+  A4 S06               prod_A4_v1   A4's day() on A1's days D-1 and D (a1_days); a minute-end setting: the row of the last full minute
+  B1 S12 to S17        prod_B1_v2   fill_LV4_v1's one pass (B1's _run, mkt, markets at the points its at() uses)
+  C4 S06 S07 S10 S11   prod_C4_v1   C4's grids(BTC, the 24 h before each second, both streams, one read per batch of 24) and evals
+  C5 S01 S02 S04 S07 S08 S09  prod_C5_v2  C1's rows at the points of every second (points_at), C5's compute and row
+  C6 S01 to S06        prod_C6_v3   edition 1's BTC grid (C4.top on both streams, one read per batch of 24; G6, btc_rows)
+  D2 S04 S05           prod_D2_v1   D2's _run at the 2,880 minute ends of D-1 and D and the seconds; market_at; market_rows (history
+                                    = the minute ends after e - 24 h and before e, as its at(e))
+  D3 S16 S17           prod_D3_v3   edition 1's _run at the minute ends of D-1 and D, the seconds and 60 s before; _assemble, z_rows
+  D4 S12               prod_D4_v1   D4's _run at the seconds; _assemble
+  E1 S07               prod_E1_v1   fill_LV4_v1's one pass (E1's _run and market_rows at the seconds)
+  E3 S02 S03           prod_E3_v1   E3's _run at the seconds; market_row
+  Y3 S05               prod_Y3_v3   Y3's own row of each engine fire (fire_value at the fire's t, keyed by the fid; one row per fire)
+check: the producer's own plain at(e) (a new call, nothing shared) on the first and the last engine fire second of the day (n of them),
+row for row on the settings filled. The fire lists only through prod_reader_fire_list_v1.py (engine: mode EXHAUSTION, trigger_type CUSUM,
+CUSUM_W30, CUSUM_W40, not bad, not repeated, the fire second the whole second of t; positions: both files there, not bad, the identity
+second, known at the first card). The packs: VOLAT_PACKS is a folder of links to the packs already built (read only) where a missing pack
+is built by its reader (link_packs). No clock in a value; files opened 'x'.
+  python3 fill_LV5_v1.py fill <P,P,...> <workers> <D,D,...> <out> <flpacks> <check n>
+  python3 fill_LV5_v1.py links <farm> <D,D,...> <root,root,...>
+  python3 fill_LV5_v1.py compare <P> <old fill folder> <new fill folder> <D,D,...>   (the engine seconds of the old against the new)
+Guarded by __main__ (the Mac spawns its workers)."""
+import inspect
+import gzip, hashlib, os, pickle, sys, time, datetime
+US = 1_000_000
+MIN = 60 * US
+DAY = 86_400 * US
+TT = ('CUSUM', 'CUSUM_W30', 'CUSUM_W40')
+STREAM = {'CUSUM': 'base', 'CUSUM_W30': 'w30', 'CUSUM_W40': 'w40'}
+OUT = {'A2': ('S01', 'S02'), 'A4': ('S06',), 'B1': ('S12', 'S13', 'S14', 'S15', 'S16', 'S17'), 'C4': ('S06', 'S07', 'S10', 'S11'),
+       'C5': ('S01', 'S02', 'S04', 'S07', 'S08', 'S09'), 'C6': ('S01', 'S02', 'S03', 'S04', 'S05', 'S06'), 'D2': ('S04', 'S05'),
+       'D3': ('S16', 'S17'), 'D4': ('S12',), 'E1': ('S07',), 'E3': ('S02', 'S03'), 'Y3': ('S05',)}
+class _Mod(dict):
+    """MOD[P]: the module name of P's newest passed edition, resolved by edition_loader_v1 (sha16 checked) on first use"""
+    def __missing__(self, P):
+        import edition_loader_v1 as EL
+        self[P] = os.path.splitext(os.path.basename(EL.path(P)))[0]
+        return self[P]
+
+
+MOD = _Mod()
+
+
+def LOAD(P):
+    import edition_loader_v1 as EL
+    return EL.load(P)
+PER_FIRE = ('Y3',)
+CODE = os.environ.get('LV5_CODE') or '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/testbed/value_audit/code'
+if CODE not in sys.path:
+    sys.path.insert(0, CODE)
+
+
+def sha16(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()[:16]
+
+
+def shift(D, k):
+    return (datetime.date(int(D[:4]), int(D[4:6]), int(D[6:])) + datetime.timedelta(days=k)).strftime('%Y%m%d')
+
+
+def d0_of(D):
+    return int(datetime.datetime(int(D[:4]), int(D[4:6]), int(D[6:]), tzinfo=datetime.timezone.utc).timestamp()) * US
+
+
+def link_packs(farm, days, roots):
+    """links in farm/<reader>/<symbol>/ to every pack of the days already built under the roots (the first root that has it wins);
+    nothing is copied or written outside the farm; a pack not there is built in the farm by its reader"""
+    n = 0
+    for root in roots:
+        if not os.path.isdir(root):
+            continue
+        for rd in sorted(os.listdir(root)):
+            rp = os.path.join(root, rd)
+            if not os.path.isdir(rp) or rd in ('DONE', 'fire_list_v1'):
+                continue
+            for sym in sorted(os.listdir(rp)):
+                sp = os.path.join(rp, sym)
+                if not os.path.isdir(sp):
+                    continue
+                for f in os.listdir(sp):
+                    if f.endswith('.npz') and f[:8] in days and '.tmp' not in f:
+                        dst = os.path.join(farm, rd, sym, f)
+                        if not os.path.lexists(dst):
+                            os.makedirs(os.path.dirname(dst), exist_ok=True); os.symlink(os.path.join(sp, f), dst); n += 1
+    return n
+
+
+def engine_fires(d, flpacks, for_root=None):
+    """[(sec_us, coin, stream, t_us, fid)] of the engine CUSUM EXHAUSTION rows of day d (not bad, not repeated), or None: no file of d"""
+    import prod_reader_fire_list_v1 as FL
+    R = FL.FireListReader(for_root=for_root, packs=flpacks); pk = R.pack('engine', d)
+    if not pk['meta']['has']:
+        return None
+    mo, tt, co = pk['meta']['modes'], pk['meta']['trigger_types'], pk['meta']['coins']; out = []
+    for i in range(len(pk['t'])):
+        if pk['bad'][i] or pk['dup'][i] or mo[int(pk['mode'][i])] != 'EXHAUSTION' or tt[int(pk['trigger_type'][i])] not in TT:
+            continue
+        t = int(pk['t'][i]); out.append((t - t % US, co[int(pk['coin'][i])], STREAM[tt[int(pk['trigger_type'][i])]], t, str(pk['fid'][i])))
+    return out
+
+
+def positions(d, flpacks, for_root=None):
+    """[(identity second us, coin, known_at us)] of the booked positions of day d (both files there, not bad), or None"""
+    import prod_reader_fire_list_v1 as FL
+    R = FL.FireListReader(for_root=for_root, packs=flpacks); pk = R.pack('positions', d)
+    if not pk['meta']['complete']:
+        return None
+    coins = pk['meta']['coins']; pos = pk['pos']; arr = pk['arr']; first = {}
+    for i in range(len(pos)):
+        j = int(pos[i])
+        if j >= 0 and arr[i] >= 0:
+            first[j] = min(first.get(j, int(arr[i])), int(arr[i]))
+    return [(int(pk['p_sec'][j]) * US, coins[int(pk['p_coin'][j])], first.get(j, -1)) for j in range(len(pk['p_sec'])) if not pk['p_bad'][j]]
+
+
+def producer_files(P):
+    if P == 'A2':
+        A2 = LOAD('A2'); A = A2.A1
+        fs = [A2.__file__] + list(A.PRODUCER)
+    else:
+        m = LOAD(P); fs = list(m.PRODUCER)
+        if os.path.abspath(m.__file__) not in [os.path.abspath(x) for x in fs]:
+            fs = [m.__file__] + fs
+    return [(os.path.basename(f), sha16(f)) for f in fs]
+
+
+def key_of(P):
+    return hashlib.sha256(';'.join('%s@%s' % x for x in producer_files(P)).encode()).hexdigest()[:16]
+
+
+def chunks(xs, n):
+    return [xs[i:i + n] for i in range(0, len(xs), n)]
+
+
+def at_many_A2(d, secs, ctx):
+    """fill_LV4_v1.at_many_A2 with the workers named: A1's own _run over the roster at the seconds (and the minute ends an A1 minute-end
+    setting reads), A1's coin_row, A2's count() and count_row() per second"""
+    A2 = LOAD('A2'); A1 = A2.A1
+    d0 = A1.RD.day_start_us(d); mr = {e: e - (e - d0) % MIN for e in secs}
+    fs = {s['setting']: s['window_ends_at'] for s in A1.COIN_SET}
+    ro = A1.roster(d, A1.PT.FOR); rows = {'S01': {}, 'S02': {}}
+    if ro is None:
+        for e in secs:
+            nr = A2.no_roster(e, mr[e], True)
+            rows['S01'][e], rows['S02'][e] = nr['S01'], nr['S02']                              # A2 rule 8: no roster
+        return rows, A2.manifest(set(), None)
+    points = sorted(set(secs) | set(mr.values())); k = {P: i for i, P in enumerate(points)}
+    got, files = A1._run(d, points, ro, None, ctx['rv6'], ctx['workers'], None)              # ONE PASS: every roster coin at every point
+    for e in secs:
+        for sid, a in (('S01', 'S03'), ('S02', 'S04')):
+            P = e if fs[a] == 'fire second' else mr[e]                                       # as A1's at(e) reads the setting
+            per = [A1.coin_row(c, P, o[a][k[P]]) for c, o, f in got]                          # the roster in its order
+            rows[sid][e] = A2.count_row(e, A2.count(per))                                     # A2 rules 3 to 9 (its own functions)
+    return rows, A2.manifest({'%s@%s' % (os.path.basename(p), h) for p, h in files.items()}, ro)
+
+
+def at_many_A4(d, secs, ctx):
+    """A4's day() on A1's days D-1 and D (a1_days, A1's own day()); S06 is a minute-end setting: at(e) gives the row of the last full
+    minute (A4 rule 13: ser.value at the minute index of m_r), the row of day() at that minute end"""
+    M = LOAD('A4')
+    a1 = M.a1_days(d, None, ctx['rv6'], M.PT.FOR, ctx['workers'], None)
+    out, man = M.day(d, a1=a1); d0 = d0_of(d)
+    by = {r[1]: r for r in out['S06']}
+    return {'S06': {e: by[e - (e - d0) % MIN] for e in secs}}, man
+
+
+def at_many_B1(d, secs, ctx):
+    """fill_LV4_v1.at_many_B1 with the workers named: B1's own _run, mkt and markets at the points its at() uses"""
+    M = LOAD('B1')
+    d0 = M.RD.day_start_us(d); mr = {e: e - (e - d0) % MIN for e in secs}
+    points = sorted(set(secs) | set(mr.values()))
+    hist = sorted({x - j * MIN for e in secs for x in (mr[e], e) for j in range(1, 120)} - set(points))
+    ro = M.roster(d, M.PT.FOR); got, files = M._run(d, points, hist, ro, None, ctx['root'], ctx['workers'], None)
+    if ro is None:
+        return {s: {e: ('MARKET', e, None, e, False, 'NO_ROSTER', '') for e in secs} for s in OUT['B1']}, M.manifest(ro, files)
+    rows = {s: {} for s in OUT['B1']}; k = {P: i for i, P in enumerate(points)}
+    s12 = {P: M.mkt(P, 'S12', [(c, o['B'][k[P]]['S08']) for c, o, f in got]) for P in points}
+    for P in hist:
+        s12[P] = M.mkt(P, 'S12', [(c, o['H'][P]) for c, o, f in got])
+    for e in secs:
+        rm, re_ = M.markets(mr[e], k[mr[e]], got, s12), M.markets(e, k[e], got, s12)
+        for s in OUT['B1']:
+            rows[s][e] = rm[s] if s in M.MINUTE_END else re_[s]
+    return rows, M.manifest(ro, files)
+
+
+def _btc_sym(M, d):
+    ro = M.roster(d, M.PT.FOR); coins = dict(ro[2]) if ro else {}
+    return coins.get('BTC', 'BTCUSDT')
+
+
+def at_many_C4(d, secs, ctx):
+    """C4's at(e) for BTC's four settings (each a fire-second setting): the grid of the 86,401 whole seconds ending at e on both streams
+    (grids: one top() read for a batch of 24 seconds) and evals at sample DS (C4 rule 14)"""
+    import numpy as np
+    M = LOAD('C4')
+    sym = _btc_sym(M, d); rows = {s: {} for s in OUT['C4']}; files = {}
+    for ch in chunks(list(secs), 24):
+        tl = [e - M.DAY + M.US * np.arange(M.DS + 1, dtype=np.int64) for e in ch]
+        G, src = M.grids('BTC', sym, d, tl, M.PT.STORE, M.PT.PACKS, None, None); files.update(src)
+        for k, e in enumerate(ch):
+            for sid in OUT['C4']:
+                rows[sid][e] = M.evals(G['bt'][k], G['q'][k], M.DS, sid, 'BTC', e)[sid]       # C4 rule 14: the window ending at e
+        del G
+    return rows, M.manifest(M.roster(d, M.PT.FOR), files)[0]
+
+
+def at_many_C5(d, secs, ctx):
+    """C5's at(e): C1's rows at the points of every second (points_at: m_r, e and 30 min before each), compute and row at e (a
+    fire-second setting) or at m_r (a minute-end setting: S09)"""
+    M = LOAD('C5')
+    d0 = M.C1.day_start(d); pts = set()
+    for e in secs:
+        pts |= set(M.points_at(e)[1])
+    c1rows, man = M.c1_points(sorted(pts), d, None, None, M.PT.FOR, ctx['workers'], None)
+    X = M.C1Rows(c1rows); ro = M.roster_coins(d, M.PT.FOR); rows = {s: {} for s in OUT['C5']}
+    for s in M.SET:
+        sid = s['setting']
+        if sid not in OUT['C5']:
+            continue
+        fire = s['window_ends_at'] == 'fire second'
+        for e in secs:
+            P = e if fire else e - (e - d0) % MIN                                              # C5 rule 17: fire second or last minute
+            rows[sid][e] = M.row(P, M.compute(s, ro, X, 'B', P))
+    return rows, man
+
+
+def at_many_C6(d, secs, ctx):
+    """C6's S01 to S06 (edition 1's, carried by editions 2 and 3 unchanged): BTC's grid of the 86,401 whole seconds ending at e on both
+    streams (C4.top, one read for a batch of 24 seconds; G6) and btc_rows at sample DS"""
+    import numpy as np
+    M3 = LOAD('C6')
+    V1 = M3.V1; C4 = V1.C4; d0 = d0_of(d); rows = {s: {} for s in OUT['C6']}; files = {}
+    for ch in chunks(list(secs), 24):
+        tl = [e - C4.DAY + C4.US * np.arange(C4.DS + 1, dtype=np.int64) for e in ch]; allt = np.concatenate(tl); G = {}
+        for key in ('bt', 'q'):
+            T = C4.top(key, 'BTC', 'BTCUSDT', d, allt, V1.PT.STORE, V1.PT.PACKS, None, None); files.update(T['sources']); gs = []; o = 0
+            for tk in tl:
+                sl = slice(o, o + len(tk)); o += len(tk)
+                Tp = dict(T, fday=T['fday'][sl], t=T['t'][sl], arr=T['arr'][sl], num=T['num'][sl], known=T['known'][sl])
+                gs.append(V1.G6(Tp, tk, d0, len(tk) - 1))
+            G[key] = gs
+        for k, e in enumerate(ch):
+            br = V1.btc_rows(G['bt'][k], G['q'][k], C4.DS, e)
+            for sid in OUT['C6']:
+                rows[sid][e] = br[sid]
+        del G
+    return rows, C4.manifest(C4.roster(d, V1.PT.FOR), files)[0]
+
+
+def _no_roster(sids, secs):
+    return {s: {e: ('MARKET', e, None, e, False, 'NO_ROSTER', '') for e in secs} for s in sids}
+
+
+def at_many_D2(d, secs, ctx):
+    """D2's at(e) for S04 and S05 (fire-second settings): _run at the 2,880 minute ends of D-1 and D and the seconds (D2's own point
+    function, coin_tops), market_at at every moment, market_rows with the MINUTE ENDS as the history (D2 rule 12: the minute ends after
+    e - 24 h and before e, as at(e) reads them; another fire second is never history), never through _assemble"""
+    M = LOAD('D2')
+    d0 = M.BT.d0_us(d); ends = [d0 - M.DAY + k * M.MIN for k in range(2880)]
+    ro = M.roster(d, M.PT.FOR)
+    if ro is None:
+        return _no_roster(('S04', 'S05'), secs), M.manifest(None, {})                           # D2 rule 15: no roster
+    moments = sorted(set(ends) | set(secs)); k = {u: i for i, u in enumerate(moments)}
+    got, files = M._run(d, moments, ro, None, None, ctx['workers'], None)
+    series = {u: M.market_at([(c, o['bt'][k[u]]) for c, o, f in got]) for u in moments}         # D2 rule 11 (the book_ticker stream)
+    mr = M.market_rows(ends, list(secs), series)
+    return {'S04': dict(zip(secs, mr['S04'])), 'S05': dict(zip(secs, mr['S05']))}, M.manifest(ro, files)
+
+
+def at_many_D3(d, secs, ctx):
+    """D3's at(e) for S16 and S17 (editions 2 and 3 carry edition 1's day(), at() and rules unchanged): edition 1's _run at the 2,880
+    minute ends of D-1 and D, the seconds and 60 s before each (the moments at(e) reads), then _assemble(minute ends, seconds)"""
+    M = LOAD('D3')
+    V1 = M.V1; d0 = V1.BK.d0_us(d); ends = [d0 - V1.DAY + k * V1.MIN for k in range(2880)]
+    ro = V1.roster(d, V1.PT.FOR)
+    if ro is None:
+        return _no_roster(('S16', 'S17'), secs), V1.manifest(None, {})                         # D3 rule 17: no roster
+    moments = sorted(set(ends) | set(secs) | {e - 60 * V1.US for e in secs})
+    got, files = V1._run(d, moments, ro, None, None, ctx['workers'], None)
+    full = V1._assemble(got, ro, ends, list(secs), coin='__none__')
+    return {s: dict(zip(secs, full[s])) for s in ('S16', 'S17')}, V1.manifest(ro, files)
+
+
+def at_many_D4(d, secs, ctx):
+    """D4's at(e) for S12 (a fire-second setting): _run at the seconds (Flows.ev, the 30 s window ending at e), _assemble"""
+    M = LOAD('D4')
+    ro = M.roster(d, M.PT.FOR)
+    if ro is None:
+        return _no_roster(('S12',), secs), M.manifest(None, {})                                # D4 rule 15: no roster
+    kw = {'mode': 'at'} if 'mode' in inspect.signature(M._run).parameters else {}          # v3: D4 v2 (clock edition) reads every fire second as its at() does (rule 14)
+    got, files = M._run(d, list(secs), ro, None, None, ctx['workers'], None, **kw)
+    full = M._assemble(got, ro, list(secs), coin='__none__')
+    return {'S12': dict(zip(secs, full['S12']))}, M.manifest(ro, files)
+
+
+def at_many_E1(d, secs, ctx):
+    """fill_LV4_v1.at_many_E1 with the workers named: E1's own _run and market_rows at the fire seconds; edition 4: an E1 edition with
+    market_rows_b (prod_E1_v3: S07 on Binance, rule C) gets its own _run (rd, G, B, Hs, Hc, files) and market_rows_b at the fire seconds,
+    exactly the call its at(e) makes at e"""
+    M = LOAD('E1'); MF = getattr(M, 'manifest', None) or M.V1.manifest
+    if hasattr(M, 'market_rows_b'):                                                              # edition 4: E1 edition 3
+        rd, G, B, Hs, Hc, files = M._run(d, list(secs), None, None, ctx['root'], M.PT.FOR, ctx['workers'], None)
+        rows = {'S07': {e: ('MARKET', e, None, e, False, 'NO_ROSTER', '') if rd is None else M.market_rows_b(rd, B, Hc, k, e)['S07']
+                        for k, e in enumerate(secs)}}
+        return rows, MF(files)[0]
+    MR = getattr(M, 'market_rows', None) or M.V1.market_rows
+    rd, G, Hs, files = M._run(d, list(secs), None, None, ctx['root'], M.PT.FOR, ctx['workers'], None)
+    rows = {'S07': {e: ('MARKET', e, None, e, False, 'NO_ROSTER', '') if rd is None else MR(rd, G, Hs, k, e)['S07']
+                    for k, e in enumerate(secs)}}
+    return rows, MF(files)[0]
+
+
+def at_many_E3(d, secs, ctx):
+    """E3's at(e) for S02 and S03 (the speeds at the fire second): _run at the seconds, market_row per second"""
+    M = LOAD('E3')
+    ro, got, files = M._run(d, list(secs), None, ctx['root'], M.PT.FOR, ctx['workers'], None); rows = {}
+    for sid in ('S02', 'S03'):
+        rows[sid] = {e: (M.market_row(e, [(c, sp[sid][k]) for c, rr, sp, f in got])[0] if ro else
+                         ('MARKET', e, None, e, False, 'NO_ROSTER', '')) for k, e in enumerate(secs)}  # E3 rule 13: no roster
+    return rows, M.manifest(files)[0]
+
+
+def at_many_Y3(d, fires, ctx):
+    """Y3's own row of each engine fire (the JUDGE's ruling (a), 5 Oct 2026: Y3's day() row of the fire, matched by its fid; one row
+    per fire, as_of its t): {'S05': {fid: row}}"""
+    M = LOAD('Y3')
+    out, man = M.day(d, packs=ctx['flpacks']); by = {r[0]: r for r in out['S05']}
+    return {'S05': {f[4]: by[f[4]] for f in fires if f[4] in by}}, man
+
+
+FN = {'A2': at_many_A2, 'A4': at_many_A4, 'B1': at_many_B1, 'C4': at_many_C4, 'C5': at_many_C5, 'C6': at_many_C6, 'D2': at_many_D2,
+      'D3': at_many_D3, 'D4': at_many_D4, 'E1': at_many_E1, 'E3': at_many_E3}
+
+
+def plain_at(P, e, ctx):
+    """the producer's own plain at(e) (a new call, nothing shared with the fill); C6: edition 1's at(e), whose S01 to S06 editions 2
+    and 3 return unchanged (V2.at replaces S07 only, V3.at adds S09 to S12 only)"""
+    import importlib
+    if P == 'C6':
+        M3 = LOAD('C6')
+        return M3.V1.at(e, workers=ctx['workers'])[0]
+    M = LOAD(P)
+    kw = {'A2': dict(packs=ctx['rv6']), 'A4': dict(packs=ctx['rv6'], workers=ctx['workers']), 'B1': dict(packs=ctx['root']),
+          'C4': {}, 'C5': dict(workers=ctx['workers']), 'D2': dict(workers=ctx['workers']), 'D3': dict(workers=ctx['workers']),
+          'D4': dict(workers=ctx['workers']), 'E1': dict(packs=ctx['root']), 'E3': dict(packs=ctx['root'], workers=ctx['workers'])}[P]
+    return M.at(e, **kw)[0]
+
+
+def sample(xs, n):
+    if len(xs) <= n:
+        return list(xs)
+    return [xs[i] for i in sorted({round(j * (len(xs) - 1) / (n - 1)) for j in range(n)})] if n > 1 else [xs[0]]
+
+
+def check(P, d, fires, rows, ctx, n):
+    """[(second or fid, equal)] for n engine fires spread over the day (the first and the last among them)"""
+    if n <= 0 or not fires:
+        return []
+    if P == 'Y3':
+        M = LOAD('Y3')
+        rd, L = M.lists(d, M.PT.FOR, ctx['flpacks'], None); R = L['E']; ix = {R.fid[i]: i for i in range(len(R.fid))}; out = []
+        for f in sample(fires, n):
+            i = ix.get(f[4]); r = rows['S05'].get(f[4])
+            if i is None or r is None:
+                out.append((f[4], False)); continue
+            g = M.at(R.ft[i], R.fc[i], 'up' if R.fs[i] > 0 else 'down', packs=ctx['flpacks'])[0]['S05']
+            out.append((f[4], g[1:] == r[1:]))                                                  # the same row but its key (coin against fid)
+        return out
+    out = []
+    for e in sample(sorted({f[0] for f in fires}), n):
+        g = plain_at(P, e, ctx)
+        out.append((e, all(g.get(s) == rows[s][e] for s in OUT[P])))
+    return out
+
+
+def one(job):
+    P, d, flpacks, farm, outdir, nchk, inner = job
+    t0 = time.time(); p = os.path.join(outdir, '%s.pkl.gz' % d)
+    if os.path.exists(p):
+        return (P, d, 'EXISTS', 0, 0.0, None)
+    try:
+        ctx = dict(workers=inner, rv6=os.path.join(farm, 'reader_v6'), root=farm, flpacks=flpacks)
+        fires = engine_fires(d, flpacks); pos = positions(d, flpacks)
+        if fires is None:
+            got = dict(day=d, list='engine_exh', secs=None, fires=None, positions=pos, rows={}, manifest='', producer=P, edition=MOD[P],
+                       check=None, missing=None)
+        else:
+            secs = sorted({f[0] for f in fires} | ({x[0] for x in pos} if pos and P not in PER_FIRE else set()))
+            if P in PER_FIRE:
+                rows, man = at_many_Y3(d, fires, ctx)
+                missing = [f[4] for f in fires if f[4] not in rows['S05']]
+            else:
+                rows, man = FN[P](d, secs, ctx) if secs else ({s: {} for s in OUT[P]}, '')
+                missing = [e for e in secs if any(e not in rows[s] for s in OUT[P])]
+            chk = check(P, d, fires, rows, ctx, nchk)
+            got = dict(day=d, list='engine_exh', secs=secs, fires=fires, positions=pos, rows=rows, manifest=man, producer=P,
+                       edition=MOD[P], check=chk, missing=missing)
+        with gzip.open(p, 'xb', compresslevel=1) as f:
+            pickle.dump(got, f, protocol=4)
+        return (P, d, 'OK', len(got['secs']) if got['secs'] is not None else -1, round(time.time() - t0, 1), got['check'],
+                None if got['missing'] is None else len(got['missing']))
+    except Exception:
+        import traceback
+        return (P, d, 'ERR ' + traceback.format_exc()[-900:], 0, round(time.time() - t0, 1), None)
+
+
+def load(p):
+    with gzip.open(p, 'rb') as f:
+        return pickle.load(f)
+
+
+def compare(P, old, new, days):
+    """the engine fire seconds of the old fill (fill_LV4_v1) against the new, row for row"""
+    bad = 0; tot = 0
+    for d in days:
+        a, b = load(os.path.join(old, '%s.pkl.gz' % d)), load(os.path.join(new, '%s.pkl.gz' % d))
+        eng = a['secs']
+        if eng is None or b['secs'] is None:
+            print('COMPARE %s %s: no engine file (old %s, new %s)' % (P, d, eng is None, b['secs'] is None)); bad += (eng is None) != (b['secs'] is None); continue
+        diff = [(s, e, a['rows'][s][e], b['rows'][s].get(e)) for s in OUT[P] for e in eng if a['rows'][s][e] != b['rows'][s].get(e)]
+        tot += len(eng) * len(OUT[P]); bad += len(diff)
+        print('COMPARE %s %s: %d engine seconds, %d differ%s' % (P, d, len(eng), len(diff), (' first ' + repr(diff[:2])) if diff else ''), flush=True)
+    print('COMPARE %s: %d days, %d rows: %s' % (P, len(days), tot, 'EQUAL' if bad == 0 else 'DIFFERENT (%d)' % bad), flush=True)
+    return bad
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'compare':
+        sys.exit(1 if compare(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5].split(',')) else 0)
+    if sys.argv[1] == 'links':
+        print('LINKS', link_packs(sys.argv[2], set(sys.argv[3].split(',')), sys.argv[4].split(',')), flush=True); sys.exit(0)
+    from multiprocessing import Pool
+    Ps, nw, days, out, flpacks, farm, nchk = sys.argv[2].split(','), int(sys.argv[3]), sys.argv[4].split(','), sys.argv[5], sys.argv[6], sys.argv[7], int(sys.argv[8])
+    inner = int(sys.argv[9]) if len(sys.argv) > 9 else 1
+    inner = 1 if nw > 1 else inner                                                              # a pool worker has no children
+    jobs = []
+    for P in Ps:
+        key = key_of(P); outdir = os.path.join(out, '%s_%s' % (P, key)); os.makedirs(outdir, exist_ok=True)
+        kf = os.path.join(outdir, 'KEY.txt')
+        if not os.path.exists(kf):
+            with open(kf, 'x') as f:
+                f.write(''.join('%s@%s\n' % x for x in producer_files(P)))
+        print('FILL %s at_many key %s out %s' % (P, key, outdir), flush=True)
+        jobs += [(P, d, flpacks, farm, outdir, nchk, inner) for d in days]
+    print('FILL %d jobs (%d producers, %d days), %d workers, inner %d, check %d' % (len(jobs), len(Ps), len(days), nw, inner, nchk), flush=True)
+    t0 = time.time(); bad = []
+    if nw > 1:
+        with Pool(min(nw, len(jobs))) as pool:
+            for r in pool.imap_unordered(one, jobs, chunksize=1):
+                print(r, flush=True)
+                if r[2].startswith('ERR'):
+                    bad.append(r)
+    else:
+        for j in jobs:
+            r = one(j); print(r, flush=True)
+            if r[2].startswith('ERR'):
+                bad.append(r)
+    print('FILL DONE in %.1f s: %d jobs, %d errors' % (time.time() - t0, len(jobs), len(bad)), flush=True)
+    sys.exit(3 if bad else 0)

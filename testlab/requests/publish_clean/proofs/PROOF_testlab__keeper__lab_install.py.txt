@@ -1,0 +1,22 @@
+live file: testlab/keeper/lab_install.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/lab_install.py	2026-12-09 08:41:23
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/testlab__keeper__lab_install.py	2026-12-09 14:38:33
+@@ -1,6 +1,5 @@
+ #!/usr/bin/env python3
+-"""The lab owner's install gate: TESTLAB's own keeper, part 1 (8 Dec 2026). On 8 Dec TESTLAB changed six lab programs while they ran
++"""The lab owner's install gate: TESTLAB's own keeper, part 1 (8 Dec 2026). On 8 Dec TESTLAB changed six lab programs while they ran
+ before testing them (keeper.py, scheduler.py, flow_guard.py, hook.py, real_runner.py, door.py); nothing stopped it.
+ 
+ A lab program (testlab/keeper/*.py and testlab/keeper/stacks/*.py, without test_*, run_*, planted_*) goes live only through
+@@ -13,8 +12,7 @@
+   lab_install.py baseline   a row for every watched program as it is now (once, when the gate starts)
+ The flow guard runs check() every minute (S16): a change with no row is written to LIVE_EDITS.tsv and is a lab owner case.
+ 
+-Procedures (9 Dec 2026): the lab owns every procedure, so the procedure files are watched too (PROC_GLOBS: the keeper of procedures
++Procedures (9 Dec 2026): the lab owns every procedure, so the procedure files are watched too (PROC_GLOBS: the keeper of procedures
+ tools/proc, its procedure lists, the procedure pages docs/procedures, Archie's tools tools/archie). A procedure file changes
+ only by testlab/PROCEDURE_CHANGE_V1.md:
+   ... install <staged> <live> <proof> <label> --request <request.md> -- <test command ...>

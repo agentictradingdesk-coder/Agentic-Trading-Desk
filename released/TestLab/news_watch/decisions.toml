@@ -1,0 +1,47 @@
+[[decision]]
+what = 'the history archive'
+value = 'GDELT 2.0 GKG, the free 15-minute files, fetched once for every ALLOWED_CD day and stored as parquet per day; title from the GKG page-title extra, source = domain'
+source = 'cmsg_01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL'
+from_ask = '''ask: | 1. Which history archive (request: "NEW, chosen by the lab owner") | GDELT 2.0 GKG, the free 15-minute files, fetched once for every ALLOWED_CD day (2025-10-11..2026-03-28) and stored as parquet beside GDELT_CRYPTO_15MIN; title from the GKG page-title extra, source = domain | requester's plan sections 5 and 7.2 (GDELT kept, "free, the lab's Z2 source"); standard: GDELT 2.0 GKG codebook, https://www.gdeltproject.org/data.html. Alpaca needs an account and keys, CryptoPanic history and Tree News are paid (money: the owner), cryptocurrency.cv is unverified |'''
+
+[[decision]]
+what = 'known time in history'
+value = 'known_utc = the end of the GDELT 15-minute batch that first holds the item; published_utc = the article date GDELT gives'
+source = 'cmsg_01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL'
+from_ask = '''ask: | 2. Known time in history | known_utc = the end of the GDELT 15-minute batch that first holds the item (the moment it was public in the archive); published_utc = the article date GDELT gives | request "known time = first-seen time"; GDELT batches are published each 15 minutes, so the batch end is the first-seen time. Published + a guessed delay is worse: it is a guess, the batch time is stored |'''
+
+[[decision]]
+what = 'which items are listed and in which block'
+value = 'items with known_utc in [moment - look_back_min*60, moment + 240*60]; BEFORE = known_utc at or before the moment; AFTER (history only) = known_utc after it, labelled but never used by the summary; look_back_min default 240'
+source = 'cmsg_01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL'
+from_ask = '''ask: 2. Items: the archive (history) or news_feed+news_class (live), read once with the filter known_utc in [moment - look_back_min*60,'''
+
+[[decision]]
+what = 'the SCHEDULED block'
+value = 'calendar events and option expiries (news_class fixed expiry rules and macro calendar) released from 4 hours before to 4 hours after the moment, minutes_before = (moment - release time) / 60'
+source = 'cmsg_01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL'
+from_ask = '''ask: | block | text | - | BEFORE (known at or before the moment), AFTER (history only: known after it, shown apart for the case study, never used by the judgement), SCHEDULED (calendar events and option expiries from 4 hours before to 4 hours after) |'''
+
+[[decision]]
+what = 'moves_market, direction, strength (V1 fixed rules)'
+value = 'V1 fixed rules only, in the design words: scheduled release or quarterly/monthly expiry within 4 h, news_class level P1, or a story in 3 or more sources within 60 min gives moves_market yes; GDELT tone at or below -3 down, at or above +3 up, else none; strength by sources in 60 min: 1-2 small, 3-9 large, 10 or more very large; anything else cannot tell; no language model, no price. Where the 60 min window sits and how a story is counted, and items with no tone, are open in ARCHITECTURE.md section 19 for the B7 judge'
+source = 'cmsg_01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL'
+from_ask = '''ask: | 3. Who judges moves_market, direction, strength | V1: fixed rules only. Scheduled release or quarterly/monthly expiry within 4 h, news_class level P1, or a story in 3 or more sources within 60 min -> moves_market yes; GDELT tone <= -3 down, >= +3 up, else none; strength by sources in 60 min: 1-2 small, 3-9 large, 10+ very large; anything else cannot tell. A language-model judge is V2 and only after the owner says yes to its cost (ops/labowner/20261208T124226Z_for_owner.md) | requester's own kill rule (plan section 8: "the judge goes back to fixed rules only"); the memory warning arXiv 2611.22177; the owner (cmsg_01FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF): money is his call |'''
+
+[[decision]]
+what = 'news_driven in the summary row'
+value = 'yes when a BEFORE item with moves_market yes and strength large or very large was known within the 60 min before the moment, or a scheduled event lies within 60 min; no when no BEFORE item has moves_market yes in the look-back; cannot tell otherwise; never yes on an item known more than look_back_min before'
+source = 'cmsg_01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL'
+from_ask = '''ask: | 4. news_driven in the summary | yes when a BEFORE item with moves_market yes and strength large or very large was known within the 60 min before the moment (or a scheduled event lies within 60 min); no when no BEFORE item has moves_market yes in the look-back; cannot tell otherwise; never yes on an item known more than look_back_min before | request example 2 (4) and example 1 (4) |'''
+
+[[decision]]
+what = 'background news'
+value = 'an item known more than 60 min before the moment has strength at most large'
+source = 'cmsg_01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL'
+from_ask = '''ask: | 5. Background news (example 2 (3)) | an item older than 60 min before the moment is strength at most large | request example 2 (3) |'''
+
+[[decision]]
+what = 'the refusal'
+value = 'history mode refuses before any read, exit 2, stderr naming the day, when the moment day (guard day edges (d0, d0+86400]) is not in guard_v9g ALLOWED_CD or is on or after 2026-06-01; no output written'
+source = 'cmsg_01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL'
+from_ask = '''ask: 1. Resolve: mode, flush_id or coin+moment -> (coin, moment). History: refuse before any read if the moment's day is not in'''

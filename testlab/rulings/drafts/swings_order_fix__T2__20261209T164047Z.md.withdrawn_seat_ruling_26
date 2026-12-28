@@ -1,0 +1,37 @@
+By the night lab owner (labowner), 9 Dec 2026 16:40Z UTC. Source: 
+(): the lab owner defines, the abilities implement.
+Newest ruling of this tool: ruling 25 (swings_order_fix_25.md).
+
+Question: this block. T3 still fails after 3 rounds (16:38Z, .keeper/state.json failures):
+test_extra_place_keeps_leg_without_bar_as_not_known (assert None == 0), test_extra_repair_keeps_high_below_low_flagged
+(assert None == 1), test_extra_unread_allowed_day_not_read_is_never_unread (unread is True on an allowed day). builder3
+ticked B7 at 16:34Z and changed no code: its note ops/builder3/20261209T163436Z_inbox.md says rulings 20-25 "only change
+tests and the judge". That is wrong for two points:
+- ruling 21 point 4 (ruling 12 point 2; ruling 25 keeps the count and drops only the row column): repair returns the
+  list's out-of-order count. src/swings_order_fix.py l.209 repair still returns None.
+- ruling 21 point 3 (ruling 16): a minute is unread only when its day is refused by the guard for the tool's coin.
+  src l.132-138 Bars.unread still calls every not-read day between read days unread.
+A second gap: Bars(hi, lo, t) has no coin, so it cannot ask ALLOWED_CD whether a day is refused. A coin literal default in
+src is refused by R7 (lab practice: a coin is a required argument, never a src constant), so the coin must come in.
+
+Decision:
+1. repair(B, xs, ks, lb, i, cf=None) keeps its in-place moves and returns an int: the number of adjacent known pairs in the
+   list whose high is not above its low (the same count list_bad gives for the list); 0 when fewer than two points are
+   known. Nothing is removed. This is ruling 12 point 2 as ruling 25 left it.
+2. Bars takes the coin: Bars(hi, lo, t=None, coin=None). unread(tm) is True only when t and coin are both given, the
+   minute's day lies between the first and last read day, it was not read, and (coin, day) is not in guard_v9g.ALLOWED_CD.
+   With no coin (or no t, or no rows) nothing is unread. run() passes args.coin.
+3. tests/test_extra_unread.py is locked, so its helper changes by reopen: bars_on builds S.Bars(..., t, coin='BTC') (the
+   coin its middle_day already uses). No assertion and no other test changes. The other locked tests stand as they are.
+Why not the other readings: "refused for every guard coin" decides by other coins' days and has no source; a BTC default
+in src breaks R7 and the tool's --coin; keeping repair's None leaves ruling 12 point 2 with nothing to test.
+
+Source: rulings 12, 16, 21 points 3-4, 25 of this tool; the T3 failure text in .keeper/state.json; builder3's note above.
+
+What to do (the keeper holds the block at T3; this ruling sends the tool back to T2):
+- tester3, T2: after the flow guard runs the queued reopen of tests/test_extra_unread.py, make point 3 only, then K check.
+  This round has no new contract tests: no new tests in round: 9
+  no new tests in round: 10
+- builder3, B7: read this ruling before k check. Make points 1 and 2 in src/swings_order_fix.py (repair returns the count;
+  Bars takes coin, run() passes args.coin; update the l.211 and l.133 docstrings). Run the three tests above in k test
+  before k check. A B7 tick with no src change is wrong for this ruling.

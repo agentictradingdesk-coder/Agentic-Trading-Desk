@@ -1,0 +1,7 @@
+the clean page: 40 of 40 numbers are right
+a last line with an average that nobody has worked out in the table: 1 of 41 numbers are refused, the first one is All ten, change, +0.3: there is no line All ten
+a change written as 0.0123 and not as 1.2: 10 of 40 numbers are refused, the first one is Bitcoin, change, +0.0123: the cell holds +1.2
+every number taken from the line below: 40 of 40 numbers are refused, the first one is Bitcoin, price, 2,391.50: the number belongs to Ether
+a number typed into the text by hand: 1 of 41 numbers are refused, the first one is the text, -, 0.1: it has no address
+one price of yesterday: 1 of 40 numbers are refused, the first one is Copperfen Energy, price, 25.02: the cell holds 25.36; 25.02 is Copperfen Energy yesterday
+one cell changed: 1 place on the page changes, and the old number is nowhere any more

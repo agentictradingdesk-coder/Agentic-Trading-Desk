@@ -1,0 +1,44 @@
+[[decision]]
+what = 'a step tried more than once'
+value = 'the row keeps the LAST job filed for the step in LOG.txt; the earlier job numbers go in the tries column, in LOG order'
+source = 'ask: | A step tried more than once | the last job filed for it; the earlier tries are listed with the step as tries | request (dlinv third try); lab owner |'
+
+[[decision]]
+what = 'runner.log local time to UTC'
+value = 'each runner.log time is read as the local time of this Mac and turned to UTC with the Mac zone rules for that date (time.mktime), never a fixed +1'
+source = "ask: | runner.log local time | turned to UTC with this Mac's zone rules for that date (time.mktime), never a fixed +1 | request (UTC+1 in Dec); lab owner (summer time) |"
+
+[[decision]]
+what = 'which neighbours go in beside'
+value = 'every job of every Q_ lane under the runner root whose [start, end or now) overlaps the step job [start, end or now), the day own step jobs excluded; no judgement of which one caused it'
+source = "ask: | Which neighbours | every job of every lane that overlaps, the day's own steps excluded; no judgement of which one caused it | request, \"Not its job\" |"
+
+[[decision]]
+what = 'a slow step'
+value = 'ratio at or above 2 is printed as slow on stdout; the parquet keeps every ratio'
+source = 'ask: | A slow step | ratio >= 2 is printed as slow; the parquet keeps every ratio | lab owner (the incident: light steps 1.3, heavy 5-11) |'
+
+[[decision]]
+what = 'reference day step that failed or is missing'
+value = 'ref_seconds empty, and so ratio empty, unless the ref day last job of that step has a status file with exit 0'
+source = "ask: | Reference day failed step | ref_seconds empty (6 Dec's pull_f failed) | request, Output |"
+
+[[decision]]
+what = 'default reference day'
+value = 'when --ref-day is left out, walk back from day-1 at most 14 days to the first day with BUILT_<D>.ok in the built root; none found: every ref_seconds empty'
+source = 'ask: else walk back from day-1 at most 14 days to the first day with a BUILT marker; none: every ref_seconds empty.'
+
+[[decision]]
+what = 'a job filed but not started'
+value = 'a step job with no status file and no START line has seconds, ratio empty and running no: its time is never guessed'
+source = "ask: - A job's time: the runner's own status seconds (or its START line for a running job), never a guess from file times."
+
+[[decision]]
+what = 'ratio'
+value = 'ratio = seconds / ref_seconds rounded to one decimal, empty when either is empty'
+source = 'ask: 6. ratio = seconds / ref_seconds, one decimal; empty when either is empty.'
+
+[[decision]]
+what = 'the clock when --now is left out'
+value = '--now is optional; left out, now is the time of the run in UTC unix seconds, read once at start; given, it is the only clock and the output repeats exactly'
+source = 'ask: - Input: ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner/Q_DL/logs/20274333_judge_LAYERS_feedday_20261207.status ; call: --day 20261207 --ref-day 20261206'

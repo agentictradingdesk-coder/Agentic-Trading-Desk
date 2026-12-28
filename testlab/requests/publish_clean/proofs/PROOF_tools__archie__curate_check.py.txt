@@ -1,0 +1,76 @@
+live file: tools/archie/curate_check.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/archie/curate_check.py	2026-12-09 08:47:07
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__archie__curate_check.py	2026-12-09 14:37:59
+@@ -1,6 +1,5 @@
+ """The tests a curated lesson must pass before it goes on its topic page (lab owner, TESTLAB seat, 9 Dec 2026;
+-docs/procedures/ARCHIE_PROCEDURES.md, "The tests").
++docs/procedures/ARCHIE_PROCEDURES.md, "The tests").
+ 
+ usage: python3 tools/archie/curate_check.py check <work/archie/YYYYMMDD> [--no-agent] [--agent-cmd CMD] [--batch N]
+            reads CURATED.tsv (written by Archie), runs C1-C5 on every LESSON row, writes RESULTS.tsv and PASSED.tsv
+@@ -8,7 +7,7 @@
+            appends every PASSED row to its topic page (twin first, append only) and writes one journal line per candidate
+        python3 tools/archie/curate_check.py inform <work/archie/YYYYMMDD> [--send-cmd CMD]
+            one note per notebook owner (FEEDBACK_<member>.md): each entry held (page id), did not hold (which test, why),
+- or not a lesson (why); sent to the owner through the inbox
++           or not a lesson (why); sent to the owner through the inbox
+ 
+ CURATED.tsv columns: cand_id, decision (LESSON / NOTEBOOK ONLY / SET-UP / DUPLICATE), topic, wrong, rule, evidence_file,
+ evidence_line, member, date, why (Archie's reason for a row that is not a LESSON).
+@@ -48,7 +47,7 @@
+            "never every each one all any when then than into out up so if but only once also do does did has have had".split())
+ COLS = ["cand_id", "decision", "topic", "wrong", "rule", "evidence_file", "evidence_line", "member", "date", "why", "applies_to",
+         "repeat_of"]
+-REPEAT_TESTS = ("C1 evidence", "R2 known", "R3 form", "C4 sense")   # 9 Dec 2026: catch repeats at each check
++REPEAT_TESTS = ("C1 evidence", "R2 known", "R3 form", "C4 sense")   # 9 Dec 2026: catch repeats at each check
+ MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
+ 
+ 
+@@ -233,7 +232,7 @@
+         if r["decision"] == "REPEAT":
+             repeats.append(r)
+         elif r["decision"] == "LESSON":
+-            # 9 Dec 2026: a lesson whose
++            # 9 Dec 2026: a lesson whose
+             # rule a page row already says, from an entry dated after that row and not from that row's own evidence, is the
+             # same mistake made again: a repeat of that row, not a new lesson and not a plain duplicate
+             w = words(r["rule"] + " " + r["wrong"])
+@@ -431,8 +430,7 @@
+ 
+ 
+ def cmd_inform(a):
+- """. One note per notebook owner, and one inbox message to it."""
++    """. One note per notebook owner, and one inbox message to it."""
+     rows = {r["cand_id"]: r for r in read_tsv(os.path.join(a.dir, "CURATED.tsv"))}
+     cand = read_tsv(os.path.join(a.dir, "CANDIDATES.tsv"))
+     res = read_tsv(os.path.join(a.dir, "RESULTS.tsv")) if os.path.exists(os.path.join(a.dir, "RESULTS.tsv")) else []
+@@ -499,7 +497,7 @@
+         print(f"{m}: {len(held)} held, {len(failed)} did not hold, {len(notl)} not lessons; note {fp}; "
+               f"{'sent' if ok else 'NOT SENT: ' + (r.stdout + r.stderr).strip()[-160:]}")
+     print(f"informed {sent} of {len([m for m in by if m != 'archie'])} notebook owners")
+-    # 9 Dec 2026: a rule broken twice or more goes to the owner of the step where it applies, as a change
++    # 9 Dec 2026: a rule broken twice or more goes to the owner of the step where it applies, as a change
+     # that step (a line in its instructions or a guard in its check), never a new program
+     wp = os.path.join(ld, "WHERE.tsv")
+     where = {x["page_id"]: x["applies_to"] for x in (read_tsv(wp) if os.path.exists(wp) else [])}
+@@ -507,7 +505,7 @@
+         if counts.get(i, 0) < 2:
+             continue
+         ap = where.get(i, "")
+- owner = "labowner"   # 9 Dec 2026: the lab owns every procedure (testlab/PROCEDURE_CHANGE_V1.md)
++        owner = "labowner"   # 9 Dec 2026: the lab owns every procedure (testlab/PROCEDURE_CHANGE_V1.md)
+         ev = [x for x in read_tsv(rp) if x["page_id"] == i]
+         text = (f"# Procedure change request: rule {i} broken {counts[i]} times\n"
+                 "(testlab/templates/PROCEDURE_CHANGE_REQUEST.md; the lab makes the change: testlab/PROCEDURE_CHANGE_V1.md)\n\n"
+@@ -517,7 +515,7 @@
+                 "stop the mistake\n"
+                 "evidence: " + " ".join(sorted({x["evidence_file"] for x in ev if x["evidence_file"]})) + " lessons/REPEATS.tsv\n"
+                 "what changes: the rule, or a guard, in the procedure or step where the mistake happens; not a program per lesson "
+- "(). A change only to the wording of a duty text the lab owner may pass to Maestro "
++                ". A change only to the wording of a duty text the lab owner may pass to Maestro "
+                 "(tools/crew_change.py)\n"
+                 "how we will know it works: a test that fails on the step as it is now and passes after the change; the next "
+                 "sweeps find no new repeat of this rule\n\nEach time (lessons/REPEATS.tsv):\n"

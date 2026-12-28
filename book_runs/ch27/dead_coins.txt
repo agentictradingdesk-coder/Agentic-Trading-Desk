@@ -1,0 +1,8 @@
+there in January 2022: 309. Still there in August 2025: 213. Gone: 96
+all of them    309 coins, the one in the middle -78.2 in 100, the average -56.6. Higher than before 32, lost nine tenths or more 74
+still there    213 coins, the one in the middle -77.2 in 100, the average -53.5. Higher than before 22, lost nine tenths or more 39
+gone            96 coins, the one in the middle -82.2 in 100, the average -63.5. Higher than before 10, lost nine tenths or more 35
+on the list of August 2025 there are 399 coins. It does not say that any other ever existed
+the best: TRX x 5.774, XRP x 4.496, OG x 4.028, INJ x 3.016, BTC x 2.814
+the worst: QUICK x 0.0001453, BETA x 0.0009156, VIDT x 0.00237, LUNA x 0.00282, OOKI x 0.009105
+LUNA: 2022-05-09 opens at 64.27 dollars, 2022-05-13 closes at 0.00005. The next line of the file is 2022-05-31, and it closes at 8.87. It is another coin

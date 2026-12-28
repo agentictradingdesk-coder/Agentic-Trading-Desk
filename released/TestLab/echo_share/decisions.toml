@@ -1,0 +1,53 @@
+[[decision]]
+what = 'the input'
+value = 'cut files the caller names with --cut, one parquet per coin-day, one row per minute, made by testlab/keeper/make_real_cut.py through guard_v9g; the tool reads no store and never runs or imports guard_v9g'
+source = 'ruling: testlab/rulings/echo_share_1.md'
+from_ruling = 'point 1: THE INPUT IS A CUT, NOT THE BIG TABLE. point 2: The tool never runs guard_v9g.py as a command and has no --guard argument.'
+
+[[decision]]
+what = 'the second lock'
+value = 'a cut holding a minute_t at or after 1780272000 (1 Jun 2026 00:00Z) is refused before any fit with a non-zero exit and a message naming that minute; no streams or pairs file, receipt FAIL'
+source = 'ruling: testlab/rulings/echo_share_1.md'
+from_ruling = 'point 2: a cut holding a minute_t at or after 1780272000 (1 Jun 2026 00:00Z) is refused with a nonzero exit and a message naming the minute (a second lock; rule R12).'
+
+[[decision]]
+what = 'the clock'
+value = 'every time the tool reads or writes is minute_t, int64 unix seconds, minute end; t is not read'
+source = 'ruling: testlab/rulings/echo_share_1.md'
+from_ruling = 'point 3: Every time column the tool reads or writes is minute_t, int64 unix seconds, minute end.'
+
+[[decision]]
+what = 'the real sample'
+value = 'real_sample = testlab/real_cases/cuts/CUT_SOL_20251014.parquet; the generic test also runs on CUT_BTC_20251125, CUT_ETH_20260309 and CUT_HYPE_20260101 in the same folder'
+source = 'ruling: testlab/rulings/echo_share_1.md'
+from_ruling = 'point 4: REAL SAMPLE.'
+
+[[decision]]
+what = 'return after costs'
+value = 'not worked out: the check fits event times from the caller rules and needs no return after costs'
+source = 'ruling: testlab/rulings/echo_share_1.md'
+from_ruling = 'point 5: RETURN AFTER COSTS, when a tool needs it.'
+
+[[decision]]
+what = 'what a stream is'
+value = 'one --stream NAME=COLUMN>VALUE or NAME=COLUMN<VALUE rule (strict comparison, an empty value never holds it) applied to the minutes of one coin; its events are the minute_t of each minute where the rule holds, one event per minute, in seconds; each rule is applied to every coin of the cuts given, the stream named coin:NAME; cuts of the same coin are joined on one minute_t line'
+source = 'ruling: testlab/rulings/echo_share_1.md'
+from_ruling = 'point 6: A stream is named by the caller as NAME=COLUMN>VALUE or NAME=COLUMN<VALUE on a cut column; its events are the minute_t of each minute where the rule holds, one event per minute, in seconds. Several --stream arguments give several streams (the same coin cut, or cuts of several coins, the stream name then carries the coin).'
+
+[[decision]]
+what = 'the kernel decay'
+value = 'the --decay the caller gives, in 1 per second, passed as is to tick.hawkes.HawkesExpKern decays; the tool sets no default, a run without it is refused'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: disallowed day stops the run with an error. Generic: any coins, any readings named by the caller. Where a return after'
+
+[[decision]]
+what = 'branching ratio and cross-excitation'
+value = 'branching ratio of a stream = the diagonal entry of tick adjacency for it (the share of self-triggered events, echoes of itself); cross-excitation of a pair = the off-diagonal entry of tick adjacency for target row and source column, both as tick gives them, nothing recomputed'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: Build the self-excitation check. Question: how much of an event stream is echoes of itself, and does one stream excite another (coins, venues)? Fits Hawkes processes with tick to event times the caller names (one or several streams). Output: one row per stream with baseline rate, branching ratio (the share of self-triggered events), and one row per pair with the cross-excitation.'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = streams, n_pass = streams given a baseline and branching ratio, n_fail = n_cases - n_pass; PASS when no minute was refused and both files were written, else FAIL; pass_line = every stream fitted and no minute on or after 1 Jun 2026, pass_line_utc = started_utc'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: plus one receipt in the lab's shape (testlab/tools/receipt). Keep it small."

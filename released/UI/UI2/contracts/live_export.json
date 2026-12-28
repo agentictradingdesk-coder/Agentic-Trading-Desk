@@ -1,0 +1,24 @@
+{
+ "contract_version": 1,
+ "status": "LIVE4 PASS, active (hb/LIVE4.txt 2026-11-01T15:58:37Z)",
+ "store": "live_export",
+ "owner": "LIVE4",
+ "setting": "U2_LIVE_EXPORT",
+ "producer": "Live/live_layer V1.3.1 code/ll_l4_export.py (Exporter, COLS, CONTRACT_VERSION)",
+ "owner_doc": "Live/live_layer DATA_DICTIONARY.tsv",
+ "ui_readers": [
+  "team/UI2/code/u2_readers/live_export.py"
+ ],
+ "files": [
+  {
+   "glob": "day=*/export_*.tsv",
+   "min_count": 1,
+   "max_age_s": 180
+  }
+ ],
+ "notes": [
+  "Append only, about 1 MB a minute, kept 2 days on the Mac: the checker never reads these files whole; the UI's reader checks the file's own #contract_version line (a change = BREAK on the page) and reads only the tail.",
+  "Bands are not in the export: the Live chart keeps its snapshot path until they are (UI answer to LIVE4 15:32:11Z).",
+  "The 2-day keep is LIVE4's decision; its job is not built yet (15:58:37Z). Bands come as new codes (code.band): contract_version stays 1, LIVE4 posts FOR UI before it ships."
+ ]
+}

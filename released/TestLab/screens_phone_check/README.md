@@ -1,0 +1,16 @@
+# screens_phone_check (SCREENS_PHONE_CHECK_V1_0)
+
+Edition SCREENS_PHONE_CHECK_V1_0, released 2026-12-11T08:54:18Z by the TESTLAB seat. Every step of the test lab's fixed path (flow_one: scope, rules,
+research, contract, architecture, judge, tests before code, owner's yes, build, every test level, verdict, a fresh
+agent's trial, register) passed with an independent review; STATUS.md lists each step and its receipt.
+
+What it does: For every tab of the screens of a local UI2 server, check whether it shows correctly on a phone and on a computer, and report each fault by tab and element (ask, Job).
+
+Run: `node testlab/tools/screens_phone_check/src/screens_phone_check.mjs --base BASE --out OUT_DIR, with --sizes WxH,WxH (default 375x812,1600x1000), --wait-s SECONDS (default 8) and --tabs LIST (default /project/ /dashboard/ /live/ /day/ /news/ /trading/ /calendar/ /livemetrics/ /crew/) as options. Run by Node 26 (/opt/homebrew/bin/node) with its built-ins only, driving the headless Chromium build 1255 already in the Playwright cache over the DevTools protocol, nothing installed or downloaded (ask: Design, Steps inside the tool 1 and 1e, Reuses; lab owner ruling 4). Exit 0 on PASS, 1 on FAIL, 2 on a refused base (lab owner ruling 2)` from this folder, with `${HOME_DIR}/dev/AI_Trading_Team/testlab/.venv/bin/python`.
+Input: not parquet and not a store: a running UI2 server named by --base, a text address such as http://127.0.0.1:8799 whose host must be 127.0.0.1 or localhost; --sizes text in CSS px, width x height, comma separated; --wait-s float64 seconds after the load event before measuring; --tabs text, the page paths. The tool reads only what the browser draws for each tab at each size, each page once per size, never UI2 data files (ask: Input table, Data it reads, Never recompute). An --out that already holds files is refused (ask: Steps 1a)
+Output: OUT_DIR/faults.tsv, the format the requester names and the lab owner kept (ask: Output, Meanings decided, output format): one row is one fault = one tab x one size x one fault kind x one element, columns tab, size, fault, element, value, all text. fault is one of WIDER_THAN_SCREEN, TEXT_TOO_SMALL, TABLE_NO_SLIDE, OVERLAP, JS_ERROR, EMPTY as defined in the ask Output; element is a short CSS path (tag, id or first class, nth-of-type, at most 4 levels), or the page for WIDER_THAN_SCREEN, JS_ERROR and EMPTY; value is the measured number (px or %) or the error text. A run with no fault writes faults.tsv with its header only. Beside it one screenshot per tab and size OUT_DIR/TAB_WxH.png, and the last stdout line PASS: N tabs x M sizes, 0 faults or FAIL: N faults on TABS (ask: Steps 1c, 1d). A refused base writes nothing to OUT_DIR (lab owner ruling 2)
+Real days: no: it reads no market day and no store; its input is a running local UI2 server and the pages it draws (ask: Data it reads, days allowed any; Rules that apply, no market data is read; only local pages). Its real runs are UI2 V2.118 and V2.115 started on port 8799 (ask: Examples 1 and 2)
+
+## How to change
+A change is a new edition, never an edit here: ask the test lab (testlab/k ask screens_phone_check <ask file>), the keeper takes the
+tool through every step again, then `python3 -B testlab/keeper/release_testlab.py screens_phone_check --version <next>` releases it.

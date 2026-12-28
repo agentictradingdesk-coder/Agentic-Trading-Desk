@@ -1,0 +1,147 @@
+# SHAPE_TENURE: the card (edition 1)
+
+Producer SHAPE_TENURE: 1,188 metrics in 6 settings (5 values and 1 count, each over the 198 inputs). Input: any producer's values; the input is a setting. Test inputs: the 8 that A1 makes. Status: defined, built and tested by the JUDGE lane, 4 Oct 2026 (PAPER F258, brief registers/BRIEF_SHAPES_V1.md); every OPEN choice is applied with its option A and listed for the JUDGE (part 3).
+
+## 1. Purpose and meaning
+
+**What it is.** How many minutes the input has stayed in the band it is in now. The bands are the thirds of the input's own base (the minute ends before the fire value: the day so far, or the last 2, 5, 15 or 60): low, middle or high by the share of the base strictly below a value. TENURE counts the base minute ends, newest first, whose value sits in the fire value's band, and stops at the first that does not. One whole number per coin (a coin input) or for the market (a market input), at each of the 1,440 minute ends of a day and at a moment the caller names; beside the plain value, a count: how many base points shaped the bands.
+
+**What it is used.** Is the input's level fresh or held: the number the shape word FRESH or HELD is cut.
+
+**How to read it.**
+- 0: the minute before was in another band (or empty): the band is fresh. 12: the 12 minute ends before were all in this band. Empty is never 0.
+- A windowed TENURE is at most its window (2, 5, 15 or 60).
+- An input that is mostly 0 sits in the low band most of the day: TENURE then counts the run of zeros, and a value above every base value starts a fresh high band at 0.
+- At a fire the fire value is the input's own read at the fire second (a fire-second input) or its last full minute (a minute-end input).
+
+**Who reads it.** Left out of this copy: which of our strategies and labels read these settings, and how. (The empty lines keep the line numbers that other documents name.)
+
+
+
+
+
+**The five decisions.** Left out of this copy: which setting helps with the entry, the side, fade or ride, the exit and the why. Every card has to say it for all five. (The empty lines keep the line numbers.)
+
+
+
+
+
+
+
+
+
+**The settings.**
+
+| Setting | Kind | Base | Value | Inputs | Metrics |
+|---|---|---|---|---|---|
+| S01 | value | the minute ends of D before the fire value | minutes the band held | 198 | ES.<input>__TENURE |
+| S02 | value | the 2 minute ends before it | the same, at most 2 | 198 | ES.<input>__TENURE_2m |
+| S03 | value | the 5 before it | at most 5 | 198 | ES.<input>__TENURE_5m |
+| S04 | value | the 15 before it | at most 15 | 198 | ES.<input>__TENURE_15m |
+| S05 | value | the 60 before it | at most 60 | 198 | ES.<input>__TENURE_60m |
+| S06 | count | as S01 | base points with a value | 198 | ES.<input>__tenure_min_n |
+
+Every TENURE row of REST_CLASSES_V1 (e4721f099c15a968, class shape, family TENURE) is in exactly one setting: 6 x 198 = 1,188. The inputs are listed in registers/SETTINGS_SHAPE_TENURE_V1.tsv: 8 are NOT FOUND, inputs with no producer: ef_range_300s, ef_range_300s_fix, mkt_breadth, mkt_breadth_n, mkt_mkt_funding, mkt_mkt_oi_n, mkt_mkt_spread, mkt_mkt_taker.
+
+**The scale and the limits.** Filled by the test run (T6).
+
+## 2. Inputs and outputs
+
+As SHAPE_BURST part 2: the day rows of D and D-1 of the input setting, and at a moment e the input producer's read at e (the fire value); the same 8 test inputs; the same 8 stamps (producer SHAPE_TENURE; as_of the minute end, or the fire value's own as_of at a read at e; known_at the latest known_at of the fire value and the base points with a value; max_staleness 60 s; stale only through a stale input reason). A value or a count is a whole number, or empty with its reason.
+- Beside, switched off: none (the B options of part 3 are described, not built).
+- Empty reasons: passed through from the input NO_ROSTER, NO_FILE, TRADES_HOLE, THIN_FEED, BAD_INPUT, ALL_COINS_EMPTY; the shape's own FEW_POINTS
+- Flags: the fire value's flags pass through, here A1's USDC_MISSING, DUPLICATE_ROW, NO_RATE_BASE, BAD_INPUT
+
+## 3. Where the information comes from, and how it is processed
+
+**Source.** As SHAPE_BURST: the input producer's day rows of D and D-1 and its read at e, each read once; the old code (shapes.py of words_frozen_20260912_v6) is never a source.
+
+**Processing.** Each line is a requirement; its ruling is in brackets. w is the window in minutes (2, 5, 15, 60).
+1. Per coin or market, as SLOPE rule 1.
+2. The fire value F and its moment tau, as BURST rule 2.
+3. F empty: every setting empty with F's reason and stale; no flag (as BURST rule 3).
+4. The base, as BURST rule 4: plain, the minute ends of D from 00:00 strictly before tau; windowed, the w minute ends before tau, those of D-1 read from its rows.
+5. The bands: over the n base points with a value, the share below of a value x is s(x) = the number of base values strictly below x, divided by n; the band is low when s(x) < 1/3, middle when 1/3 <= s(x) < 2/3, high when s(x) >= 2/3. Every base point is banded with these same edges, cut at the fire (OPEN B, OPEN K).
+6. The value: the number of base minute ends, counted from the latest one before tau backwards, whose value is in F's band; the first base minute end that is in another band, is empty or has no row stops the count; in minutes, one per minute end (OPEN E, OPEN U).
+7. n = 0: the value is empty FEW_POINTS, not stale.
+8. The count S06: n of the plain base (OPEN C).
+9. Flags: F's flags on every valued row; an empty row carries none. known_at: the latest known_at of F and the base points with a value (all of them cut the bands); an empty row: as_of.
+10. A value and a count are whole numbers; nothing is rounded.
+11. The day call: every setting at each of the 1,440 minute ends of D, as_of the minute end. The read at e: as BURST rule 13.
+12. The input's rows are read once per call; no clock, no randomness, no file written.
+
+**OPEN choices** (no record decides; A is applied, B is for the JUDGE):
+
+| Id | Choice | A (applied) | B |
+|---|---|---|---|
+| B | the bands | thirds by the share of the base strictly below (an input stuck at its lowest value is low) | thirds by the share at or below |
+| K | when the edges are cut | once, at the fire, for every base point | each point banded with the edges known at its own minute |
+| E | an empty point | stops the count (the band is not known to have held) | skipped |
+| U | what it counts, in what unit | minute ends, in minutes | seconds from the oldest minute end of the run to tau |
+| C | what the count counts | the plain base points with a value | the minute ends the count walked |
+| H, N | the base's last point; a window across 00:00 | as BURST A | as BURST B |
+| G | flags | as SLOPE A | as SLOPE B |
+
+## 4. Edge cases
+
+Each case is a small planted input and its exact answer (registers/EDGES_SHAPE_TENURE_V1.tsv holds them as data). The plant grammar, the day, m, the roster and the default input (ef_dl_liq_min_usd, A1 S12, a minute-end input) are SHAPE_SLOPE's (its part 4): 'mins:BTC:sell:a,b,c' gives the input a, b, c at m - 2, m - 1, m and 0 at every other minute end; a 'series' case gives the input's values straight to the shape (no A1 underneath, no other minute end has a row), said in its note. In the day call the fire value is the input at m.
+
+**Shared input cases** (N3: the producer uses no floor; its own edges are E2, E3 and E6, E7):
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| N1a | input empty NO_FILE | coin input ef_liq_long_60s; BTC's USDT file of D missing | every value and the count empty NO_FILE, not stale |
+| N1b | input empty TRADES_HOLE | coin input ef_liq_long_5s; BTC's trades stop 61 s before m | every setting empty TRADES_HOLE, stale |
+| N1c | input empty THIN_FEED | roster BTC, thin | empty THIN_FEED, stale |
+| N1d | input empty BAD_INPUT | coin input ef_liq_long_30s; a BTC row with no price at -4 | empty BAD_INPUT, not stale |
+| N1e | input empty ALL_COINS_EMPTY | BTC stopped, ETH thin | empty ALL_COINS_EMPTY, stale |
+| N1f | input empty NO_ROSTER | no roster file | empty NO_ROSTER |
+| N2 | input 0 | no rows | low band held all day: 720; 2; 5; 15; 60; count 720 |
+| N4 | across 00:00 | m 00:02; 9,000 at 23:58 and 23:59 of D-1, then 1000, 3000, 6000 | plain 0 (the day starts at 00:00); 2 m 0; 5 m 1; 15 m 4; 60 m 4; count 2 |
+| N5 | read at a fire | coin input ef_liq_long_60s; 1000 at m - 1, 3000 at m, 5,000 dollars at +20; fire at +30 | the fire value 8000: plain 2; 2 m 0; 5 m 1; 15 m 2; 60 m 2; count 721; known_at +20 |
+| N6 | too little history | m 00:00; the rows of D-1 not given | every value FEW_POINTS; count 0 |
+| N7 | some coins unseen | ETH stops at -61; BTC 1000, 3000, 3000 and ETH 0, 0, 3000 | 2 m 1: the market reads 3000 at m (ETH out), not 6000 |
+| N8 | arrives after e | mins 1000, 3000, 6000; a row stamped -10 received at +30 | plain 2; 2 m 0: unchanged |
+
+**The shape's own cases:**
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| E1 | the five bases | m 00:03; mins 10, 20, 30, 25 | plain 1; 2 m 1; 5 m 1; 15 m 3; 60 m 3 (the zeros of D-1 widen the base); count 3 |
+| E2 | the 1/3 edge | m 00:06; 60, 50, 40, 10, 20, 30 then 25 | plain 1: s(25) = 2/6 is middle |
+| E3 | the 2/3 edge | m 00:06; 10, 20, 30, 60, 40, 50 then 45 | plain 1: s(45) = 4/6 is high |
+| E4 | an empty point stops the count | series 0, 0, TRADES_HOLE, 0, 0, 0 | 2 in every window; count 4 |
+| E5 | above every base value | 1000 at m alone | 0 in every window; count 720 |
+| E6 | no base point | m 00:00 | plain FEW_POINTS, count 0; 2 m 2 (the zeros of D-1) |
+| E7 | one base point | m 00:01; mins 1000, 3000 | plain 0, count 1; 2 m 0 |
+| E8 | minute-end input at a fire | mins 1000, 3000, 6000; 9,000 dollars at +20; fire at +30 | the last full minute: plain 2; 2 m 0; count 720 |
+| E9 | known_at from the base | ef_liq_long_60s; 1,000 dollars at -50 received at -1, 2,000 at -20; fire at +30 | 2 m 1; known_at -1, not the fire value's -20 |
+| E10 | flags pass | USDC missing, no rate base, the row of m repeated (6000 at m) | plain 2 and count 720, both flagged DUPLICATE_ROW, NO_RATE_BASE, USDC_MISSING on BTC |
+| E11 | an older flag | the row of m - 2 repeated (2000 there) | plain 2, no flag |
+| E12 | last minute of D | m 23:59; mins 1000, 3000, 6000 | plain 2, count 1439 |
+| E13 | fire on a minute end | mins 1000, 3000, 6000; fire at +0 | plain 2: the two calls agree |
+| E14 | a full day | market input | 1,440 rows per setting |
+| E15 | a full day | coin input ef_liq_long_5s | 1,440 rows for BTC |
+| E16 | the day run stops at 00:00 | m 00:02, no rows | plain 2, count 2 (D-1 is not in the day base); 2 m 2; 5 m 5 |
+
+## 5. Test cases (run in the test step)
+
+| Test | What runs | Passes when |
+|---|---|---|
+| T1 Edge cases | each case planted as raw liquidation files (plant_A1_v1.py) and read through A1's day() and at(), or as a series, then through prod_SHAPE_TENURE_v1 (prove_SHAPE_TENURE_v1.py) | every setting the case is about gives its exact answer, flags and stated stamps |
+| T2 Two readings | each case through the independent reading (oracle_SHAPE_TENURE_v1.py, on the input reading of oracle_SHAPE_SLOPE_v1.py), checked by edges_check_shape_v1.py | it equals the hand answer |
+| T3 Real day | 17 Sep 2026: the 8 test inputs (A1's day rows of 17 and 16 Sep), every coin and the market, every setting at every minute end | every row equals the reading's own loop on the same rows |
+| T4 Stamps and empties | every row of T3 through stamp_rows | the 8 stamps filled; empty never 0; known_at never after as_of |
+| T5 Same bytes | day() run twice on the same rows | the same hash |
+| T6 Levels | from T3 | the scale per input written into part 1 (not run in edition 1) |
+| Breaks | one rule of the producer changed in memory (prove_SHAPE_TENURE_v1.py --break) | every break fails some case |
+
+**Results (the JUDGE lane, 4 Oct 2026, on the files of this edition; the tests begun at 22:26 UTC were stopped by a machine restart and run again in full at the second resume, 23:34 to 23:40 UTC):**
+- T2: edges_check_shape_v1.py --selftest: SELFTEST: ALL EXPECTATIONS HOLD; EDGES SHAPE_TENURE: 28 cases, 6 settings: PASS; edges_check_v14.py --selftest gives the same. The reading is oracle_SHAPE_TENURE_v2.py: edition 1's answer() word for word, with a faster real_day() for T3 (the day base kept as a count of each value).
+- T1: 28 cases planted and run through prod_SHAPE_TENURE_v1 (root judge_scratch/plants_SH_TENURE_r5): PASS in 14.2 s.
+- Breaks, each caught: B1 the band by the share at or below (rule 5): 15 failures; B2 the 1/3 edge taken as low (rule 5): 1 (E2); B3 the fire value counted as held (rule 6): 48; B4 the day run goes on into D-1 (rule 4): 1 (E16); B5 known_at of the fire value alone (rule 9): 1 (E9).
+- T3, 17 Sep 2026: the 8 test inputs from A1's day rows of 17 and 16 Sep (the rows file checked equal to A1's day() run again at the resume): 2,505,600 rows (5 values and the count) against the reading's own loop on the same rows: 0 differ. Not mostly 0: the market's long input (plain) holds its band 1 minute or more at 746 of 1,440 minute ends (693 at 0, 1 FEW_POINTS at 00:00, the longest 13); the coins' 60 s long input at 65,844 of 69,120 (3,228 at 0, 48 FEW_POINTS at 00:00, the longest 1,120, the middle 45). at(e) at 5 moments for one coin of each input, the fire value from A1's at(): 240 of 240 equal the reading.
+- T4: 2,505,600 rows stamped, 0 bad; the stamper refuses a value beside a reason and a known_at after as_of.
+- T5: day() twice gives the same hash for each of the 8 inputs.
+- Time: day() for the 8 inputs 5.9 s, 2,505,600 rows; a coin input with 48 coins 0.9 to 1.0 s.
+- T6: not run in edition 1.

@@ -1,0 +1,1 @@
+../../../../tools/tests/live_lock_test.sh

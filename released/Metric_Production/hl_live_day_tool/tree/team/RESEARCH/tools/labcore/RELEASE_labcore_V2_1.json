@@ -1,0 +1,158 @@
+{
+  "by": "BUILD2 (written for LAB1, owner of labcore; STRATEGY-143459, 144233)",
+  "files": {
+    "team/LAB3/LAB4/proposals/metric_traps/METRIC_TRAPS_V3.tsv": {
+      "role": "metric status/traps read by labcore.briefs (through metric_brief)",
+      "schema_sha16": "c03c1771724ced99",
+      "sha16": "b043c6b2c7536faf"
+    },
+    "team/LAB3/METRICS_V1.tsv": {
+      "role": "metric cards read by labcore.briefs (through metric_brief)",
+      "schema_sha16": "e3053554c78e0cda",
+      "sha16": "76b1f1137bf32fb0"
+    },
+    "team/LAB3/code/lab3/law.py": {
+      "role": "THE seal table read by labcore.gates.load_law",
+      "sha16": "2c3416051c342a54"
+    },
+    "team/RESEARCH/LEAD/skills/reading-metrics/scripts/metric_brief.py": {
+      "role": "metric brief rules called by labcore.briefs",
+      "sha16": "77d2f63edd3b07bf"
+    },
+    "team/RESEARCH/tools/freeze_judge/WINDOWS_V1.tsv": {
+      "role": "THE window table read by labcore.gates (BUILD / CHECK / BLIND)",
+      "schema_sha16": "a89a97ec67af40b0",
+      "sha16": "31f8898701705888"
+    },
+    "team/RESEARCH/tools/labcore/FUNCTIONS_V1.tsv": {
+      "role": "labcore registry (one row per public function, sha16 of its source)",
+      "schema_sha16": "6b891cb91cdb1561",
+      "sha16": "6b627a10942c8655"
+    },
+    "team/RESEARCH/tools/labcore/README.md": {
+      "role": "labcore contract text",
+      "sha16": "07339e7f2f3887fd"
+    },
+    "team/RESEARCH/tools/labcore/__init__.py": {
+      "role": "labcore module",
+      "sha16": "aa84aeb6a1797239"
+    },
+    "team/RESEARCH/tools/labcore/_rows.py": {
+      "role": "labcore module",
+      "sha16": "6a9894ef5405e5a5"
+    },
+    "team/RESEARCH/tools/labcore/briefs.py": {
+      "role": "labcore module",
+      "sha16": "b1ad0fd9168649d8"
+    },
+    "team/RESEARCH/tools/labcore/costs.py": {
+      "role": "labcore module",
+      "sha16": "fc2ae669d6e5d182"
+    },
+    "team/RESEARCH/tools/labcore/gates.py": {
+      "role": "labcore module",
+      "sha16": "8ab27f123097879d"
+    },
+    "team/RESEARCH/tools/labcore/ids.py": {
+      "role": "labcore module",
+      "sha16": "125206de9ef290f8"
+    },
+    "team/RESEARCH/tools/labcore/jobgate.py": {
+      "role": "labcore module",
+      "sha16": "afdd139291f92c29"
+    },
+    "team/RESEARCH/tools/labcore/lookahead.py": {
+      "role": "labcore module",
+      "sha16": "844c7c3aff7408e0"
+    },
+    "team/RESEARCH/tools/labcore/prices.py": {
+      "role": "labcore module",
+      "sha16": "fc4fb3a6fa304d15"
+    },
+    "team/RESEARCH/tools/labcore/release.py": {
+      "role": "labcore module",
+      "sha16": "1cfb72ae500dea81"
+    },
+    "team/RESEARCH/tools/labcore/settings.py": {
+      "role": "labcore module",
+      "sha16": "5ff377a0a5688d4b"
+    },
+    "team/RESEARCH/tools/labcore/stores.py": {
+      "role": "labcore module",
+      "sha16": "048ee7cfee92036e"
+    },
+    "team/RESEARCH/tools/labcore/tests/test_a04_v1.py": {
+      "role": "labcore test",
+      "sha16": "a80e7e4a1088874e"
+    },
+    "team/RESEARCH/tools/labcore/tests/test_labcore_review02_v1.py": {
+      "role": "labcore test",
+      "sha16": "6849af44b405a057"
+    },
+    "team/RESEARCH/tools/labcore/tests/test_labcore_v1.py": {
+      "role": "labcore test",
+      "sha16": "d999622ff7b794a0"
+    },
+    "team/RESEARCH/tools/labcore/tests/test_move_v1.py": {
+      "role": "labcore test",
+      "sha16": "98f5a4873fbc8c8e"
+    },
+    "team/RESEARCH/tools/labcore/tests/test_release_v1.py": {
+      "role": "labcore test",
+      "sha16": "dd3cffec9f3c9bfe"
+    },
+    "team/RESEARCH/tools/labcore/tests/test_skeptic02_v1.py": {
+      "role": "labcore test",
+      "sha16": "71d528ea7cca418c"
+    },
+    "team/RESEARCH/tools/labcore/tests/test_tick_stores.py": {
+      "role": "labcore test",
+      "sha16": "1a1741ab76b6bf23"
+    },
+    "team/RESEARCH/tools/labcore/tick_stores.py": {
+      "role": "labcore module",
+      "sha16": "e33e8471b871268f"
+    },
+    "team/RESEARCH/tools/labcore/times.py": {
+      "role": "labcore module",
+      "sha16": "4633d101604fe585"
+    },
+    "team/RESEARCH/tools/labcore/waves.py": {
+      "role": "labcore module",
+      "sha16": "f61b22c588ee6b9a"
+    }
+  },
+  "known_change_ahead": "labcore V3 = costs V3 (T04) + releases {RELEASE_context, RELEASE_profile, RELEASE_stamp} once frozen as JSON.",
+  "not_pinned_run_inputs": {
+    "BACKFILL_GATE.txt": "live state read by labcore.jobgate, never pinned",
+    "cost table": "named by each run settings (s.cost.table) and pinned by that run settings sha16; labcore.costs reads it",
+    "lab_days, research_days, tick stores": "data vintage of each run (its own input manifest), never certified by a library release",
+    "ledger, TRIES_TYPES_V1, OPENS_V1, LOOKS_V1": "run inputs and state of the CHECK authorization (labcore.gates); named per call"
+  },
+  "release": "V2_1",
+  "releases": {},
+  "rule": "FROZEN: any change to a pinned file is labcore V3. labcore.release.check(this file) runs at the start of every labcore use and refuses on any missing file, sha16 or schema difference, or another python / numpy (OX-SKEPTIC A04-02 rule 2).",
+  "run_with": "${HOME_DIR}/dev/venvs/analyst/bin/python3 (the framework python3.11 has numpy 2.4.6 and is refused)",
+  "runtime": {
+    "numpy": "2.2.6",
+    "python": "3.11.3"
+  },
+  "signoff": "SIGNOFF_V1: LAB1 rerun + outside approvals (A03 OX-CODE2, A04 OX-SKEPTIC) + STRATEGY row, on this manifest only",
+  "tests_result": "labcore/tests: 71 passed, 1 skipped, 1 warning in 0.87s (BUILD2, analyst venv)",
+  "tool": "labcore",
+  "unpinned_other_tools": {
+    "team/RESEARCH/tools/alarm_context/CTX_CATALOG_V1.tsv": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarm_context/alarm_context.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarm_context/context_blocks.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarm_profile/CTX_INPUTS_V1.tsv": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarm_profile/EPI_CATALOG_V1.tsv": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarm_profile/PROFILES_V1.tsv": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarm_profile/alarm_profile.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarm_profile/episode_blocks.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarm_stamp/alarm_stamp.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarms/a01_onset_v2.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/alarms/a02_climax_v3.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)",
+    "team/RESEARCH/tools/entry_card/heat_offer_v2.py": "another tool: pinned by its own release once it has one (STRATEGY-144233)"
+  },
+  "written_utc": "2026-10-23T14:49:40Z"
+}

@@ -1,0 +1,4 @@
+what must stay	why
+(a folder ends in a slash: everything in it stays, and so does every folder around it)	an example: /srv/photos/
+(a file is written with its whole path)	an example: /srv/letters/2019/contract.pdf
+(the start of a name covers every name that begins like it)	an example: /srv/months/sealed_

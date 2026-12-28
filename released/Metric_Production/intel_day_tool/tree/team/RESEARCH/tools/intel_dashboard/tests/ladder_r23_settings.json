@@ -1,0 +1,125 @@
+{
+ "readings": {
+  "LAD_L1": {
+   "code": "A6.S01",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "LAD_L2": {
+   "code": "A6.S03",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "LAD_L3": {
+   "code": "A6.S05",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "LAD_L5": {
+   "code": "A6.S07",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "LAD_U1": {
+   "code": "A6.S09",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "LAD_U2": {
+   "code": "A6.S11",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "LAD_U3": {
+   "code": "A6.S13",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "LAD_U5": {
+   "code": "A6.S15",
+   "how": "last",
+   "band": false,
+   "unit": "usd"
+  },
+  "LAD_PLACED": {
+   "code": "A6.S17",
+   "how": "last",
+   "band": false,
+   "unit": "share"
+  }
+ },
+ "hour_readings": {
+  "LAD_L1_H": {
+   "code": "A6.S01",
+   "unit": "usd"
+  },
+  "LAD_L2_H": {
+   "code": "A6.S03",
+   "unit": "usd"
+  },
+  "LAD_L3_H": {
+   "code": "A6.S05",
+   "unit": "usd"
+  },
+  "LAD_L5_H": {
+   "code": "A6.S07",
+   "unit": "usd"
+  },
+  "LAD_U1_H": {
+   "code": "A6.S09",
+   "unit": "usd"
+  },
+  "LAD_U2_H": {
+   "code": "A6.S11",
+   "unit": "usd"
+  },
+  "LAD_U3_H": {
+   "code": "A6.S13",
+   "unit": "usd"
+  },
+  "LAD_U5_H": {
+   "code": "A6.S15",
+   "unit": "usd"
+  }
+ },
+ "ladder": {
+  "pct": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "down": [
+   "LAD_L1",
+   "LAD_L2",
+   "LAD_L3",
+   "LAD_L5"
+  ],
+  "up": [
+   "LAD_U1",
+   "LAD_U2",
+   "LAD_U3",
+   "LAD_U5"
+  ],
+  "down_h": [
+   "LAD_L1_H",
+   "LAD_L2_H",
+   "LAD_L3_H",
+   "LAD_L5_H"
+  ],
+  "up_h": [
+   "LAD_U1_H",
+   "LAD_U2_H",
+   "LAD_U3_H",
+   "LAD_U5_H"
+  ],
+  "about": "A6 liquidation ladder (producer card A6 V4, NOT reviewed): estimated long $ a fall of 1/2/3/5% would force-close (down) and short $ a rise would (up), cumulative, Binance; an estimate, not a count"
+ }
+}

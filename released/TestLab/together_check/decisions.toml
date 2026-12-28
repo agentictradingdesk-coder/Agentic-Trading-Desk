@@ -1,0 +1,52 @@
+[[decision]]
+what = 'what an event is'
+value = 'a stream is given as COL>=LEVEL, COL<=LEVEL, or a bare COL. With a level, an event is every minute where the named reading is at or above the level (or at or below it). A bare COL is a boolean or 0/1 column as stored, where true or 1 is an event. --a and --b take a comma list of these. The level is the caller choice, as the window and lag are; the tool picks no level, quantile or reading itself (lab owner ruling 1 item 1, testlab/rulings/together_check_1.md; ECA standard method, Donges et al 2016; lab precedent rule_sweep D1)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+
+[[decision]]
+what = 'which rate is the coincidence rate'
+value = 'a rate returned by pyunicorn EventSeries.event_coincidence_analysis for taumax = window and lag = lag (research row outside); the wrapper computes no rate of its own. Which of its two rates (trigger or precursor) the ask means by A follow B is not chosen here: it is open for the judge (ARCHITECTURE.md section 19)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: Build the event coincidence check. Question: do events of stream A follow events of stream B within a window more often than chance? Event coincidence analysis with pyunicorn EventSeries (window and lag from the caller), against a null that keeps the bursts (shift whole waves in time, or shuffle within the same hour of day), not the Poisson null. Output: one row per pair, window and lag with the coincidence rate, the null rate and its spread, and the share of null draws at or beyond.'
+
+[[decision]]
+what = 'what a pair is when the table holds several coins'
+value = 'the tool does not choose: the caller must give --pairing, with no default. same_coin pairs stream A and stream B of the same coin only; every_coin_pair pairs stream A of each coin with stream B of each coin, on the minutes both coins have. Which A column goes with which B column is not chosen here: it is open for the judge (ARCHITECTURE.md section 19). The ask names no pairing, so it is the caller choice, as the readings, window and lag are'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: disallowed day stops the run with an error. Generic: any coins, any readings named by the caller. Where a return after'
+
+[[decision]]
+what = 'how the minutes of a coin form one series, and what a minute missing from the table does'
+value = 'the tool does not choose: the caller must give --gaps, with no default. stretch makes each run of back-to-back minutes its own series, so no window and no null shift reaches across a missing minute or joins two days that are not next to each other; fill makes one series per coin from its first to its last minute, a missing minute counted as no event. The ask names no gap rule, so it is the caller choice, as window and lag are'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: Build the event coincidence check. Question: do events of stream A follow events of stream B within a window more often than chance? Event coincidence analysis with pyunicorn EventSeries (window and lag from the caller), against a null that keeps the bursts (shift whole waves in time, or shuffle within the same hour of day), not the Poisson null. Output: one row per pair, window and lag with the coincidence rate, the null rate and its spread, and the share of null draws at or beyond.'
+
+[[decision]]
+what = 'the null that keeps the bursts'
+value = 'the caller picks it with --null: shift moves the whole A series by one random whole-minute offset, so every wave keeps its shape (what happens to the minutes pushed past the end of the series is not chosen here: it is open for the judge, ARCHITECTURE.md section 19); hour moves each A event to a random minute of the same series with the same UTC hour of day; B is never moved; --draws draws from a generator seeded with --seed'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: Build the event coincidence check. Question: do events of stream A follow events of stream B within a window more often than chance? Event coincidence analysis with pyunicorn EventSeries (window and lag from the caller), against a null that keeps the bursts (shift whole waves in time, or shuffle within the same hour of day), not the Poisson null. Output: one row per pair, window and lag with the coincidence rate, the null rate and its spread, and the share of null draws at or beyond.'
+
+[[decision]]
+what = 'null rate, its spread and the share at or beyond'
+value = 'null_rate = the mean of the draws rates, null_spread = their sample standard deviation (ddof 1, empty for one draw), share_at_or_beyond = the number of draws with a rate at or above the coincidence rate divided by the draws'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: Build the event coincidence check. Question: do events of stream A follow events of stream B within a window more often than chance? Event coincidence analysis with pyunicorn EventSeries (window and lag from the caller), against a null that keeps the bursts (shift whole waves in time, or shuffle within the same hour of day), not the Poisson null. Output: one row per pair, window and lag with the coincidence rate, the null rate and its spread, and the share of null draws at or beyond.'
+
+[[decision]]
+what = 'a disallowed day'
+value = 'any coin-day of the input the guard does not allow, or any time on or after 2026-06-01 UTC, stops the run with an error before any event is used: no together.parquet, receipt FAIL'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: only the 116 allowed coin-days Oct 2025 - Mar 2026, look-back and look-forward included; nothing from 1 Jun 2026 on; a'
+
+[[decision]]
+what = 'return after costs'
+value = 'not worked out: the events are taken as the caller names them, as stored in the table; this check needs no return after costs'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: disallowed day stops the run with an error. Generic: any coins, any readings named by the caller. Where a return after'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = rows of together.parquet, n_pass = rows with a coincidence rate, n_fail = n_cases - n_pass; PASS when every coin-day was allowed and together.parquet was written, else FAIL; pass_line = every pair, window and lag given a row and every coin-day allowed by the guard, pass_line_utc = started_utc'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: plus one receipt in the lab's shape (testlab/tools/receipt). Keep it small."

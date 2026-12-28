@@ -1,0 +1,15 @@
+# This project's own soft words, added to tools/soft_words.txt (team.toml: question.soft_words_extra).
+# This team's own soft words, one per line: words that hide a number or a choice in your business.
+# Everybody in a market uses these, and everybody means something else by them: over which time, by how much, compared with what?
+price
+drop
+fall
+back
+bounce
+rally
+spike
+crash
+dip
+trend
+breakout
+reversal

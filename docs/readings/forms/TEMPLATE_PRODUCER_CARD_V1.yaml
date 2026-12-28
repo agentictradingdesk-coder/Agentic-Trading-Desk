@@ -1,0 +1,56 @@
+# TEMPLATE OF A BUILD PRODUCER CARD (EDGE1, 18 Oct 2026; BUILD_DEFINITION_WORKPACKAGES_V2). One per new producer = one X1 group file.
+# Copy to team/RAWCHECK/notes/BUILD/<PRODUCER>/PRODUCER_<PRODUCER>_V1.yaml and run rawcheck.build_register on it (0 problems writes
+# .agent.jsonl and .md). --index then checks across cards: every metric card listed here, names unique, seconds within compute_s.
+kind: build_producer
+producer: COST                     # (checked)
+owner: SEAT                        # the drafter seat
+status:
+  drafter: SEAT
+  reviewer: OTHER_SEAT
+  edition: 1
+  signed: false
+means: what the group holds, one line
+metrics:                           # every metric card of this producer (checked by --index both ways)
+  - id: K1
+    card: COST/K1_V1
+    names: [S01, S02, S03]         # the S numbers this card owns; S numbers are given here, in item order
+inputs:                            # the union of the metric cards' inputs, same keys as a metric card's inputs (checked)
+  - kind: reader
+    ref: prod_reader_book_ticker_v2
+    exists: true
+    stream: book_ticker
+    rule_in_force: see the metric cards
+    stale_rule: see the metric cards
+    days: D and the CARRY of D-1
+raw_check: >-
+  per day, before writing: the reader's rows against the year's own reading of the same stream (C13 for trades, B1, D2, D3), the
+  named counts and sums that must be equal, and what refuses the day (ADDON_ARCHITECTURE_V4 section 6)
+output:
+  file: X1/day=<D>/COST.parquet    # (checked)
+  names: [S01, S02, S03]
+  rows_per_day: coins x 1,440 x names (+ MARKET rows if any)
+  disk_mb_per_day: 5
+stamps:
+  row: [as_of_us, known_at_us, stale, empty_reason, flags]
+  file: [producer code sha16s, every input file and its sha16 (MANIFEST_X1 and SEAL_X1_<D>_<GROUP>), max_staleness per name]
+dependencies: none                 # other add-on groups read (day order), the CARRY of D-1, windows read from earlier X1 days
+implementation:
+  how: one process; inputs loaded once (ADDON_ARCHITECTURE_V4 section 9); kernels; one write through addon_write_v1
+  memory_mb: 1500
+speed:                             # seconds per day, all coins, on the Mac mini (targets; the bench measures; budget: the owner's)
+  budget_share_s: 12
+  reader_s: 6
+  compute_s: 4                     # >= the sum of the metric cards' seconds_share (checked by --index)
+  write_s: 2
+tests:                             # day_build --install needs all five PASS
+  T1: unit tests of every metric (planted rows, exact answers, mutants)
+  T2: the day check (schema, sort, row count, stamps, known_at <= as_of, empty reasons)
+  T3: the real check at the cards' points (the tester's recompute)
+  T4: the meaning check pass lines
+  T5: the speed and memory bench within budget_share_s
+install_line: INSTALL PASS COST <edition> <sha16> T1 PASS T2 PASS T3 PASS T4 PASS T5 PASS jobs <ids>
+arch_doc: ARCH_COST_V1.md
+code:
+  sandbox: team/BED/seats/<SEAT>/addon/prod_COST_v1.py
+  l0: testbed/value_audit/code/prod_COST_v1.py      # (checked: layer 0, placed by the JUDGE)
+  tests: testbed/value_audit/code/tests/test_prod_COST_v1.py

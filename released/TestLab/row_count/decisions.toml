@@ -1,0 +1,34 @@
+[[decision]]
+what = 'inputs: one parquet table and the name of one of its columns, both as arguments'
+value = '--table TABLE.parquet --column NAME --out OUT_DIR'
+source = 'ask: (testlab/tools/receipt) with the total. It reads no real day. Generic: any table, any column. Keep it very small.'
+
+[[decision]]
+what = 'a missing value (null) in the column'
+value = 'one group of its own, with its row count'
+source = "ask: hold it (a missing value counts as its own group), sorted by the value; and one receipt in the lab's receipt shape"
+
+[[decision]]
+what = 'sort of counts.parquet'
+value = 'ascending by the value, the null row last (pyarrow sort_by default)'
+source = "ask: hold it (a missing value counts as its own group), sorted by the value; and one receipt in the lab's receipt shape"
+
+[[decision]]
+what = 'how rows are counted'
+value = 'pyarrow Table.group_by(column).aggregate count_all, reading only the one column'
+source = 'ask: (testlab/tools/receipt) with the total. It reads no real day. Generic: any table, any column. Keep it very small.'
+
+[[decision]]
+what = 'receipt counts'
+value = 'n_cases = input rows (the total), n_pass = sum of n_rows, n_fail = n_cases - n_pass, result PASS when n_fail is 0'
+source = 'ask: (testlab/tools/receipt) with the total. It reads no real day. Generic: any table, any column. Keep it very small.'
+
+[[decision]]
+what = 'receipt pass_line and pass_line_utc (the receipt tool refuses empty text)'
+value = "pass_line = 'n_pass = n_cases', pass_line_utc = started_utc"
+source = "ask: hold it (a missing value counts as its own group), sorted by the value; and one receipt in the lab's receipt shape"
+
+[[decision]]
+what = 'where the draft and the receipt are written'
+value = 'OUT_DIR, beside counts.parquet'
+source = 'ask: (testlab/tools/receipt) with the total. It reads no real day. Generic: any table, any column. Keep it very small.'

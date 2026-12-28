@@ -1,0 +1,49 @@
+[[decision]]
+what = 'what makes a midnight gap'
+value = 'a kind == start row in D feed-day gap files book0..book3 gives depth rows (book_snapshot_25 and quotes); only on a day with start rows, D-1 hour-23 trade and bookTicker rows with recv_wall_ns at or after D 00:00:00Z give trades and book_ticker rows'
+source = "ask: | What makes a midnight gap | a 'start' row in D's feed-day gap files (depth groups), and D-1 hour 23 rows received after D 00:00 (trades, book_ticker), only on a day with start rows | the old tool's two measures; the request's recommendation | ruling: testlab/rulings/midnight_gap_check_3.md"
+
+[[decision]]
+what = 'a coin with no start row on a gap day'
+value = 'no depth row for that coin; the live book files are never read'
+source = 'ask: | A coin with no start row on a gap day | no depth row for it (never the live-file fallback) | request, "What exists": the fallback gives false gaps | ruling: testlab/rulings/midnight_gap_check_3.md'
+
+[[decision]]
+what = 'which rows count as KNOWN'
+value = 'a gap row is KNOWN when (day, feed_group) or (day, ALL) is in the known-gaps parquet given by --known, else NEW; NO_GAP and NOT_CHECKED rows keep their status'
+source = 'ask: 6. Status of each row from the known-gaps list: (day, feed_group) or (day, ALL) on it -> KNOWN, else NEW; NO_GAP and NOT_CHECKED stay as they are. | ruling: testlab/rulings/midnight_gap_check_3.md'
+
+[[decision]]
+what = 'the D-1 tar missing or its drive not mounted'
+value = 'one row per group (trades, book_ticker) with status NOT_CHECKED and the reason in source, exit 0'
+source = 'ask: | The tar not on a mounted drive | NOT_CHECKED rows with the reason, exit code 0; the morning check writes "not checked" | the request ("a day without a file is not checked, never no gap") | ruling: testlab/rulings/midnight_gap_check_3.md'
+
+[[decision]]
+what = 'which feed-day job belongs to D'
+value = 'the last "feedday J<n> OK" line of D build LOG.txt; none: the job folder whose book0 holds feedbook_D_gaps.tsv; none: refused "no feed-day job found for D"'
+source = "ask: 2. Find the feed-day job: the last \"feedday J(n) OK\" line of D's build LOG.txt; none -> the job folder whose book0 holds | ruling: testlab/rulings/midnight_gap_check_3.md"
+
+[[decision]]
+what = 'a day that is not built'
+value = 'no NOTES_ROOT/built/BUILT_D.ok: refused before any output, "D not built: no BUILT_D.ok; its midnight gaps are not checked yet", exit 2'
+source = 'ask: 1. Read the marker: no BUILT file for D -> REFUSED "D not built: no BUILT_D.ok; its midnight gaps are not checked yet". | ruling: testlab/rulings/midnight_gap_check_3.md'
+
+[[decision]]
+what = 'the late rows window and count (trades, book_ticker)'
+value = 'per coin: rows_missing = D-1 hour-23 rows with recv_wall_ns >= D 00:00:00Z; window from D 00:00 to the last such receipt; read only from members sealed/day=D-1/{trade,bookTicker}/hour=23* of D-1 tar, extracted to a scratch folder that is removed'
+source = 'ask: 5. Start rows -> per coin two rows (book_snapshot_25 and quotes) with the window [from_us, to_us); then extract only | ruling: testlab/rulings/midnight_gap_check_3.md'
+
+[[decision]]
+what = 'where the output goes and a second run'
+value = 'OUT/MIDNIGHT_D.parquet, one file per day; a second run of the same day writes a new file only if the content differs'
+source = 'ask: | Where the output goes | ops/baker/midnight/MIDNIGHT_D.parquet, one file per day; a second run of the same day writes a new file only if the content differs | lab owner (R15b: written once) | ruling: testlab/rulings/midnight_gap_check_3.md'
+
+[[decision]]
+what = 'the depth gap window'
+value = 'from_us, to_us and seconds of each start row as written in the gap file, never re-measured from the live book files'
+source = "ask: - The book's cold-start window: read the feed day's own 'start' rows (from_us, to_us) as written; never re-measure it from the | ruling: testlab/rulings/midnight_gap_check_3.md"
+
+[[decision]]
+what = 'a day with no start row'
+value = 'one row: day D, feed_group ALL, coin ALL, empty window, seconds 0, status NO_GAP, source the four gap files'
+source = 'ask: 4. No start row -> one row: day, ALL, ALL, empty window, 0 s, status NO_GAP, source = the four files. | ruling: testlab/rulings/midnight_gap_check_3.md'

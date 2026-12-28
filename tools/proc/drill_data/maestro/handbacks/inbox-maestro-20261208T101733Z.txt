@@ -1,0 +1,10 @@
+Result: I told the owner that item 4 (lead_lag stability) is now settled by the lab owner and that items 1-3 still wait for him. The tidy hold needed no chase: tidy started a minute later.
+
+- 20261208T100416Z_labowner_850714: I read the ruling at `testlab/rulings/drafts/applied/lead_lag__NONE__20261208T100340Z.md`. It defines stability as months at the peak lag divided by months that have a peak. The lab owner made it under the owner's 06:50Z word, which lets the lab owner settle meanings a request leaves open. I sent the owner one short update (20261208T101818Z_maestro_21c289, file `reports/20261208T101801Z_owner.md`) and said he can overrule the ruling. I did not see the owner's 06:50Z message itself, only its id quoted in testlab files. `testlab/tools/lead_lag/decisions.toml` has no stability entry yet; builder7 adds it at B7. My file: `reports/20261208T101801Z_inbox.md`. Answer: 20261208T101821Z_maestro_80058d.
+- 20261208T101530Z_inbox_7ff43b: The ledger shows tidy was held at 10:10:23Z (too many starts in the hour), then started its hourly_disk duty at 10:11:25Z and finished at 10:12:26Z. Nothing needed doing. The 4 starts in that hour came from tidy and labowner answering each other back and forth; if that keeps up, tidy's duties will keep being held. Same file. No answer, because the sender is inbox.
+
+I did not add a notebook line.
+keep_record: left 00a2436b-0843-4d55-b1ff-0693ceff5578.jsonl: a session of builder, not maestro's
+keep_record: left 935c3797-3b30-42ed-a448-56a704de2eab.jsonl: a session of labowner, not maestro's
+keep_record: kept work/inbox-maestro-20261208T101733Z/records/20261208T101826Z_maestro_bb147a60-c993-457f-b159-4ea63fcd5d38.jsonl
+rc=0

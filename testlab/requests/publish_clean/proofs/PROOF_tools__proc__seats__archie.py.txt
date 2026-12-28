@@ -1,0 +1,58 @@
+live file: tools/proc/seats/archie.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/seats/archie.py	2026-12-09 09:42:11
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__seats__archie.py	2026-12-09 14:30:45
+@@ -1,6 +1,5 @@
+ """Archie's checks for the procedure keeper (lab owner, TESTLAB seat, 8 Dec 2026). The shared checks R1-R5 and the fix
+-are in crew_common.py; the meaning of each: docs/procedures/CREW_PROCEDURES.md."""
++are in crew_common.py; the meaning of each: docs/procedures/CREW_PROCEDURES.md."""
+ import datetime
+ import glob
+ import importlib.util
+@@ -27,9 +26,7 @@
+                  fix="python3 tools/check_close.py work/<study>, then python3 tools/lessons.py add work/<study>")
+ 
+ 
+-TASK = """Lessons batch (07:12:56Z: every time there is a new learning
++TASK = """Lessons batch (the learnings from all agents' notebooks, curated, tested and added by topic; every time there is a new learning,
+ not at night). Procedure: docs/procedures/ARCHIE_PROCEDURES.md. The keeper has already swept the notebooks: D = {d}
+ (CANDIDATES.tsv: the new or changed notebook entries, and the new incident files, keeper cases and guard refusals, column
+ kind; SWEEP.json). Do NOT run the sweep yourself. An incident or a case file can be its own evidence (it is not a notebook);
+@@ -39,7 +36,7 @@
+    tab-separated, header first: cand_id, decision, topic, wrong, rule, evidence_file, evidence_line, member, date, why,
+    applies_to, repeat_of
+    decision: LESSON (a rule another agent should follow), REPEAT (a rule a topic page already has was broken AGAIN: put
+- the page row's id in repeat_of, and in wrong what happened this time), NOTEBOOK ONLY (the seat's own
++   the page row's id in repeat_of, and in wrong what happened this time), NOTEBOOK ONLY (the seat's own
+    names, paths, state), SET-UP (a fault of the team's set-up: sandbox, keeper, permissions; the lab owner fixes it),
+    DUPLICATE (a page row says it and this is the same time, not a new one: name the id in why).
+    Before you write LESSON, grep the six topic pages (docs/*_LESSONS.md) for the rule: there already and this is a later,
+@@ -72,7 +69,7 @@
+ 
+ 
+ def a2_lessons_batch(c):
+- """9 Dec 2026: every hour, the open batch of notebook
++    """9 Dec 2026: every hour, the open batch of notebook
+     entries goes on (curated by Archie, then tested, filed, notes sent); with no open batch, a new sweep of every notebook,
+     and a batch when it finds new or changed entries."""
+     import json
+@@ -154,7 +151,7 @@
+     return True, f"started {prog} {d} (pid {p.pid}); log {d}/FINISH.log"
+ 
+ 
+-CLEANUP_TASK = """Weekly clean-up of the six topic pages. Procedure:
++CLEANUP_TASK = """Weekly clean-up of the six topic pages. Procedure:
+ docs/procedures/ARCHIE_PROCEDURES.md. The keeper has already made the audit: D = {d} (AUDIT.tsv: SAME = rows that say the same
+ thing, GONE = a row whose evidence file is no longer there, BROKEN = a rule broken twice or more). Do NOT run the audit yourself.
+ Read D/AUDIT.tsv, open the rows on docs/*_LESSONS.md and the files they name, and write D/DECIDED.tsv whole with the Write tool,
+@@ -176,7 +173,7 @@
+ 
+ 
+ def a3_weekly_cleanup(c):
+- """9 Dec 2026: on Sundays the keeper audits the six
++    """9 Dec 2026: on Sundays the keeper audits the six
+     topic pages (tools/archie/pages.py audit); Archie decides each item; pages.py apply (a fresh agent checks each merge and
+     retirement) closes it. An open clean-up goes on every hour until it is closed."""
+     import subprocess

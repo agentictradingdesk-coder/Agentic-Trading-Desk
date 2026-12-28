@@ -1,0 +1,5 @@
+Bitcoin, 2,810 trades: wins 54.8 of 100, a win is 1.01 in 100, a loss 0.99. It must win 49 of 100 without costs, 59 with them. On average +0.108, after costs -0.092. Losses of more than 3 in 100: 64, the worst -20.9
+Ether, 4,098 trades: wins 54.2 of 100, a win is 1.10 in 100, a loss 1.13. It must win 51 of 100 without costs, 60 with them. On average +0.075, after costs -0.125. Losses of more than 3 in 100: 136, the worst -15.1
+Solana, 4,381 trades: wins 51.6 of 100, a win is 1.33 in 100, a loss 1.24. It must win 48 of 100 without costs, 56 with them. On average +0.087, after costs -0.113. Losses of more than 3 in 100: 178, the worst -12.0
+Zcash, 3,979 trades: wins 54.7 of 100, a win is 1.17 in 100, a loss 1.21. It must win 51 of 100 without costs, 59 with them. On average +0.091, after costs -0.109. Losses of more than 3 in 100: 133, the worst -36.7
+the companies, 3,837 trades: wins 48.7 of 100, a win is 2.06 in 100, a loss 2.28. It must win 53 of 100 without costs, 55 with them. On average -0.169, after costs -0.269. Losses of more than 3 in 100: 551, the worst -25.3

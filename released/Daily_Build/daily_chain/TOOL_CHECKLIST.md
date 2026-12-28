@@ -1,0 +1,12 @@
+# TOOL_CHECKLIST: daily_chain (Daily_Build V1.0), research-tool-design V4.15
+- [x] H1-H3 one home; 166 copies from VENDOR_PLAN.tsv -> VENDOR.tsv; no patch (PATCHES_V1.json empty)
+- [x] H4 one settings file per machine; every key in SETTINGS_EXAMPLE.env; unknown keys refused
+- [x] H5 dependency map: the closure (proposals/release_all_v1/CLOSURE_V1_004904.tsv), the pins in daily_chain.sh, TOOLS_R1.tsv
+- [x] H6 `check`: pins, the 12 installs, the kit's check, the path scan, the data folders, OUT
+- [x] H7 isolation in every Python process; FORBID the dev trees and GitHub; the chain's data allowed by name
+- [x] H9 path scan; PATH_ALLOW.tsv written by bin/make_dc_allow_v1.py, each line with its reason
+- [x] H10 units: every copy's tests + this home's 17 checks, from the home (J20264785)
+- [x] H11 one command per use (check, units, tick, supervise, dry); run folders in OUT
+- [x] H13 README, SCOPE, ARCHITECTURE, REQUIREMENTS, CHANGELOG, this checklist
+- [ ] H10/H20/H21 the proof from the install (check, units, dry, the A/B), install, current, GitHub: RUN_PROOF.md, BASELINE.tsv
+- [ ] the LaunchAgent pointed at current (the owner)

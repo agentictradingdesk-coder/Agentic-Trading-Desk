@@ -1,0 +1,16 @@
+{
+ "claude_glob": "${HOME_DIR}/Library/Application Support/Claude/claude-code/*/*/claude.app/Contents/MacOS/claude",
+ "release_root": "${HOME_DIR}/volat_release",
+ "data_roots": ["${DATA_DRIVE}/research/current", "${HOME_DIR}/volat_store"],
+ "desk_roots": ["${HOME_DIR}/Documents/Clean_repo_V2"],
+ "plugin_dirs": ["${HOME_DIR}/Documents/Clean_repo_V2/plugin"],
+ "work_root": "${DATA_DRIVE}/ui_chat",
+ "port": 8764,
+ "ui_origin": "http://127.0.0.1:8762",
+ "model": "opus",
+ "day_from": "20250901",
+ "day_to": "20260930",
+ "turn_max_s": 900,
+ "idle_s": 1800,
+ "recent_chats": 8
+}

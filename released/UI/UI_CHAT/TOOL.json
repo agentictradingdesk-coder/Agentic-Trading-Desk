@@ -1,0 +1,15 @@
+{
+ "tool": "UI_CHAT",
+ "edition": "V1_3",
+ "status": "TEST, not reviewed; proven by its own tests (43) with a fake claude; owner UI; reviewers LIVE4 and STRATEGY proposed",
+ "answers": "the chat runner behind UI2's Chat tab: the owner asks about the data in words; Claude Code on his own login answers, read-only (writes only in its work folder and the desk folder Clean_repo_V2)",
+ "use_when": ["the Chat tab of UI2 needs its runner", "you change what the chat may read, run or write, the data window or the model"],
+ "not_for": {"research answers for a seat": "the lab tools and the Strategy tools", "computing, trading, jobs": "the producers, the Alarm and Strategy tools"},
+ "paths": {"release": "${HOME_DIR}/volat_release/UI/UI_CHAT/current", "github": "${HOME_DIR}/Documents/GitHub/Trading/UI/UI_CHAT", "dev": "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/UI_CHAT", "settings": "settings/uc_settings.json", "work": "${DATA_DRIVE}/ui_chat"},
+ "launch": "started by UI2's reader (u2_readers/chat_state.py) with python3 -B code/uc_runner.py --serve settings/uc_settings.json; ends after idle_s without an ask",
+ "commands": {
+  "units": {"usage": "bash uc.sh units", "does": "the 43 tests, seconds", "writes": "a temp folder"},
+  "serve": {"usage": "python3 -B code/uc_runner.py --serve settings/uc_settings.json", "does": "the runner on 127.0.0.1:port", "writes": "work_root: chats, policy, state.json, chat.asked"}
+ },
+ "outputs": [{"file": "<work_root>/chats/<id>/events.jsonl", "is": "one event per line, numbered n; k = user, start, text, tool, tool_done, done, error"}, {"file": "<work_root>/chats/<id>/meta.json", "is": "id, title, created, updated, session, turns"}, {"file": "<work_root>/state.json", "is": "port, token, pid, started (mode 600)"}]
+}

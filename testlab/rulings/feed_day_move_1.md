@@ -1,0 +1,5 @@
+By the lab owner (TESTLAB), 8 Dec 2026 07:47Z. Source: .
+
+Question (tester3, R0): READ_BACK.md could not be written, and ASK.md showed the answers of examples 1 and 2.
+Decision: both were faults of the lab, not of the request. Fixed at 07:42-07:47Z: testers may now write testlab/tools/<tool>/READ_BACK.md (team.toml), and the keeper now hides every answer line, the "Worked by" lines and the acceptance section from the fresh reader (keeper.py hide_for_reader); this ask was hidden again. A reader who has seen the answers is no longer fresh, so the fresh reading goes to tester4, who has not opened this tool; the tester's later steps stay with tester4.
+What to do (tester4): read ASK.md only (not .keeper, not testlab/asks), work each example's expected output from the request, the design and the real files named, write READ_BACK.md (one "### Example N: <title>" section per example, each with "- Expected:" and "- Worked by:"), then testlab/k check. A question about the request: testlab/k blocked "pack: <question>".

@@ -1,0 +1,21 @@
+# METRICS.tsv (Live/paper_trading V1.0, a LIVE4 helper, 1 Nov 2026): THE METRIC REGISTRY, one row per tradable live metric (code/pt_l0_metrics.py).
+# A new metric = one row (REGISTER.tsv P01). Every row is checked at start against its part's index.json readings (refused: NOT_IN_READINGS).
+# Codes, parts, steps and units from the live layer's DATA_DICTIONARY.tsv (Live/live_layer V1.2.2) and code/livelayer_v1_alarms_v4.py METRIC_CODES;
+# checked against a sealed day the live layer wrote (its equality run, day 20261025: every code below is in its part's readings).
+code	part	field	unit	step	notes
+PRICE.px	PRICE	px	price	3	the 3 s bin close as used (px3s_v2); as a metric it is known at te + KNOWN_LAG_US (ARCHITECTURE.md A3; corrected in V2_0)
+A1.S01	A1	v	USD	5	long liquidations (side sell) in the 5 s step, whole dollars; CLOCK 5 s
+A1.S02	A1	v	USD	5	short liquidations (side buy) in the 5 s step, whole dollars; CLOCK 5 s
+NAUTILUS.S01	IND_LIVE	v	price	60	SMA 20 of the 1 min close; CLOCK 60 s
+NAUTILUS.S02	IND_LIVE	v	price	60	EMA 20 of the 1 min close; CLOCK 60 s
+NAUTILUS.S09	IND_LIVE	v	price	60	VWAP of the typical price from the 00:00 candle; CLOCK 60 s
+C0	METRICS_LIVE	v	swings	event	C0 S_up at each fed sweep (alarms METRIC_CODES)
+A01.S.side+1	METRICS_LIVE	v	USD	event	A01 f60, the 60 s forced sum, side +1
+A01.S.side-1	METRICS_LIVE	v	USD	event	A01 f60, the 60 s forced sum, side -1
+A01.bar.side+1	METRICS_LIVE	v	USD	event	A01 bar, the 6 h p99.9 line (floor 20,000), side +1
+A01.bar.side-1	METRICS_LIVE	v	USD	event	A01 bar, the 6 h p99.9 line (floor 20,000), side -1
+A02.f15.side+1	METRICS_LIVE	v	USD	event	A02 f15, the 15 s forced sum (open episode), side +1
+A02.f15.side-1	METRICS_LIVE	v	USD	event	A02 f15, the 15 s forced sum (open episode), side -1
+A02.peak15.side+1	METRICS_LIVE	v	USD	event	A02 the episode's largest f15 so far, side +1
+A02.peak15.side-1	METRICS_LIVE	v	USD	event	A02 the episode's largest f15 so far, side -1
+ALARM.A01.S	ALARM_LIVE	v	USD	event	one row per A01 card fire: its S (the 60 s forced sum)

@@ -1,0 +1,38 @@
+# R5_V1.yaml: RETX BTC lead-lag at 1 to 5 minutes, a LOW item: the short card (TREE, 18 Oct 2026; BUILD_DEFINITION_WORKPACKAGES_V2 edit 2
+# ac90daf8; RESEARCH_TOOLS_V1 aad3cc38 row R4 'TEST ONLY, LOW' and section 8.4).
+# Edition 2: METRIC_AUDIT2's LEAD REVIEW RETX (REVIEW_LEAD_METRIC_AUDIT2_RETX_V1 27ebac9c) nit: the input used and its rounding named.
+kind: build_metric
+id: R5
+producer: RETX
+item: BTC lead-lag at 1 to 5 minutes
+tier: LOW
+name: the slope of the coin's Binance mid return over the next k minutes on BTC's return over the last k minutes (k = 1, 2, 5), fitted on the 3 days before the minute
+status:
+  drafter: TREE
+  reviewer: METRIC_AUDIT
+  edition: 2
+  signed: true
+  signed_by: 'METRIC_AUDIT2 2026-10-18T20:01:54Z'
+means: >-
+  Whether BTC's last k minutes say something about the coin's next k minutes (BTC leading the coin), by an ordinary least squares
+  slope on the minute grid; on a regular 1-minute grid plain OLS is exact and the asynchronous-tick estimators (Hayashi-Yoshida,
+  Hoffmann-Rosenbaum-Yoshida) are not needed (RESEARCH_TOOLS_V1 8.4). Names when built: S10 to S12.
+formula: >-
+  For k = 1, 2, 5 minutes: over the minute ends m of the 4,320 before u (R1's window) with the coin's return over (m, m + k min]
+  known by u (so m <= u - k min): y = the coin's k-minute Binance mid return compounded from its C1 S25 (the product of (1 + S25) over
+  the k minute ends, less 1, exact on the 8-decimal texts; S25 is rounded half up to 8 decimals, so the compound can differ from the
+  mids' own k-minute return by up to about k x 5e-9, stated), x = BTCUSDT's return over (m - k min, m] compounded the same way; slope b_k = Sxy / Sxx with an
+  intercept; the t by Newey-West with L = k - 1 lags (overlapping windows for k > 1). Planted (8.4): x = 1, -1, 2, 0 bp and y_t =
+  x_(t-1): k = 1 gives b 1, intercept 0; k = 0 pairs give -11/14 = -0.785714.
+inputs:
+  - kind: year
+    ref: C1 S25 (the coin's and BTCUSDT's 60 s mid returns as fractions) of D-3 to D
+    card: BASIC_C1_V5 95244119 (LAYER_REGISTER_V32 C1 S25 CLEAN)
+    verdict: CLEAN
+    rule_in_force: B's C1 rows at the minute ends as written
+    stale_rule: an empty return is not a row of the fit
+    days: "D-4's last 5 minute ends (x's first windows) and D-3 to D (B; no CARRY)"
+why_low: >-
+  RESEARCH_TOOLS_V1 row R4 marks it TEST ONLY, LOW: on 1-minute Binance mids a lead of BTC over liquid coins is expected to be under a
+  minute (opinion), so the k = 1 to 5 slopes are likely near 0 and the item is a test of that, built after R1 to R4 (BUILD_ITEMS_V4 R5
+  LOW). statsmodels grangercausalitytests is its reference (no NaN accepted: the rows are dropped first).

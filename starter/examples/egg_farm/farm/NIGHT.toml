@@ -1,0 +1,49 @@
+# The work that the farm does every night. The page is the farmer's; tools/night.py reads it (docs/NIGHT.toml in the kit explains every line).
+from = "2027-03-01"             # farm/last_days.py puts the first of the last five days here
+ready_at = "00:00"
+try_again_after = 0             # minutes between the two tries. On a real farm: 10, or an hour
+
+[[piece]]
+name = "eggs"
+what = "how many eggs were laid. The counter in the henhouse remembers three days, no more"
+command = ["{python}", "farm/fetch.py", "outside/henhouse/{day}.csv", "{out}"]
+gives = "data/{day}/eggs.csv"
+gone_soon = true                # so it is fetched even while the line stands still
+
+[[piece]]
+name = "sales"
+what = "what the till in the farm shop has sold"
+command = ["{python}", "farm/fetch.py", "outside/till/{day}.csv", "{out}"]
+gives = "data/{day}/sales.csv"
+check = ["{python}", "farm/check_sales.py", "{out}"]
+
+[[piece]]
+name = "weather"
+what = "tomorrow's weather, from a station that is silent now and then"
+command = ["{python}", "farm/fetch.py", "outside/weather/{day}.txt", "{out}"]
+gives = "data/{day}/weather.txt"
+
+[[piece]]
+name = "store"
+what = "how many eggs lie in the store in the evening"
+command = ["{python}", "farm/store.py", "{before.store}", "{eggs}", "{sales}", "{out}"]
+gives = "data/{day}/store.csv"
+needs = ["eggs", "sales"]
+counts_on_from = ["store"]      # the store of the evening before
+start = "farm/first_evening.csv"
+
+[[piece]]
+name = "boxes"
+what = "the order for egg boxes. It leaves the house"
+command = ["{python}", "farm/order_boxes.py", "{store}", "{weather}", "{number}", "{out}"]
+gives = "data/{day}/boxes.txt"
+needs = ["store"]
+can_do_without = ["weather"]
+goes_outside = true             # the factory knows the order by its {number}, also when it comes twice
+
+[[may_pass]]
+id = "R1"
+piece = "weather"
+when_it_says = "is not there"
+why = "the station is silent now and then, and everything else agrees"
+days_in_a_row = 1

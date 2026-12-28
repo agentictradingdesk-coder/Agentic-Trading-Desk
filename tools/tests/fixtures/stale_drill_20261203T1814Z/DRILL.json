@@ -1,0 +1,330 @@
+{
+ "started": "2026-12-03T18:14:56Z",
+ "edition": "/path/to/lab/screen",
+ "edition_fingerprint": "9d26b04eb188a2d4",
+ "limits": {
+  "price": 5,
+  "volume_usd": 8,
+  "funding_bp": 18
+ },
+ "every_s": 5,
+ "watch_s": 600,
+ "warmup_s": 1.0,
+ "S1_stop_at": "2026-12-03T18:15:02.526Z",
+ "S1": {
+  "polls": 120,
+  "first_late_s_after_stop": {
+   "BTC price": 5.0,
+   "ETH price": 5.0,
+   "SOL price": 5.0,
+   "HYPE price": 5.0,
+   "ZEC price": 5.0,
+   "BTC volume_usd": 10.0,
+   "ETH volume_usd": 10.0,
+   "SOL volume_usd": 10.0,
+   "HYPE volume_usd": 10.0,
+   "ZEC volume_usd": 10.0,
+   "BTC funding_bp": 15.0,
+   "ETH funding_bp": 15.0,
+   "SOL funding_bp": 15.0,
+   "HYPE funding_bp": 15.0,
+   "ZEC funding_bp": 15.0
+  },
+  "first_poll_after_limit_s": {
+   "BTC price": 5.0,
+   "ETH price": 5.0,
+   "SOL price": 5.0,
+   "HYPE price": 5.0,
+   "ZEC price": 5.0,
+   "BTC volume_usd": 10.0,
+   "ETH volume_usd": 10.0,
+   "SOL volume_usd": 10.0,
+   "HYPE volume_usd": 10.0,
+   "ZEC volume_usd": 10.0,
+   "BTC funding_bp": 20.0,
+   "ETH funding_bp": 20.0,
+   "SOL funding_bp": 20.0,
+   "HYPE funding_bp": 20.0,
+   "ZEC funding_bp": 20.0
+  },
+  "missing_cells": [],
+  "n_missing_cells": 0,
+  "numbers_without_age": 0,
+  "not_late_after_limit": [],
+  "n_not_late_after_limit": 0,
+  "shown_fresh_after_limit": [],
+  "n_fresh_after_limit": 0,
+  "no_poll_within_limit_plus_5": [],
+  "page_check_fails": [],
+  "coverage": [],
+  "pass": true,
+  "last_health": "\u25b2 LATE Live helper: running, but the feed has stopped: the newest reading (BTC volume) is 596 s old. Every live number below is old; each shows its age."
+ },
+ "held_tabs": {
+  "/live": {
+   "read_after_s": 600.0,
+   "loads": 120,
+   "reloads": 119,
+   "first_has_late": false,
+   "last_has_late": true,
+   "last_says_stopped": true,
+   "last_on_time_words": 0,
+   "ages_counted_between_reloads": true,
+   "count_pair_ages": [
+    [
+     590,
+     591,
+     590,
+     595,
+     591,
+     590,
+     595,
+     591,
+     590,
+     595,
+     591,
+     590,
+     595,
+     591,
+     590,
+     595
+    ],
+    [
+     591,
+     592,
+     591,
+     596,
+     592,
+     591,
+     596,
+     592,
+     591,
+     596,
+     592,
+     591,
+     596,
+     592,
+     591,
+     596
+    ]
+   ],
+   "last_text": "Day Live Chat\n\n\u25b2 LATE Live helper: running, but the feed has stopped: the newest reading (BTC volume) is 596 s old. Every live number below is old; each shows its age.\n\nLive\nThe newest value of each reading, its age, and whether it is on time\nCoin\tPrice\tVolume (usd)\tFunding (bp)\nBTC\t99.82 597 s old \u25b2 LATE\t2,002,696 596 s old \u25b2 LATE\t0.98 601 s old \u25b2 LATE\nETH\t109.96 597 s old \u25b2 LATE\t2,201,869 596 s old \u25b2 LATE\t1.08 601 s old \u25b2 LATE\nSOL\t119.92 597 s old \u25b2 LATE\t2,402,045 596 s old \u25b2 LATE\t1.18 601 s old \u25b2 LATE\nHYPE\t129.60 597 s old \u25b2 LATE\t2,593,354 596 s old \u25b2 LATE\t1.24 601 s old \u25b2 LATE\nZEC\t140.12 597 s old \u25b2 LATE\t2,794,317 596 s old \u25b2 LATE\t1.42 601 s old \u25b2 LATE\nGaps in today's record\n\nNone recorded today.\n\nPage drawn at 2026-12-03T18:24:54Z. Hover on a number to see the table, row and column it comes from.",
+   "pass": true
+  },
+  "/day": {
+   "read_after_s": 600.0,
+   "loads": 60,
+   "reloads": 59,
+   "first_has_late": false,
+   "last_has_late": true,
+   "last_says_stopped": true,
+   "last_on_time_words": 0,
+   "ages_counted_between_reloads": true,
+   "count_pair_ages": [
+    [
+     590
+    ],
+    [
+     592
+    ]
+   ],
+   "last_text": "Day Live Chat\n\n\u25b2 LATE Live helper: running, but the feed has stopped: the newest reading (BTC volume) is 596 s old. Every live number below is old; each shows its age.\n\nDay 2026-05-31\nEach coin on 2026-05-31, from day_2026-05.csv\nCoin\tOpen\tClose\tChange (%)\tRange (%)\tHours recorded\nBTC\t545.37\t556.68\t2.07\t4.88\t24\nETH\t506.38\t530.82\t4.83\t7.15\t24\nHYPE\t166.94\t165.19\t-1.05\t8.41\t24\nSOL\t130.54\t135.29\t3.64\t10.05\t24\nZEC\t19.40\t23.65\t21.89\t26.24\t24\nPage drawn at 2026-12-03T18:24:49Z. Hover on a number to see the table, row and column it comes from.",
+   "pass": true
+  },
+  "/chat": {
+   "read_after_s": 600.0,
+   "loads": 60,
+   "reloads": 59,
+   "first_has_late": false,
+   "last_has_late": true,
+   "last_says_stopped": true,
+   "last_on_time_words": 0,
+   "ages_counted_between_reloads": true,
+   "count_pair_ages": [
+    [
+     590
+    ],
+    [
+     592
+    ]
+   ],
+   "last_text": "Day Live Chat\n\n\u25b2 LATE Live helper: running, but the feed has stopped: the newest reading (BTC volume) is 596 s old. Every live number below is old; each shows its age.\n\nChat\n\nNo question asked yet. The chat answers questions about the tables, read-only (tools/chat.py).\n\nPage drawn at 2026-12-03T18:24:49Z. Hover on a number to see the table, row and column it comes from.",
+   "pass": true
+  }
+ },
+ "held_tab": {
+  "read_after_s": 600.0,
+  "loads": 120,
+  "reloads": 119,
+  "first_has_late": false,
+  "last_has_late": true,
+  "last_says_stopped": true,
+  "last_on_time_words": 0,
+  "ages_counted_between_reloads": true,
+  "count_pair_ages": [
+   [
+    590,
+    591,
+    590,
+    595,
+    591,
+    590,
+    595,
+    591,
+    590,
+    595,
+    591,
+    590,
+    595,
+    591,
+    590,
+    595
+   ],
+   [
+    591,
+    592,
+    591,
+    596,
+    592,
+    591,
+    596,
+    592,
+    591,
+    596,
+    592,
+    591,
+    596,
+    592,
+    591,
+    596
+   ]
+  ],
+  "last_text": "Day Live Chat\n\n\u25b2 LATE Live helper: running, but the feed has stopped: the newest reading (BTC volume) is 596 s old. Every live number below is old; each shows its age.\n\nLive\nThe newest value of each reading, its age, and whether it is on time\nCoin\tPrice\tVolume (usd)\tFunding (bp)\nBTC\t99.82 597 s old \u25b2 LATE\t2,002,696 596 s old \u25b2 LATE\t0.98 601 s old \u25b2 LATE\nETH\t109.96 597 s old \u25b2 LATE\t2,201,869 596 s old \u25b2 LATE\t1.08 601 s old \u25b2 LATE\nSOL\t119.92 597 s old \u25b2 LATE\t2,402,045 596 s old \u25b2 LATE\t1.18 601 s old \u25b2 LATE\nHYPE\t129.60 597 s old \u25b2 LATE\t2,593,354 596 s old \u25b2 LATE\t1.24 601 s old \u25b2 LATE\nZEC\t140.12 597 s old \u25b2 LATE\t2,794,317 596 s old \u25b2 LATE\t1.42 601 s old \u25b2 LATE\nGaps in today's record\n\nNone recorded today.\n\nPage drawn at 2026-12-03T18:24:54Z. Hover on a number to see the table, row and column it comes from.",
+  "pass": true
+ },
+ "S4_restart_at": "2026-12-03T18:25:03.082Z",
+ "S4": {
+  "all_on_time_after_s": 1.0,
+  "readings_with_a_gap_covering_stop": 15,
+  "readings_without": [],
+  "not_listed_on_tab": [],
+  "rows_inside_a_gap": [],
+  "readings_with_more_than_one_row": [],
+  "gap_seconds": [
+   601,
+   602,
+   606
+  ],
+  "pass": true
+ },
+ "S2_pause_at": "2026-12-03T18:25:06.102Z",
+ "S2_resume_at": "2026-12-03T18:26:06.142Z",
+ "S2": {
+  "reading": "SOL volume_usd",
+  "polls": 12,
+  "states": [
+   [
+    -0.0,
+    3,
+    "ON_TIME"
+   ],
+   [
+    5.0,
+    8,
+    "ON_TIME"
+   ],
+   [
+    10.0,
+    13,
+    "LATE"
+   ],
+   [
+    15.0,
+    18,
+    "LATE"
+   ],
+   [
+    20.0,
+    23,
+    "LATE"
+   ],
+   [
+    25.0,
+    28,
+    "LATE"
+   ],
+   [
+    30.0,
+    33,
+    "LATE"
+   ],
+   [
+    35.0,
+    38,
+    "LATE"
+   ],
+   [
+    40.0,
+    43,
+    "LATE"
+   ],
+   [
+    45.0,
+    48,
+    "LATE"
+   ],
+   [
+    50.0,
+    53,
+    "LATE"
+   ],
+   [
+    55.0,
+    58,
+    "LATE"
+   ]
+  ],
+  "late_from_s_after_pause": 10.0,
+  "missing_cells": [],
+  "n_missing_cells": 0,
+  "one_wrong": [],
+  "others_not_on_time": [],
+  "n_others_not_on_time": 0,
+  "back_on_time_s": 1.0,
+  "gap_covering_pause": [
+   {
+    "coin": "SOL",
+    "reading": "volume_usd",
+    "gap_from": "2026-12-03T18:25:03Z",
+    "gap_to": "2026-12-03T18:26:06Z",
+    "seconds": "63",
+    "known_at": "2026-12-03T18:26:06Z"
+   }
+  ],
+  "coverage": [],
+  "pass": true
+ },
+ "S3_kill_at": "2026-12-03T18:26:07.164Z",
+ "S3": {
+  "helper_pid": 4986,
+  "down_after_s": 10.0,
+  "polls": 3,
+  "health": "\u25a0 BREAK Live helper: DOWN, no heartbeat since 2026-12-03T18:26:06Z. The live numbers are not being refreshed; each one below shows its age.",
+  "pass": true
+ },
+ "K": {
+  "polls_checked": 143,
+  "disagreements": [
+   "S3 18:26:12: BTC price: age shown 7 s, the newest feed row holding 100.01 (2026-12-03T18:26:09Z) gives 3.0 s",
+   "S3 18:26:12: BTC price: the page counts from 2026-12-03T18:26:05Z, the newest feed row holding 100.01 is 2026-12-03T18:26:09Z",
+   "S3 18:26:17: BTC price: age shown 12 s, the newest feed row holding 100.01 (2026-12-03T18:26:09Z) gives 8.0 s",
+   "S3 18:26:17: BTC price: the page counts from 2026-12-03T18:26:05Z, the newest feed row holding 100.01 is 2026-12-03T18:26:09Z"
+  ],
+  "n_disagreements": 4,
+  "margin_s": 1,
+  "pass": false
+ },
+ "pass": false,
+ "finished": "2026-12-03T18:26:17Z",
+ "ended": "2026-12-03T18:26:17Z"
+}

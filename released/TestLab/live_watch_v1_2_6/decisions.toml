@@ -1,0 +1,72 @@
+# decisions.toml: live_watch_v1_2_6 (builder2, B6, 2026-12-15)
+# Each meaning the code uses, with its source. A real-days tool: sources are a ruling or the owner's delegation (cmsg_).
+
+[[decision]]
+what = 'usual fill of a live file'
+value = 'the median (numpy.median) of share = N / M over the file own FAST lines with time t, now - FILL_WINDOW_H h <= t < now, from FAST_<day>.tsv files of every UTC day the window touches (today and yesterday for 24 h); the line being judged is not in its own usual (ruling 1 (b))'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_1.md'
+
+[[decision]]
+what = 'window of the usual fill'
+value = 'FILL_WINDOW_H = 24 hours, a setting (ruling 1 (b): last 24 h, both day files by time stamp)'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_1.md'
+
+[[decision]]
+what = 'short history'
+value = 'fewer than FILL_MIN_LINES = 30 lines with a share in the window: usual = 1.0 (fixed), written in the why text as "(fixed: K lines of history, under FILL_MIN_LINES)" (ruling 1, What to do: fewer than 30 lines in the window gives 1.0, DESIGN step 4)'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_1.md'
+
+[[decision]]
+what = 'AMBER for fill'
+value = 'ratio = share / usual; AMBER when BOTH ratio < FILL_AMBER (0.90) AND share < the file normal low (see "normal low"). Strictly under for both: 0.90 itself is not AMBER. Ruling 3 (1): the ASK Accepted when "every other line keeps its level" and example 2 (a yardstick that marks a healthy file AMBER is refused); for coin, main and ctxm the 90 % rule binds, so they behave as the ASK says word for word.'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_3.md'
+
+[[decision]]
+what = 'normal low'
+value = 'the 1st percentile, nearest rank, of the file non-zero shares in the same window as the usual: sort them ascending (n of them), take element floor(n * FILL_LOW_PCT / 100), 0-based; FILL_LOW_PCT = 1, a setting, absent key takes 1. Fewer than FILL_MIN_LINES (30) non-zero shares in the window, or a usual of 0: the normal low is 1.0 (the ratio rule alone decides). Zero shares are left out so an outage in the window does not pull it to 0. RED does not use it.'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_3.md'
+
+[[decision]]
+what = 'RED for fill'
+value = 'RED when ratio < FILL_RED (0.50) on this line and on the line before of the same file, both against the usual of this line. ASK line: "RED when two lines in a row are under 50 % of it." (one usual, "it"). The line before = the file newest earlier line in the window [now - 24 h, now), in time order, whatever it holds; a line with no share is not under 50 %, so it breaks the run; no earlier line in the window: no RED. The normal low plays no part in RED. Strictly under: 0.50 itself is not under (the 02:16:42Z main line 85 of 170 is AMBER, so 02:17:43Z is AMBER and 02:18:43Z RED, ASK example 3).'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_3.md'
+
+[[decision]]
+what = 'level of a line'
+value = 'the worst of the lag and age level of V1_2_5 (unchanged) and the fill level, order GREEN < AMBER < RED. ASK Output: "GREEN, AMBER or RED, the worst of lag, age and fill"'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'lines with no share'
+value = 'a line with no "cells N of M" (the "no row" and "no export file" REDs), or with M = 0, gives no share: it is left out of the usual and the normal low and gets no fill judgement and no fill text; its level stays the V1_2_5 level (RED). It still counts as the line before of the next line and breaks a RED run (ruling 3 (3)). B5 input answer: "A line with no cells N of M ... gives no share and is left out of the history."'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_3.md'
+
+[[decision]]
+what = 'usual of zero'
+value = 'when the median share is 0 (a file empty on most of its own lines) the ratio cannot be taken: the usual is the fixed 1.0, written "(fixed: usual 0)", and the normal low is 1.0 too, the same fallback as short history (ruling 1, the fixed 1.0); fail-safe: never "not judged", which would turn a 12 h+ outage GREEN (ruling 3 (2))'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_3.md'
+
+[[decision]]
+what = 'fill text in the why'
+value = 'appended as "; fill N of M = x of usual y", x = ratio to 2 places, y = usual to 3 places (ruling 1 (a): "export fill 50 of 50 = 1.27 of usual 0.786"); ASK Output: "the same text as now, plus fill N of M = x of usual y"'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_1.md'
+
+[[decision]]
+what = 'which lines are read'
+value = 'only the FAST lines the check already writes, OUT/FAST_<YYYYMMDD>.tsv by UTC day of the run clock; N and M from the text "cells N of M"; no new live file is read. ASK Not its job: "it does not read new files: the counts are already in each fast line."'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'replay'
+value = 'python3 -B src/lw_fast_v4.py --replay <settings env> <YYYYMMDD> <out tsv>: every stored line of OUT/FAST_<day>.tsv, in file order, re-judged for fill with history = the stored lines before its time in the window; new level = worst(stored level, fill level); a fill text already in a stored why is taken off first. Writes only the out tsv, never OUT. ASK Accepted when: "Replayed on FAST_20261215.tsv, the outage lines give AMBER then RED and every other line keeps its level".'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'settings of the fill'
+value = 'FILL_AMBER 0.90, FILL_RED 0.50, FILL_WINDOW_H 24, FILL_MIN_LINES 30 (ASK Input examples, ruling 1, DESIGN step 4); a key that is absent takes that value so the V1_2_5 settings file runs unchanged; a key that is present but not a number, or FILL_RED > FILL_AMBER, or a share outside (0, 1], or hours or lines under 1: exit 2 before any line is written'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_1.md'
+
+[[decision]]
+what = 'setting FILL_LOW_PCT'
+value = 'FILL_LOW_PCT = 1 (percentile of the normal low), a setting, absent key takes 1 (ruling 3 (1)); present but not a number, under 0, or at or over 100 (its index floor(n * pct / 100) must fall inside the n shares): exit 2 before any line is written, as the other FILL_* keys'
+source = 'ruling: testlab/rulings/live_watch_v1_2_6_3.md'

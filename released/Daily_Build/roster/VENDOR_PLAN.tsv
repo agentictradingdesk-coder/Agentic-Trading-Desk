@@ -1,0 +1,12 @@
+# VENDOR_PLAN.tsv (Daily_Build / roster V1.0, LAYERS 30 Oct 2026): every file this home copies from the team's dev tree, exactly (no patch).
+# From the nightly's weekly roster job (team/LAYERS/jobs/roster_v3/ROSTER_WEEK_V3.job.sh 2161690c: its four pinned files) and the home kit V1.1.
+# home_path: the copy in this home (tree/ keeps the dev layout: roster_rule_v3 loads ../roster_v2/roster_rule_v2.py by its pin). dev_path: the source, relative to the forensics root.
+home_path	dev_path	role
+tree/team/LAYERS/scripts/roster_v3/roster_week_v3.py	team/LAYERS/scripts/roster_v3/roster_week_v3.py	LAYERS' week tool: the build roster and the year roster of Monday M, each written once
+tree/team/LAYERS/scripts/roster_v3/roster_rule_v3.py	team/LAYERS/scripts/roster_v3/roster_rule_v3.py	LAYERS' roster rule V3 = rule V2 + the owner's drops (loads rule V2 by its pin)
+tree/team/LAYERS/scripts/roster_v3/OWNER_DROPS_V1.tsv	team/LAYERS/scripts/roster_v3/OWNER_DROPS_V1.tsv	the owner's drops (BONK, OP from 2 Nov): part of the rule; a new drop is a new release
+tree/team/LAYERS/scripts/roster_v2/roster_rule_v2.py	team/LAYERS/scripts/roster_v2/roster_rule_v2.py	LAYERS' roster rule V2 (the owner 22 Oct 15:14 Berlin: join and drop rules)
+bin/home_v1.py	team/RESEARCH/tools/home_kit/home_v1.py	the home kit: vendor, check, release, install, current, github
+bin/path_scan_v1.py	team/RESEARCH/tools/home_kit/path_scan_v1.py	the home kit: no machine path in the code
+bin/isolation/sitecustomize.py	team/RESEARCH/tools/home_kit/isolation/sitecustomize.py	the home kit: every Python process logs a file opened under FORBID
+tests/test_home_kit_v1.py	team/RESEARCH/tools/home_kit/test_home_kit_v1.py	the home kit's tests

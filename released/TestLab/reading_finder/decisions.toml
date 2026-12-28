@@ -1,0 +1,45 @@
+# B5 meaning decisions: reading_finder (builder4, 2026-12-10). Each source is the ASK.md line word for word.
+[[decision]]
+what = "which lookup"
+value = "the released copy of metric_brief_v3.py, its path in settings.parquet"
+source = '''ask: | 1. Which lookup file | the released copy ${HOME_DIR}/volat_release/Skills/reading-metrics/scripts/metric_brief_v3.py | request names v3; the ~/.claude copy is refused to the crew's shell |'''
+
+[[decision]]
+what = "what usable means"
+value = "usable false when the flag starts STOP, or is the CANDIDATE caution, or says 'never the basis of a claim', or the status is NO_CARD with MAY USE NONE, or FIRST DAY is after the run last day; else true"
+source = '''ask: 4. Split: usable false when the flag starts STOP (WITHDRAWN, DO NOT USE), or is the CANDIDATE caution ("not in the nightly build"),'''
+
+[[decision]]
+what = "a CANDIDATE reading"
+value = "listed, usable false, why_excluded the lookup's CANDIDATE line with the reader path"
+source = '''ask: | 2. CANDIDATE readings (X1.CTXH.S73, S74) | listed, usable false, why_excluded the lookup's CANDIDATE line | request Example 2 "usable false or flagged"; the lookup: "a described reading only" |'''
+
+[[decision]]
+what = "found"
+value = "every reading the lookup prints for the words, before any split"
+source = '''ask: | 3. "found" | every reading the lookup prints for the words, before any split (33 for premium) | request Example 1 |'''
+
+[[decision]]
+what = "scope"
+value = "never removes a row; fills scope_match"
+source = '''ask: | 4. Scope | never removes a row; fills scope_match | the request gives no rule to drop rows by scope; dropping could lose E3.S01 |'''
+
+[[decision]]
+what = "a last day after the run's last day"
+value = "the row stays usable and its last_day stays as printed; runs_to holds the run's last day"
+source = '''ask: | 5. LAST DAY after the run's last day | row stays usable; the answer prints the run's last day as the end | request: "the answer never reaches past 2026-05-31" |'''
+
+[[decision]]
+what = "a missing reading"
+value = "one row, why_excluded 'NEW: ' and the words, usable false: for a code the lookup does not know, and when it finds nothing for the words"
+source = '''ask: | 6. A missing reading | row "NEW: words", not usable | request, Not its job |'''
+
+[[decision]]
+what = "what the step 8 receipt holds"
+value = "table 'readings' and numbers 'found' and 'usable'"
+source = '''ask: | 7. Fields step 8 needs (into steps.parquet) | table "readings"; numbers "found", "usable" | this design |'''
+
+[[decision]]
+what = "where NO_CARD is read"
+value = "NO_CARD with MAY USE NONE: the STATUS or the CARD line starts NO_CARD, and the MAY USE line starts NONE"
+source = '''ask: | usable | bool | - | false for WITHDRAWN, NO_CARD with MAY USE NONE, or no day inside the run |'''

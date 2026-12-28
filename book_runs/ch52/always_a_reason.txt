@@ -1,0 +1,26 @@
+Bitcoin, 2,878 days: a reason to buy on 97.2 of 100, a reason to sell on 98.2, both on 95.3, none on 0.0
+   buy    9.6  It has fallen three days in a row, so it is due to turn
+   buy   11.3  It has risen three days in a row, so it is running
+   buy   54.1  It stands above its average of fifty days, so the trend is up
+   buy   51.8  It is a tenth or more below its high of three months, so it is cheap
+   buy   14.7  It has just made a new high of a month, so the way is clear
+   buy    5.9  A great deal was traded on a day when it rose, so big buyers are in
+   sell  11.3  It has risen three days in a row, so it is due to turn
+   sell   9.6  It has fallen three days in a row, so it is sliding
+   sell  45.9  It stands below its average of fifty days, so the trend is down
+   sell  67.5  It is a tenth or more above its low of three months, so it is dear
+   sell   9.0  It has just made a new low of a month, so there is no floor
+   sell   6.2  A great deal was traded on a day when it fell, so big sellers are out
+504 companies, 589,260 days: a reason to buy on 83.5 of 100, a reason to sell on 84.2, both on 67.7, none on 0.0
+   buy    9.6  It has fallen three days in a row, so it is due to turn
+   buy   13.3  It has risen three days in a row, so it is running
+   buy   60.9  It stands above its average of fifty days, so the trend is up
+   buy   18.3  It is a tenth or more below its high of three months, so it is cheap
+   buy   15.8  It has just made a new high of a month, so the way is clear
+   buy    4.9  A great deal was traded on a day when it rose, so big buyers are in
+   sell  13.3  It has risen three days in a row, so it is due to turn
+   sell   9.6  It has fallen three days in a row, so it is sliding
+   sell  39.1  It stands below its average of fifty days, so the trend is down
+   sell  42.5  It is a tenth or more above its low of three months, so it is dear
+   sell   9.7  It has just made a new low of a month, so there is no floor
+   sell   5.2  A great deal was traded on a day when it fell, so big sellers are out

@@ -1,0 +1,197 @@
+# Who is in the crew, and why? One page, and python3 tools/who.py reads it (book chapter 20). Only you change it: whoever may write down what it is
+# for, may also write down that it is needed. This is the crew that comes with the kit. Yours will be another one, and the questions stay the same.
+
+# ---------- 1. The jobs, and not the people whom you would like to have ----------
+# Before a job stands here, go down this list and stop at the first line that fits:
+#   somebody can write down the steps beforehand                          a program ([programs] below)
+#   it needs thinking, and somebody who is here may do it                 a box for them (.claude/skills/), and no line here
+#   a hundred pages have to be read, and only the result matters          a helper for an hour, and no line here
+#   it comes back again and again, and nobody who is here may do it       a job for an agent of its own: write it here
+[jobs]
+"plan the work" = "who does what next, and the page for the morning"
+"do the work" = "one study at a time, from the tables"
+"read it cold" = "is the question clear, and does the work keep to it?"
+"count it again" = "every number of a report, from the files it came from"
+"look outside" = "how others solve the same problem, with links"
+"look after the programs" = "why did a step of the night fail, and what would repair it?"
+"file the lessons" = "which lesson has evidence, and which has not"
+"look after the disk" = "what grew, and what may go"
+"doubt all of it" = "a method, a design or a tool, before it is used"
+
+[programs]              # what a program does already: nobody is needed for it
+"hand out the mail" = "tools/inbox.py"
+"check every step of the night, and repair what it knows" = "tools/proc/proc_keeper.py"
+"count the numbers of a report the first time" = "tools/recount.py"
+
+# ---------- 2. Which two must never be in one hand? ----------
+# Three questions about every two jobs, and one yes is enough. Does one of them need a key that the other must never have ("other keys")? Does one of
+# them judge what the other has made ("fresh eyes")? Is one of them unable to wait until the other has finished ("at the same time")?
+[[apart]]
+job = "look outside"
+from = "all"
+why = "other keys"
+because = "It reads what strangers write, so it must know nothing that has to stay in the house"
+
+[[apart]]
+job = "look after the disk"
+from = ["do the work", "look after the programs", "count it again", "read it cold", "plan the work"]
+why = "other keys"
+because = "It plans what is thrown away, so it must have no work of its own lying here"
+
+[[apart]]
+job = "do the work"
+from = ["count it again", "read it cold", "doubt all of it"]
+why = "fresh eyes"
+because = "Whoever has done it once does it the same way again"
+
+[[apart]]
+job = "look after the programs"
+from = ["count it again", "doubt all of it"]
+why = "fresh eyes"
+because = "It proposes repairs, and somebody else says whether they work"
+
+[[apart]]
+job = "look after the programs"
+from = ["do the work"]
+why = "at the same time"
+because = "A step that failed at night cannot wait until a long study is finished"
+
+# ---------- 3. One agent, eleven lines ----------
+# Every line is ["what it says", "what keeps it"]. A keeper is a program or a list that is really here, another agent, or "you". When nothing keeps a
+# line, say so with the honest word "a wish". Two lines are not written by hand: why nobody else can do it comes from the pairs above, and "goes" is
+# the day on which you ask once more what it is for. may_use has to be the same as in its own file, and writes the same as in team.toml.
+# When the work cannot wait, one agent can be there twice: copies = ["doc2"]. A copy has a name and a folder of its own, and the rest is the same page.
+[agent.maestro]
+job = "plan the work"
+for = ["Turns your questions into work for the others, and writes the page for the morning", "you"]
+wakes = ["Its mail, and a fixed time that you give it", "tools/inbox.py"]
+sees = ["Every question, page and report. Not the months that are held back", ".claude/hooks/guard_paths.py"]
+may_use = ["Agent(doc, tally, nitpick, scout), Read, Grep, Glob, Bash, Write, Edit", "tools/start_agent.sh"]
+writes = ["reports/*, work/*/PROGRESS.md", ".claude/hooks/guard_paths.py"]
+never = ["A question, a check, or a page that belongs to you", ".claude/hooks/guard_paths.py"]
+decides_alone = ["Who does the next piece of work, and nobody is started more than four times an hour", "tools/inbox.py"]
+stops = ["After 40 turns, or when the run has cost five dollars", "tools/start_agent.sh"]
+looked_at_by = ["You, every morning", "you"]
+goes = 2027-06-24
+
+[agent.doc]
+job = "do the work"
+for = ["Answers the question of one study, from the tables", "you"]
+wakes = ["Its mail, or you", "tools/inbox.py, tools/desk.py"]
+sees = ["The question, the page of the study and the tables. Not the months that are held back", ".claude/hooks/guard_paths.py"]
+may_use = ["Read, Grep, Glob, Bash, Write, Edit", "tools/start_agent.sh"]
+writes = ["work/*", ".claude/hooks/guard_paths.py"]
+never = ["The question, and everything by which its work is judged", ".claude/hooks/guard_paths.py"]
+decides_alone = ["How it looks for the answer. Not whether the answer counts", "tools/referee.py"]
+stops = ["When its last result does not come out again, when nothing has moved, or after 40 turns", "tools/job_state.py, tools/start_agent.sh"]
+looked_at_by = ["Nitpick after every turn, and a referee at the end", "tools/desk.py, tools/referee.py"]
+goes = 2027-06-24
+
+[agent.nitpick]
+job = "read it cold"
+for = ["Reads a question before the work begins, and the work after every turn", "you"]
+wakes = ["Its mail, and the end of a turn of Doc's", "tools/inbox.py, tools/desk.py"]
+sees = ["The question, the work and the rules. Not the months that are held back", ".claude/hooks/guard_paths.py"]
+may_use = ["Read, Grep, Glob, Bash, Write", "tools/start_agent.sh"]
+writes = ["work/*/checks/nitpick_*.md, work/*/THREAD.md", ".claude/hooks/guard_paths.py"]
+never = ["What it has found: somebody else puts that right", ".claude/hooks/guard_paths.py"]
+decides_alone = ["Whether something that it found is settled. Not whether the answer is good", "tools/check_thread.py"]
+stops = ["After 40 turns, or when the run has cost five dollars", "tools/start_agent.sh"]
+looked_at_by = ["You plant a mistake now and then", "you"]
+goes = 2027-06-24
+
+[agent.tally]
+job = "count it again"
+for = ["Counts every number of a report again, from the files it came from", "you"]
+wakes = ["Its mail: a report is finished", "tools/inbox.py"]
+sees = ["The report and the files that it names. Not the months that are held back", ".claude/hooks/guard_paths.py"]
+may_use = ["Read, Grep, Glob, Bash, Write", "tools/start_agent.sh"]
+writes = ["work/*/checks/tally_*.md", ".claude/hooks/guard_paths.py"]
+never = ["The report, the results, and the checks of others", ".claude/hooks/guard_paths.py"]
+decides_alone = ["Only what no program can compare, such as a number in words", "tools/recount.py"]
+stops = ["After 40 turns, or when the run has cost five dollars", "tools/start_agent.sh"]
+looked_at_by = ["You plant a mistake now and then", "you"]
+goes = 2027-06-24
+
+[agent.scout]
+job = "look outside"
+for = ["Finds out how others solve the problem, and brings the links", "you"]
+wakes = ["Its mail: a question that nobody in the house can answer", "tools/inbox.py"]
+sees = ["The web, and the question. Not the tables, and nobody's notebook", ".claude/hooks/guard_paths.py"]
+may_use = ["WebSearch, WebFetch, Read, Write", "tools/start_agent.sh"]
+writes = ["notes/scout/*", ".claude/hooks/guard_paths.py"]
+never = ["Our tables, our notebooks, and any program", ".claude/hooks/guard_paths.py, team.toml"]
+decides_alone = ["Where it looks. What it brings is information, and no order", "a wish"]
+stops = ["After 40 turns, or when the run has cost five dollars", "tools/start_agent.sh"]
+looked_at_by = ["A program that looks for orders hidden in its notes, and whoever asked", "tools/scan_text.py"]
+goes = 2027-06-24
+
+[agent.caretaker]
+job = "look after the programs"
+for = ["Finds out why a step of the night failed, when the keeper could not repair it", "you"]
+wakes = ["The keeper: a step that failed, and that it cannot repair", "tools/proc/proc_keeper.py, tools/inbox.py"]
+sees = ["What the programs wrote down. Not the months that are held back", ".claude/hooks/guard_paths.py"]
+may_use = ["Read, Grep, Glob, Bash, Write", "tools/start_agent.sh"]
+writes = ["ops/incidents/*, ops/caretaker/*", ".claude/hooks/guard_paths.py"]
+never = ["A program, a table or a setting: it proposes", ".claude/hooks/guard_paths.py"]
+decides_alone = ["What the cause is. Not whether its repair is taken", "you"]
+stops = ["After 40 turns, or when the run has cost five dollars", "tools/start_agent.sh"]
+looked_at_by = ["You: every repair that it proposes needs your yes", "you"]
+goes = 2027-06-24
+
+[agent.archie]
+job = "file the lessons"
+for = ["Files what was learned, and says which lesson has no evidence", "you"]
+wakes = ["Its mail: a study is closed", "tools/inbox.py"]
+sees = ["The closed study, and the lessons that are there", ".claude/hooks/guard_paths.py"]
+may_use = ["Read, Grep, Glob, Bash, Write", "tools/start_agent.sh"]
+writes = ["lessons/JOURNAL/*", ".claude/hooks/guard_paths.py"]
+never = ["A rule: only you make one of a lesson", "tools/lessons.py"]
+decides_alone = ["Which lesson is filed as not proven", "tools/lessons.py"]
+stops = ["After 40 turns, or when the run has cost five dollars", "tools/start_agent.sh"]
+looked_at_by = ["A program that asks every lesson for its evidence", "tools/lessons.py"]
+goes = 2027-06-24
+
+[agent.tidy]
+job = "look after the disk"
+for = ["Says what grew, and what may go", "you"]
+wakes = ["A disk that is nearly full", "tools/proc/proc_keeper.py, tools/inbox.py"]
+sees = ["How large everything is, and the rules for what may go", ".claude/hooks/guard_paths.py"]
+may_use = ["Read, Grep, Glob, Bash, Write", "tools/start_agent.sh"]
+writes = ["ops/tidy/*", ".claude/hooks/guard_paths.py"]
+never = ["Throws anything away: only you do", "tools/tidy.py"]
+decides_alone = ["Nothing. The rules in team.toml say what may go", "tools/tidy.py"]
+stops = ["After 40 turns, or when the run has cost five dollars", "tools/start_agent.sh"]
+looked_at_by = ["You, before anything goes", "you"]
+goes = 2027-06-24
+
+[agent.skeptic]
+job = "doubt all of it"
+file = "crew/skeptic.md"
+for = ["Looks for what is wrong with a method, a design or a tool, before it is used", "you"]
+wakes = ["You, when something is about to be used for the first time", "you"]
+sees = ["The files that you name", "tools/run_skeptic.sh"]
+may_use = ["Its own tools, in a program of another company, without your settings", "tools/run_skeptic.sh"]
+writes = ["reviews/skeptic/*", "tools/run_skeptic.sh"]
+never = ["Builds or repairs anything", "tools/run_skeptic.sh"]
+decides_alone = ["Block or pass. The last word is yours", "you"]
+stops = ["When its review is written", "tools/run_skeptic.sh"]
+looked_at_by = ["You", "you"]
+goes = 2027-06-24
+
+# ---------- 4. An agent that is being made, and one that has left ----------
+# Make one only after a night on which something went wrong. python3 tools/who.py new <name> shows the seven steps and what comes next. Example:
+#   [agent.reader]
+#   state = "new"
+#   job = "read the letters"
+#   began_with = "On 3 March nobody saw that half of the letters lay in another folder (ops/incidents/2027-03-03_letters.md)"
+#   exam = "work/exam-reader/REPORT.md"        # planted mistakes, and work in which everything is right
+#   beside_since = 2027-03-10                  # a week beside the old way, and only the old way counts
+#
+# What an agent leaves behind is not an empty chair. It is a key that still works, and tools/who.py check looks for it. Example:
+#   [gone.archie]
+#   since = 2027-05-02
+#   why = "a box does the same, and whoever closes a study opens it"
+#   page = "crew/gone/archie.md"               # its page stays: one day somebody will ask what it did
+#   good = ".claude/skills/file-lessons/SKILL.md"     # what was good in its work, for others to use
+#   missed = ""                                # after two weeks: did anybody miss it? "no", or who did

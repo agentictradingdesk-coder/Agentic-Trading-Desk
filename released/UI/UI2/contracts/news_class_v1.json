@@ -1,0 +1,42 @@
+{
+ "contract_version": 2,
+ "status": "V2 1 Nov 2026: LIVE4 ruling (hb/LIVE4.txt 2026-11-01T08:59:13Z 3: PASS)",
+ "store": "news_class_v1",
+ "owner": "LIVE4",
+ "setting": "U2_NEWS_STATE",
+ "producer": "news_class (team/RESEARCH/tools/news_class)",
+ "owner_doc": "team/LIVE4/homes/news_class (owner LIVE4, not LIVE5); ARCH_NEWS_CLASS_V2 section 5",
+ "ui_readers": [
+  "team/UI2/code/u2_faces/news.py",
+  "team/UI2/code/u2_faces/calendar.py",
+  "team/UI2/code/u2_readers/news.py"
+ ],
+ "json_now": [
+  {
+   "file": "now.json",
+   "max_age_s": 180,
+   "require": [
+    "written_utc",
+    "tool_sha",
+    "rules_sha",
+    "roster_day",
+    "shadow",
+    "feed_health",
+    "live",
+    "more"
+   ]
+  },
+  {
+   "file": "calendar.json",
+   "max_age_s": 3600,
+   "require": [
+    "macro",
+    "crypto"
+   ]
+  }
+ ],
+ "notes": [
+  "The News tab says NEWS DOWN when now.json is older than 3 min (news.py).",
+  "now.json keys from news_class_live.py l.62-63 and news_class_run_v1.py l.65; calendar.json rewritten every step (l.64)."
+ ]
+}

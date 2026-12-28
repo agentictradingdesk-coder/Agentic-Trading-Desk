@@ -1,0 +1,11 @@
+# PREP_WORDS_KEEPS: the card (edition 3)
+
+**Edition 3 (WRD7, 7 Oct 2026; FOR WRD7 14:33:11Z SPEED: PREP_WORDS_KEEPS, 171 s wall and 15.1 GB declared in pool 8834)** = edition 2 (CARD_PREP_WORDS_KEEPS_V2.md 098a413070398ccc, ARC: the keeps by code/drive_WORDS_KEEPS_v8.py 92cef7abdd5153f8) with the driver edition 9, work_WRD7/speed/drive_WORDS_KEEPS_v9.py 2a8a40ebd7e0162d (its docstring is its rule): edition 8 imported whole and checked by its sha16, every keep's object, name, place and bytes edition 8's; ONE change, in a check only: the c1f keep's check against prod_C1.at() on the first 3 fires of D makes at()'s two names S25 and S25.engine_off as at() makes them, on the fire's own coin alone (the same coin_job tuple, coin_row over own(points, 'S25', None), the row at t for a fire-second setting, engine_value(t, coin, fid); NO_ROSTER and off-roster as at()), instead of at() running coin_job for all 37 roster coins and BTC whose rows feed only the market and BTC names the check never reads. The roster fires left without a batch row are still checked by the real at() (edition 8's keep_c1f, check 0). A difference stops (rc 5) before any keep is written, as edition 8.
+
+| test | job | result |
+|---|---|---|
+| profile | r9 itself (pool 9246, work_DB2/20260720_r9/JOB9246_PREP_WORDS_KEEPS.log, edition 8): day 62.4 s, cpu 109.4 s, peak 10,042 MB; c1f 43.9 s of it (the batch on 21 fire coins, then 3 real at() calls); tp 7.9, c1btc 3.2, c4btc 3.7, a1 0.6 s | c1f's at() check the largest part |
+| T5 | job 9260 (rc 0): editions 8 and 9 prep, the l0b root forced to 19 Jul r6 and 20 Jul r7 (_r2roots), the default store: all 7 keeps of each day byte-identical (cmp and sha16; R9260.tsv); edition 8's real at() and edition 9's own-coin check EQUAL to the same batch on the same 3 fires a day (CHECK9 rows in JOB9260.log) | SAME both days |
+| cost | job 9260, one after the other on the same Mac: 19 Jul wall 84.1 -> 24.3 s, cpu 77.7 -> 37.8 s; 20 Jul wall 69.0 -> 33.2 s, cpu 106.3 -> 38.9 s (c1f 50.1 -> 17.2 s); parent max RSS 6,734 -> 5,981 MB | about half the wall, a third of the cpu |
+
+INSTALL PASS PREP_WORDS_KEEPS drive_WORDS_KEEPS_v9.py 2a8a40ebd7e0162d IMPORT FAST PATH PASS jobs 9260

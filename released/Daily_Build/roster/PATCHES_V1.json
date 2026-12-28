@@ -1,0 +1,4 @@
+{
+ "doc": "Daily_Build / roster V1.0 (LAYERS 30 Oct 2026): the only changes made to copied files. None: roster_week_v3 takes every folder and the owner's drops as arguments (roster.sh passes them from the settings), so its default folders are never read (PATH_ALLOW.tsv).",
+ "patches": {}
+}

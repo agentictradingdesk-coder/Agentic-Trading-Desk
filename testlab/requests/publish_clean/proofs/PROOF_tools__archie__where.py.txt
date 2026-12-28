@@ -1,0 +1,13 @@
+live file: tools/archie/where.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/archie/where.py	2026-12-09 08:27:40
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__archie__where.py	2026-12-09 14:37:51
+@@ -1,5 +1,4 @@
+-"""Where each held lesson applies, shown at the moment it is needed (lab owner, TESTLAB seat, 9 Dec 2026:
+-"How can you make sure the agent reads it at the right time before it needs it?"). lessons/WHERE.tsv (written by
++"""Where each held lesson applies, shown at the moment it is needed (lab owner, TESTLAB seat, 9 Dec 2026). lessons/WHERE.tsv (written
+ curate_check.py file, append only) names for each held lesson where it applies: all, a member, member:duty, builder:STEP or
+ tester:STEP. The keeper's step text (testlab/k status) and the inbox's TASK.md of a member's run call lessons_for() with the
+ keys of that moment, and show the matching rules there. Retired lessons (lessons/RETIRED.tsv, the weekly clean-up) are left out.

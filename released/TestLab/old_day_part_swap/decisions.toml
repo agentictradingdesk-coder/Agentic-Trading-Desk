@@ -1,0 +1,42 @@
+[[decision]]
+what = 'how many receipt rows a refused call writes'
+value = 'one REFUSED row per part named in the call, each with the same reason text and nothing changed in lab_days; a call is all or none, so no call mixes SWAPPED and REFUSED rows'
+source = 'ASK.md Output: "part: the part swapped (one row per part in the call)"; ASK.md design step 10: "A refusal writes one REFUSED row with the reason and changes nothing in lab_days" (read as: a REFUSED row, not a SWAPPED one, for the call); design meaning 2: all or none | ruling: testlab/rulings/old_day_part_swap_3.md'
+from_ask = 'ask: Output: day, part (one row per part in the call), verdict SWAPPED or REFUSED (with the reason), aside, other_parts_same, index_json'
+
+[[decision]]
+what = 'the order of the refusal checks and the reason text when several fail'
+value = 'checks run in this order and the first failing group is the reason: (1) the compare (design step 4: no line for D, a named field not a reading code of a part in the call, emptied not 0, the lab part newer than the compare), (2) new_root (step 3: an aside or .tmp_ path component, zero or two day=<D>/<part> folders, index day or part not matching), (3) built (step 2), (4) dependents not in the call (step 5), (5) a held lock (step 6), (6) a block that fails to read back (step 7). Inside the compare group every fault found is named in one reason, so example 3 says both: no line for 20261207, and the file names X1.POSX, not PRICE'
+source = 'Lab owner ruling 1 (testlab/rulings/old_day_part_swap_1.md, 14:50Z): example 3 is one refusal naming both faults, and "the compare file is checked first" (BUILT_20261207.ok does not change it) | ruling: testlab/rulings/old_day_part_swap_3.md'
+from_ask = 'ask: Example 3: refused, with the message saying the compare file has no line for 20261207 and names X1.POSX, not PRICE'
+
+[[decision]]
+what = 'which part a compare field belongs to, when the compare line names no part'
+value = 'a field on the line (a word of the form <PART>.<CODE>, e.g. X1.POSX.S13) belongs to a named part when it is a key of readings in that part new index.json; when the day has no compare line, the parts the file covers are taken from the fields of its other lines (the text before the last dot), so the reason can name them (example 3: X1.POSX)'
+source = 'ASK.md design step 4 ("every field named on that line is a reading code of one of the named parts, the keys of readings in the new index.json") and meaning 5; ruling 1 (name both parts) | ruling: testlab/rulings/old_day_part_swap_3.md'
+from_ask = 'ask: Example 3: the compare file has no line for 20261207 and names X1.POSX, not PRICE'
+
+[[decision]]
+what = 'when a day counts as built'
+value = 'BUILT_<D>.ok exists, or for a day with no marker every part folder of lab_days/day=<D> has its index.json (is_part) and the named part is one of them; no marker is written for a day that had none'
+source = 'ASK.md design meaning 1 (lab owner design, 8 Dec 13:43Z) | ruling: testlab/rulings/old_day_part_swap_3.md'
+
+[[decision]]
+what = 'which parts one call swaps'
+value = 'the named part and every part of that day whose index inputs name it, all from the same new_root, all or none; a call that leaves a reader out is REFUSED naming it'
+source = 'ASK.md design meaning 2 (lab owner design, 8 Dec 13:43Z) | ruling: testlab/rulings/old_day_part_swap_3.md'
+
+[[decision]]
+what = 'which folder may be new_root'
+value = 'exactly one day=<D>/<part> with index.json per named part, and no path component holding aside or .tmp_'
+source = 'ASK.md design meaning 3 (lab owner design, 8 Dec 13:43Z) | ruling: testlab/rulings/old_day_part_swap_3.md'
+
+[[decision]]
+what = 'the BUILT marker after a swap'
+value = 'built_marker_v2 run(D) rewrites BUILT_<D>.ok of a day that has one; its rc goes in marker_rc, -1 when the day has no marker or the call was refused'
+source = 'ASK.md design meaning 4 (lab owner design, 8 Dec 13:43Z) | ruling: testlab/rulings/old_day_part_swap_3.md'
+
+[[decision]]
+what = 'the compare gate'
+value = 'one line for D, emptied 0, every named field a reading code of a part in the call, and the lab part index.json not newer (mtime) than the compare file; no count threshold'
+source = 'ASK.md design meaning 5 (lab owner design, 8 Dec 13:43Z) | ruling: testlab/rulings/old_day_part_swap_3.md'

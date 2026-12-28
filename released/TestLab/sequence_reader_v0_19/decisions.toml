@@ -1,0 +1,74 @@
+[[decision]]
+what = "how v0_19 gets v0_18's tables"
+value = "It runs the lab tool sequence_reader_v0_18 as its own command (same python, -I, same COIN DAY HH:MM LO HI, same --out) and reads that run's LEGS and TEXT2 parquet once each, named columns; it never imports or copies v0_18 or its chain (Design meaning 1 and step 2; ask Data it reads)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "dside of a leg"
+value = "dside = LEGS.side; for a side-0 row the sign of price_costs when abs(price_costs) is at least 0.5 costs, else 0 (ask Output, LEGS3.dside)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "exact parts on the leg's side"
+value = "own_side = net_mean x dside, mkt_side = mkt_mean x dside, together = own_side + mkt_side, float64, never rounded (ask Output, LEGS3.own_side, mkt_side, together)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "printed numbers and rounding"
+value = "buy_p = round(buy_mean, 1), sell_p = round(sell_mean, 1), own_p = round((buy_p - sell_p) x dside, 1), mkt_p = round(mkt_mean x dside, 1), tog_p = round(own_p + mkt_p, 1); Python round(x, 1) on float64; -0.0 prints as 0.0 or +0.0; every word and sum of a leg line is made from these printed numbers only (ask Output and its Rounding paragraph; Design meaning 5)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "driver3 threshold and order"
+value = "from own_p, mkt_p, tog_p: a part at least 1 names it (own, market; both at least 1: own+market or market+own, larger first); else together when tog_p is at least 1; against when tog_p is at most -1; else weak; flat when dside = 0 (ask Output, LEGS3.driver3)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "against_what"
+value = "empty unless driver3 is against; then the parts below 0, most negative first: own, market, own+market or market+own (ask Output, LEGS3.against_what)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "lead thresholds"
+value = "from buy_p and sell_p: buyers or sellers when the larger is at least 0.5 and at least 2 x the smaller; both when the larger is at least 1 and the smaller is more than half of it; else none; a flat leg still gets lead words (ask Output, LEGS3.lead; Example 2)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "word for a push size"
+value = "at least 4.0 very strong, at least 2.0 strong, at least 1.0 clear, at least 0.05 small, under 0.05 none, applied to the printed number round(x, 1) (lab owner ruling 1 point 2, testlab/rulings/sequence_reader_v0_19_1.md, from v0_18's chain WORDS)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "v0_18's words kept in v0_19"
+value = "the push-size words and the driver phrases v0_19 needs are named constants in v0_19's own code, with a test that reads them from sequence_reader_v0_18's lab src and finds them equal (Design meaning 3)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "TEXT3 lines"
+value = "the header and important-minutes lines equal TEXT2's text byte for byte; one leg line per LEGS3 row, in LEGS order, made from the printed numbers only; the leg's side in capitals UP, DOWN, FLAT (ask Output, TEXT3; Design step 4; lab owner ruling 1 point 3)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "proof that the lab tool is the requester's v0_19"
+value = "LEGS3 and TEXT3 of every R3 window equal the builder's stored files cell by cell (floats exact, same rows and order) and the text byte-equal; the stored R3 files are read only (Design meaning 4 and Never recompute)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "refusal"
+value = "when v0_18's command exits non-zero (the guard's refusal of a coin, a day not allowed or a day from 2026-06-01 is exit 2), v0_19 exits with that code and writes no parquet and no text for that tag (Design step 1 and meaning 10; ask Example 3)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "where it writes"
+value = "only into the folder the caller names (--out), which is also the --out given to v0_18's command; LEGS3 and TEXT3 once each at the end, parquet, each with coin, t0, tool, def_hash; nothing under the requester's folder and no NOT_CHECKED text file (Design meaning 9 and step 5)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "the window from the caller"
+value = "LO and HI are arguments passed on to v0_18, LO below 0 and HI at least 0; the ask's -5 24 is the caller's default, not a literal in the code (Design Generic)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+
+[[decision]]
+what = "which python"
+value = "${HOME_DIR}/volat_lab/envs/patterns/bin/python with -I, for v0_19 and for the v0_18 command it runs (Design meaning 11; ask Input, the Call line)"
+source = "cmsg_01GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"

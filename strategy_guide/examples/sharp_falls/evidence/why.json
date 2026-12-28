@@ -1,0 +1,25 @@
+{
+ "check": "why",
+ "made": "2026-12-24 09:07",
+ "rule": "96193e4f0f8c",
+ "prices": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+ "tries": 1,
+ "marks": {
+  "2": [
+   "holds",
+   "what the reason predicts is there: +1.57 percent better"
+  ]
+ },
+ "says": [
+  "If the reason is right, trades with (volume_ratio(20) >= 3) must do better than the rest.",
+  "                  trades  separate times  average percent  could be off by",
+  "where it is true     117              50            +3.77             1.33",
+  "the rest             127              54            +2.21             1.29",
+  "The difference is +1.57 percent and could be off by 1.85.",
+  "So: what the reason predicts is there: +1.57 percent better."
+ ],
+ "result": {
+  "fits": 117,
+  "rest": 127
+ }
+}

@@ -1,0 +1,982 @@
+    1     0  27040   1.2 14-21:37:19 /sbin/launchd
+  121     1   3280   0.0    01:12:54 /System/Library/service1
+  126     1    752   0.0    01:12:53 /System/Library/service2
+  394     1   9552   0.0    16:51:15 /System/Library/service3
+  528     1 570880   0.6    16:51:11 /Applications/App1.app/Contents/MacOS/App1
+  531     1  10080   0.0    16:51:11 /System/Library/service4
+  535     1   8928   0.0    16:51:11 /Applications/App1.app/Contents/MacOS/App1
+  537   528 151376   5.0    16:51:11 /Applications/App1.app/Contents/MacOS/App1
+  538   528 157264   0.0    16:51:11 /Applications/App1.app/Contents/MacOS/App1
+  541     1   9504   0.0    16:51:10 /System/Library/service3
+  652     1   6896   0.0    16:51:07 /System/Library/service5
+  683   528 1815888   5.4    16:51:05 /Applications/App1.app/Contents/MacOS/App1
+  688     1  14992   0.0    16:51:05 /System/Library/service6
+  737     1  92496   0.5 14-21:06:59 /System/Library/service7
+  740     1  10752   0.0 14-21:06:59 /System/Library/service8
+  743     1   6896   0.0 14-21:06:59 /System/Library/service9
+  747     1   6816   0.0 14-21:06:59 /System/Library/service10
+  751     1   5840   0.0 14-21:06:59 /System/Library/service11
+  753     1   6128   0.0 14-21:06:59 /System/Library/service12
+  754     1     48   0.0 14-21:06:59 /System/Library/service13
+  758     1   1888   0.0 14-21:06:59 /System/Library/service14
+  762     1   2832   0.0 14-21:06:59 /System/Library/service15
+  764     1   1088   0.0 14-21:06:59 /System/Library/service16
+  765     1   4208   0.0    16:51:01 /System/Library/service17
+  766     1  16736   0.0    16:51:01 /System/Library/service18
+  767     1  77088   0.3 14-21:06:59 /System/Library/service19
+  769     1  15504   0.0 14-21:06:59 /System/Library/service20
+  770     1   3488   0.0 14-21:06:59 /System/Library/service21
+  773     1   6256   0.0    16:51:01 /System/Library/service22
+  774     1   2112   0.0 14-21:06:59 /System/Library/service23
+  776     1   1968   0.0 14-21:06:59 /System/Library/service24
+  777     1   5008   0.0 14-21:06:59 /System/Library/service25
+  778     1   2256   0.0 14-21:06:59 /System/Library/service26
+  779     1  15072   0.7 14-21:06:59 /System/Library/service27
+  781     1  23168   0.0 14-21:06:59 /System/Library/service28
+  782     1  10720   0.1 14-21:06:59 /System/Library/service29
+  783     1   3808   0.0 14-21:06:59 /System/Library/service30
+  784     1    816   0.0 14-21:06:59 /System/Library/service31
+  785     1   9984   0.0 14-21:06:59 /System/Library/service32
+  787     1  22992   0.0 14-21:06:59 /System/Library/service33
+  788     1   4208   0.0 14-21:06:59 /System/Library/service34
+  790     1    640   0.0 14-21:06:59 program1
+  791     1  16976   0.0 14-21:06:59 /System/Library/service35
+  792     1   1056   0.0 14-21:06:59 /System/Library/service36
+  795     1   1792   0.0 14-21:06:59 /System/Library/service37
+  798     1   2976   0.0 14-21:06:59 /System/Library/service38
+  799     1   2432   0.0 14-21:06:59 /System/Library/service39
+  800     1    656   0.0 14-21:06:59 /System/Library/service40
+  804     1  39632   0.0 14-21:06:59 /System/Library/service41
+  805     1   4592   1.4 14-21:06:59 /System/Library/service42
+  807     1   4112   0.0 14-21:06:59 /System/Library/service43
+  808     1   3472   0.0 14-21:06:59 /System/Library/service44
+  811     1 151392   9.0 14-21:06:59 /System/Library/service45
+  814     1   6256   0.0 14-21:06:59 /System/Library/service46
+  815     1  23360   0.0 14-21:06:59 /System/Library/service47
+  817     1  12928   0.0 14-21:06:59 /System/Library/service48
+  820     1  97616   0.0 14-21:06:59 /System/Library/service49
+  823     1  13504   0.0 14-21:06:59 /System/Library/service50
+  833     1   9264   0.0 14-21:06:59 /System/Library/service51
+  838     1  18400   0.0    16:51:00 /System/Library/service52
+  850     1  19504   0.0 14-21:06:59 /System/Library/service53
+  852     1    368   0.0    16:50:59 program2
+  869     1  18144   0.0 14-21:06:59 /System/Library/service54
+  874     1  15568   0.2 14-21:06:59 /System/Library/service55
+  875     1   2272   0.0 14-21:06:58 /System/Library/service56
+  893     1   2960   0.0 14-21:06:58 /System/Library/service57
+  896     1   2256   0.0 14-21:06:58 /System/Library/service58
+  901     1  87904   0.0 14-21:06:58 /System/Library/service59
+  902     1     48   0.0 14-21:06:58 /System/Library/service60
+  903     1   1328   0.0 14-21:06:58 /System/Library/service37
+  906     1   8032   0.0 14-21:06:58 /System/Library/service61
+  909     1    256   0.0 14-21:06:58 /System/Library/service62
+  916     1   2576   0.0 14-21:06:58 /System/Library/service63
+  917     1  48560   1.4 14-21:06:58 /System/Library/service64
+  927     1   5264   0.0 14-21:06:58 /System/Library/service65
+  928     1     16   0.0 14-21:06:58 /System/Library/service66
+  931     1   1296   0.0 14-21:06:58 /System/Library/service37
+  932     1 492384   0.1 14-21:06:58 /System/Library/service67
+  935     1   1264   0.0 14-21:06:58 /System/Library/service37
+  940     1   1296   0.0 14-21:06:58 /System/Library/service37
+  943     1   2048   0.0 14-21:06:58 /System/Library/service68
+  945 86586   8448   0.0       50:50 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Metric_Production/layer0/LAYER0_V1_2_4/
+  946     1   2160   0.0 14-21:06:58 /System/Library/service69
+  947     1   3088   0.0 14-21:06:58 /System/Library/service70
+  950     1   1936   0.0 14-21:06:57 /System/Library/service71
+  959     1  42976   0.0    16:50:58 /System/Library/service72
+  960     1   7216   0.6 14-21:06:57 /System/Library/service73
+  962     1   1296   0.0 14-21:06:57 /System/Library/service37
+  965     1   1296   0.0 14-21:06:57 /System/Library/service37
+  966     1  34304   0.0 14-21:06:57 /System/Library/service74
+  971     1   1296   0.0 14-21:06:57 /System/Library/service37
+  982     1   8048   0.0    16:50:57 /System/Library/service3
+  984     1  35888   0.0    16:50:57 /System/Library/service75
+  997     1   1296   0.0 14-21:06:57 /System/Library/service37
+  999     1   1312   0.0 14-21:06:57 /System/Library/service37
+ 1002   528  38848   0.0    16:50:57 /Applications/App1.app/Contents/MacOS/App1
+ 1003     1   3104   0.0 14-21:06:57 /System/Library/service76
+ 1004     1   3200   0.0    21:32:01 /System/Library/service77
+ 1005   528  52576   0.0    16:50:57 /Applications/App1.app/Contents/MacOS/App1
+ 1008     1   4976   0.0 14-21:06:57 /System/Library/service78
+ 1013     1   1296   0.0 14-21:06:56 /System/Library/service37
+ 1019     1   1296   0.0 14-21:06:56 /System/Library/service37
+ 1020     1   1296   0.0 14-21:06:56 /System/Library/service37
+ 1047     1   1904   0.3 14-21:06:49 bash
+ 1054     1   1296   0.0 14-21:06:49 /System/Library/service37
+ 1083     1 151728   0.0    16:50:55 program3
+ 1084     1    896   0.0 14-21:06:49 /System/Library/service79
+ 1088     1  16576   0.0 14-21:06:49 /System/Library/service80
+ 1090     1   3808   0.0 14-21:06:49 /System/Library/service81
+ 1091   528   1296   0.0    16:50:55 /Applications/App1.app/Contents/MacOS/App1
+ 1092  1091  31808   0.0    16:50:55 program4
+ 1093   528   1776   0.0    16:50:55 /Applications/App1.app/Contents/MacOS/App1
+ 1094   528   1824   0.0    16:50:55 /Applications/App1.app/Contents/MacOS/App1
+ 1095  1093  31696   0.0    16:50:55 program4
+ 1096   528   1552   0.0    16:50:55 /Applications/App1.app/Contents/MacOS/App1
+ 1097   747    448   0.0 14-21:06:48 /System/Library/service10
+ 1098  1094  29632   0.0    16:50:55 program4
+ 1099     1     48   0.0 14-21:06:48 /System/Library/service82
+ 1100  1096  29456   0.0    16:50:55 program4
+ 1101   528    944   0.0    16:50:55 /Applications/App1.app/Contents/MacOS/App1
+ 1102  1101  29360   0.0    16:50:55 program4
+ 1103     1   3888   0.0 14-21:06:48 /System/Library/service83
+ 1117     1   3056   0.0 14-21:06:48 /System/Library/service37
+ 1123     1   1312   0.0 14-21:06:48 /System/Library/service37
+ 1125     1   7776   0.0 14-21:06:48 /System/Library/service8
+ 1132     1  13552   0.0 14-21:06:48 /System/Library/service84
+ 1134     1   4624   0.0 14-21:06:48 /System/Library/service85
+ 1137     1   4688   0.0 14-21:06:48 /System/Library/service86
+ 1139     1   6704   0.0 14-21:06:48 /System/Library/service87
+ 1141     1   9456   0.0 14-21:06:48 /System/Library/service54
+ 1143     1   7408   0.0 14-21:06:48 /System/Library/service88
+ 1148  1092 106496   0.0    16:50:55 program3
+ 1149     1  15792   0.0 14-21:06:48 /System/Library/service89
+ 1151     1  31024   0.0 14-21:06:48 /System/Library/service90
+ 1154     1   3088   0.0 14-21:06:48 /System/Library/service91
+ 1162     1  32320   0.0 14-21:06:48 /System/Library/service92
+ 1163     1  22944   0.0 14-21:06:48 /System/Library/service93
+ 1164     1   8992   0.0 14-21:06:48 /System/Library/service94
+ 1168     1  10192   0.0 14-21:06:48 /System/Library/service95
+ 1169     1   3056   0.0 14-21:06:48 /System/Library/service96
+ 1171     1  16880   0.0 14-21:06:48 /System/Library/service97
+ 1176  1095 109184   0.0    16:50:54 program3
+ 1184     1 367568   0.0 14-21:06:47 /System/Library/service98
+ 1185     1  43056   0.0 14-21:06:47 /System/Library/service99
+ 1192     1   4304   0.0 14-21:06:47 /System/Library/service100
+ 1193     1  49232   6.7 14-21:06:47 /System/Library/service101
+ 1194     1   6704   0.0 14-21:06:47 /System/Library/service102
+ 1197     1  46192   0.0 14-21:06:47 /System/Library/service103
+ 1203     1   3536   0.0    20:36:40 /System/Library/service104
+ 1205     1  12816   0.0 14-21:06:47 /System/Library/service105
+ 1209     1   3072   0.0 14-21:06:47 /System/Library/service106
+ 1211     1   3456   0.0 14-21:06:47 /System/Library/service107
+ 1214     1  20176   0.0 14-21:06:47 /System/Library/service108
+ 1218     1  54384   0.0 14-21:06:47 /System/Library/service109
+ 1219     1  27296   0.0 14-21:06:47 /System/Library/service110
+ 1221     1 166640   0.0 14-21:06:47 /System/Library/service111
+ 1227     1   8368   0.0 14-21:06:47 /System/Library/service112
+ 1229     1   9152   0.0 14-21:06:47 /System/Library/service113
+ 1244     1  26544   0.0 14-21:06:47 /System/Library/service114
+ 1245     1  53616   0.0 14-21:06:47 /System/Library/service115
+ 1248     1  19456   0.0 14-21:06:47 /System/Library/service116
+ 1250     1 102480   0.0 14-21:06:47 /System/Library/service117
+ 1253  1098 111760   0.0    16:50:54 program3
+ 1254     1   6976   0.0 14-21:06:47 /System/Library/service118
+ 1262     1  50816   0.0 14-21:06:46 /System/Library/service119
+ 1273     1   3488   0.0 14-21:06:46 /System/Library/service120
+ 1274     1  11584   0.0 14-21:06:46 /System/Library/service121
+ 1275     1   5712   0.0 14-21:06:46 /System/Library/service122
+ 1276     1   2592   0.0 14-21:06:46 program5
+ 1277     1   6784   0.0 14-21:06:46 /System/Library/service123
+ 1278     1 175632   0.0 14-21:06:46 /System/Library/service124
+ 1279     1  16224   0.0 14-21:06:46 /System/Library/service125
+ 1280     1    176   0.0 14-21:06:46 /System/Library/service126
+ 1282     1   9152   0.0 14-21:06:46 /System/Library/service127
+ 1303  1100 132736   0.0    16:50:53 program3
+ 1309     1   1456   0.0 14-21:06:46 /System/Library/service128
+ 1310     1   6272   0.0 14-21:06:46 /System/Library/service129
+ 1325  1253  26816   0.0    16:50:53 program4
+ 1327  1325  24528   0.0    16:50:53 program6
+ 1329     1   3776   0.0 14-21:06:45 /System/Library/service130
+ 1333  1327  82880   0.0    16:50:53 /opt/bin/node
+ 1334  1102 110112   0.0    16:50:53 program3
+ 1337     1     16   0.0 14-21:06:45 /System/Library/service131
+ 1346     1     16   0.0 14-21:06:45 /System/Library/service132
+ 1353     1     64   0.0 14-21:06:45 /System/Library/service133
+ 1358  1334  21984   0.0    16:50:52 program4
+ 1359  1358  24160   0.0    16:50:52 program6
+ 1363  1359  87648   0.0    16:50:52 /opt/bin/node
+ 1366     1   2896   0.0 14-21:06:45 /System/Library/service134
+ 1368     1     16   0.0 14-21:06:45 /System/Library/service135
+ 1370     1  15552   0.0 14-21:06:45 /System/Library/service136
+ 1373     1  10880   0.0 14-21:06:44 /System/Library/service67
+ 1375     1     16   0.0 14-21:06:44 /System/Library/service137
+ 1379     1  38640   0.0 14-21:06:44 /System/Library/service138
+ 1384     1   7536   0.0 14-21:06:44 /System/Library/service139
+ 1394     1    496   0.0 14-21:06:44 /System/Library/service140
+ 1399     1     16   0.0 14-21:06:44 /System/Library/service141
+ 1408     1   9840   0.0 14-21:06:44 /System/Library/service142
+ 1421     1     16   0.0 14-21:06:44 /System/Library/service143
+ 1431     1  12096   0.0 14-21:06:44 /System/Library/service144
+ 1432     1     16   0.0 14-21:06:44 /System/Library/service145
+ 1463  1303  24528   0.0    16:50:48 program4
+ 1466     1   1312   0.0 14-21:06:44 /System/Library/service37
+ 1467  1463  21104   0.0    16:50:48 program6
+ 1477  1467 549248   0.0    16:50:48 /opt/bin/node
+ 1499     1     16   0.0 14-21:06:44 /System/Library/service146
+ 1522     1     16   0.0 14-21:06:44 /System/Library/service147
+ 1552     1   6144   0.0    16:50:45 /System/Library/service148
+ 1575     1    144   0.0    06:41:58 /System/Library/service149
+ 1650     1   2672   0.0 14-21:06:43 /System/Library/service150
+ 1677     1    208   0.0 14-21:06:43 /System/Library/service151
+ 1694     1   1312   0.0 14-21:06:42 /System/Library/service37
+ 1711     1  50928   0.0 14-21:06:42 program7
+ 1731     1   9184   0.0 14-21:06:42 /System/Library/service152
+ 1734     1   1296   0.0 14-21:06:41 /System/Library/service37
+ 1742     1   4080   0.0 14-21:06:41 /System/Library/service153
+ 1923     1   3600   0.0 14-21:06:38 /System/Library/service154
+ 1939     1   8832   0.0 14-21:06:37 /System/Library/service155
+ 1940     1   4848   0.0 14-21:06:37 /System/Library/service156
+ 1958     1     48   0.0 14-21:06:35 /System/Library/service157
+ 1960     1   6432   0.0    16:50:27 /System/Library/service158
+ 1964     1    608   0.0    16:50:27 /System/Library/service159
+ 1968     1  26496   0.0    16:50:26 /System/Library/service160
+ 1973     1  12656   0.0    16:50:26 /System/Library/service161
+ 2002     1    144   0.0 14-21:06:34 /System/Library/service162
+ 2011     1  23536   0.0    21:02:25 /System/Library/service163
+ 2017     1  11728   0.0    20:36:28 /System/Library/service164
+ 2152     1  37264   0.0 14-21:06:30 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/news_feed/LIVE_NEWS_FEED_V1_2/code
+ 2162     1  17472   0.0 14-21:06:30 program8
+ 2165     1   8032   0.0 14-21:06:30 /System/Library/service165
+ 2166     1  29456  14.9 14-21:06:30 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/news_class/LIVE_NEWS_CLASS_V1_4/co
+ 2168     1   2624   0.0 14-21:06:30 /System/Library/service166
+ 2177     1   5344   0.0 14-21:06:30 /System/Library/service167
+ 2179     1 144592   0.0 14-21:06:30 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_9/code/feed_v17_
+ 2183     1  14448   0.0 14-21:06:30 /System/Library/service168
+ 2187     1   2944   0.0 14-21:06:30 /System/Library/service169
+ 2212     1  31008   0.0 14-21:06:30 /Applications/App2.app/Contents/MacOS/App2
+ 2499     1   4848   0.0    21:02:17 /System/Library/service170
+ 2554     1   4144   0.0    21:02:16 /System/Library/service171
+ 3036     1  23808   0.0 14-21:06:26 /System/Library/service172
+ 3166     1   3008   0.0    20:36:10 /System/Library/service173
+ 3167     1  13360   0.0    20:36:10 /System/Library/service174
+ 3185     1 180080   0.0 14-21:06:20 program8
+ 3305     1   5856   0.0 14-21:06:12 /System/Library/service175
+ 3343     1   4432   0.0 14-21:06:09 /System/Library/service176
+ 3372     1   5376   0.0 14-21:06:05 /System/Library/service177
+ 3373     1   5456   0.0 14-21:06:05 /System/Library/service178
+ 3376     1   5232   0.0 14-21:06:05 /System/Library/service179
+ 3380     1   5696   0.0 14-21:06:04 /System/Library/service180
+ 3382     1   7680   0.0 14-21:06:04 /System/Library/service181
+ 3410     1   4640   0.0 14-21:06:01 /System/Library/service182
+ 3415     1   5344   0.0 14-21:06:01 /System/Library/service183
+ 3422     1   4544   0.0 14-21:06:00 /System/Library/service184
+ 3425     1   4416   0.0 14-21:06:00 /System/Library/service185
+ 3426     1   5392   0.0 14-21:06:00 /System/Library/service186
+ 3434     1   3952   0.0 14-21:05:58 /System/Library/service187
+ 4056     1   8416   0.0    09:48:48 /System/Library/service188
+ 4058     1   7904   0.0    09:48:48 /System/Library/service189
+ 4070     1   3296   0.0    09:48:48 /System/Library/service190
+ 4561     1   7888   0.0    06:36:46 /System/Library/service191
+ 4612     1  14112   0.0    16:47:47 /System/Library/service192
+ 4725     1   8816   0.0    06:36:29 /System/Library/service193
+ 4726     1   9232   0.0    06:36:29 /System/Library/service194
+ 4727     1  13248   0.0    06:36:29 /System/Library/service195
+ 4728     1   6848   0.0    06:36:29 /System/Library/service196
+ 4747     1   9136   0.0    06:36:27 /System/Library/service197
+ 4748     1  19728   0.0    06:36:27 /System/Library/service198
+ 4758     1  12752   0.0    06:36:27 /System/Library/service199
+ 4842     1   5776   0.0    06:36:16 /System/Library/service200
+ 5106     1  11600   0.0    06:35:39 /System/Library/service3
+ 6199     1   6112   0.0    21:01:11 /System/Library/service201
+ 6248     1   7520   0.0    21:01:10 /System/Library/service202
+ 6429     1   2496   0.0 01-00:49:40 /System/Library/service203
+ 6430     1   2416   0.0 01-00:49:40 /System/Library/service204
+ 6516     1  14560   0.0    21:01:06 /System/Library/service205
+ 6518     1  12560   0.0    21:01:06 /System/Library/service206
+ 6957     1   6896   0.0    20:07:24 /System/Library/service207
+ 7074     1   4464   0.0    21:30:19 /System/Library/service208
+ 7187     1   3216   0.0    21:00:54 /System/Library/service209
+ 7993     1  23968   0.0    21:00:40 /System/Library/service210
+ 8785     1   5728   0.0    21:00:27 /System/Library/service211
+ 9085     1  20048   0.0    20:34:30 /System/Library/service212
+ 9651     1   1616   0.0 14-20:53:59 /System/Library/service213
+ 9690     1 1746576  18.3 03-17:56:44 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_6_4
+ 9750     1   6336   0.0 01-14:41:34 /System/Library/service214
+ 9758     1   7152   0.0 01-14:41:34 /System/Library/service214
+ 9778     1   4960   0.0    06:27:02 /System/Library/service46
+ 9779     1   4976   0.0    06:27:02 /System/Library/service46
+ 9780     1   4960   0.0    06:27:02 /System/Library/service46
+ 9791     1   5072   0.0    06:27:02 /System/Library/service46
+ 9792     1   4960   0.0    06:27:02 /System/Library/service46
+ 9796     1   4992   0.0    06:27:02 /System/Library/service46
+ 9797     1   4960   0.0    06:27:02 /System/Library/service46
+ 9806     1   4960   0.0    06:27:01 /System/Library/service46
+ 9951     1   8832   0.0 01-08:20:11 /System/Library/service215
+10813     1   9552   0.0    20:59:52 /System/Library/service216
+11081     1   2304   0.0       11:56 /bin/bash ${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/launchd/dsk_treehourly_v1.sh
+11084 11081   1776   0.0       11:56 /bin/bash ${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/launchd/dsk_treehourly_v1.sh
+11085 11081 110816  58.3       11:56 program8
+11086 11084 305456  43.1       11:56 program8
+11613     1   1168   0.0    16:36:46 /System/Library/service217
+11614     1   1728   0.0    16:36:46 /System/Library/service218
+11615     1   6944   0.0    16:36:46 /System/Library/service3
+11836     1 171056   0.0    21:28:53 /System/Library/service219
+11949     1   5936   0.0    16:36:30 /System/Library/service3
+12158     1   5680   0.0    16:36:20 /System/Library/service220
+12684     1  48688   0.0    21:28:37 /System/Library/service221
+12778     1  13056   0.0 06-08:22:37 /System/Library/service222
+12797     1   5984   0.0    16:35:52 /System/Library/service223
+13019     1   6848   0.0    18:58:08 /System/Library/service3
+13402     1  12592   0.0    21:28:24 /System/Library/service224
+13598     1   4736   0.0    21:28:21 /System/Library/service3
+13653     1    800   0.0    11:21:42 /System/Library/service225
+14336     1   2448   0.0    02:09:51 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder inbox-builder-20261208T070710Z --night --prompt-file prompts/star
+14339 14336   2896   0.0    02:09:51 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder inbox-builder-20261208T070710Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+14341     1   2464   0.0    02:09:51 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester inbox-tester-20261208T070710Z --night --prompt-file prompts/start_
+14345     1   2480   0.0    02:09:51 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester2 inbox-tester2-20261208T070710Z --night --prompt-file prompts/star
+14346 14341   2864   0.0    02:09:51 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester inbox-tester-20261208T070710Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+14350 14345   2896   0.0    02:09:51 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester2 inbox-tester2-20261208T070710Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+14357     1   2448   0.0    02:09:51 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester6 inbox-tester6-20261208T070710Z --night --prompt-file prompts/star
+14362 14357   2640   0.0    02:09:51 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester6 inbox-tester6-20261208T070710Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+15262 14362   1152   0.0    02:08:49 lockf -t 0 ${HOME_DIR}/dev/AI_Trading_Team/ops/run_locks/.api_slot_1 python3 ${HOME_DIR}/dev/AI_Trading_Team/tools/run_watchdog.py tester6 600 -- env -i HOME=/Us
+15263 15262  17296   0.0    02:08:49 /opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python ${HOME_DIR}/dev/AI_Trading_Team/tools
+15264 15263 500896   0.1    02:08:49 ${HOME_DIR}/.local/bin/claude
+15292     1   5824   0.0    16:34:07 /System/Library/service226
+15420     1  66464   0.0    18:57:37 /System/Library/service227
+15421     1  58768   0.0    18:57:37 /System/Library/service228
+15422     1   5984   0.0    18:57:37 /System/Library/service229
+16109     1  13904   0.0    18:57:28 /System/Library/service230
+16711     1   8912   0.0    17:07:57 /System/Library/service231
+17284     1   5712   0.0    21:27:12 /System/Library/service232
+17365     1   2480   0.0    02:06:47 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder6 inbox-builder6-20261208T071014Z --night --prompt-file prompts/st
+17367 17365   2880   0.0    02:06:47 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder6 inbox-builder6-20261208T071014Z --night --prompt-file prompts/start_inbox.md --max-turns 12
+18011     1   2336   0.0       09:57 /bin/bash ${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/jobs/file_inventory_v1.sh Q_V21
+18052 18011   2288   0.0       09:56 /bin/bash ${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/DSK/jobs/20277074_judge_DSK_inventory.job.sh
+18066 18052  40144   0.0       09:56 program8
+18106     1   5056   0.0    06:03:57 /System/Library/service46
+18205     1  13664   0.0    17:28:02 /System/Library/service233
+18223 18066  42496  59.3       09:54 du
+18339     1   6800   0.0    16:31:51 /System/Library/service234
+18363     1     48   0.0 14-20:33:32 /System/Library/service235
+18364     1 162432   0.0 14-20:33:32 /System/Library/service236
+18391     1   2048   0.0    08:49:03 /System/Library/service159
+20923     1   8272   0.0    21:26:06 /System/Library/service237
+21197     1   9008   0.0    20:57:18 /System/Library/service238
+21407 39241   2864   0.0       09:03 zsh
+21454 21407  83232   0.0       09:01 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/keeper.py check
+22057     1  18224   0.0    20:30:48 /System/Library/service239
+22058     1   2752   0.0    20:30:48 /System/Library/service240
+22072     1   8416   0.0    20:30:47 /System/Library/service241
+22073     1   4832   0.0    20:30:47 /System/Library/service3
+22092     1  32928   0.0 11-19:24:58 /System/Library/service242
+22115     1  33888   0.0    12:05:05 /System/Library/service243
+22122     1   1824   0.0    12:05:05 /System/Library/service244
+22123     1   1840   0.0    12:05:05 /System/Library/service46
+22126     1  42272   0.0    12:05:05 /System/Library/service243
+22127     1  40208   0.0    12:05:05 /System/Library/service243
+22152     1   1792   0.0    12:05:04 /System/Library/service245
+22207     1  10112   0.0       27:30 /System/Library/service246
+22214     1   4992   0.0       27:29 /System/Library/service46
+22250     1   9680   0.0       27:29 /System/Library/service247
+23346     1   2560   0.0    09:37:34 /System/Library/service220
+23539     1   8880   0.0    16:28:52 /System/Library/service248
+23545     1   2800   0.0    16:28:52 /System/Library/service249
+23548     1   2080   0.0    16:28:52 /System/Library/service250
+23549     1   7008   0.0    09:37:28 /System/Library/service251
+24292 15264   2928   0.0       08:27 zsh
+24520 24292  84560   0.0       08:25 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/keeper.py check
+25336     1   6528   0.0    02:00:30 /System/Library/service252
+25348     1  23408   0.0    17:26:31 /System/Library/service253
+25356     1   1904   0.0    17:26:31 /System/Library/service254
+25370     1    480   0.0    17:26:31 /System/Library/service255
+25371     1   6944   0.0    17:26:31 /System/Library/service256
+25376     1  10192   0.0    17:26:31 /System/Library/service257
+25670     1 938576   0.0    02:00:20 /System/Library/service214
+26287     1  20704   0.0    15:28:22 /System/Library/service258
+26288     1   4320   0.0    15:28:22 /System/Library/service259
+26289     1   8880   0.0    15:28:22 /System/Library/service260
+26290     1  10176   0.0    15:28:21 /System/Library/service261
+26291     1  40208   0.0    15:28:21 /System/Library/service262
+26378     1   2464   0.0    01:59:35 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder9 inbox-builder9-20261208T071726Z --night --prompt-file prompts/st
+26383 26378   2880   0.0    01:59:35 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder9 inbox-builder9-20261208T071726Z --night --prompt-file prompts/start_inbox.md --max-turns 12
+26929     1 293424   0.0 01-13:42:20 /Applications/App3.app/Contents/MacOS/App3
+27135     1   5424   0.0 01-13:42:17 /Applications/App3.app/Contents/MacOS/App3
+27137     1   4704   0.0 01-13:42:17 /Applications/App3.app/Contents/MacOS/App3
+27176 26929  91072   0.0 01-13:42:16 /Applications/App3.app/Contents/MacOS/App3
+27179 26929  53520   0.0 01-13:42:16 /Applications/App3.app/Contents/MacOS/App3
+27188 26929  18176   0.0 01-13:42:16 /Applications/App3.app/Contents/MacOS/App3
+27286     1   9632   0.0    13:48:07 /System/Library/service263
+27287     1    448   0.0    13:48:07 /System/Library/service264
+27288     1   4784   0.0    13:48:07 /System/Library/service265
+27289     1  15312   0.0    13:48:07 /System/Library/service266
+27290     1   6352   0.0    13:48:07 /System/Library/service267
+27295     1    512   0.0    13:48:06 /System/Library/service268
+27296     1  15104   0.0    13:48:06 /System/Library/service269
+27299     1   1584   0.0    13:48:06 /System/Library/service270
+27308     1  10960   0.0    13:48:06 /System/Library/service271
+27310     1   1968   0.0    13:48:06 /System/Library/service272
+27312     1   1168   0.0    13:48:05 /System/Library/service273
+27317     1   4272   0.0    13:48:04 /System/Library/service274
+27318     1   2976   0.0    13:48:04 /System/Library/service275
+27320     1    752   0.0    13:48:04 /System/Library/service276
+27348     1   5792   0.0    13:48:02 /System/Library/service277
+27358 26929  15824   0.0 01-13:42:14 /Applications/App3.app/Contents/MacOS/App3
+27362     1   4976   0.0       26:38 /System/Library/service278
+27366 26929  85664   0.0 01-13:42:14 /Applications/App3.app/Contents/MacOS/App3
+27368 26929 356912   0.0 01-13:42:14 /Applications/App3.app/Contents/MacOS/App3
+27391 27366 110336   0.0 01-13:42:13 /Applications/App3.app/Contents/MacOS/App3
+27509     1   3056   0.0    13:47:48 /System/Library/service279
+27510     1   5392   0.0    13:47:48 /System/Library/service280
+27538 26929  34192   0.0 01-13:42:11 /Applications/App3.app/Contents/MacOS/App3
+27604 26929  62912   0.0 01-13:42:10 program9
+27682     1   2384   0.0    13:47:33 /System/Library/service281
+27706     1   7856   0.0    20:56:17 /System/Library/service282
+27713     1   4928   0.0    20:56:17 /System/Library/service283
+27720     1  17104   0.0    20:56:17 /System/Library/service284
+27728     1    784   0.0    13:47:31 /System/Library/service285
+27729     1    768   0.0    13:47:31 /System/Library/service285
+27744     1   7104   0.0    20:56:17 /System/Library/service286
+27745     1  10112   0.0    20:56:17 /System/Library/service287
+27918     1   3552   0.0    13:47:15 /System/Library/service288
+27919     1  14656   0.0    13:47:15 /System/Library/service289
+27922     1   1232   0.0    13:47:14 /System/Library/service290
+27923     1   1056   0.0    13:47:14 /System/Library/service291
+27924     1   4160   0.0    13:47:14 /System/Library/service292
+28011 26929  27152   0.0 01-13:42:07 /Applications/App3.app/Contents/MacOS/App3
+28040 26929  10528   0.0 01-13:42:07 program10
+28217 26929  18576   0.0 01-13:42:04 /Applications/App3.app/Contents/MacOS/App3
+28250 26929  15920   0.0 01-13:42:04 /Applications/App3.app/Contents/MacOS/App3
+28600     1 293760   0.0 03-17:52:13 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE_IN
+28619     1   1136   0.0 14-20:09:33 /System/Library/service293
+28753     1  26336   0.0 11-01:34:42 /System/Library/service294
+28932     1 431584   0.0    01:57:33 program8
+28988     1 329840   0.0    22:19:47 /System/Library/service214
+29038     1   2448   0.0    01:57:32 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder2 inbox-builder2-20261208T071929Z --night --prompt-file prompts/st
+29039 29038   2864   0.0    01:57:32 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder2 inbox-builder2-20261208T071929Z --night --prompt-file prompts/start_inbox.md --max-turns 12
+29925     1   3552   0.0 10-17:52:45 program11
+30073     1  56960   0.0    01:56:35 /System/Library/service214
+30159     1  17824   0.0 01-01:09:03 /System/Library/service295
+30211     1   2592   0.0    20:01:02 /System/Library/service296
+30274     1  10896   0.0    20:01:02 /System/Library/service297
+30525 21454 387968   0.0       07:10 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py run 
+30852     1  14064   0.0    15:14:55 /System/Library/service298
+30960     1  10928   0.0 01-17:18:44 /System/Library/service214
+31413     1  11856   0.0 01-17:18:37 /System/Library/service214
+31563     1   8704   0.0    15:12:54 /System/Library/service299
+33070     1 102096   0.0 01-21:16:03 /System/Library/service214
+33081     1  50896   0.0 02-02:17:18 /System/Library/service300
+33984     1   1328   0.0 03-18:59:52 program12
+34258     1   6304   0.0    13:44:38 /System/Library/service301
+34646     1   1232   0.0 14-13:47:10 /System/Library/service37
+35696     1   5312   0.0    20:55:12 /System/Library/service3
+35720     1   7536   0.0    16:27:12 /System/Library/service302
+35788     1  23008   0.0 07-20:22:49 program13
+36059     1 987376   0.0 03-17:50:36 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE_IN
+36126     1  33872   0.0 10-17:38:32 /System/Library/service303
+36129     1  20288   0.0 10-17:38:32 /System/Library/service304
+36132     1  17664   0.0 10-17:38:32 /System/Library/service305
+36139     1  29824   0.0 10-17:38:32 /System/Library/service306
+36140     1 143472   0.0 10-17:38:32 /System/Library/service307
+36182     1   9328   0.0 10-17:38:32 /System/Library/service308
+36189     1  13008   0.3 10-17:38:32 /System/Library/service231
+36203     1  12224   1.4 10-17:38:32 /System/Library/service231
+36216     1  10112   0.0 10-17:38:32 /System/Library/service309
+36234     1  12848   0.0 10-17:38:32 /System/Library/service310
+36264     1   5024   0.0 10-17:38:32 /System/Library/service311
+36283     1  92240   1.0 10-17:38:32 /System/Library/service312
+36294     1  11696   0.0 10-17:38:32 /System/Library/service313
+36323     1  88592   0.0 10-17:38:32 /System/Library/service314
+36354     1   5312   0.0 10-17:38:32 /System/Library/service315
+36447     1   2528   0.0 10-17:38:32 /System/Library/service316
+36757     1    384   0.0 14-19:50:09 /System/Library/service317
+36771     1 127040   1.7 10-17:38:27 /System/Library/service312
+36774     1  13824   0.0 10-17:38:27 /System/Library/service318
+36807     1   4768   0.0 10-17:38:27 /System/Library/service319
+36829     1   5104   0.0 10-17:38:27 /System/Library/service320
+36862 35788      0   0.0 07-20:22:36 <defunct>
+36970     1  12448   0.0 03-17:01:25 /System/Library/service321
+37048     1 497248   0.3 07-20:22:33 program13
+37381     1   8000   0.0    14:58:21 /System/Library/service322
+37777     1   5040   0.0    11:54:31 program14
+37972     1   2768   0.0    01:25:59 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester4 inbox-tester4-20261208T075102Z --night --prompt-file prompts/star
+37974 37972   2960   0.0    01:25:59 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester4 inbox-tester4-20261208T075102Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+38402     1   9424   0.0    14:55:19 /System/Library/service323
+38404     1   1392   0.0    14:55:19 /System/Library/service324
+38406     1   3728   0.0    14:55:19 /System/Library/service46
+38408     1   5376   0.0    14:55:19 /System/Library/service325
+38409     1   5680   0.0    14:55:19 /System/Library/service326
+38410     1   5552   0.0    14:55:19 /System/Library/service325
+38411     1   8432   0.0    14:55:19 /System/Library/service327
+38412     1   5056   0.0    14:55:19 /System/Library/service328
+38413     1   9024   0.0    14:55:18 /System/Library/service318
+38423     1  11520   0.0    14:55:18 /System/Library/service329
+38443     1   7104   0.0    14:55:17 /System/Library/service330
+38444     1   3888   0.0    14:55:16 /System/Library/service3
+38448     1   1840   0.0    14:55:16 /System/Library/service331
+38466     1   8704   0.0    14:55:14 /System/Library/service3
+38558     1    416   0.0    16:25:56 /System/Library/service332
+38568 26929  13184   0.0 01-13:39:16 /Applications/App3.app/Contents/MacOS/App3
+38645     1   8384   0.0    14:54:43 /System/Library/service333
+38648     1   4080   0.0    14:54:43 program15
+39092   528   1824   0.0       43:06 /Applications/App1.app/Contents/MacOS/App1
+39093 39092 437712   0.0       43:06 ${HOME_DIR}/.local/bin/claude
+39142 39093  27808   0.0       43:06 program16
+39237 81349   1152   0.0    01:25:40 lockf -t 0 ${HOME_DIR}/dev/AI_Trading_Team/ops/run_locks/.api_slot_3 python3 ${HOME_DIR}/dev/AI_Trading_Team/tools/run_watchdog.py tester3 600 -- env -i HOME=/Us
+39238 39237  17312   0.0    01:25:40 /opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python ${HOME_DIR}/dev/AI_Trading_Team/tools
+39241 39238 472560   0.1    01:25:40 ${HOME_DIR}/.local/bin/claude
+40088     1   8304   0.0    13:42:58 /System/Library/service334
+40090     1   1344   0.0    13:42:58 /System/Library/service335
+40604     1   2464   0.0    01:49:21 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder8 inbox-builder8-20261208T072740Z --night --prompt-file prompts/st
+40606 40604   2864   0.0    01:49:21 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder8 inbox-builder8-20261208T072740Z --night --prompt-file prompts/start_inbox.md --max-turns 12
+41013     1 717616   0.0 03-17:49:33 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE_IN
+41498     1   6496   0.0    19:14:47 program17
+41872     1   4336   0.0    16:23:44 /System/Library/service336
+41939     1   2752   0.0    01:48:38 bash
+41940     1   2736   0.0    01:48:38 bash
+41943     1   2720   0.6    01:48:38 bash
+41946     1   2752   1.0    01:48:38 bash
+41955     1   2736   0.0    01:48:38 bash
+41957     1   2736   0.0    01:48:38 bash
+41965     1   2624   0.0    01:48:38 bash
+41971     1   2736   0.2    01:48:38 bash
+41977     1   2736   0.0    01:48:38 bash
+41984     1   2720   0.3    01:48:38 bash
+41997     1   2720   0.6    01:48:38 bash
+42005     1   2720   0.0    01:48:38 bash
+42020     1   2736   0.0    01:48:38 bash
+42029     1   2736   0.1    01:48:38 bash
+42041     1   2736   0.0    01:48:38 bash
+42045     1   4304   0.0 01-11:50:22 /System/Library/service337
+42046     1  11600   0.0 01-11:50:22 /System/Library/service338
+42052     1   7248   0.0 01-11:50:22 /System/Library/service339
+42059     1   2752   0.0    01:48:38 bash
+42071     1  44320   0.0 07-20:21:09 /System/Library/service340
+42074     1   2752   0.0    01:48:38 bash
+42081     1    432   0.0 07-20:21:08 /System/Library/service341
+42088     1   2752   0.0    01:48:38 bash
+42104     1   2752   0.4    01:48:38 bash
+42118     1   2736   0.0    01:48:38 bash
+42135     1   2752   0.0    01:48:38 bash
+42154     1   2688   0.0    01:48:37 bash
+42176     1   2720   0.0    01:48:37 bash
+42203     1   2752   0.0    01:48:37 bash
+42216     1   2624   0.3    01:48:37 bash
+42231     1   2704   0.3    01:48:37 bash
+42250     1   2720   0.0    01:48:37 bash
+42296     1   2720   0.0    01:48:37 bash
+42315     1   2720   0.0    01:48:37 bash
+42397     1   2720   0.0    01:48:37 bash
+42418     1     16   0.0 07-20:21:04 /System/Library/service214
+42419     1  12160   0.0 07-20:21:04 /System/Library/service342
+42420     1     16   0.0 07-20:21:04 /System/Library/service214
+42421     1   2720   0.0    01:48:37 bash
+42594     1     16   0.0 07-20:21:00 /System/Library/service214
+42769     1     48   0.0 07-20:21:00 /System/Library/service214
+42947     1     32   0.0 07-20:20:56 /System/Library/service214
+42948     1     48   0.0 07-20:20:56 /System/Library/service214
+43079     1   5664   0.0    19:57:52 /System/Library/service3
+43370     1   6224   0.0 13-22:37:48 /System/Library/service343
+44313     1   4560   0.0 14-02:58:10 /System/Library/service344
+44499     1  12304   0.0    14:37:42 /System/Library/service345
+44500     1   5872   0.0    14:37:42 /System/Library/service244
+44504     1  12720   0.0    14:37:41 /System/Library/service346
+44517     1 104288   0.0    14:37:40 /System/Library/service214
+44520     1   4560   0.0    14:37:39 /System/Library/service347
+44564     1   6512   0.0    16:22:41 /System/Library/service348
+44565     1   8176   0.0    16:22:41 /System/Library/service349
+44569     1   1088   0.0    16:22:41 /System/Library/service350
+44581     1   6176   0.0    16:22:41 /System/Library/service351
+44724 41965    688   0.0    01:48:12 bash
+44726 44724   1184   0.0    01:48:12 bash ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner/Q_JUDGE/RUN/20277054_judge_JUDGE_dailycommit.job.sh
+44774 44726  74032  19.8    01:48:12 program8
+44861     1 124224   0.0    14:37:13 /System/Library/service214
+44893     1   3616   0.0 01-11:22:00 /System/Library/service352
+44911     1  97056   0.0    14:37:04 /System/Library/service262
+44914   528   1824   0.0    14:37:04 /Applications/App1.app/Contents/MacOS/App1
+44915 44914  26000   0.0    14:37:04 program16
+44940   528   1712   0.0    14:37:01 /Applications/App1.app/Contents/MacOS/App1
+44941   528   1824   0.0    14:37:01 /Applications/App1.app/Contents/MacOS/App1
+44942   528    928   0.0    14:37:01 /Applications/App1.app/Contents/MacOS/App1
+44943   528    864   0.0    14:37:01 /Applications/App1.app/Contents/MacOS/App1
+44944 44940  31552   0.0    14:37:01 program4
+44945 44941  30288   0.0    14:37:01 program4
+44946 44942  30016   0.0    14:37:01 program4
+44947   528   1760   0.0    14:37:01 /Applications/App1.app/Contents/MacOS/App1
+44948 44947  28592   0.0    14:37:01 program4
+44949 44943  28832   0.0    14:37:01 program4
+44968 44946 103584   0.0    14:37:01 program3
+44985 44944 107376   0.0    14:37:00 program3
+45003 44945 107232   0.0    14:37:00 program3
+45039 45003  22704   0.0    14:36:59 program4
+45041     1    736   0.0 13-05:29:16 /System/Library/service353
+45044 45039  19904   0.0    14:36:59 program6
+45048 44948 105536   0.0    14:36:59 program3
+45049 45044  76928   0.0    14:36:59 /opt/bin/node
+45065 44949 114640   0.0    14:36:59 program3
+45072 45048  23008   0.0    14:36:58 program4
+45073 45072  19248   0.0    14:36:58 program6
+45077 45073  85552   0.0    14:36:58 /opt/bin/node
+45088 45065  26816   0.0    14:36:54 program4
+45089 45088  25632   0.0    14:36:54 program6
+45093 45089 545888   0.0    14:36:54 /opt/bin/node
+45245 76307 167664   0.0       03:54 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python ${HOME_DIR}/volat_release/Metric_Production/layer0/LAYER0_V1_2_4/tre
+45246 76307 119728   0.0       03:54 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python ${HOME_DIR}/volat_release/Metric_Production/layer0/LAYER0_V1_2_4/tre
+45247   528    880   0.0    14:36:41 /Applications/App1.app/Contents/MacOS/App1
+45248 45247 610496   1.6    14:36:41 ${HOME_DIR}/.local/bin/claude
+45261 45248  12448   0.0    14:36:41 program16
+45449     1   2144   0.0    14:36:18 /System/Library/service354
+45543     1   7968   0.0 01-09:00:31 /System/Library/service355
+45559 45246   8336   0.0       03:51 program8
+45563 45245   8336   0.0       03:51 program8
+45573 46223   2832   0.0       03:51 zsh
+45574 45573   1200   0.0       03:51 tail
+45575 45573   1456   0.0       03:51 awk
+45613     1  11728   0.0    14:35:58 /System/Library/service356
+46168     1   3248   0.0    16:21:47 /System/Library/service357
+46186 42154    688   0.0    01:47:53 bash
+46188 46186   1184   0.0    01:47:53 bash ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner/Q_V2/RUN/20274329_judge_LAYERS_build_day_20261207.job.sh
+46222   528    880   0.0    14:34:30 /Applications/App1.app/Contents/MacOS/App1
+46223 46222 605488   5.1    14:34:30 ${HOME_DIR}/.local/bin/claude
+46233 46223  15264   0.0    14:34:30 program16
+46444     1   3728   0.0 10-17:37:14 /System/Library/service358
+46648     1 156528   0.0 03-16:59:00 /System/Library/service359
+46955 46188  13776   1.1    01:47:45 program8
+46985     1   6208   0.0 06-08:41:27 /System/Library/service360
+47249 46223   2448   0.0    14:32:11 zsh
+47250 47249  79680   0.0    14:32:11 program8
+47504     1    224   0.0    20:51:51 /System/Library/service361
+47506     1    464   0.0    20:51:51 /System/Library/service362
+47553     1  12112   0.0 14-02:55:52 /System/Library/service363
+47959     1   7456   0.0    23:40:18 /System/Library/service364
+48020     1   2768   0.0    01:23:56 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder5 inbox-builder5-20261208T075305Z --night --prompt-file prompts/st
+48024 48020   2976   0.0    01:23:56 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh builder5 inbox-builder5-20261208T075305Z --night --prompt-file prompts/start_inbox.md --max-turns 12
+48038     1  22384   0.0 02-07:43:46 /System/Library/service365
+48492     1  16384   0.0    21:17:37 /System/Library/service366
+49002     1   2768   0.0    01:47:20 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester8 inbox-tester8-20261208T072941Z --night --prompt-file prompts/star
+49004 49002   2944   0.0    01:47:20 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester8 inbox-tester8-20261208T072941Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+49153 14350   1184   0.0       03:07 lockf -t 0 ${HOME_DIR}/dev/AI_Trading_Team/ops/run_locks/.api_slot_2 python3 ${HOME_DIR}/dev/AI_Trading_Team/tools/run_watchdog.py tester2 600 -- env -i HOME=/Us
+49155 49153  17024   0.0       03:07 /opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python ${HOME_DIR}/dev/AI_Trading_Team/tools
+49157 49155 413696   0.2       03:07 ${HOME_DIR}/.local/bin/claude
+49613     1   1920   0.0 14-18:09:02 /System/Library/service367
+50576     1  18464   0.0    14:29:56 /System/Library/service368
+50773     1   7824   0.0    20:22:44 /System/Library/service251
+50846     1  11520   0.0    23:39:29 /System/Library/service369
+50873     1   6336   0.0    16:19:33 /System/Library/service370
+51010     1  22144   0.0    18:04:07 /System/Library/service371
+51080     1  24528   0.0    23:39:25 /System/Library/service372
+51090     1   1824   0.0    18:04:06 /System/Library/service373
+51766     1   2208   0.0    13:37:47 /System/Library/service374
+51767     1   4656   0.0    13:37:47 /System/Library/service375
+51775     1   2704   0.0    13:37:47 /System/Library/service376
+51799 49157   2864   0.0       02:39 zsh
+51965 51799  83472   0.0       02:37 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/keeper.py check
+52551     1   5888   0.0    12:33:43 /System/Library/service377
+52564     1  10352   0.0    12:33:43 /System/Library/service378
+53565     1    144   0.0 11-08:37:24 /System/Library/service379
+54459     1   4480   0.0    10:17:01 /System/Library/service380
+54469     1   4304   0.0    10:17:01 /System/Library/service3
+54471     1    960   0.0    10:17:01 program18
+54589     1  77712   0.0    19:11:54 /System/Library/service381
+54643     1   2768   0.0       02:08 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester5 inbox-tester5-20261208T091452Z --night --prompt-file prompts/star
+54645 54643   2976   0.0       02:08 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester5 inbox-tester5-20261208T091452Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+54791     1  39616   0.0    19:11:52 /System/Library/service382
+54797     1  14128   0.0    19:11:52 /System/Library/service383
+55703     1   4048   0.0    23:09:18 /System/Library/service384
+55974     1  17648   0.0    14:26:32 /System/Library/service385
+55992     1   6832   0.0    14:26:32 /System/Library/service386
+56008     1   1296   0.0    14:26:32 /System/Library/service387
+56248     1   9152   0.0 02-08:04:17 /System/Library/service388
+56285     1  39136   0.0    04:12:30 /System/Library/service389
+56418     1   3136   0.0    14:26:15 program15
+56419     1   5392   0.0    14:26:15 program14
+56479     1   2896   0.0    16:17:26 /System/Library/service350
+56500     1   6128   0.0    16:17:25 /System/Library/service3
+56519     1   5952   0.0    16:17:25 /System/Library/service3
+56808     1  11440   0.0    14:25:57 /System/Library/service390
+56855     1 122368   0.0    14:25:55 /System/Library/service391
+56856     1   8912   0.0    14:25:55 /System/Library/service3
+57803     1   7728   0.0    12:30:52 /System/Library/service392
+57867     1   7328   0.0    12:30:50 /System/Library/service393
+57874     1   6176   0.0    12:30:49 /System/Library/service394
+57897     1   5072   0.0    19:11:11 /System/Library/service395
+57914     1   6048   0.0    12:30:48 /System/Library/service396
+57922     1   8368   0.0    12:30:48 /System/Library/service397
+57946     1   6592   0.0    12:30:46 /System/Library/service398
+58023     1  23216   0.0       01:21 /System/Library/service399
+58093     1   7920   0.0    12:30:43 /System/Library/service400
+58191     1   6064   0.0    12:30:39 /System/Library/service401
+58207     1   7696   0.0    14:25:00 /System/Library/service384
+58212     1  10112   0.0    14:25:00 /System/Library/service402
+58229     1   6640   0.0    12:30:39 /System/Library/service403
+58258     1   6480   0.0    12:30:38 /System/Library/service404
+58320     1   6656   0.0    14:24:57 /System/Library/service405
+58349     1   7008   0.0    12:30:34 /System/Library/service406
+58368     1   6816   0.0    12:30:34 /System/Library/service407
+58450     1   7184   0.0    12:30:30 /System/Library/service408
+58487     1   7872   0.0    12:30:29 /System/Library/service409
+58491     1   7088   0.0    12:30:29 /System/Library/service410
+58502     1   6864   0.0    12:30:28 /System/Library/service411
+58506     1   7392   0.0    12:30:28 /System/Library/service412
+58520     1   6720   0.0    12:30:27 /System/Library/service413
+58529     1   7216   0.0    12:30:27 /System/Library/service414
+58552     1   6896   0.0    12:30:25 /System/Library/service415
+58555     1   6496   0.0    12:30:25 /System/Library/service416
+58559     1  10016   0.0    12:30:25 /System/Library/service417
+58586     1   6912   0.0    12:30:24 /System/Library/service418
+58827     1 182336   0.6 10-16:58:02 /System/Library/service419
+58947     1 132960   0.0 10-16:58:01 /System/Library/service342
+58954     1 109488   0.0 10-16:58:01 /System/Library/service341
+59013     1   1744   0.0 10-16:58:00 /System/Library/service420
+59161     1   3440   0.0    20:48:32 /System/Library/service421
+59275 76307 277520   0.0       01:06 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python ${HOME_DIR}/volat_release/Metric_Production/layer0/LAYER0_V1_2_4/tre
+59323     1  11984   0.0    20:48:30 /System/Library/service422
+59341     1   4608   0.0    20:48:29 /System/Library/service423
+59342     1  55152   0.0    20:48:29 /System/Library/service424
+59476 59275  18320   0.0       01:03 program8
+59477 59275 8742944  38.1       01:03 program8
+59478 59275 6654960  47.2       01:03 program8
+59540     1 123488   3.9 11-14:56:40 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_10/code/feed_v17
+59789     1  47088   0.0 03-17:45:05 /System/Library/service425
+60129     1  16496   0.0    23:36:47 /System/Library/service426
+60366     1  10240   0.0    23:07:57 /System/Library/service207
+60529     1   5136   0.0    04:00:02 /System/Library/service427
+61189 51965 404512   7.1       00:42 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py run 
+61408     1  21920   0.0       00:39 /System/Library/service399
+61493     1   2160   0.0    12:28:08 /System/Library/service428
+61987 28932      0   0.0       00:31 <defunct>
+62005     1   4880   0.0    22:39:02 /System/Library/service429
+62396     1   9760   0.0       00:25 /System/Library/service430
+62402     1  15856   0.0    19:10:05 /System/Library/service431
+62666     1  20480   0.0       00:21 /System/Library/service399
+62787 26383   1136   0.0       00:19 sleep
+62891 45246 1875024  45.0       00:18 program8
+63149 37974   1136   0.0       00:15 sleep
+63168     1   9456   0.0       38:54 /System/Library/service3
+63211 30525 106800  14.2       00:14 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py run 
+63273 14346   1136   0.0       00:13 sleep
+63330 17367   1136   0.0       00:12 sleep
+63341 48024   1136   0.0       00:12 sleep
+63349 49004   1136   0.0       00:12 sleep
+63433 40606   1136   0.0       00:12 sleep
+63437 30525 103824  14.1       00:11 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py run 
+63527 14339   1136   0.0       00:10 sleep
+63568     1   4064   0.0    21:13:13 /System/Library/service432
+63645 30525 100464   7.1       00:09 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py run 
+63773 45245 544608  46.2       00:06 program8
+63882     1   2784   0.0       00:05 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh maestro inbox-maestro-20261208T091656Z --night --prompt-file prompts/star
+63883 63882   2944   0.0       00:05 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh maestro inbox-maestro-20261208T091656Z --night --prompt-file prompts/start_inbox.md --max-turns 40
+63911 54645   1136   0.0       00:05 sleep
+63971 81353   1136   0.0       00:04 sleep
+64067 42041   1136   0.0       00:03 sleep
+64068 41939   1136   0.0       00:03 sleep
+64085 42135   1136   0.0       00:02 sleep
+64086 42315   1136   0.0       00:02 sleep
+64087 42421   1136   0.0       00:02 sleep
+64088 42176   1136   0.0       00:02 sleep
+64090 42005   1136   0.0       00:02 sleep
+64091 42118   1136   0.0       00:02 sleep
+64093 42074   1136   0.0       00:02 sleep
+64100 42397   1136   0.0       00:02 sleep
+64109 41977   1136   0.0       00:02 sleep
+64118 29039   1136   0.0       00:02 sleep
+64122 63883 272368   2.5       00:01 ${HOME_DIR}/.local/bin/claude
+64126 41965   1136   0.0       00:01 sleep
+64136 41940   1136   0.0       00:01 sleep
+64150 41957   1136   0.0       00:01 sleep
+64151 42203   1136   0.0       00:01 sleep
+64156 42059   1136   0.0       00:01 sleep
+64173 42296   1136   0.0       00:01 sleep
+64174 41955   1136   0.0       00:01 sleep
+64178 42154   1120   0.0       00:01 sleep
+64181 42250   1136   0.0       00:01 sleep
+64188 42088   1136   0.0       00:01 sleep
+64193 42020   1136   0.0       00:00 sleep
+64200 42029   1136   0.0       00:00 sleep
+64218  1047   1136   0.0       00:00 sleep
+64220 41971   1136   0.1       00:00 sleep
+64226 45248   2864   0.6       00:00 zsh
+64227 42231   1136   0.2       00:00 sleep
+64234 41984   1136   0.3       00:00 sleep
+64235 64226   1136   0.1       00:00 timeout
+64236 64226   1152   0.1       00:00 cut
+64237 64235 1141168  62.4       00:00 program8
+64238 42104   1136   0.3       00:00 sleep
+64248 41943   1136   0.3       00:00 sleep
+64249 41997   1136   0.3       00:00 sleep
+64250 42216   1136   0.3       00:00 sleep
+64251 63437  70608  38.3       00:00 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools/receipt/src/receipt
+64252 63211  70464  38.3       00:00 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools/receipt/src/receipt
+64253 61189  69184  34.3       00:00 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools/receipt/src/receipt
+64255 63645  50512  16.6       00:00 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/tools/receipt/src/receipt
+64260 41946   1136   0.6       00:00 sleep
+64261 46223   2864   0.0       00:00 zsh
+64263 64261   1808   0.0       00:00 ps
+65144     1  11280   0.0    14:21:24 /System/Library/service79
+65166     1    560   0.0 11-08:34:14 /System/Library/service433
+65916     1  32864   0.0 01-08:27:49 /System/Library/service327
+65919     1   2400   0.0 01-08:27:48 /System/Library/service434
+65991     1   5024   0.0    19:29:11 /System/Library/service435
+66147     1   2880   0.0    16:12:25 /System/Library/service436
+70398     1   1776   0.0    19:51:35 /System/Library/service437
+71105     1  23504   0.0    19:51:26 /System/Library/service438
+71320     1   3520   0.0    12:23:58 /System/Library/service439
+71615     1  66752   0.0    21:40:01 /System/Library/service440
+71927     1   2816   0.0    22:08:32 /System/Library/service441
+72806     1  46784   0.0 02-09:45:24 /System/Library/service442
+73165     1 301216   0.0    20:44:32 /System/Library/service443
+73250     1   3600   0.0    21:39:33 /System/Library/service444
+73536     1 432208  25.3 10-12:50:05 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_11_2/code/feed_v
+74340     1  23344   0.0    21:39:14 /System/Library/service445
+74406 73536 313312  12.0 10-12:49:49 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_11_2/code/feed_v
+74407 73536 465296   7.8 10-12:49:49 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_11_2/code/feed_v
+74512     1   9648   0.0    21:39:11 /System/Library/service446
+74535     1   4240   0.0    21:39:10 /System/Library/service106
+74536     1   9376   0.0    21:39:10 /System/Library/service81
+74662  9690      0   0.0    09:10:59 <defunct>
+75049     1  19488   0.0 01-10:17:01 /System/Library/service447
+75090     1   6720   0.0    21:39:00 /System/Library/service448
+75161     1   4640   0.0    21:39:00 /System/Library/service449
+75163     1   3840   0.0    21:39:00 /System/Library/service450
+76307   945  19488   0.6       18:25 program8
+77185     1   3248   0.0    20:43:25 /System/Library/service451
+77216     1   7264   0.0    20:43:25 /System/Library/service452
+77644     1   9296   0.0    16:01:43 /System/Library/service453
+77683     1   4208   0.0    16:01:41 /System/Library/service454
+77705     1   1088   0.0    16:01:40 /System/Library/service455
+78093     1  17664   0.0    16:56:15 /System/Library/service456
+78096     1   1056   0.0    16:56:15 /System/Library/service457
+78189     1   4256   0.0    16:56:14 /System/Library/service458
+78238     1   5040   0.0    16:56:13 /System/Library/service459
+78285     1    992   0.0    16:56:12 /System/Library/service460
+78312     1   3808   0.0    14:16:24 /System/Library/service461
+78314     1   8784   0.0    14:16:24 /System/Library/service462
+78335     1 1681552   0.3    19:06:12 /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE_I
+78391     1   1344   0.0    16:56:11 /System/Library/service463
+78467     1    800   0.0    16:56:10 /System/Library/service464
+78772     1  11824   0.0    20:42:59 /System/Library/service465
+78789     1   1824   0.0    20:42:59 /System/Library/service373
+78813     1   1328   0.0    20:42:58 /System/Library/service466
+79107     1  12048   0.0    22:06:31 /System/Library/service467
+80154     1    944   0.0    09:06:59 /System/Library/service468
+80450     1   6912   0.0    16:55:38 /System/Library/service469
+80624     1   6912   0.0    21:37:30 /System/Library/service470
+81345     1   2752   0.0    01:39:12 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester3 inbox-tester3-20261208T073748Z --night --prompt-file prompts/star
+81348     1   2752   0.0    01:39:12 /bin/zsh -c "$0" "$@"; echo "rc=$?" ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester7 inbox-tester7-20261208T073748Z --night --prompt-file prompts/star
+81349 81345   2944   0.0    01:39:12 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester3 inbox-tester3-20261208T073748Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+81353 81348   2944   0.0    01:39:12 /bin/zsh ${HOME_DIR}/dev/AI_Trading_Team/tools/start_agent.sh tester7 inbox-tester7-20261208T073748Z --night --prompt-file prompts/start_inbox.md --max-turns 120
+81401     1   1280   0.0    16:55:23 /System/Library/service471
+81426     1    976   0.0       17:46 /System/Library/service472
+81512   528  90096   0.0    03:00:15 /Applications/App1.app/Contents/MacOS/App1
+82424     1  11824   0.0    21:37:02 /System/Library/service473
+83038     1  30704   0.0    02:55:58 /System/Library/service260
+83062     1   3024   0.0    02:55:53 /System/Library/service474
+83063     1  83456   0.0    02:55:53 /System/Library/service75
+83064     1   9088   0.0    02:55:53 /System/Library/service3
+83065     1   9328   0.0    02:55:53 /System/Library/service3
+83066     1   9088   0.0    02:55:53 /System/Library/service3
+83067     1   9056   0.0    02:55:52 /System/Library/service3
+83068     1   2016   0.0    02:55:51 /System/Library/service475
+83069     1   5312   0.0    02:55:51 /System/Library/service476
+83099     1   3456   0.0    21:36:52 /System/Library/service477
+83100     1   7120   0.0    02:55:45 /System/Library/service478
+83102     1   5728   0.0    02:55:45 /System/Library/service479
+83117     1   7072   0.0    21:36:51 /System/Library/service480
+83394     1  79888   0.0    21:36:49 /System/Library/service481
+83612     1   9392   0.0    02:54:45 /System/Library/service3
+83613     1  10448   0.0    02:54:44 /System/Library/service482
+85348     1   1296   0.0 14-01:16:26 /System/Library/service37
+85350     1  15328   0.0    02:49:51 /System/Library/service75
+85470     1   9584   0.0    21:36:20 /System/Library/service483
+85478     1   4784   0.0    21:36:19 /System/Library/service484
+85521 42216    688   0.0       54:04 bash
+85524 85521   1184   0.0       54:04 bash ${HOME_DIR}/dev/TradingPlatform/volat-agent/forensics/orch1_20260817/runner/Q_V3/RUN/20274336_judge_LAYERS_l0_20261207.job.sh
+85627     1   3488   0.0    21:36:17 /System/Library/service485
+85961     1   2400   0.0    16:54:15 /System/Library/service486
+86094     1  14720   0.0    21:06:52 /System/Library/service487
+86522     1   6944   0.0    15:55:20 /System/Library/service3
+86584     1  18704   0.0    15:55:18 /System/Library/service488
+86586 85524   1216   0.0       53:54 bash ${HOME_DIR}/volat_release/Metric_Production/layer0/LAYER0_V1_2_4/layer0.sh run ${HOME_DIR}/volat_release/Metric_Production/layer0/LAYER0_V1_2_4/settings/SET
+86587     1   4416   0.0    15:55:18 /System/Library/service489
+86589     1   4640   0.0    15:55:18 /System/Library/service490
+86602     1   4256   0.0    15:55:17 /System/Library/service491
+86818     1  36160   0.0    02:45:56 /System/Library/service492
+86949     1   9328   0.0    02:45:29 /System/Library/service3
+87196     1 278976   0.0    21:35:53 /System/Library/service493
+87301     1   8080   0.0    15:54:56 /System/Library/service494
+87562     1   4496   0.0 03-21:18:10 /System/Library/service46
+87918     1  24000   0.0    02:44:38 /System/Library/service495
+88611     1     32   0.0 10-01:53:29 /System/Library/service496
+90374     1  19568   0.0 13-12:34:22 /System/Library/service497
+90459     1   7504   0.0    21:35:03 /System/Library/service498
+90465     1  24416   0.0    21:35:03 /System/Library/service499
+90716     1   1584   0.0    19:46:51 /System/Library/service500
+90720     1   4400   0.0    19:46:51 /System/Library/service501
+90876     1   7760   0.0    21:34:56 /System/Library/service502
+91279     1   3152   0.0    22:03:04 /System/Library/service503
+91913     1  15280   0.0    21:34:38 /System/Library/service504
+92203     1   8880   0.0    20:11:14 /System/Library/service505
+92971     1   2592   0.0    16:52:43 /System/Library/service506
+93568     1   1472   0.0    21:34:12 /System/Library/service507
+93645     1   2480   0.0 01-08:48:38 /System/Library/service508
+93646     1   9824   0.0 01-08:48:38 /System/Library/service509
+93702     1   8896   0.0    16:52:32 /System/Library/service510
+93703     1   4512   0.0    16:52:32 /System/Library/service511
+93704     1  31264   0.0    16:52:32 /System/Library/service512
+94245   528   1824   0.0       15:42 /Applications/App1.app/Contents/MacOS/App1
+94246 94245 400896   0.0       15:42 ${HOME_DIR}/.local/bin/claude
+94290 94246  28080   0.0       15:41 program16
+94319     1   4960   0.0    14:07:23 /System/Library/service231
+94380     1   6560   0.0    21:33:59 /System/Library/service207
+94683     1   9152   0.0    18:38:55 /System/Library/service513
+94993     1   7952   0.0    21:33:48 /System/Library/service207
+95000     1  13680   0.0    21:33:48 /System/Library/service514
+95058   528  86416   0.0    02:35:55 /Applications/App1.app/Contents/MacOS/App1
+95059   528 103440   0.0    02:35:55 /Applications/App1.app/Contents/MacOS/App1
+96292     1   3840   0.0    16:52:01 /System/Library/service515
+97060     1   5872   0.0    20:37:47 /System/Library/service516
+97363     1   2464   0.0    16:51:49 /System/Library/service169
+98372     1   9664   0.0    06:48:38 /System/Library/service517
+98373     1   9616   0.0    06:48:38 /System/Library/service518
+98381     1   2480   0.0    06:48:38 /System/Library/service519
+98382     1   2848   0.0    06:48:38 /System/Library/service520
+98383     1   3472   0.0    06:48:38 /System/Library/service521
+98384     1   1120   0.0    06:48:38 /System/Library/service519
+98385     1   3488   0.0    06:48:38 /System/Library/service521
+98389     1   1648   0.0    06:48:37 /System/Library/service522
+98390     1   1664   0.0    06:48:37 /System/Library/service522
+98391     1   3472   0.0    06:48:37 /System/Library/service523
+98392     1   3488   0.0    06:48:37 /System/Library/service523
+98393     1   3440   0.0    06:48:37 /System/Library/service524
+98394     1   3456   0.0    06:48:37 /System/Library/service524
+98395     1   1056   0.0    06:48:37 /System/Library/service525
+98396     1   1328   0.0    06:48:37 /System/Library/service526
+98397     1   3520   0.0    06:48:37 /System/Library/service527
+98398     1   1280   0.0    06:48:37 /System/Library/service528
+98399     1   1296   0.0    06:48:37 /System/Library/service529
+98400     1   1168   0.0    06:48:37 /System/Library/service530
+98401     1   1424   0.0    06:48:37 /System/Library/service531
+98402     1   1200   0.0    06:48:37 /System/Library/service532
+98404     1  10896   0.0    06:48:37 /System/Library/service533
+98405     1   1040   0.0    06:48:37 /System/Library/service534
+98406     1   1312   0.0    06:48:37 /System/Library/service535
+98407     1   1264   0.0    06:48:37 /System/Library/service528
+98408     1   1152   0.0    06:48:36 /System/Library/service536
+98409     1   1120   0.0    06:48:36 /System/Library/service530
+98410     1   1216   0.0    06:48:36 /System/Library/service537
+98411     1   1168   0.0    06:48:36 /System/Library/service532
+98412     1   1024   0.0    06:48:36 /System/Library/service534
+98413     1   1120   0.0    06:48:36 /System/Library/service538
+98414     1   1152   0.0    06:48:36 /System/Library/service539
+98415     1    656   0.0    06:48:36 /System/Library/service540
+98416     1   1200   0.0    06:48:36 /System/Library/service537
+99016     1  70416   0.0    16:51:34 /System/Library/service541
+99017     1   3312   0.0    16:51:34 /System/Library/service542
+99021     1  16208   0.3    16:51:34 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+99297     1   1312   0.0 12-01:49:44 /System/Library/service37
+99964     1  34112   0.0    16:51:21 /System/Library/service439
+99965     1   4528   0.0    16:51:21 /System/Library/service543
+99967     1   8224   0.0    16:51:21 /System/Library/service3
+99968     1   7280   0.0    16:51:21 /System/Library/service75
+ 1390  1221     64   0.0 14-21:06:44 login
+ 1391  1390    112   0.0 14-21:06:44 -zsh
+ 1398  1221     32   0.0 14-21:06:44 login
+ 1403  1398    112   0.0 14-21:06:44 -zsh
+ 1410  1221     64   0.0 14-21:06:44 login
+ 1412  1410     64   0.0 14-21:06:44 -zsh
+ 1415  1221     32   0.0 14-21:06:44 login
+ 1433  1415    112   0.0 14-21:06:44 -zsh
+ 1428  1221     64   0.0 14-21:06:44 login
+ 1441  1428    112   0.0 14-21:06:44 -zsh
+ 1451  1221     32   0.0 14-21:06:44 login
+ 1475  1451    112   0.0 14-21:06:44 -zsh
+ 1473  1221     48   0.0 14-21:06:44 login
+ 1486  1473    112   0.0 14-21:06:44 -zsh
+ 1492  1221     32   0.0 14-21:06:44 login
+ 1508  1492   2352   0.0 14-21:06:44 -zsh
+ 1507  1221     32   0.0 14-21:06:44 login
+ 1540  1507    112   0.0 14-21:06:43 -zsh
+ 1520  1221     32   0.0 14-21:06:44 login
+ 1566  1520   2560   0.0 14-21:06:43 -zsh
+44561  1221   7600   0.0    16:22:41 login
+44567 44561   1568   0.0    16:22:41 -zsh

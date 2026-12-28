@@ -1,0 +1,47 @@
+# The rule, one part for each question on the map. "words" is for people, "if" is for the programs.
+# Everything an "if" may say: python3 guide.py words        An empty "if" means: always.
+
+[trade]
+direction = "buy"             # "buy" wins when the price rises, "sell first" wins when it falls
+
+[event]                       # 1. What happens exactly?
+words = "A share closes at least 7 percent lower than the day before, and at least 1.8 times as much as usual was traded"
+if = "change(1) <= -7 and volume_ratio(20) >= 1.8"                       # for example: change(1) <= -8 and volume_ratio(20) >= 2
+why_this_try = "The first one, written down before any look at the prices"             # why this rule and not the one before, written before you look (it goes into TRIES.tsv)
+
+[why]                         # 2. Why does it pay, and who is on the other side?
+words = "Some owners must sell on that day, whatever the price, and push it too low"
+other_side = "Funds whose customers want their money back, and people who bought with borrowed money"
+then_also = "The more was traded that day, the more comes back"                # if the reason is right, what else must be true?
+then_also_if = "volume_ratio(20) >= 3"             # the same for the program: the trades where this is true must do better than the rest
+
+[when]                        # 3. When does it work, and when not?
+words = "Always. I have no reason to leave a time out"
+if = ""                       # for example: market(change(50)) > 0
+
+[which]                       # 4. Which ones?
+words = "All of them"
+if = ""                       # for example: turnover(20) >= 5000000
+
+[enter]                       # 6. When do you get in?
+words = "At the open of the next day. I see the fall only in the evening"
+at = "next open"              # "next open" or "next close"
+
+[leave]                       # 7. When do you get out, winning or losing?
+words = "After a week, whatever happens. No stop: it would sell in the moment in which I want to buy"
+after_steps = 5
+stop_percent = 0              # out when it is this far against you, 0 is no stop
+target_percent = 0            # out when it is this far for you, 0 is no target
+
+[cost]                        # 8. What does it cost?  Fee, half the gap between buyers and sellers, and what slips away.
+words = "0.1 percent for fee and gap, each time"
+percent_per_side = 0.1
+borrow_percent_a_year = 0.0   # only for "sell first": the price of borrowing
+
+[size]                        # 9. How much in each trade, and how many at once?
+words = "5 percent of the money in each, ten at once at most"
+percent_of_money_per_trade = 5
+at_once = 10
+
+[stop_using]                  # 12. When do you stop using it?
+words = "When it falls under the line, or when 15 percent of the money is gone"

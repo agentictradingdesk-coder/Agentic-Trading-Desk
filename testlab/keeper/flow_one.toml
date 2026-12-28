@@ -1,0 +1,115 @@
+# THE ONE STEP LIST for every tool. The test lab's list (flow.toml) merged with STRATEGY's
+# research-tool list: research of the build AND the proof method, a judge defined and stamped before it is built, the
+# judge proven (planted cases caught, shuffled input at chance), the owner's yes before real days, the verdict on real
+# days in both halves (a FAIL stays a FAIL). A tool that reads no real day says so at B5, and Y1 and V1 tick by themselves.
+# Each keeper step names its part of the one list the owner read (rules/keeper_one_step_list_DRAFT.toml, 11 parts).
+places = ["lab_tools", "shared_base", "libraries", "outside", "proof"]
+links_min = 3
+report_check = true
+[pass_lines]   # the keeper's own lines for every tool; each tool's judge (J1) adds its own, stamped before any run
+tests = "every test passes"
+coverage = "every line of src/ is run by a test (100%)"
+planted_faults = "every planted fault is caught, or named with its reason"
+speed = "the tester's speed test passes"
+chance = "on shuffled input the judge sits at its chance line (when the tool has one)"
+real_days = "the verdict on real days passes in both halves; a FAIL stays a FAIL"
+
+[[step]]
+id = "B1"
+part = 1
+part_name = "scope"
+who = "builder"
+name = "what the tool must do: SCOPE.md"
+how = "Write SCOPE.md with exactly these headings, each filled: '## Job' (one sentence), '## Not its job', '## Who calls it'."
+[[step]]
+id = "B2"
+part = 2
+part_name = "research and look-up"
+who = "builder"
+name = "coding rules and lessons"
+how = "Read the rules below. Then: K set rules \"R3,R7,...\" (the rules that apply to this tool, at least 3) and K set lessons \"BL5,...\" (ids from the lessons register that apply, or \"none: why\")."
+[[step]]
+id = "B3"
+part = 2
+part_name = "research and look-up"
+who = "builder"
+name = "research and look up: how to build it AND how to prove it"
+how = "Search four places and record each: K row lab_tools|shared_base|libraries|outside \"<what you searched>\" \"<what you found>\" have|adapt|build. The searches must really be run: lab_tools = python3 ${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/LAB3/LAB1/tools/where_v2/where_v2.py <two or three words> (alone, exactly so), or a Read of ${HOME_DIR}/volat_release/INDEX.md; shared_base = K base; libraries = K libs <word>; outside = a web search for how others build it; proof = a web search for how others prove a tool like this (K row proof \"<searched>\" \"<method, with its link>\" have|adapt|build). The rows outside and proof together name at least 3 links (http...)."
+[[step]]
+id = "B4"
+part = 2
+part_name = "research and look-up"
+who = "builder"
+name = "build on top of what exists"
+how = "K set imports \"<module>,<module>\": the modules the code will import from what step B3 found (or \"none: why\")."
+[[step]]
+id = "B5"
+part = 1
+part_name = "scope: the contract"
+who = "builder"
+name = "the contract, generic"
+how = "Write the five answers with the Write tool in answers.toml in the tool's home, one TOML string each: command = '<the one command, it runs a file under src/>', input = '<parquet: columns, units, clock>', output_row = '<what one output row means>', key_columns = '<...>', receipt_fields = '<...>', real_days = 'yes: <which days, from where>' or 'no: <why it reads no real day>'. (K set <name> \"<value>\" also works for short values.) A MEANING decision the contract makes (a threshold, a pass line, a window, which rows count) goes in decisions.toml now, with its source; engineering details (types, units, layout, what an empty run writes) are yours and need none."
+[[step]]
+id = "B6"
+part = 5
+part_name = "architecture"
+who = "builder"
+name = "ARCHITECTURE.md, before any code"
+how = "Copy ~/volat_release/Templates/ARCHITECTURE_TEMPLATE_V1.md to ARCHITECTURE.md and fill every one of its 20 sections (or 'N/A: why'). Leave no <placeholder> and no comment block. Also write decisions.toml: one [[decision]] per design decision (a threshold, which inputs, a window, a sort), with what = '...', value = '...', source = 'R<n>' (a passed judge receipt) or 'cmsg_...' (the owner's message id); a test-lab check tool on no real day may name 'ask: <the line of ASK.md>'. A decision with no source leaves the step open. At B7 a decision the judge chose is added with its judge receipt (R<n>); B7 checks the file again."
+[[step]]
+id = "J1"
+part = 3
+part_name = "judge defined, and its pass lines stamped (step 4)"
+who = "tester"
+name = "the judge, defined and stamped before it is built"
+how = "Read SCOPE.md and the card (K page). Do not read src/. Then write with the Write tool in answers.toml in the tool's home: claims = '<claim 1> // <claim 2> // <claim 3>' (every thing the tool promises, at least 3); measure = '<what the judge counts, its unit>'; chance_line = '<what the judge gives on shuffled input>' or 'N/A: <why>'; halves = 'Oct-Dec 2025 // Jan-Mar 2026' (the two halves the real-day verdict runs on) or 'N/A: <why>' when B5 says no real days; target_source = 'cmsg_...' (the owner's message that defines the target) or 'ask' (the owner's ask, ASK.md, is the target), or 'ruling: testlab/rulings/<tool>_<n>.md' (a lab owner ruling of this tool that defines the target: the form a tool on real days uses when no owner message defines it). K check stamps these: from then on they never change."
+[[step]]
+id = "T2"
+part = 6
+part_name = "judge built and proven"
+who = "tester"
+name = "the tests before the code"
+how = "Write tests/test_*.py (import the tool as: import <module>, for src/<module>.py; tests/conftest.py is made by the keeper and puts src/ on the path; never write: from src import ...). Needed kinds, by function name: test_known_* (known answers), test_planted_* (a wrong input the tool must refuse or flag), test_property_* (hypothesis, rules that always hold), test_recount_* (a separate recount by different code gives the same), test_speed_* (asserts a time limit). Chance: test_chance_* (shuffled input sits at the chance line) unless chance_line is N/A. Cut-off: test_cutoff_* or K set cutoff \"N/A: why\". The tests must FAIL now, because there is no code. K check then locks them."
+[[step]]
+id = "Y1"
+part = 7
+part_name = "the owner's yes"
+who = "owner"
+name = "the owner's yes before real days"
+how = "(the keeper's own step: it ticks by itself when B5 says no real days; else it waits for the owner's yes, ops/owner_yes/<tool>.txt with his message id)"
+[[step]]
+id = "B7"
+part = 8
+part_name = "build"
+who = "builder"
+name = "build"
+how = "Write the code under src/. The tests in tests/ are locked: read them, never change them. K test runs them. K check runs level 1 (ruff, pyright, no text output, no coin or date in code)."
+[[step]]
+id = "T3"
+part = 9
+part_name = "verdict: every level"
+who = "tester"
+name = "run every level"
+how = "K check runs: known answers, planted inputs, random inputs, the recount, speed, lines run by tests, planted faults in the code. A planted fault that survives for a good reason: write survivor_reasons = '<name>: <reason> // ...' in answers.toml (or K set survivor_reasons \"<name>: <reason> // ...\"). A failure goes back to the builder; you never change src/."
+[[step]]
+id = "V1"
+part = 9
+part_name = "verdict: the judge on real days, both halves"
+who = "tester"
+name = "the verdict on real days, both halves"
+how = "(it ticks by itself when B5 says no real days.) The tool never writes a verdict and needs no ok column: you write the judge. (1) judge/recount_real.py, which does not import src/: for one half it runs the card's command on real days of that half into a scratch out folder (a tool that writes a live store runs on a scratch copy of it, never the live one), recounts what the stamped measure says with its own code, and writes the parquet path the keeper adds as its last argument: one row per check, a column ok. The keeper runs it with its own python, so call the tool and any analysis library through testlab/.venv_analysis/bin/python in a subprocess. (2) answers.toml: real_first = 'python3 judge/recount_real.py first' and real_second = 'python3 judge/recount_real.py second'; the days of each half are fixed in the script before the run. (3) K check runs both once; with judge = 'tests' every ok must be true. A FAIL stays a FAIL: the tool then waits for the owner, never a second run. This is settled (rulings change_points_4, rule_sweep_2, what_matters_3, old_day_part_swap_6, 08 Dec): not a question for the lab owner."
+[[step]]
+id = "X1"
+part = 10
+part_name = "fresh-agent trial"
+who = "door"
+name = "trial by a fresh agent"
+how = "(run by the door, not by an agent)"
+[[step]]
+id = "B8"
+part = 11
+part_name = "register and report"
+who = "builder"
+name = "register"
+how = "Make ARCHITECTURE.md equal the code (it must name the command and every file of src/). Every line that says proven names its step and its receipt (for example: proven at T3, receipt receipts/receipts.parquet). K check then writes the row in the lab's tools index."
+

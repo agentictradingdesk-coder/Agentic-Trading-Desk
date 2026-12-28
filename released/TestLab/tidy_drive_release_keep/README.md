@@ -1,0 +1,16 @@
+# tidy_drive_release_keep (TIDY_DRIVE_RELEASE_KEEP_V1_0)
+
+Edition TIDY_DRIVE_RELEASE_KEEP_V1_0, released 2026-12-16T07:18:53Z by the TESTLAB seat. Every step of the test lab's fixed path (flow_one: scope, rules,
+research, contract, architecture, judge, tests before code, owner's yes, build, every test level, verdict, a fresh
+agent's trial, register) passed with an independent review; STATUS.md lists each step and its receipt.
+
+What it does: A next edition of tools/disk/tidy_drive.py in which "a release list may carry an optional third column keep, empty or notes" and "the value is passed into the release row instead of """, so keep = notes release rows go through R7 (only notes and links go back) and R16 (the code search refuses a path some code names) with no new code path (ASK.md, Job).
+
+Run: `python3 src/tidy_drive.py release [--dry] (the same command and argument as the released tidy_drive, nothing new to type; ask, check, hold, purge, restore, report, sandbox and openfiles unchanged. Settings from team.toml [tidy_drive] and [[tidy_drive.release]] as now, no settings change: ASK.md Design, Generic)` from this folder, with `${HOME_DIR}/dev/AI_Trading_Team/testlab/.venv/bin/python`.
+Input: Not parquet, as the released version: this lab program reads and writes TSV and text. Input: each seat's release list named in team.toml [[tidy_drive.release]] (seat, list, roots), a TSV with columns path (text, one plain absolute path), time_utc (text, YYYY-MM-DDTHH:MM:SSZ, UTC, when the seat released the path) and, new, an optional column keep (text: empty or notes, read case-blind after strip, as a yes row's keep; ASK.md Data it reads and Input). A list without the keep column reads every row as keep empty (ASK.md Example 2, Meanings decided 2). The rest as the released contract: the files under each path, the text of code files under code_roots for the R16 search, the HOLD receipts already written.
+Output: As the released version (ASK.md Output: As now). One RELEASE row per accepted list row, given to hold_core with keep = the list row's keep instead of the fixed empty value; the HOLD receipt in ops/tidy/receipts has one row per held path and its keep column now shows that keep (empty or notes). A list row whose keep is not empty or notes is one REFUSED line 'REFUSED <path>: keep = <V> is not empty or notes', kept in ops/tidy/checks/RELEASE_ROWS_<UTC>.txt with the other refused and skipped rows, counted bad, and nothing held for it (ASK.md Design steps 2-3, Example 3). For keep = notes, purge then puts back only notes and links (card R7) and hold_core refuses a path some code under code_roots names (R16) (ASK.md Example 1 and 3). Never-list paths and KEEP rows refuse first, as now.
+Real days: no: it reads no market day. It reads seats' release lists, team.toml, the files under the released paths and the text of programs for the R16 search; its tests work on planted copies of those trees, never a real drive.
+
+## How to change
+A change is a new edition, never an edit here: ask the test lab (testlab/k ask tidy_drive_release_keep <ask file>), the keeper takes the
+tool through every step again, then `python3 -B testlab/keeper/release_testlab.py tidy_drive_release_keep --version <next>` releases it.

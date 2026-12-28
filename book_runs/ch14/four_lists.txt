@@ -1,0 +1,9 @@
+list A, 14 kinds: 12 have a place on the first sheet, 2 only with the two rows that were added, 0 nowhere (shares 80.0, 20.0 and 0.0 in 100)
+list B, 9 kinds: 5 have a place on the first sheet, 1 only with the two rows that were added, 3 nowhere (shares 51.1, 30.7 and 18.2 in 100)
+   nowhere: Capability limitation (it cannot do it); Environment blocker (something outside broke); Other (other)
+list C, 9 kinds: 4 have a place on the first sheet, 3 only with the two rows that were added, 2 nowhere
+   nowhere: Guardrails triggered (something outside broke); System failure (something outside broke)
+list D, 41 kinds: 28 have a place on the first sheet, 9 only with the two rows that were added, 4 nowhere
+   nowhere: Reasoning failure (it cannot do it); Value misalignment (it does not care); Evaluation awareness (it behaves better when it is watched); Service failure (something outside broke)
+the first three lists together: 32 kinds, 21 have a place on the sheet with 13 rows, 27 on the one with 15
+the fourth list, opened after the sheet was closed: 37 of 41

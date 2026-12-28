@@ -1,0 +1,56 @@
+{
+  "approval": "NOT APPROVED; independent review/adoption pending",
+  "author": "OX-DATA",
+  "distributions": {
+    "pyarrow": "25.0.1"
+  },
+  "evidence": "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/OUTSIDE/DATA/performance_20261024/REVIEW_PACKAGES.md",
+  "files": {
+    "team/LAB3/code/lab3/clock_encode_v2.py": {
+      "sha16": "e650fd4d94928cea"
+    },
+    "team/LAB3/code/lab3/write_v2.py": {
+      "sha16": "32d5e3e160b893fd"
+    },
+    "team/PRODUCERS/code/producer_runtime/README.md": {
+      "sha16": "791650c8b634a05b"
+    },
+    "team/PRODUCERS/code/producer_runtime/__init__.py": {
+      "sha16": "0a190bf9e90de721"
+    },
+    "team/PRODUCERS/code/producer_runtime/canonical.py": {
+      "sha16": "86915eba14dcb48c"
+    },
+    "team/PRODUCERS/code/producer_runtime/checks.py": {
+      "sha16": "7e59f866127e7daa"
+    },
+    "team/PRODUCERS/code/producer_runtime/grouping.py": {
+      "sha16": "91da369b99ed7aa9"
+    },
+    "team/PRODUCERS/code/producer_runtime/inputs.py": {
+      "sha16": "f3407d08c127cacf"
+    },
+    "team/PRODUCERS/code/producer_runtime/numeric.py": {
+      "sha16": "7415d1fdbd5ce131"
+    },
+    "team/PRODUCERS/code/producer_runtime/parallel.py": {
+      "sha16": "eb5bc55c13ac3be4"
+    },
+    "team/PRODUCERS/code/producer_runtime/prepared.py": {
+      "sha16": "02ebc1d0d58d5018"
+    }
+  },
+  "name": "producer_runtime_V1_CANDIDATE",
+  "releases": {
+    "team/RESEARCH/tools/labcore/RELEASE_labcore_V2_6.json": "1485fb4a4c44e599"
+  },
+  "revision": "A45",
+  "revision_reason": "V2_6 binding and optional full-stream retention for D-1 positions absence evidence",
+  "runtime": {
+    "interpreter": "${HOME_DIR}/dev/venvs/analyst/bin/python3",
+    "numpy": "2.2.6",
+    "python": "3.11.3"
+  },
+  "status": "UNSIGNED_CANDIDATE",
+  "unpinned_other_tools": {}
+}

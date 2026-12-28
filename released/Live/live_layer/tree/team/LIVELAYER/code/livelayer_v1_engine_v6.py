@@ -1,0 +1,443 @@
+"""livelayer_v1_engine_v6.py (BUILD1, 22 Oct 2026) = livelayer_v1_engine_v5.py 727f22ab with ONE change, LAB1 RULING 14:08:49Z (1): a PRICE
+bin whose window holds a hole of the raw trade stream (the feed's GAP: ids missing between two kept trades, never filled live) is written
+stale=1 and never fed to C0 (on_price stale: BUILD2's module skips it). gap(coin, t0_us, t1_us): the missing trades lie in [t0, t1]
+(exchange times of the trades either side of the hole); bin [te - 3 s, te) of that coin is stale when t0 < te and t1 >= te - 3 s. A hole
+made known after its bin closed changes nothing as used: counted (gap_after_close) and listed in gaps_late for the DATA TIE. v5 text
+follows.
+livelayer_v1_engine_v5.py (BUILD1, 22 Oct 2026) = livelayer_v1_engine_v4.py 32aeb41e with ONE change: the open-day outputs in
+livelayer_v1_out_v2 (fixed chunks, never re-allocated: J477005 E11 on the Mac, RSS twice the store from array growth). Values unchanged.
+v4 text follows.
+livelayer_v1_engine_v4.py (BUILD1, 22 Oct 2026) = livelayer_v1_engine_v3.py c93273af with ONE change, LAB1 RULING 13:46:26Z: A1 by
+livelayer_v1_a1_v3, whose coins and rule-16 set are the A1 producer's roster(D) file (cfg a1_roster: a folder of ROSTER_<monday>.csv;
+default for a LIVE start: root_year52r's, the file the build reads; default otherwise 'coins' = the engine's own coins, the planted
+roster TEST2 writes). A coin outside it gets PRICE and C0, no A1 row and no A1 alarm call. v3 text follows.
+livelayer_v1_engine_v3.py (BUILD1, 22 Oct 2026) = livelayer_v1_engine_v2.py 0135db01 with TWO changes (LAB1 MUST 13:28:13Z): BUILD2's
+livelayer_v1_alarms_v2 (8fcf532c) is the default module, and a live start hands it require='live' (the module refuses to start on any
+gap); the engine names its own code files for the seal (CODE_FILES, seal v3). v2 text follows.
+livelayer_v1_engine_v2.py (BUILD1, 22 Oct 2026) = livelayer_v1_engine.py 3749a509 with ONE change: A1 by livelayer_v1_a1_v2 (the
+A1 producer prod_A1_v3's rules as a stream, LAB1 Q1 12:25:02Z): liquidation rows step by EXCHANGE time (t_k - 5 s, t_k], counted only when
+received by t_k; every trade feeds the coin's live spans and minute counts; a step value is whole dollars or None with its reason; the card's
+stale (rule 16) rides with the value, the feed's STALE stays its own flag. Seal: livelayer_v1_seal_v2. v1's text follows.
+livelayer_v1_engine.py (BUILD1, 22 Oct 2026; ARCH_LIVE_LAYER_V3 716edd7fed95a3b3 s1, s2, s3, s5, s6; kanban L2a).
+THE LIVE ENGINE: rows in, steps out, as used. Interface = TEST2's team/LIVELAYER/tests/livelayer_iface_v1.py (make_engine(cfg)).
+Plan: team/BUILDTEST/BUILD1/BUILD_PLAN_LIVE_ENGINE_V1.md. Paper mode: nothing trades.
+
+DESIGN NOTE (research-tool-design s1):
+1. QUESTION: what value does PRICE (3 s) and A1.S01/S02 (5 s) have at each step, as soon as its rows are visible, and when was it known?
+2. UNIT: code x coin x step (PRICE bin j: te = 3 s x j; A1 step k: t_k = 5 s x k). A late correction is one LATE row.
+3. KNOWN AT: a step closes at its end + w (w per stream, V3 s3.2) and holds ONLY rows whose KEY time is in it (exchange time for PRICE,
+   receive time for A1): a row with a later key never enters it. known_at = the engine clock when computed ('replay': the instant
+   advance() was called with; 'wall': that instant plus the time the engine really took). A value is written once, AS USED, never
+   changed (V3 s3.4); a row arriving after its step closed gives a LATE row (the corrected value, a second row).
+4. INPUTS: rows by feed(stream, rows, watermark_us) (adapter (a) livelayer_v1_tardis, or TEST2's planted cases); the PRICE rule
+   px3s_v2 c835e40a by sha16 (livelayer_v1_price); A1 = prod_A1_v3 98349a4f's rules as a stream (livelayer_v1_a1_v2, a named DEVIATION:
+   proven equal on a planted 3-day world with 4 planted faults caught; the REAL proof on 20 and 21 Oct is J477002 on; LAYERS 12:54:21Z
+   confirmed prod_A1_v3 is the year build's A1).
+   Settings: coins, w_us, start_us, clock, keep. STALE: a step whose end is past the stream's watermark is flagged (a column, V3 s3.5),
+   its value still computed from what is there, never NaN, never the last value.
+5. NOT IN IT: no alarm logic (BUILD2's module plugs in by the ALARMS hook below), no outcome, no trade, no new definition.
+
+ALARMS HOOK: team/LIVELAYER/HOOKS_V1.md (LAB1 ruling 12:27:37Z: BUILD2's plan s1 table). cfg['alarms'] or env LIVELAYER_ALARMS = a .py
+exposing AlarmModule(cfg, clock). Without one, NoAlarms (no fires, no blocks): the value tests run on the engine alone."""
+import collections, hashlib, importlib.util, os, pickle, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import livelayer_v1_price as PRC          # noqa: E402
+import livelayer_v1_a1_v3 as A1B          # noqa: E402
+import livelayer_v1_out_v2 as OUT           # noqa: E402
+
+US = 1_000_000
+BIN_US = 3 * US
+A1_US = 5 * US
+DAY_US = 86_400 * US
+KEEP_BINS = 200           # closed steps kept for LATE corrections: 600 s of PRICE, 1,000 s of A1 (bounded, V3 s6.2)
+VERSION = 'livelayer_v1_engine_v6'
+
+
+class NoAlarms:
+    """the stub until BUILD2's alarms land (HOOKS_V1 calls, nothing in them): no fires, no state, no blocks"""
+    silent_until = None
+
+    def on_price(self, *a):
+        pass
+
+    def sweep_c0(self, *a):
+        pass
+
+    def on_a1(self, *a):
+        pass
+
+    def add_coin(self, *a):
+        pass
+
+    def fires(self):
+        return []
+
+    def state(self):
+        return None
+
+    def load(self, st):
+        pass
+
+    def metrics(self):
+        return []
+
+    def blocks(self):
+        return []
+
+    def state_size(self):
+        return {}
+
+    def fire_fields(self):
+        return []
+
+    def settings(self):
+        return {}
+
+    def metric_codes(self):
+        return []
+
+
+LIVE_ALARMS = {'C0': ['ALARM'], 'A01': ['card'], 'A02': ['card_G3_Q15', 'main_G2_Q30']}   # V3 s2 L2, L3: the live set
+ALARMS_DEFAULT = 'livelayer_v1_alarms_v2.py'      # BUILD2's module beside this file (8fcf532c), unless cfg/env name another
+CODE_FILES = ('livelayer_v1_engine_v6.py', 'livelayer_v1_price.py', 'livelayer_v1_a1_v3.py', 'livelayer_v1_seal_v4.py',
+              'livelayer_v1_catalog_v2.py', 'livelayer_v1_out_v2.py', ALARMS_DEFAULT)
+
+
+def load_alarms(cfg, clock):
+    """HOOKS_V1 s1: cfg['alarms'] or env LIVELAYER_ALARMS (a .py path; 'none' = no alarms), else BUILD2's module beside this file"""
+    p = cfg.get('alarms') or os.environ.get('LIVELAYER_ALARMS') or os.path.join(HERE, ALARMS_DEFAULT)
+    if p == 'none' or not os.path.isfile(p):
+        return NoAlarms()
+    sp = importlib.util.spec_from_file_location('livelayer_alarms', p); m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    c = dict(cfg)
+    if cfg.get('live'):
+        c['require'] = 'live'                           # alarms_v2: refuses to start with an expected alarm off (LAB1 13:28:13Z)
+    return m.AlarmModule(c, clock)
+
+
+class Engine:
+    def __init__(self, cfg, _alarms=None):
+        self.cfg = dict(cfg)
+        self.coins = list(cfg['coins'])
+        self.w = {'trade': 250_000, 'liq': 250_000}
+        self.w.update(cfg.get('w_us') or {})
+        self.start = int(cfg['start_us'])
+        self.clock = cfg.get('clock', 'replay')
+        if self.clock not in ('replay', 'wall'):
+            raise ValueError('clock %r: replay or wall' % (self.clock,))
+        self.keep = int(cfg.get('keep_bins', KEEP_BINS))
+        self.now = self.start
+        self.wm = {'trade': self.start, 'liq': self.start}
+        self.bins = {c: {} for c in self.coins}            # coin -> j -> [trade rows]  (open and the last `keep` closed bins)
+        self.steps = {c: {} for c in self.coins}           # coin -> k -> [liq rows]
+        self.ids = {c: {} for c in self.coins}             # coin -> trade id -> j (the dedupe window: the bins held)
+        self.next_j = self.start // BIN_US + 1             # the first bin closed is the first whose end is after start
+        self.next_k = self.start // A1_US + 1
+        self.asused = {}; self.order = collections.deque()
+        self.silent_until = None
+        self.counts = {'roster_unknown': 0, 'dup_ids': 0, 'late_rows': 0, 'late_dropped': 0, 'liq_received_after_step': 0,
+                       'gaps': 0, 'gap_bins_stale': 0, 'gap_after_close': 0}
+        self.gaps = {c: [] for c in self.coins}            # coin -> [(t0_us, t1_us)]: holes of the raw trade stream (LAB1 14:08:49Z)
+        self.gaps_late = []                                # (coin, j): a hole made known after its bin closed (as used unchanged)
+        # outputs (the open day; the seal reads them): compact tuples, dicts built on read
+        self.out = OUT.Outputs()   # the open days AS USED in fixed-type arrays (LAB1 MUST 12:39:57Z: never a day of tuples)
+        self.mstore = OUT.MetricStore(cfg.get('spill_dir'))   # the alarms' METRICS, drained every advance (LAB1 MUST 12:52:09Z)
+        ar = cfg.get('a1_roster') or (None if cfg.get('live') else 'coins')
+        self.a1 = A1B.A1Live(self.coins, self.start, cfg.get('has_usdt'),
+                             A1B.Roster(coins_ref=self.coins) if ar == 'coins' else A1B.Roster(folder=ar))
+        for c, dd in sorted((cfg.get('trade_counts') or {}).items()):          # history minute counts (a day before the start: the base)
+            for d, cnt in sorted(dd.items()):
+                self.a1.thin[c].set_counts(int(d), cnt)
+        self._late = []      # dict(code, coin, k, v, known_at_us[, dropped])
+        self._t0w = time.perf_counter(); self.code_files = CODE_FILES
+        self.alarms = _alarms if _alarms is not None else load_alarms(self.cfg, self.clock_us)
+        if cfg.get('live'):
+            self._refuse_unless_whole()
+
+    def _refuse_unless_whole(self):
+        """LAB1 MUST 13:08:07Z: a LIVE start names the alarms expected (C0, A01, A02 both settings) and is REFUSED when one is off or a
+        pin fails (the PRICE rule is loaded now, by sha16; the module refuses its own pins at import); tests may run without (C0 off
+        without c22), a live run never silently"""
+        PRC.load_rule()
+        got = {a: sorted(s) for a, s in (self.alarms.settings() or {}).items() if s}
+        want = {a: sorted(s) for a, s in LIVE_ALARMS.items()}
+        if got != want:
+            raise RuntimeError('REFUSED live start: alarms %s, the live set is %s (cfg c22, alarms, a02)' % (got, want))
+
+    # ---------------------------------------------------------------- input
+    def feed(self, stream, rows, watermark_us):
+        if stream == 'trade':
+            for r in rows:
+                c = r['coin']; b = self.bins.get(c)
+                if b is None:
+                    self.counts['roster_unknown'] += 1; continue
+                self.a1.on_trade(r)                                       # every trade row: live spans and minute counts (reader v6)
+                j = PRC.bin_of(r['t_ex_us'])
+                if j < self.next_j - self.keep:      # its bucket is gone: counted and named, never a guessed value
+                    self._late_dropped('PRICE', c, j); continue
+                ids = self.ids[c]; tid = r['id']
+                if tid in ids:
+                    self.counts['dup_ids'] += 1; continue
+                ids[tid] = j
+                b.setdefault(j, []).append(r)
+                if j < self.next_j:
+                    self._late_row('PRICE', c, j)
+        elif stream == 'liq':
+            for r in rows:
+                self.a1.on_liq(r)                     # every row with times, of EVERY roster coin, also outside this engine's coin group:
+                c = r['coin']; s = self.steps.get(c)  # the market's silence (rule 16) is market-wide (V3 s6.1: one engine per coin group)
+                if s is None:
+                    self.counts['roster_unknown'] += 1; continue
+                k = A1B.step_of(r)
+                if r.get('t_recv_us', 0) > k * A1_US:                     # received after its window ended: lost to every window (rule 1)
+                    self.counts['liq_received_after_step'] += 1; continue
+                if k < self.next_k - self.keep:
+                    self._late_dropped('A1', c, k); continue
+                s.setdefault(k, []).append(r)
+                if k < self.next_k:
+                    self._late_row('A1', c, k)
+        else:
+            raise ValueError('stream %r: trade or liq' % (stream,))
+        w = int(watermark_us)
+        if w > self.wm[stream]:
+            self.wm[stream] = w
+
+    def _late_dropped(self, kind, c, k):
+        self.counts['late_dropped'] += 1
+        self._late.append(dict(code=kind, coin=c, k=k, v=None, known_at_us=self.now, dropped=True))
+
+    def _late_row(self, kind, c, k):
+        """a row for a CLOSED step: the corrected value is a second row (LATE) when it differs from the value as used"""
+        self.counts['late_rows'] += 1
+        if kind == 'PRICE':
+            v = PRC.iface_value(PRC.bin_row(self.bins[c][k]))
+            if self.asused.get(('PRICE', c, k)) != v:
+                self._late.append(dict(code='PRICE', coin=c, k=k, v=v, known_at_us=self.now))
+        else:
+            if ('A1.reason', c, k) not in self.asused or self.asused[('A1.reason', c, k)] is not None:
+                return                                                    # an empty step stays empty: its reason is not a row's
+            P = k * A1_US
+            rows = [r for r in self.steps[c][k] if r['t_recv_us'] <= P]
+            s01, s02, why, _ = self.a1.value_rows(rows, P)
+            for code, v in (('A1.S01', s01), ('A1.S02', s02)):
+                if self.asused.get((code, c, k)) != v:
+                    self._late.append(dict(code=code, coin=c, k=k, v=v, known_at_us=self.now, reason=why))
+
+    # ---------------------------------------------------------------- steps
+    def _known(self, t0w):
+        if self.clock == 'wall':
+            return self.now + int((time.perf_counter() - t0w) * US)
+        return self.now
+
+    def clock_us(self):
+        """HOOKS_V1 clock(): replay = the instant of the current advance(); wall = that instant + the time taken so far"""
+        return self._known(self._t0w)
+
+    def _used(self, key, v):
+        self.asused[key] = v; self.order.append(key)
+        lim = self.keep * max(1, len(self.coins)) * 3
+        while len(self.order) > lim:
+            self.asused.pop(self.order.popleft(), None)
+
+    def _quiet(self, as_of):
+        return self.silent_until is not None and as_of <= self.silent_until
+
+    def gap(self, coin, t0_us, t1_us):
+        """a hole of the raw trade stream for coin: the missing trades' exchange times lie in [t0_us, t1_us]"""
+        g = self.gaps.get(coin)
+        if g is None:
+            self.counts['roster_unknown'] += 1; return
+        t0 = int(t0_us); t1 = int(t1_us); g.append((t0, t1)); self.counts['gaps'] += 1
+        j0 = t0 // BIN_US + 1; j1 = t1 // BIN_US + 1                       # the bins [te - 3 s, te) holding t0 .. t1
+        for j in range(max(j0, self.next_j - self.keep), min(j1, self.next_j - 1) + 1):
+            self.counts['gap_after_close'] += 1; self.gaps_late.append((coin, j))
+
+    def _in_gap(self, c, te):
+        lo = te - BIN_US
+        for t0, t1 in self.gaps[c]:
+            if t0 < te and t1 >= lo:
+                return True
+        return False
+
+    def _prune_gaps(self):
+        lo = (self.next_j - 1) * BIN_US - BIN_US
+        for c, g in self.gaps.items():
+            if g:
+                self.gaps[c] = [x for x in g if x[1] >= lo]
+
+    def advance(self, now_us):
+        if int(now_us) > self.now:
+            self.now = int(now_us)
+        t0w = self._t0w = time.perf_counter()
+        wt, wl = self.w['trade'], self.w['liq']
+        j_done = None
+        while self.next_j * BIN_US + wt <= self.now:
+            j = self.next_j; te = j * BIN_US; stale = self.wm['trade'] < te; n_rows = 0
+            for c in self.coins:
+                b = self.bins[c]; rows = b.get(j, ())
+                n_rows += len(rows)
+                full = PRC.bin_row(rows)
+                v = PRC.iface_value(full)
+                kn = self._known(t0w)
+                st_c = stale or self._in_gap(c, te)
+                if st_c and not stale:
+                    self.counts['gap_bins_stale'] += 1
+                if not self._quiet(te):
+                    self.out.add_px(c, j, te, full, kn, st_c)
+                self._used(('PRICE', c, j), v)
+                self.alarms.on_price(c, j, te, v, st_c)
+                old = j - self.keep
+                if old in b:
+                    ids = self.ids[c]
+                    for r in b.pop(old):
+                        if ids.get(r['id']) == old:
+                            del ids[r['id']]
+            if not self._quiet(te):
+                self.out.add_ml('trade', j, te, te + wt, self._known(t0w), stale, n_rows)
+            j_done = j
+            self.next_j += 1
+            if j % 100 == 0:
+                self._prune_gaps()
+        self.alarms.sweep_c0((self.next_j - 1) * BIN_US, self.now)
+        while self.next_k * A1_US + wl <= self.now:
+            k = self.next_k; tk = k * A1_US; stale = self.wm['liq'] < tk; n_rows = 0
+            silent = self.a1.silent(tk)
+            for c in self.coins:
+                s = self.steps[c]; rows = s.get(k, ())
+                n_rows += len(rows)
+                if not self.a1.in_roster(c, tk):               # outside roster(D): no A1, no A1 alarm call (LAB1 13:46:26Z)
+                    s.pop(k - self.keep, None); continue
+                s01, s02, why, cst = self.a1.value(c, tk, rows, silent)
+                kn = self._known(t0w)
+                if not self._quiet(tk):
+                    self.out.add_a1(c, k, tk, s01, s02, kn, stale, why, cst)
+                self._used(('A1.S01', c, k), s01); self._used(('A1.S02', c, k), s02); self._used(('A1.reason', c, k), why)
+                t_in = max([r['t_ex_us'] for r in rows] or [tk])
+                self.alarms.on_a1(c, k, tk, s01, s02, stale, t_in, tk + wl, len(rows))
+                s.pop(k - self.keep, None)
+            if not self._quiet(tk):
+                self.out.add_ml('liq', k, tk, tk + wl, self._known(t0w), stale, n_rows)
+            self.next_k += 1
+        self._drain()
+        return j_done
+
+    def _drain(self):
+        """HOOKS_V1 + LAB1 MUST 12:52:09Z: take the module's METRICS rows every advance into the typed store (closed hours spilled)"""
+        dr = getattr(self.alarms, 'drain', None)
+        if dr is None:
+            return
+        f, m = dr()
+        self.mstore.add(m)
+        self.mstore.spill_before(self.now // 3_600_000_000)
+
+    # ---------------------------------------------------------------- outputs (TEST2's interface)
+    @property
+    def _px(self):
+        return list(self.out.iter_px())
+
+    @property
+    def _a1(self):
+        return list(self.out.iter_a1())
+
+    @property
+    def _ml(self):
+        return list(self.out.iter_ml())
+
+    def values(self):
+        out = [dict(code='PRICE', coin=c, k=j, as_of_us=te, v=v, known_at_us=kn, stale=st, reason=None if v[2] else 'EMPTY_BIN', vstale=False)
+               for c, j, te, v, _, kn, st in self.out.iter_px()]
+        for c, k, tk, s01, s02, kn, st, why, cst in self.out.iter_a1():
+            out.append(dict(code='A1.S01', coin=c, k=k, as_of_us=tk, v=s01, known_at_us=kn, stale=st, reason=why, vstale=cst))
+            out.append(dict(code='A1.S02', coin=c, k=k, as_of_us=tk, v=s02, known_at_us=kn, stale=st, reason=why, vstale=cst))
+        return out
+
+    def fires(self):
+        return sorted(self.alarms.fires(), key=lambda f: (f['as_of_us'], f['coin'], f['alarm'], f.get('setting', '')))
+
+    def late(self):
+        return list(self._late)
+
+    def metrics(self):
+        out = [dict(code='LIVE.STEP.%s' % ('PRICE' if s == 'trade' else 'A1'), coin='MARKET', k=k, as_of_us=a, close_us=cl,
+                    known_at_us=kn, stale=st, n_rows=n) for s, k, a, cl, kn, st, n in self.out.iter_ml()]
+        if getattr(self.alarms, 'drain', None) is None:
+            return out + list(self.alarms.metrics() or [])
+        return out + list(self.mstore.rows())
+
+    def add_coin(self, coin, at_us):
+        """a coin joins the roster at at_us: its rows count from then; the alarms are told how many A1 steps before it are NOT VALID"""
+        if coin in self.bins:
+            return
+        self.coins.append(coin); self.bins[coin] = {}; self.steps[coin] = {}; self.ids[coin] = {}; self.a1.add_coin(coin)
+        self.gaps[coin] = []
+        self.alarms.add_coin(coin, int(at_us))
+
+    # ---------------------------------------------------------------- restart
+    _STATE = ('cfg', 'coins', 'w', 'start', 'clock', 'keep', 'now', 'wm', 'bins', 'steps', 'ids', 'next_j', 'next_k', 'asused',
+              'order', 'silent_until', 'counts', 'a1', 'mstore', 'gaps', 'gaps_late')
+
+    def checkpoint(self):
+        st = {k: getattr(self, k) for k in self._STATE}
+        st['alarms'] = self.alarms.state()
+        st['version'] = VERSION
+        return pickle.dumps(st, protocol=4)
+
+    def restore(self, blob):
+        st = pickle.loads(blob)
+        if st.get('version') != VERSION:
+            raise ValueError('checkpoint of %r, this engine is %s: refused' % (st.get('version'), VERSION))
+        al = st.pop('alarms'); st.pop('version')
+        for k, v in st.items():
+            setattr(self, k, v)
+        self.alarms.load(al)
+
+    def restart_from_record(self, record, now_us):
+        """a NEW engine warm-started from the record (V3 s3.7): start at D-1 00:00 of now (A01's chain, G4) or the configured start
+        if later, the record's rows replayed whole, nothing emitted up to now"""
+        c = dict(self.cfg); d = (int(now_us) // DAY_US) * DAY_US - DAY_US
+        c['start_us'] = max(d, int(self.cfg['start_us']))
+        e = Engine(c)
+        for coin in self.coins:
+            if coin not in e.bins:
+                e.add_coin(coin, c['start_us'])
+        e.silent_until = int(now_us); e.alarms.silent_until = int(now_us)
+        for stream in ('trade', 'liq'):
+            rows = [r for r in record if r['_stream'] == stream and r['_key'] >= c['start_us']]
+            rows.sort(key=lambda r: r['_key'])
+            e.feed(stream, rows, int(now_us))
+        e.advance(int(now_us))
+        return e
+
+    # ---------------------------------------------------------------- sizes, blocks, seal
+    def state_size(self):
+        z = {'price_buckets_rows': sum(len(v) for b in self.bins.values() for v in b.values()),
+             'a1_buckets_rows': sum(len(v) for s in self.steps.values() for v in s.values()),
+             'trade_ids': sum(len(x) for x in self.ids.values()),
+             'asused_index': len(self.asused), 'outputs_bytes': self.out.nbytes(), 'metrics_bytes': self.mstore.nbytes()}
+        z.update(self.a1.state_size())
+        z.update(self.alarms.state_size() or {})
+        return z
+
+    def blocks(self):
+        b = [dict(code='PRICE', step_s=3, kind='CLOCK', dtype='te,tl:<i8;px,hi,lo,buy,sell:<f8;n:<i4', inputs='trades S2', card='',
+                  rule='px3s_v2.bins_3s_v2 %s (make_price_past_v1 %s)' % (PRC.PX3S_V2_SHA16, PRC.MAKE_PRICE_PAST_SHA16)),
+             dict(code='A1.S01', step_s=5, kind='CLOCK', dtype='<f8', inputs='forceOrder S3, trades S2 (seen rule)', card='', rule=A1B.RULE),
+             dict(code='A1.S02', step_s=5, kind='CLOCK', dtype='<f8', inputs='forceOrder S3, trades S2 (seen rule)', card='', rule=A1B.RULE)]
+        return b + list(self.alarms.blocks() or [])
+
+    def seal(self, day, root):
+        import livelayer_v1_seal_v4 as SEAL
+        return SEAL.seal_day(self, str(day), root)
+
+    def release_sealed(self, day):
+        """after a seal of day D: free the output segments before D (A1's seal of D+1 reads D's last hour, so D is kept)"""
+        import livelayer_v1_seal_v4 as SEAL
+        self.out.release_before(SEAL.day_start_us(day)); self.mstore.release_before(SEAL.day_start_us(day) // 3_600_000_000)
+
+
+def make_engine(cfg):
+    return Engine(cfg)

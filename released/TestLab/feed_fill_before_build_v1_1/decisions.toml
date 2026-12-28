@@ -1,0 +1,84 @@
+[[decision]]
+what = 'which row is late, and by which clock'
+value = 'lag = recv_wall_ns minus E for all six streams (trade, bookTicker, depth, depth5, markPrice, forceOrder); a row is late when its lag is over --late-s, default 1 s. A filled row is never late'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_3.md'
+
+[[decision]]
+what = 'filled row'
+value = 'a trade row with recv_wall_ns equal to T x 1,000,000. It keeps its arrival and is left out of the median lag, of the count of 20, of the late rows and of the largest wanted time so far, and of every lag column. Order is proven over the recorder rows only; ids and row count over all rows (ruling 1 point 2)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_1.md'
+
+[[decision]]
+what = 'the hour a filled trade counts in'
+value = 'the UTC hour of its T, for file hours 0 to 22; hour 23 of D and of D-1 stays its file. A filled trade has an empty E, and E stays empty in the files. Where other decisions say UTC hour of E, this holds for a row without E (ruling 12 point 1)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_12.md'
+
+[[decision]]
+what = 'a row with an empty E that is not a filled trade'
+value = 'late stops with exit 3, names stream, coin, file hour and number of rows, and writes no LATE_(D).ok (ruling 12 point 2)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_12.md'
+
+[[decision]]
+what = 'normal lag'
+value = 'the median lag of the on-time, not filled rows of that stream, coin and UTC hour of E. Under 20 such rows: the median over all coins of the stream in that hour. Under 20 there too: a late row keeps its arrival and is counted as kept. Hour 23: see the decision on hour 23'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_3.md'
+
+[[decision]]
+what = 'what hour 23 is'
+value = 'hour 23 of D and of D-1 is file hour 23 with its late parts and nothing else, for the median, the count of 20, the median over all coins and the counts in LATE_(D).parquet. A row of file hour 23 with E after midnight belongs to hour 23, not to hour 00 of D. A row of file hour 22 with E in hour 23 belongs to hour 22: its lag counts there, and when late it takes the lag of hour 22. For the other hours the UTC hour of E holds. Every row is in exactly one hour (ruling 3 point 2)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_3.md'
+
+[[decision]]
+what = 'the trade hour 23 of D-1'
+value = 'with FILLED_(D-1).ok in the out-root it is read from fill_(D-1)/feed, its MANIFEST line gets the sha16 of FILLED_(D-1).ok and the true row count, and a sha16 that does not fit is REFUSED (exit 2, nothing written). Without it the hour of the recorder is read and late prints the number of trades of that hour whose new arrival is after midnight; no refusal. The other five streams come from --feed. With LATE_(D-1).parquet there, late compares folded, double and normal_lag_ms of its hour 23 with hour -1 of this run per stream and coin and prints each difference. A kept row of file hour 22 of D (the day the run is for; of D-1 only hour 23 is read) that arrived at or after midnight is an accepted risk, with a printed line (ruling 3 points 3 and 4)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_3.md'
+
+[[decision]]
+what = 'new arrival'
+value = 'per stream and coin in the recorder order (recv_wall_ns, then arrival_seq): wanted = E + normal lag for a late row, its own arrival for an on-time row; the row gets the largest wanted time seen so far. Filled rows do not count. Hour 23 of D-1 is worked out from its own rows alone: rows of D do not raise its arrivals (ruling 1 points 2c and 3f)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_1.md'
+
+[[decision]]
+what = 'late parts'
+value = 'the late_by parts of the hours late reads are folded into their hour. A trade whose (symbol, t) is in the filled hour already is not added: the filled row stays and the late part row counts as double. In the other five streams a late part row is left out only when a row with the same symbol, recv_wall_ns, arrival_seq and stream id is there. late drops no row of fill (ruling 1 points 3a and 3b)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_1.md'
+
+[[decision]]
+what = 'MANIFEST.tsv of the late day'
+value = 'own file for D when at least one hour was written anew: header and line order stay; lines of folded late parts go; an hour written anew gets its new sha16 and rows, late_rows = the rows folded in; trade hours get the sha16 of FILLED_(D).ok and their true row count; ids, code_sha16, settings_sha16, schema and source_parts are copied from the recorder; late parts of every other stream stay listed and linked. D-1 holds hour 23 of every stream in its MANIFEST, its SEALED mark of hour 23 and a MANIFEST.tsv with only the main lines of hour 23 (ruling 1 points 3c and 3d)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_1.md'
+
+[[decision]]
+what = 'when the late day equals the filled day'
+value = 'a day with no late row and no late part in the hours late reads (the 24 of D and hour 23 of D-1, the six streams): every file of D is a link, MANIFEST.tsv too (ruling 1 point 3e)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_1.md'
+
+[[decision]]
+what = 'status in the LATE receipts'
+value = 'FIXED when at least one row of that coin and kind changed or was folded in, else NO_LATE (ruling 1 point 3g)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_1.md'
+
+[[decision]]
+what = 'status in the FILL receipts'
+value = 'trades: FILLED for a coin whose ids_after_fill is above ids_recorder in CAUGHT_(D).tsv in at least one hour, else NO_GAP. book_ticker: every coin NOT_FILLED'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_3.md'
+
+[[decision]]
+what = 'open interest'
+value = 'openInterest is not changed. A moved markPrice row takes the newest open interest received by its new arrival, and LATE_(D)_derivative_ticker.tsv says so in a # line (ruling 1 point 4)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_1.md'
+
+[[decision]]
+what = 'the new arrival is an estimate'
+value = 'the first line of every LATE_ and FILL_ receipt says it, as a # line'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_3.md'
+
+[[decision]]
+what = 'what union does not make'
+value = 'no aggtrades_um and no feed_metrics files: day_rebuild_seller would not take them from --fu, and late changes nothing in them. No Hyperliquid files: union does not run feedpack_hl_v1 and passes no --hl to feedunion_v2. day_rebuild_seller takes a file that is not in --fu from the live union (ruling 2 point 3)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_2.md'
+
+[[decision]]
+what = 'time limit'
+value = 'late on one day: under 5 minutes with 4 workers at low priority. union: 5 minutes for its own work (receipts, checks, links); the programs of the nightly are not counted, their seconds are printed one by one (ruling 1 point 5)'
+source = 'ruling: testlab/rulings/feed_fill_before_build_v1_1_1.md'

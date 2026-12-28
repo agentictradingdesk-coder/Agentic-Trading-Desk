@@ -1,0 +1,61 @@
+# Ruling 1 of the lab owner (testlab/rulings/feed_hour_copy_parts_only_1.md, 13 Dec 2026) and the meanings decided in ASK.md.
+
+[[decision]]
+what = 'which files the hour tar holds'
+value = 'for --hour without --sealed-only: every file of live/hour=H and nothing else. The sealed files of the hour are not in it and the sealed folder is not walked'
+source = 'ask: feed_v2_hour=(H).tar holds every file of live/hour=(H), and nothing else (Output, and The change, point 1)'
+
+[[decision]]
+what = 'an hour whose live folder is there but holds no file'
+value = 'refused with REFUSED NO HOURS, exit 3, with the text as it is today, and nothing written, also when the hour has a sealed file. Only for --hour without --sealed-only. The other copies stay as they are'
+source = 'ruling: testlab/rulings/feed_hour_copy_parts_only_1.md'
+
+[[decision]]
+what = 'which lab rules do not apply'
+value = 'R3, R4, R5, R11, R15 (read once) and R15b: the tar, the tsv receipt, the printed words and the second read of every source file stay as today. R7 holds for all lines, R13 and R16 for every new line'
+source = 'ruling: testlab/rulings/feed_hour_copy_parts_only_1.md'
+
+[[decision]]
+what = 'line 195, the receipt opened outside a with-statement'
+value = 'not changed: it is copied as it is, with the other unchanged lines of the program'
+source = 'ruling: testlab/rulings/feed_hour_copy_parts_only_1.md'
+
+[[decision]]
+what = 'dates in the text at the top of the program'
+value = 'the old text stays, except lines 11 and 12 and the reason for the change, which carry the date in words, never in digits'
+source = 'ruling: testlab/rulings/feed_hour_copy_parts_only_1.md'
+
+[[decision]]
+what = 'the real sample and the real hour'
+value = 'real_sample is the live folder of the recorder. The real test picks a closed hour when it runs, because a named hour is gone after some hours. Its receipt must hold exactly the live lines of the old receipt of that hour: same names, bytes and sha256, and only lines that begin with sealed/ may be missing'
+source = 'ruling: testlab/rulings/feed_hour_copy_parts_only_1.md'
+
+[[decision]]
+what = 'the file name, and who puts it in place'
+value = 'one file, src/copy_feed_v2_day_v1.py, the name of today, because the cycle and both purges import it. The TESTLAB seat puts it in place; no builder writes the DSK folder'
+source = 'ruling: testlab/rulings/feed_hour_copy_parts_only_1.md'
+
+[[decision]]
+what = 'a switch for the old behaviour'
+value = 'none: no reader needs the sealed files in the hour tar'
+source = 'ask: A switch to get the old behaviour: no, nobody needs it (Meanings decided, 2)'
+
+[[decision]]
+what = 'hour tars written before the change'
+value = 'they stay as they are and stay GOOD: a verdict compares a tar with its own receipt, never with what the program would pack now. They are not written again'
+source = 'ask: Old tars stay as they are, not written again (Meanings decided, 3, and Example 2)'
+
+[[decision]]
+what = '--day without --sealed-day'
+value = 'unchanged, sealed files included'
+source = 'ask: --day without --sealed-day: unchanged, sealed files included (Meanings decided, 4)'
+
+[[decision]]
+what = 'where the empty live folder is refused'
+value = 'in copy(), where a missing hour is refused today: after the check that the hour is closed, before the check for an existing tar, so nothing has been written. It looks at the members, because the empty folder itself counts as one hour'
+source = 'ruling: testlab/rulings/feed_hour_copy_parts_only_1.md'
+
+[[decision]]
+what = 'the functions other programs call'
+value = 'names, copy, verdict and sha_file keep their names, the order of their arguments and what they return, because the cycle and the purges import the program and call them'
+source = 'ask: Three programs import it by name (cycle and both purges) (Meanings decided, 1)'

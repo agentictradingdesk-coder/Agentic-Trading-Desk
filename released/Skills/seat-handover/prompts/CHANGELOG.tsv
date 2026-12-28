@@ -1,0 +1,4 @@
+version	utc	prompt	change	evidence	approved_by
+1	2026-11-05T09:28:49Z	TAKEOVER	first version from seat-handover V1.4 section 2	the owner 10:28 Berlin	STRATEGY (GPT to review)
+1	2026-11-05T09:28:49Z	HANDOVER	first version: the prompt given to LIVE4, DSK, UI at 10:21 Berlin, plus READY path	the owner 10:15 and 10:28 Berlin	STRATEGY (GPT to review)
+2	2026-11-05T10:32:04Z	TAKEOVER/HANDOVER	CANDIDATE: repairs P1-P4; preserve session, stop on invalid smoke, exact bundle, independent evaluation	HANDOVER_PROMPTS_V1_20261105/REVIEW.md 57b86d8c291a8a95	Pending final bundle acceptance

@@ -1,0 +1,39 @@
+# What is asked before it is known, what counts, and which program looks it up (tools/calls.py; book chapter 35).
+# One block for each question. The page is the owner's: whoever makes the calls does not decide afterwards what was meant.
+# After a change: python3 tools/calls.py check. The clock looks up what is due every hour (python3 tools/clock.py install), or your crontab:
+#   42 * * * * cd <this folder> && python3 tools/calls.py look
+
+# A question about every day, with yes or no as its answer.
+#[[question]]
+#name = "late_parcels"
+#asks = "Will more than 5 of the parcels that leave on {day} arrive a day late or later?"      # no soft places: what, when, how much
+#if_equal = "exactly 5 is a no"                                            # decided now, and not when it happens
+#look_up = ["{python}", "tools/late_parcels.py", "{day}"]                  # your program. Its last line is yes, no or void, and after a
+#                                                                          # colon it may say why. exit 75: nobody can know it yet
+#from = "2027-01-01"             # the first day that is looked up
+#say_before = "20:00 the day before"        # all times are UTC. After this a call is refused
+#known_at = "09:00 the day after"           # from this time on the program is asked
+#patience_hours = 48             # no answer for so long after that, and check says so
+#earlier = "data/late_before.csv"           # days before the first one, "2026-12-30,yes" in each line: the mug learns from them as well
+
+# A question about a size. A number without its width sounds exact, so the call is a pair: low..high.
+#[[question]]
+#name = "orders"
+#asks = "How many orders come in on {day}?"
+#kind = "size"
+#sure = 80                       # the answer should lie between the two numbers so many times in 100
+#look_up = ["{python}", "tools/count_orders.py", "{day}"]                   # its last line is the number
+#from = "2027-01-01"
+#say_before = "20:00 the day before"
+#known_at = "00:30 the day after"
+
+# A question about a case of any name: a release, a parcel, a patient. It is looked up as soon as your program can say it.
+#[[question]]
+#name = "release_stays"
+#each = "case"
+#asks = "Is {case} still running a week after it went out, without having been taken back?"
+#if_equal = "taken back on the seventh day is a no"
+#look_up = ["{python}", "tools/release_stays.py", "{case}"]
+
+# One call for one answer. If you ask every day about the next five days, five calls in a row are about nearly the same thing, and a hundred of
+# them prove as much as twenty: then ask on Mondays only.

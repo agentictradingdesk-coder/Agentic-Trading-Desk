@@ -1,0 +1,25 @@
+# Words that tell the analyst what the owner hopes to find (book chapter 5). One phrase per line, lower case.
+# One optimistic sentence about earlier research raised research agents' false "yes" in samples with nothing to find
+# (Liu 2026, arXiv 2611.04070); a belief alone moved coding agents' answers (Miao, Pritchard, Zou, arXiv 2607.01507).
+i expect
+we expect
+i hope
+we hope
+i believe
+we believe
+i am sure
+we are sure
+should find
+will find
+expect to find
+research has found
+research shows
+studies show
+studies have found
+it is known that
+is known to
+traders i trust
+everyone knows
+i am confident
+we are confident
+surely

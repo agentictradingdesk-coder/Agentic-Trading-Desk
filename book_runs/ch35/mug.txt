@@ -1,0 +1,16 @@
+Bitcoin: 2,601 days, up on 51.4 of 100
+   the mug: how often it went up until now    score 0.2502, against the mug    +0.00 in 100. Right on 51.4 of 100 days
+   50, every day                              score 0.2500, against the mug    +0.09 in 100. Right on 48.6 of 100 days
+   it goes up, and I am certain               score 0.4856, against the mug   -94.06 in 100. Right on 51.4 of 100 days
+   like today, 70 in 100                      score 0.3075, against the mug   -22.87 in 100. Right on 45.6 of 100 days
+   like today, and I am certain               score 0.5436, against the mug  -117.27 in 100. Right on 45.6 of 100 days
+   the other way, 70 in 100                   score 0.2725, against the mug    -8.92 in 100. Right on 54.4 of 100 days
+   any number between 30 and 70               score 0.2650, against the mug    -5.89 in 100. Right on 48.9 of 100 days
+505 companies: 602,880 days, up on 52.1 of 100
+   the mug: how often it went up until now    score 0.2498, against the mug    +0.00 in 100. Right on 52.1 of 100 days
+   50, every day                              score 0.2500, against the mug    -0.08 in 100. Right on 47.9 of 100 days
+   it goes up, and I am certain               score 0.4794, against the mug   -91.93 in 100. Right on 52.1 of 100 days
+   like today, 70 in 100                      score 0.2957, against the mug   -18.37 in 100. Right on 48.6 of 100 days
+   like today, and I am certain               score 0.5142, against the mug  -105.85 in 100. Right on 48.6 of 100 days
+   the other way, 70 in 100                   score 0.2843, against the mug   -13.82 in 100. Right on 51.4 of 100 days
+   any number between 30 and 70               score 0.2630, against the mug    -5.31 in 100. Right on 50.1 of 100 days

@@ -1,0 +1,119 @@
+{
+  "tool": "feed_refill",
+  "area": "Live",
+  "version": "V1.3",
+  "owner": "LIVE4",
+  "answers": "the recorder's missing trade and aggTrade ids of one UTC day, refilled from Binance's daily files",
+  "runs_as": "a runner job a day: feed_refill.sh refill <settings> <YYYYMMDD> (from about 08:00Z the next day)",
+  "command": "feed_refill.sh",
+  "subcommands": {
+    "check": {
+      "args": [
+        "<settings>"
+      ],
+      "writes": [],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "units": {
+      "args": [
+        "<settings>"
+      ],
+      "writes": [
+        "OUT/feed_refill_units_<stamp>/"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "equal": {
+      "args": [
+        "<settings>",
+        "<old edition folder>"
+      ],
+      "writes": [
+        "OUT/feed_refill_equal_<stamp>/"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "refill": {
+      "args": [
+        "<settings>",
+        "<YYYYMMDD>"
+      ],
+      "writes": [
+        "OUT/feed_refill_refill_<D>_<stamp>/",
+        "REFILL_OUT/day=<D>/{trade,aggTrade}/hour=<HH>.refill.parquet",
+        "REFILL_OUT/REFILL_REPORT_<D>.json",
+        "REFILL_OUT/REFILL_REPORT_AGG_<D>.json",
+        "CACHE_TRADES/*.zip",
+        "CACHE_AGG/*.zip"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "read": {
+      "args": [
+        "<settings>",
+        "<run folder>"
+      ],
+      "writes": [],
+      "exit": [
+        0,
+        2
+      ]
+    },
+    "release": {
+      "args": [
+        "<settings>",
+        "<NAME: [A-Z0-9_]+>"
+      ],
+      "writes": [
+        "RELEASE_<NAME>.json"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "submit": {
+      "args": [
+        "<settings>",
+        "units <claim> | refill <YYYYMMDD> <claim>"
+      ],
+      "writes": [
+        "QUEUE/IN/<claim>_judge_LIVE4_feed_refill_*.job.sh"
+      ],
+      "exit": [
+        0,
+        2
+      ]
+    }
+  },
+  "runners": {
+    "code/run_vision_refill_v1.py": "--marks M --day YYYYMMDD --cache C --out O [--seen-from-ns N --seen-to-ns N]; rc 0 read, 3 not published, 2 refused, 1 error",
+    "code/run_vision_aggrefill_v1.py": "the same arguments and codes, aggTrade"
+  },
+  "data_dictionary": "code/fr_l0_base.py TRADE_COLS (21), AGG_COLS (22)",
+  "exit_note": "every subcommand exits 2 when the settings file is refused (feed_refill.sh reads it before any subcommand)",
+  "dictionaries": {
+    "files_and_fields": "DATA_DICTIONARY.tsv",
+    "extend": "REGISTER.tsv",
+    "card": "TOOL_CARD.md",
+    "guard": "tests/test_register_v1.py",
+    "steps": "the rows of REGISTER.tsv (the Live area's PLAYBOOK.md covers the feed only today)"
+  }
+}

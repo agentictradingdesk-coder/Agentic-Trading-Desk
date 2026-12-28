@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.tradinglab.watch</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>$LAB/tools/heartbeat.py</string>
+		<string>run</string>
+		<string>watch</string>
+		<string>--ops</string>
+		<string>$LAB/ops</string>
+		<string>--</string>
+		<string>/usr/bin/python3</string>
+		<string>$LAB/tools/watch.py</string>
+		<string>--ops</string>
+		<string>$LAB/ops</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>$LAB/ops/night/logs/watch.err.log</string>
+	<key>StandardOutPath</key>
+	<string>$LAB/ops/night/logs/watch.out.log</string>
+	<key>StartInterval</key>
+	<integer>900</integer>
+</dict>
+</plist>

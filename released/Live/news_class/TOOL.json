@@ -1,0 +1,197 @@
+{
+  "tool": "news_class",
+  "area": "Live",
+  "version": "V1.6",
+  "owner": "LIVE4",
+  "answers": "for each news item at the second we first knew it: which coin or the market, which kind, which level (P1 to P0) and rule",
+  "service": {
+    "label": "com.volat.news_class",
+    "domain": "gui",
+    "entry": "code/news_class_run_v1.py",
+    "args": [
+      "--feed-root",
+      "<NEWS_ROOT>",
+      "--root",
+      "<CLASS_ROOT>",
+      "--rosters",
+      "<ROSTER_DIR: V1.4 the release table settings/data/roster>",
+      "--for-root",
+      "<FOR_ROOT>",
+      "--stop-file",
+      "<CLASS_ROOT>/STOP",
+      "--mode",
+      "COLD",
+      "--calendar",
+      "V4"
+    ],
+    "exit_codes": {
+      "0": "clean stop (STOP file or --minutes)",
+      "1": "an uncaught exception, for example a rules file with batch_delay_s under 900 (ValueError at load); launchd restarts it"
+    }
+  },
+  "history": {
+    "entry": "code/history_run_v1.py",
+    "args": [
+      "--first",
+      "YYYYMMDD",
+      "--last",
+      "YYYYMMDD",
+      "--out",
+      "<DIR>",
+      "--packs",
+      "<DIR>",
+      "--for-root",
+      "<DIR>",
+      "--rosters",
+      "<DIR>",
+      "[--calendar V3]",
+      "[--workers 3]"
+    ],
+    "writes": [
+      "<out>/sealed/day=<D>/<class name>/class.csv, MANIFEST.json",
+      "<out>/receipts/HISTORY_RUN_<first>_<last>_<class name>.json"
+    ]
+  },
+  "gold_draw": {
+    "entry": "code/gold_draw_v1.py",
+    "args": [
+      "OUT_ROOT",
+      "CLASS_NAME",
+      "ROSTER_FOLDER",
+      "OUT_DIR",
+      "[--seed N]",
+      "[--first YYYYMMDD]",
+      "[--last YYYYMMDD]",
+      "[--dev-last YYYYMMDD]"
+    ],
+    "writes": [
+      "<OUT_DIR>/GOLD_SET_V1.tsv",
+      "<OUT_DIR>/GOLD_WEIGHTS_V1.tsv",
+      "<OUT_DIR>/GOLD_RECEIPT_V1.txt"
+    ],
+    "exit_codes": {
+      "0": "drawn",
+      "2": "refused (arguments, or OUT_DIR already holds a gold set)"
+    }
+  },
+  "command": "news_class.sh",
+  "subcommands": {
+    "check": {
+      "args": [
+        "<settings>"
+      ],
+      "writes": [],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "units": {
+      "args": [
+        "<settings>"
+      ],
+      "writes": [
+        "OUT/news_class_units_<stamp>/"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "equal": {
+      "args": [
+        "<settings>",
+        "<old edition folder>"
+      ],
+      "writes": [
+        "OUT/news_class_equal_<stamp>/"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "render": {
+      "args": [
+        "<settings>"
+      ],
+      "writes": [
+        "OUT/news_class_render_<stamp>/launchd/com.volat.news_class.plist"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "read": {
+      "args": [
+        "<settings>",
+        "<run folder>"
+      ],
+      "writes": [],
+      "exit": [
+        0,
+        2
+      ]
+    },
+    "release": {
+      "args": [
+        "<settings>",
+        "<NAME: [A-Z0-9_]+>"
+      ],
+      "writes": [
+        "RELEASE_<NAME>.json"
+      ],
+      "exit": [
+        0,
+        2,
+        3
+      ]
+    },
+    "submit": {
+      "args": [
+        "<settings>",
+        "units",
+        "<claim: 8 digits>"
+      ],
+      "writes": [
+        "QUEUE/IN/<claim>_judge_LIVE4_news_class_units.job.sh"
+      ],
+      "exit": [
+        0,
+        2
+      ]
+    }
+  },
+  "outputs": {
+    "live": "CLASS_ROOT/live/day=<D>/seg_<HHMMSS>[_n].jsonl",
+    "sealed": "CLASS_ROOT/sealed/day=<D>/<class name>/class.csv, MANIFEST.json",
+    "live_tab": "CLASS_ROOT/state/now.json",
+    "calendars": "CLASS_ROOT/state/calendar.json",
+    "restart": "CLASS_ROOT/state/live_state.json"
+  },
+  "data_dictionary": "code/CATALOG_V1.tsv (NEWS.COIN); class.csv columns: code/nc_l0_base.py CLASS_COLUMNS",
+  "exit_note": "every subcommand exits 2 when the settings file is refused (news_class.sh reads it before any subcommand)",
+  "dictionaries": {
+    "files_and_fields": "DATA_DICTIONARY.tsv",
+    "extend": "REGISTER.tsv",
+    "card": "TOOL_CARD.md",
+    "guard": "tests/test_register_v1.py",
+    "steps": "the rows of REGISTER.tsv (the Live area's PLAYBOOK.md covers the feed only today)"
+  },
+  "api": {
+    "module": "code/news_class.py",
+    "functions": {
+      "classify": "(item, memory, roster, roster_sha) -> rows",
+      "run": "(items, settings, roster_for_day, tail=()) -> rows",
+      "history_day": "(D, items_for_day, settings, roster_for_day, out_root) -> class.csv path",
+      "minute_values": "(rows, D, coins, settings, calendar_items=(), live=False) -> {code: {coin: [(value, reason)] x 1440}}",
+      "read_class_csv": "(path) -> rows",
+      "load_settings": "(rules_path=None, coins_path=None) -> Settings"
+    }
+  }
+}

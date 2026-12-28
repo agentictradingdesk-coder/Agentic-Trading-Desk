@@ -1,0 +1,2 @@
+{"agent": "baker", "max_turns": 30,
+ "alert": {"1": "price 2026-01-01 RUN FAILED", "2": "price 2026-01-01 RUN FAILED", "3": "price 2026-01-01 took three times longer than usual"}}

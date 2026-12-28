@@ -1,0 +1,11 @@
+EQUAL V1.5 vs V1_4_2, explained (LIVE4, run live_layer_equal_20261126T112420Z)
+A1 index keys that differ: ['built_utc', 'sources'] 
+ALARM_LIVE index keys that differ: ['built_utc', 'readings', 'sources']  readings only in new: 14 (['FIRE.A02.a02n_G1_Q30.S', 'FIRE.A02.a02n_G1_Q30.bar_or_kP'] ...)
+BAND_LIVE index keys that differ: ['built_utc', 'sources'] 
+FLOW_LIVE index keys that differ: ['built_utc', 'sources'] 
+IND_LIVE index keys that differ: ['built_utc', 'sources'] 
+LATE index keys that differ: ['built_utc', 'sources'] 
+METRICS_LIVE index keys that differ: ['built_utc', 'sources'] 
+PRICE index keys that differ: ['built_utc', 'sources'] 
+value files: every file of both sides byte-identical except 112 files only in V1.5, all ALARM_LIVE/FIRE.A02.a02n_G1_Q30.* (14 fields x 8 lz4 parts);
+state and logs differ by the version names and the third setting; METRICS_LIVE values identical. Way back (old from a new slot): COLD by design.

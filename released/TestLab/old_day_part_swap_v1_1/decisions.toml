@@ -1,0 +1,99 @@
+[[decision]]
+what = 'which days may be swapped as a row'
+value = 'the row days are consecutive UTC days with no gap, every one ACCEPTED in the verdicts file, and the last one is the newest built day: the highest day=D in LAB_DAYS with BUILT_D.ok. Else REFUSED with "the row ends at D1, the newest built day is D2". From ASK.md design step 1 and Meanings decided, newest built day; ruling 1 decision 3'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_1.md'
+
+[[decision]]
+what = 'when a day counts as ACCEPTED'
+value = 'the verdicts file has a line whose first field is the day and whose second field is the word ACCEPTED; a day with no line, or any other word, is not ACCEPTED. From ASK.md Input verdicts, one line per day, ACCEPTED or not; ruling 1 decision 4'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_1.md'
+
+[[decision]]
+what = 'how refusals are reported'
+value = 'every check runs before any change and every reason found is listed, not only the first; one REFUSED row per row day carries all reasons; nothing is changed. Ruling 1 decision 4'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_1.md'
+
+[[decision]]
+what = 'what a root must hold for day D'
+value = 'lab_days/day=D with every part the live day holds, except a live part its own COMPARE_D.tsv has no row for or names NOT BUILT (that part is LEFT_AS_STORED, ruling 6 decision 2; any other COMPARE verdict for a missing part, or no COMPARE_D.tsv, is REFUSED "root of D misses the live part P"), chain_state/CHAIN_STATE.tsv (else "root of D has no chain_state/CHAIN_STATE.tsv"), RECEIPT.parquet, and for every file day whose feed files are swapped its UNION_FD_FD.tsv and .from.txt; every file the live WORK holds for day D is listed in the root CHAIN_STATE.tsv rows of day D. From ASK.md design step 2 and example 3; ruling 1 decisions 7 and 10'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_1.md'
+
+[[decision]]
+what = 'the sha16 input check'
+value = 'every input named in a new index.json (same or earlier day) has the sha16 of the part that will stand there after the swap, and no stored day after the row names a swapped part; else REFUSED. From ASK.md design step 3, which ruling 1 keeps (the rest of the design stands)'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_1.md'
+
+[[decision]]
+what = 'which feed files are swapped'
+value = 'the binance-futures and hyperliquid files of the root RECEIPT.parquet rows with row_kind input whose file day the build of the day after the row still reads by STREAM_WINDOWS_V2.tsv and whose sha256 differs from the live file in FEED_UNION now; with their build_raw copies, the packs stale_day_packs finds made from them (remade by the nightly pack maker with DONE markers and trades fill) and the FILL and LATE receipts from the root fu. Repaired files outside the window are left as they are with verdict LEFT_OUT_OF_WINDOW. Two days naming other bytes for one file: REFUSED. From ASK.md design step 4 and Meanings decided, differ from the live file; ruling 1 decision 8'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_1.md'
+
+[[decision]]
+what = 'the room floor'
+value = 'free room after all copies at least --min-free-gb (default 100 GB, team.toml [feed_day_move] min_free_gb_dest = 100, ruling 1 decision 6) on every disk the copies land on, one floor for all disks; a short disk is REFUSED naming that disk (ruling 3 decision 13)'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_3.md'
+
+[[decision]]
+what = 'the locks and when a build counts as running'
+value = 'the hourly move lock folder is taken by mkdir first (already there: REFUSED "hourly move running (lock path)"), then RAWROLL.lock in build_raw is taken for the whole stop, then every part lock .lock_PART of the row days and every --busy-lock (a nightly build or its preparation) must be free by flock LOCK_EX or LOCK_NB, a mkdir lock folder present counting as held; held: REFUSED. The tool removes only the locks it made. From ASK.md design step 5, ruling 3 decision 11, and V1_0 part lock (lab3/write.py l.437-444)'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_3.md'
+
+[[decision]]
+what = 'a day folder that is a link'
+value = 'day=D is resolved by realpath once; parts are swapped inside the real folder, asides lie beside them there, the link stays; the receipt path is the real folder and link names the link; a day whose resolution changes between plan and renames is REFUSED and everything is put back. Ruling 3 decision 12'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_3.md'
+
+[[decision]]
+what = 'second names of a replaced file'
+value = 'every other hard link (nlink above 1) of a replaced file found under the --second-names folder gets a receipt row with check SECOND_NAME_OLD_BYTES and is not changed. Ruling 1 decision 9'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_1.md'
+
+[[decision]]
+what = 'what --dry writes'
+value = 'every check of steps 1 to 5 runs; rows that a real run would swap get verdict PLANNED (SAME, LEFT_OUT_OF_WINDOW and REFUSED as in a real run), place disk rows give bytes to copy and free room per disk, and nothing in any store changes. From ASK.md Input dry, check and plan only, Accepted when, a plan with the sizes and the free room; ruling 3 decision 13, the dry plan prints the bytes and the free room per disk'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_3.md'
+
+[[decision]]
+what = 'where the hourly lock path comes from'
+value = 'the hourly lock folder is a required argument with no default in src: the real value ${DATA_DRIVE}/LAB_DATA/lab_days_junsep_copy/.hourly_move.lock is given in the command, because no path is written in the code (ruling 1 decision 5, ruling 3 decision 11, ruling 7 decision 5)'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_7.md'
+
+[[decision]]
+what = 'live parts the root does not hold'
+value = 'a live part of day D that the root lab_days/day=D does not hold stays in the store as it is, receipt verdict LEFT_AS_STORED (place lab_part, old_sha256 = new_sha256 = the stored part, reason naming the part), only when the root COMPARE_D.tsv has no row for that part or the verdict NOT BUILT; exit 0 accepts LEFT_AS_STORED like SAME; no part name is written in the code. HOLES stays as stored for every day (the stricter mask); remaking it is outside this tool. Ruling 6 decisions 2 and 3'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_6.md'
+
+[[decision]]
+what = 'which RECEIPT input rows are feed files'
+value = 'only RECEIPT input rows with a non-empty exchange are feed files; rows with an empty exchange (FILL, LATE, NOT_RECORDED, UNION) are the receipt own tables. UNION, FILL and LATE go along as before; NOT_RECORDED_D.tsv is not carried: one row per day, place fill, verdict SAME when the root fu copy has the same sha256 as FEED_UNION/NOT_RECORDED_D.tsv, else REFUSED "root of D has another NOT_RECORDED_D.tsv". Ruling 6 decision 1'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_6.md'
+
+[[decision]]
+what = 'the after checks'
+value = 'built_marker_v2 run(D) for each row day (rc 0 is PASS), lab3 reads the newest day PCT once with no STALE_INPUT (lab3 tb _check_inputs), the raw roll check of the day after the row on a dry look, and the pack check of ruling 7 decision 2 (year_ready check of M rc 0 after its make, check of N with no new MISSING item beyond the LEFT_FOR_NIGHTLY ones); each is PASS or its reason in check. From ASK.md design step 7 and example 1, the requester facts of ruling 2'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_2.md'
+
+[[decision]]
+what = 'how the stale packs are remade'
+value = 'by the nightly own maker year_ready_v2.py (--pack-maker), called the nightly way for M, the row last day (the newest built day), and N, the next day: check --day M is not run before the swap (ruling 9 decision 1 withdraws ruling 7 decision 2b); before any change and on --dry check --day N runs and refuses as the decision below says; the stale packs stale_day_packs names, with their K and KF DONE markers, fire lists and trades fill, go to the old folder; after the renames one make --day M, then check --day M with rc 0; check --day N (the next day) before and after, makes nothing, and passes when MISSING after equals MISSING before plus the LEFT_FOR_NIGHTLY items; make --day N is never run; --out of every call is OLD/ready, never the nightly out folder; a make or check not rc 0 after the renames is exit 3 with the swap standing. Ruling 7 decision 2, as ruling 9 decisions 1 to 4 change it'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_9.md'
+
+[[decision]]
+what = 'the year ready check before the swap'
+value = 'before any change and on --dry: year_ready check --day N (N the day after M, the row last day); REFUSED (exit 2) when a MISSING item of the READY tsv has a day (its day column) that is not N, worded "year ready check of N misses items before N: READY tsv path"; MISSING items of day N itself (its packs, fire list, trades fill) are expected before N nightly and never refuse; the MISSING list before is kept for the after check (MISSING after = before plus LEFT_FOR_NIGHTLY). The receipt check column names "year_ready check of N before" in place of a check of M before. The rolled-away first days of M window are not a refusal: the nightly roll deletes them (pack_roll_year_v1.py), and make --day M after the renames remakes them. Ruling 9 decisions 1, 2, 3 and 6'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_9.md'
+
+[[decision]]
+what = 'window verdicts of a stale pack reader-day'
+value = 'a stale reader-day inside the window of M: place pack, marker or fill, SWAPPED once remade (PLANNED on --dry); after the window of M: moved to the old folder, verdict LEFT_FOR_NIGHTLY, exit 0 accepts it; before the window of M: left as it is, verdict LEFT_OUT_OF_WINDOW. Ruling 7 decision 2c'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_7.md'
+
+[[decision]]
+what = 'the ready settings file'
+value = '--ready-settings is a two-column TSV name, value with exactly the names producers, reader-map, for, k, kf, seller, ext, first-day, day-build, pk, fire-reader, fill, workers, fire-kinds, and py if needed; the tool adds mode, --day and --out; REFUSED at plan time on a missing name, an unknown name, a file or folder not on disk, or k equal to kf. The real file is proof/ready_settings_real.tsv, written at B7 from run_day_v48 l.3169-3172 and the nightly run that built 20261212. Ruling 7 decision 3'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_7.md'
+
+[[decision]]
+what = 'what V1 runs'
+value = 'V1 runs the item 6 command with --dry only, on the real stores, judged by ruling 4 halves with PLANNED in place of SWAPPED; the real run is the TESTLAB seat after V1 passed. Ruling 7 decision 6'
+source = 'ruling: testlab/rulings/old_day_part_swap_v1_1_7.md'

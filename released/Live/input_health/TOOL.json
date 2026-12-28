@@ -1,0 +1,75 @@
+{
+ "tool": "input_health",
+ "edition": "LIVE_INPUT_HEALTH_V0_3",
+ "version": "V0.3",
+ "status": "TEST, release candidate: GPT REVIEW 05875c8073ae5efc M1-M7 fixed with tests (tests/test_review_m1_m7.py, failing before); one review rule (the owner 22:00Z 6 Nov): no second review round, released on its tests and the job from the install",
+ "owner_seat": "LIVE4",
+ "answers": "at this second, is each input of a strategy usable (FRESH, CARRIED, STALE, RECOVERING, UNKNOWN), and may the strategy act now in a phase (open, fill, exit): VALID, DEGRADED or INVALID with the reasons, by one rule set declared per input and one card per strategy",
+ "use_when": [
+  "a live strategy engine must refuse an action while an input it needs is stale, missing or recovering",
+  "you add a strategy (one card) or an input (one contract row) and want the same outage rules as every other strategy"
+ ],
+ "not_for": [
+  "recording or refilling data (Live/feed, Live/feed_refill)",
+  "judging the raw recorder streams (Live/feed health)",
+  "computing metrics (Live/live_inputs, Live/live_layer)",
+  "deciding trades or placing orders (the strategy engine decides; nothing trades: paper only)",
+  "choosing the limits (STRATEGY with the owner; the limits are marked RULING, CODE_NEED or UNMEASURED)"
+ ],
+ "paths": {
+  "note": "No machine path in code or settings. The caller names the home (the engine: setting input_health_home) and reads code/, contracts/INPUT_CONTRACT_V1.tsv and strategies/<STRATEGY>.json from it.",
+  "release": "${HOME_DIR}/volat_release/Live/input_health/<EDITION> (LIVE_INPUT_HEALTH_V0_2 first)",
+  "contract": "contracts/INPUT_CONTRACT_V2.tsv (V1 kept, loads with upstream -, window_s 0)",
+  "cards": "strategies/<STRATEGY>.json",
+  "settings": "settings/SETTINGS_EXAMPLE.env: the keys a caller sets (contract, cards, log_dir, health_max_silence_s); input_health.sh reads no settings file in this edition"
+ },
+ "commands": {
+  "check": {
+   "usage": "bash <home>/input_health.sh check",
+   "does": "loads the contract and every card in strategies/; path scan of code/ (no /Users, /Volumes, /home)",
+   "writes": "nothing (prints CHECK OK <n> inputs and PATH SCAN OK)",
+   "exit": "0 OK, 2 a refused contract or card, 3 a machine path in code/"
+  },
+  "units": {
+   "usage": "bash <home>/input_health.sh units   (PYTHON=<python3.11> to pin the interpreter)",
+   "does": "tests/test_health_core.py (24 planted tests), tests/test_review_m1_m7.py (28 tests of GPT REVIEW M1-M7: refill never rewrites the past, a 30 min hole with an open position and a pending fill, revisions known only after arrival, future samples refused, derived inputs no fresher than upstream, snapshot expiry, the independent checker and its corruptions, no I/O in the core, observed inputs and undeclared refusal, the full the first strategy inventory), tests/test_register_v1.py (agent files guard), tests/mutants.py (15 mutants of health_core.py, each in a temp copy, all must be killed by the two suites)",
+   "writes": "temp copies under $IH_TMP or the system temp folder only; nothing in the home",
+   "exit": "0 and UNITS PASS <edition>, 3 any failure"
+  },
+  "version": {
+   "usage": "bash <home>/input_health.sh version",
+   "does": "prints the edition",
+   "writes": "nothing",
+   "exit": "0"
+  }
+ },
+ "python_api": {
+  "contract.load_contract(path)": "dict code -> Row; ContractError naming the line or code",
+  "contract.load_card(path, contract)": "Card(strategy, phases, overrides, max_fill_delay_s); ContractError",
+  "health_core.StrategyHealth(contract, card, health_max_silence_s=10.0)": "one per strategy, in the caller's process",
+  ".observe(code, scope, event_ts, avail_ts)": "one arrival; ValueError on an unknown code, wrong scope or non-finite time",
+  ".verdict(phase, now, coin=None)": "Verdict(word, reasons); writes a VERDICT line for DEGRADED and INVALID and counts it",
+  ".state(code, scope, now)": "(state, age); writes a HEALTH line on a change",
+  ".holes(code, scope, now)": "((start, end), ...) known by now",
+  ".first_seen(code, scope, now)": "avail_ts of the first arrival since start, or None",
+  ".log_lines, .counts": "the caller writes and clears log_lines; counts per (day, phase, reason)"
+ },
+ "outputs": [
+  {
+   "what": "HEALTH and VERDICT lines (strings in log_lines)",
+   "is": "one line per state change, one per refused or degraded verdict",
+   "fields": "DATA_DICTIONARY.tsv",
+   "source": "code/health_core.py:StrategyHealth.state, StrategyHealth.verdict"
+  }
+ ],
+ "first_user": "Live/engine LIVE_ENGINE_V0_4_1 code/live_engine_run.py lines 61-65 (off while its settings have no input_health_home); next: the strategy layer (team/LIVE4/homes/strategies, S1)",
+ "runtime": "Python 3.11 standard library only; no I/O, no clock, no thread of its own",
+ "api": {
+  "StrategyHealth.observe(code, scope, event_ts, avail_ts, rev=0)": "one arrival; rev = its revision; a sample describing a second more than FUTURE_TOL_S after its arrival is refused (REFUSED_SAMPLE line, counts[(FUTURE_SAMPLE, code)])",
+  "StrategyHealth.known_rev(code, scope, event_ts, now)": "the revision of that event second known at now (None before it arrived)",
+  "StrategyHealth.observed_states(now, coin)": "((code, state), ...) of the card observed inputs: shown and logged, never gating",
+  "StrategyHealth.snapshot(now, coins)": "{as_of, strategy, inputs {code|scope: [state, age]}} for another reader",
+  "snapshot_usable(snap, now, max_age_s)": "(ok, reason): SNAPSHOT_EXPIRED or SNAPSHOT_FROM_FUTURE refuse a snapshot",
+  "contract.load_card(path, contract, declared=None)": "declared = the inputs the engine reads; any not required in a phase or observed is refused (undeclared inputs)"
+ }
+}

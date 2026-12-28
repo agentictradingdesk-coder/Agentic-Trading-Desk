@@ -1,0 +1,106 @@
+{
+ "doc": "hl_live_day_tool V1.0 (QUANT 30 Oct 2026): the only changes made to copied files; each old text occurs exactly once in the dev source. Every change replaces a machine path by a setting (an @KEY@ token rendered per run, or an environment variable set by hl.sh from the settings file).",
+ "patches": {
+  "tree/team/RESEARCH/tools/hl_live_day/settings/hl_live_day_v1.json": [
+   {
+    "old": "\"raw_root\": \"/Volumes/SEAGATE8/volat_archive/hl_node_data\"",
+    "new": "\"raw_root\": \"@HL_RAW@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (HL_RAW)"
+   },
+   {
+    "old": "\"cols_root\": \"/Volumes/SEAGATE8/volat_archive/hl_live_cols\"",
+    "new": "\"cols_root\": \"@HL_COLS@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (HL_COLS)"
+   },
+   {
+    "old": "\"store_root\": \"${HOME_DIR}/volat_store/live_hl/days\"",
+    "new": "\"store_root\": \"@LIVE_HL@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (LIVE_HL)"
+   },
+   {
+    "old": "\"runs_root\": \"/Volumes/SEAGATE8/volat_archive/hl_live_runs\"",
+    "new": "\"runs_root\": \"@HL_RUNS@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (HL_RUNS)"
+   },
+   {
+    "old": "\"format_from\": \"${HOME_DIR}/volat_store/lab_days/FORMAT.json\"",
+    "new": "\"format_from\": \"@LAB_DAYS@/FORMAT.json\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (LAB_DAYS)"
+   },
+   {
+    "old": "\"test_roots\": [\n  \"${HOME_DIR}/volat_store/tmp_quant\",\n  \"/Volumes/SEAGATE8/volat_archive/hl_live_test\"\n ]",
+    "new": "\"test_roots\": [\"@TEST_ROOTS@\"]",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (TEST_ROOTS, colon separated)"
+   },
+   {
+    "old": "\"blocked_roots\": [\n  \"${HOME_DIR}/volat_store/lab_days\",\n  \"${HOME_DIR}/volat_store/research_days\",\n  \"${HOME_DIR}/volat_store/candidate_days\",\n  \"/Volumes/SEAGATE8/volat_archive/hl_node_cols\",\n  \"/Volumes/SEAGATE8/volat_archive/hl_cols_rebuild_78fa56c5\",\n  \"/Volumes/SEAGATE8/volat_archive/hl_cols_extension_20261025\",\n  \"/Volumes/SEAGATE8/volat_archive/hl_node_data\"\n ]",
+    "new": "\"blocked_roots\": [\"@BLOCKED_ROOTS@\"]",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (BLOCKED_ROOTS, colon separated)"
+   },
+   {
+    "old": "\"gate_file\": \"${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/stops/BACKFILL_GATE.txt\"",
+    "new": "\"gate_file\": \"@GATE@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (GATE)"
+   },
+   {
+    "old": "\"coins_root\": \"${HOME_DIR}/volat_store/lab_days\"",
+    "new": "\"coins_root\": \"@LAB_DAYS@\"",
+    "why": "a machine path made a setting: bin/render_settings_v1.py writes the run settings from settings/SETTINGS_<machine>.env (LAB_DAYS)"
+   }
+  ],
+  "tree/team/RESEARCH/tools/hl_live_day/hl_live_day_v1.py": [
+   {
+    "old": "SETTINGS = HERE / 'settings' / 'hl_live_day_v1.json'",
+    "new": "SETTINGS = Path(os.environ.get('HL_LIVE_SETTINGS') or HERE / 'settings' / 'hl_live_day_v1.json')   # home copy: hl.sh points it at the run settings",
+    "why": "the settings file the tool reads by default: hl.sh sets HL_LIVE_SETTINGS to the run settings rendered from this machine's settings file"
+   }
+  ],
+  "tree/team/RESEARCH/tools/hl_live_day/tests/test_hl_live_day_v1.py": [
+   {
+    "old": "mods['SP'].preflight(Path('${HOME_DIR}/volat_store/lab_days'), '20261025', {'HLPX': None})",
+    "new": "mods['SP'].preflight(Path(RS['coins_root']), '20261025', {'HLPX': None})",
+    "why": "the real lab days of this machine, from the run settings (coins_root = LAB_DAYS)"
+   }
+  ],
+  "tree/team/RESEARCH/tools/labcore/jobgate.py": [
+   {
+    "old": "GATE = '${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/FEED/stops/BACKFILL_GATE.txt'",
+    "new": "GATE = os.environ.get('CTXG_GATE', '')  # hl_live_day_tool copy: the run gate file from the settings (GATE); unset or missing reads PAUSE, as the team's gate",
+    "why": "the run gate file: from the settings (GATE), not the Mac path; same RUN / PAUSE rule (as context_tool's copy)"
+   }
+  ],
+  "tree/team/RESEARCH/tools/hl_node_read/producers/build_hl_day_v2.py": [
+   {
+    "old": "gate=F/'team/FEED/stops/BACKFILL_GATE.txt'",
+    "new": "gate=Path(__import__('os').environ['CTXG_GATE'])",
+    "why": "the team run gate: the dev tree's file, found from the tree root; in a home it comes from the settings (GATE, exported by hl.sh as CTXG_GATE); unset = KeyError, never a silent RUN"
+   }
+  ],
+  "tree/team/RESEARCH/tools/hl_node_read/producers/build_hl_period_v2.py": [
+   {
+    "old": "gate=D.F/'team/FEED/stops/BACKFILL_GATE.txt'",
+    "new": "gate=Path(__import__('os').environ['CTXG_GATE'])",
+    "why": "the team run gate: the dev tree's file, found from the tree root; in a home it comes from the settings (GATE, exported by hl.sh as CTXG_GATE); unset = KeyError, never a silent RUN"
+   }
+  ],
+  "tree/team/RESEARCH/tools/hl_node_read/producers/run_hl_producers_v2.py": [
+   {
+    "old": "if (F/'team/FEED/stops/BACKFILL_GATE.txt').read_text()",
+    "new": "if (Path(__import__('os').environ['CTXG_GATE'])).read_text()",
+    "why": "the team run gate: the dev tree's file, found from the tree root; in a home it comes from the settings (GATE, exported by hl.sh as CTXG_GATE); unset = KeyError, never a silent RUN"
+   }
+  ],
+  "tree/team/RESEARCH/tools/hl_node_read/hl_node_read.py": [
+   {
+    "old": "gate = Path(FORENSICS)/'team/FEED/stops/BACKFILL_GATE.txt'",
+    "new": "gate = Path(__import__('os').environ['CTXG_GATE'])",
+    "why": "the team run gate: the dev tree's file, found from the tree root; in a home it comes from the settings (GATE, exported by hl.sh as CTXG_GATE); unset = KeyError, never a silent RUN"
+   },
+   {
+    "old": "if (Path(FORENSICS)/'team/FEED/stops/BACKFILL_GATE.txt').read_text()",
+    "new": "if (Path(__import__('os').environ['CTXG_GATE'])).read_text()",
+    "why": "the team run gate: the dev tree's file, found from the tree root; in a home it comes from the settings (GATE, exported by hl.sh as CTXG_GATE); unset = KeyError, never a silent RUN"
+   }
+  ]
+ }
+}

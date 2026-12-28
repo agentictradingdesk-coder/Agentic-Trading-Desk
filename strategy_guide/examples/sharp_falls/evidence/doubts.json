@@ -1,0 +1,116 @@
+{
+ "check": "doubts",
+ "made": "2026-12-24 09:07",
+ "rule": "7cc0fa4ac0f8",
+ "prices": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+ "tries": 1,
+ "marks": {
+  "10": [
+   "holds",
+   "8 doubts, all of them hold"
+  ]
+ },
+ "says": [
+  "The average is +2.96 percent. What is left of it when you doubt it:",
+  "                                              average",
+  "without the best 4 trades (2 of 100)          +2.48    holds",
+  "without the best day                          +2.84    holds",
+  "without the best name                         +2.86    holds",
+  "without the best year                         +2.55    holds",
+  "one step later than planned                   +1.26    holds",
+  "costs twice as high                           +2.76    holds",
+  "every number of the rule a fifth up and down  9 of 9   holds  keep more than half of the win. The worst: event: change(1) <= -5.6 and volume_ratio(20) >= 1.8 gives +1.64",
+  "5 numbers in the rule for 75 separate times   15 each  holds  10 separate times for each number are the least",
+  "So: 8 doubts, all of them hold."
+ ],
+ "result": {
+  "rows": [
+   [
+    "without the best 4 trades (2 of 100)",
+    "+2.48",
+    "holds",
+    ""
+   ],
+   [
+    "without the best day",
+    "+2.84",
+    "holds",
+    ""
+   ],
+   [
+    "without the best name",
+    "+2.86",
+    "holds",
+    ""
+   ],
+   [
+    "without the best year",
+    "+2.55",
+    "holds",
+    ""
+   ],
+   [
+    "one step later than planned",
+    "+1.26",
+    "holds",
+    ""
+   ],
+   [
+    "costs twice as high",
+    "+2.76",
+    "holds",
+    ""
+   ],
+   [
+    "every number of the rule a fifth up and down",
+    "9 of 9",
+    "holds",
+    "keep more than half of the win. The worst: event: change(1) <= -5.6 and volume_ratio(20) >= 1.8 gives +1.64"
+   ],
+   [
+    "5 numbers in the rule for 75 separate times",
+    "15 each",
+    "holds",
+    "10 separate times for each number are the least"
+   ]
+  ],
+  "changed": [
+   [
+    "event: change(1) <= -7 and volume_ratio(20) >= 1.44",
+    2.492913
+   ],
+   [
+    "event: change(1) <= -7 and volume_ratio(20) >= 2.16",
+    3.364419
+   ],
+   [
+    "event: change(2) <= -7 and volume_ratio(20) >= 1.8",
+    1.66511
+   ],
+   [
+    "event: change(1) <= -5.6 and volume_ratio(20) >= 1.8",
+    1.641063
+   ],
+   [
+    "event: change(1) <= -8.4 and volume_ratio(20) >= 1.8",
+    3.346994
+   ],
+   [
+    "event: change(1) <= -7 and volume_ratio(16) >= 1.8",
+    3.054915
+   ],
+   [
+    "event: change(1) <= -7 and volume_ratio(24) >= 1.8",
+    2.612035
+   ],
+   [
+    "out after 4",
+    2.977198
+   ],
+   [
+    "out after 6",
+    2.698022
+   ]
+  ]
+ }
+}

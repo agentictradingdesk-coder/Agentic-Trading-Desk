@@ -1,0 +1,53 @@
+[[decision]]
+what = 'the input'
+value = 'cut files the caller names with --input, one parquet per coin-day, one row per minute, made by testlab/keeper/make_real_cut.py through guard_v9g; the tool reads coin, minute_t and the --column series as stored and nothing else, and never reads the big table or the stores itself'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH, ruling: testlab/rulings/change_points_1.md'
+from_ask = 'ask: 4. REAL SAMPLE. real_sample = ${HOME_DIR}/dev/AI_Trading_Team/testlab/real_cases/cuts/CUT_SOL_20251014.parquet. The generic test also runs on ${HOME_DIR}/dev/AI_Trading_Team/testlab/real_cases/cuts/CUT_BTC_20251125.parquet, ${HOME_DIR}/dev/AI_Trading_Team/testlab/real_cases/cuts/CUT_ETH_20260309.parquet and ${HOME_DIR}/dev/AI_Trading_Team/testlab/real_cases/cuts/CUT_HYPE_20260101.parquet. test_real_* read them as they are.'
+
+[[decision]]
+what = 'the guard'
+value = 'the tool never runs guard_v9g.py and has no --guard argument; a minute_t at or after 1780272000 (1 Jun 2026 00:00Z) in any input stops the run before any value is used, nonzero exit, a message naming that minute, no change_points.parquet, receipt FAIL'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH, ruling: testlab/rulings/change_points_1.md'
+from_ask = 'ask: 2. THE GUARD. The tool never runs guard_v9g.py as a command and has no --guard argument. A planted-guard test becomes: a cut holding a minute_t at or after 1780272000 (1 Jun 2026 00:00Z) is refused with a nonzero exit and a message naming the minute (a second lock; rule R12).'
+
+[[decision]]
+what = 'time'
+value = 'every time column read or written is minute_t, int64 unix seconds, the minute end; the output carries no other time column'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH, ruling: testlab/rulings/change_points_1.md'
+from_ask = 'ask: 3. TIME. Every time column the tool reads or writes is minute_t, int64 unix seconds, minute end. A UTC timestamp may be carried beside it for people, never instead of it.'
+
+[[decision]]
+what = 'the series'
+value = 'one numeric cut column named by --column; the tool works out no series of its own (no rank correlation, no return after costs): a rolling rank correlation is a column the caller adds to its own cut first'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH, ruling: testlab/rulings/change_points_1.md'
+from_ask = 'ask: 6. CHANGE_POINTS. The series is one numeric cut column named by --column (a rolling rank correlation is a column the caller adds to its own cut first). Output: one row per change point: minute_t (int64), mean before, mean after.'
+
+[[decision]]
+what = 'the output row'
+value = 'one row per change point: coin, minute_t (int64), mean_before, mean_after; coin is carried so rows from cuts of several coins stay apart'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH, ruling: testlab/rulings/change_points_1.md'
+from_ask = 'ask: 6. CHANGE_POINTS. The series is one numeric cut column named by --column (a rolling rank correlation is a column the caller adds to its own cut first). Output: one row per change point: minute_t (int64), mean before, mean after.'
+
+[[decision]]
+what = 'how change points are found'
+value = 'ruptures does the search, the wrapper none of its own: --method pelt runs rpt.Pelt, binseg runs rpt.Binseg, each with model = --model and min_size = --min-size, fit on one series, then predict(pen = --pen) or predict(n_bkps = --n-bkps) as the caller gives; the tool picks no method, no penalty and no number of breaks (research row outside)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: Build the change-point check. Question: when did a series' behaviour change? Offline change points (PELT or binary segmentation, the caller's choice, with ruptures) on any numeric series the caller names, including a rolling rank correlation of a reading with the next move (the edge's own series). Output: one row per change point (time, segment means before and after)."
+
+[[decision]]
+what = 'the time of a change point and the segment means'
+value = 'ruptures returns sorted end indices, the last equal to the series length (research row outside); each index before the last is a change point, its minute_t is the minute_t of the series row at that index, the first minute of the new segment; mean_before is the plain mean of the series from the previous index (or 0) up to this index, exclusive, mean_after the plain mean from this index up to the next one, exclusive'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: Build the change-point check. Question: when did a series' behaviour change? Offline change points (PELT or binary segmentation, the caller's choice, with ruptures) on any numeric series the caller names, including a rolling rank correlation of a reading with the next move (the edge's own series). Output: one row per change point (time, segment means before and after)."
+
+[[decision]]
+what = 'what one series is'
+value = 'each input cut file is one series (one coin-day, one row per minute), in minute_t order; series are never joined across files or coins; a row whose --column value is empty (move_1m_pct first minute) is left out of the series'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH, ruling: testlab/rulings/change_points_1.md'
+from_ask = 'ask: 4. REAL SAMPLE. real_sample = ${HOME_DIR}/dev/AI_Trading_Team/testlab/real_cases/cuts/CUT_SOL_20251014.parquet. The generic test also runs on ${HOME_DIR}/dev/AI_Trading_Team/testlab/real_cases/cuts/CUT_BTC_20251125.parquet, ${HOME_DIR}/dev/AI_Trading_Team/testlab/real_cases/cuts/CUT_ETH_20260309.parquet and ${HOME_DIR}/dev/AI_Trading_Team/testlab/real_cases/cuts/CUT_HYPE_20260101.parquet. test_real_* read them as they are.'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = input cut series searched, n_pass = series ruptures searched to the end, n_fail = n_cases - n_pass; PASS when no minute_t was refused and change_points.parquet was written, else FAIL; pass_line = every input series searched and no minute_t on or after 1780272000, pass_line_utc = started_utc'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: plus one receipt in the lab's shape (testlab/tools/receipt). Keep it small."

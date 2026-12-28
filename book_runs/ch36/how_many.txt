@@ -1,0 +1,23 @@
+yes in 100 markets, when it has to be 10 points more often than usual
+ falls    +0     +5    +10    +20  points are really there
+    30    5.0   13.4   28.5   72.7
+    50    3.1   12.7   33.1   85.5
+   100    2.6   18.2   54.6   98.8
+   200    0.3    8.8   53.0   99.9
+   400    0.0    2.5   52.0  100.0
+ 1,000    0.0    0.1   51.3  100.0
+yes in 100 markets, when it has to be 5 points more often than usual
+ falls    +0     +5    +10    +20  points are really there
+    30    4.9   13.7   29.8   73.3
+    50    3.0   12.6   33.4   86.0
+   100    4.5   23.9   62.1   99.3
+   200    3.8   36.6   85.9  100.0
+   400    2.5   52.3   98.2  100.0
+ 1,000    0.1   52.0  100.0  100.0
+ 3,000    0.0   50.9  100.0  100.0
+falls needed to find a true pattern nine times in ten
+  +20  points: about 56
+  +10  points: about 213
+  +5   points: about 874
+  +2   points: about 5,531
+  +1   points: about 21,763

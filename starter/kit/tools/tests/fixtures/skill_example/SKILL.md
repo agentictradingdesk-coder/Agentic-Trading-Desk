@@ -1,0 +1,1 @@
+../../../../../../tools/tests/fixtures/skill_example/SKILL.md

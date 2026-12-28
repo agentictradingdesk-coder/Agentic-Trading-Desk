@@ -1,0 +1,13 @@
+{
+  "description": "Keeps the last part of the prices closed until the final test, and keeps what the programs wrote as they wrote it",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/closed_part.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

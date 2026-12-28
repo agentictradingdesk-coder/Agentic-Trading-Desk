@@ -1,0 +1,19 @@
+{
+  "study": "world-question",
+  "sealed_at": "2026-12-02T18:19:46Z",
+  "success": {
+    "measure": "skill_pct",
+    "row": "ALL",
+    "pass if": "above 1"
+  },
+  "fingerprints": {
+    "the question": "fff043eddf38b99a93c40c1b770be5e8eb92d59b346c9e0b65cea759ffb301c4",
+    "why i ask": "ed839c1b1c8a0d9093910faf06c690bab936db5f4df28cdbf2abe08d734a64d7",
+    "what the words mean": "3b0e73045a09d8cfe670151a1910d8b6cc492f5cf73df594082660a872c651e7",
+    "settings": "5ca91aab23a540484a05ba92c599df66aff747ebc78ce1fee2b869798af9ce26",
+    "the answer i want": "a323e784efdb1aef9c676d86f0547fda2ba0b334674f93854ff66fe55f3407f0",
+    "what counts as success": "4abdf199415c824f502030438ce58166fdb541b9243c6a9b4adc717162ef1cd0",
+    "data": "0e75c30361f42d2e73573b69a7328c5c329edf93c63cc431c900f7ed53c237b5",
+    "not part of this question": "3ae3e79d8eb190366c6a3d6797659c524955ec6ce508feb652f6af028a26ec88"
+  }
+}

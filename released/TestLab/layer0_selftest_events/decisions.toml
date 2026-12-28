@@ -1,0 +1,93 @@
+# Meaning decisions of the contract (B5). Every one comes from the request, the design's "Meanings decided" in ASK.md, or ruling 1.
+
+[[decision]]
+what = 'wait_limit_s, the longest wait for an event'
+value = '600 s by default, an argument of stage; when it runs out the test fails and its line names the event that never came'
+source = '''ask: | 4. wait_limit_s | 600 s by default. When it runs out, the test fails and its line names the event that never came | the request's own suggestion |'''
+
+[[decision]]
+what = 'when the second pool ends in editions 12 and 15'
+value = 'only after it has seen the marker the stand-in engine writes right after it has read sealed_at_start; both tests have the same fault'
+source = '''ask: | 2. Are editions 12 and 15 the same fault | yes. The second pool sleeps a fixed 2 s (l.4689) or 3 s (l.4730) and then seals the day, while the test wants the engine to have started before the seal (l.4700, l.4751). In J20274657 the engine ran 0 and 1 s, which fits a day already sealed at its start | the code lines named, and the request's own table |'''
+
+[[decision]]
+what = 'when GO is written in edition 17'
+value = '2 s after the run has logged that the engine waits for GO there; the 2 s count from that line'
+source = '''ask: | 3. When exactly is GO written in edition 17 | 2 s after the wait line, not at once. The test also wants waited of at least 1.0 s (l.4829), and the gate reads the file before its first 1 s sleep (l.1359, l.1370). A GO written at once could give 0 s and fail. This 2 s runs from the event, so a slow Mac only makes it longer | the code lines named |'''
+
+[[decision]]
+what = 'when GO is written in edition 18, day sealed'
+value = 'after the run has logged that the second pool ended rc 5 AFTER the seal; this one line is enough, because the gate logs it only while it waits'
+source = '''ask: 5. Change D, edition 18, day sealed (l.4912-4916): the same helper waits for "the second pool ended rc 5 AFTER the seal", then writes GO. The gate logs that line only while it waits (l.1363-1369), so this one line is enough.'''
+
+[[decision]]
+what = 'GO in edition 18, day not sealed'
+value = 'none is written; the run gets wait_limit_s as its gate limit and must STOP by itself'
+source = '''ask: 6. Change E, edition 18, day not sealed (l.4917-4920): no GO is written at all. The run gets --l05-gate-s wait_limit_s, because the gate's default is 7200 s (l.1352).'''
+
+[[decision]]
+what = 'the awaited line can no longer come'
+value = 'when the run has ended without it, the test may fail at once and names the missing event; while the run goes on, the full wait_limit_s stands'
+source = 'ruling: testlab/rulings/layer0_selftest_events_1.md'
+
+[[decision]]
+what = 'the planted wrong program of Example 3 and what must hold'
+value = 'a staged copy whose gate starts the engine without waiting for GO in every run, nothing else changed; the edition 17 GO test is among the failed ones, the SELFTEST line says FAIL and the job code is 4; no count of failed tests is expected'
+source = 'ruling: testlab/rulings/layer0_selftest_events_1.md'
+
+[[decision]]
+what = 'the planted wrong programs of the other changed tests'
+value = 'a gate that stops on a sealed day rc 5 (18 sealed), a gate that goes on after an unsealed rc 5 (18 not sealed), an engine started only after the second pool (12 and 15)'
+source = '''ask: | 6. The planted wrong programs | one per changed test: an engine that starts without GO (17), a gate that stops on a sealed day's rc 5 (18 sealed), a gate that goes on after an unsealed rc 5 (18 not sealed), an engine started only after the second pool (12 and 15) | the request, Accepted when, point 2 |'''
+
+[[decision]]
+what = 'other tests that use a fixed number of seconds'
+value = 'they stay as they are; the early stop of edition 15 is compared with the stand-in pool 30 s instead of 25 s only if the planted 10 s delay fails it'
+source = '''ask: | 5. Other tests with a fixed number of seconds | the early stop of edition 15 (l.4752-4764) must end in under 25 s. It passed in J20274657, so it stays as it is; compare it with the stand-in pool's 30 s instead only if the planted 10 s delay fails it. Edition 17's "no GO in 3 s" tests the limit itself and stays | the request: no test is loosened; Example 2 asks for 117 of 117 with the delay |'''
+
+[[decision]]
+what = 'test names and their count'
+value = 'the same as the base prints, word for word, also the two names that still speak of 4 s and 6 s after the start; an event that never came is added after the name on a FAIL line'
+source = '''ask: - The 117 test names and their count: read from the base's own output, never typed again.'''
+
+# Design decisions of the architecture (B6, ARCHITECTURE.md section 17).
+
+[[decision]]
+what = 'D1 how the edition is made'
+value = 'a full copy of BASE_DIR with a list of exact text changes (old text, new text), each old text found exactly once and all of them after the line that opens the self-test part, else REFUSED before any write; built beside EDITION_DIR and renamed'
+source = '''ask: 1. stage: BASE_DIR (a released layer 0 home, read only) -> EDITION_DIR (new and empty), a full copy with only the changes below. Refused before any write when a place to change is not found exactly once, or EDITION_DIR is not empty or lies inside BASE_DIR.'''
+
+[[decision]]
+what = 'D2 the marker of the stand-in engine'
+value = 'a file named by one environment variable, written right after sealed_at_start is read; nothing is written when the variable is not set'
+source = '''ask: 2. Change A, the stand-in engine (FAKE_ENG8): right after it has read sealed_at_start (l.4529), it writes a marker file named by an environment variable, if that is set. The marker must come after that read. The log line "STEP layer 0.5 engine" comes earlier, so waiting for that line could still let the pool seal first.'''
+
+[[decision]]
+what = 'D3 the wait of the stand-in second pool'
+value = 'when the variable is set it polls every 0.1 s for the marker, up to wait_limit_s; at the limit it leaves a note that names the missing event and goes on, so that the run ends and the test fails'
+source = '''ask: 3. Change B, the stand-in second pool (l.4005-4007): when the same variable is set, it waits for the marker, not for FAKE_POOL2_SLOW seconds. It polls every 0.1 s, up to wait_limit_s. Used only by the edition 12 test (l.4687-4703) and the first edition 15 test (l.4730-4751).'''
+
+[[decision]]
+what = 'D4 one helper for the GO of editions 17 and 18'
+value = 'one thread function that polls the RUN.log of its own run for a line, waits the seconds given after it (2 for edition 17, 0 for edition 18) and writes GO; when the run has ended it stops and names the line; at wait_limit_s it names the line and writes STOP in the gate file, so that the gate ends the run'
+source = '''ask: - Shared work computed once: one log-polling helper serves changes C and D.'''
+
+[[decision]]
+what = 'D5 the 60 s limit of the stand-in engine'
+value = 'becomes wait_limit_s'
+source = '''ask: 7. Change F: the stand-in engine's own 60 s limit (l.4531) becomes wait_limit_s.'''
+
+[[decision]]
+what = 'D6 the row in VENDOR.tsv'
+value = 'only home_sha16 and bytes of the run_day row change; every other byte of VENDOR.tsv stays'
+source = '''ask: 8. The run_day_v48.py row of EDITION_DIR's VENDOR.tsv gets the new sha16 and size. Nothing else in the home changes.'''
+
+[[decision]]
+what = 'D7 the first stand-in pool in the first edition 15 test'
+value = 'it ends only after the second stand-in pool has written what it saw at its start (ARGS_second_early.txt there and not empty, condition b), up to wait_limit_s, not after a fixed 1.5 s; FAKE_POOL1_SLOW stays set beside FAKE_POOL1_WAIT, so that the first pool still writes its record early (condition a). Only this test uses it'
+source = 'ruling: testlab/rulings/layer0_selftest_events_2.md'
+
+[[decision]]
+what = 'H the stand-in second pool in the gate tests of editions 17, 18 and 22'
+value = 'after its fixed 3 s it also waits for the line "SPLIT LAYER 0 " in the RUN.log of its own run, up to wait_limit_s, before it ends or seals; at the limit it leaves a note that names the missing event and goes on. Set only in gate_run and gate_run18'
+source = 'ruling: testlab/rulings/layer0_selftest_events_2.md'

@@ -1,0 +1,55 @@
+{
+ "check": "final",
+ "made": "2026-12-24 09:07",
+ "rule": "7cc0fa4ac0f8",
+ "prices": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+ "tries": 1,
+ "marks": {
+  "11": [
+   "holds",
+   "YES: +2.20 percent for each trade on prices nobody had seen"
+  ]
+ },
+ "says": [
+  "The closed part goes from 2024-03-25 to 2025-08-08. In it I expect about 105 trades at 32 separate times.",
+  "Written before the look:",
+  "- YES when the trades are better than ordinary days, luck alone does that in at most 10 in 100, and the average is +1.24 percent or more. That is half of the open part without its best 2 of 100 trades.",
+  "- WEAKER when it is better than ordinary, but under that line.",
+  "- NOT DECIDED under 10 separate times. NO for everything else.",
+  "If the effect is real and a quarter weaker than it looked, it shows in about 91 of 100 cases.",
+  "A weak spot: How much in each trade, and how many at once? it stays inside your loss, but half of it gives +4.21 percent a year and you want 8.",
+  "",
+  "Closed part: 91 trades at 43 separate times. Average +2.20 percent after costs, the open part had +2.96. An ordinary day: -0.03.",
+  "Luck alone does this in 0.6 in 100.",
+  "YES: +2.20 percent for each trade on prices nobody had seen.",
+  "YES means: it was not only luck and not only the past. It does not mean that it goes on. Start on paper, then small, and keep the line at which you stop."
+ ],
+ "result": {
+  "yes": "Yes, open it. I will live with the answer",
+  "plan": [
+   "The closed part goes from 2024-03-25 to 2025-08-08. In it I expect about 105 trades at 32 separate times.",
+   "Written before the look:",
+   "- YES when the trades are better than ordinary days, luck alone does that in at most 10 in 100, and the average is +1.24 percent or more. That is half of the open part without its best 2 of 100 trades.",
+   "- WEAKER when it is better than ordinary, but under that line.",
+   "- NOT DECIDED under 10 separate times. NO for everything else.",
+   "If the effect is real and a quarter weaker than it looked, it shows in about 91 of 100 cases.",
+   "A weak spot: How much in each trade, and how many at once? it stays inside your loss, but half of it gives +4.21 percent a year and you want 8."
+  ],
+  "opened": "2026-12-24 09:07",
+  "line": 1.239604,
+  "verdict": "YES",
+  "reason": "+2.20 percent for each trade on prices nobody had seen",
+  "trades": 91,
+  "average": 2.197669,
+  "middle": 3.311045,
+  "won_in_100": 64.835165,
+  "worst": -20.701415,
+  "separate_times": 43,
+  "better": 2.707023,
+  "other_days": 0.005714,
+  "own_error": 0.004887,
+  "chance": 0.005714,
+  "ordinary": -0.026764,
+  "error": 0.821727
+ }
+}

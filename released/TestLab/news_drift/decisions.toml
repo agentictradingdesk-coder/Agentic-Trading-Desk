@@ -1,0 +1,113 @@
+[[decision]]
+what = 'who labels the headline in v1'
+value = 'news_class stored labels (kind, level, stream, coin, story), no language model'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 1. Who labels the headline in v1 | news_class's stored labels (kind, level, stream, coin, story); no language model | research doc "The simplest design" step 1 ("or news_class where its rules suffice"); a model costs money: the owner-12-08 11:11:35Z, money is his call; old headlines before a model's training cutoff are no test (doc papers 7 and 8) |'''
+
+[[decision]]
+what = 'when the clock starts'
+value = 'at known_at_utc, never at publication; t_c = t_first + 0, 15, 30 min, rows counted at t_c when known_at_utc <= t_c'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 2. When the clock starts | at known_at_utc (when we could first read it), never at publication | doc "How to test" step 2; paper 6 (Feng and others): from publication the link is 0.119, from the first trade after it 0.023 |'''
+
+[[decision]]
+what = 'breadth'
+value = 'largest stored n_sources among the story rows known at the checkpoint; small 1-2, large 3-9, very large 10+'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 3. Breadth | the largest stored n_sources among the story's rows known at the checkpoint, at 0, 15 and 30 minutes after the first known time; small 1-2, large 3-9, very large 10+ | doc step 2 "within 15 and 30 minutes"; words and lines of news_watch meaning 3 (testlab/asks/news_watch_pack/DESIGN.md) |'''
+
+[[decision]]
+what = 'direction'
+value = 'mean GDELT tone of the distinct GDELT items known at the checkpoint: <= -3 down, >= +3 up, else none; no GDELT item gives none'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 4. Direction | mean GDELT tone of the distinct GDELT items known at the checkpoint: <= -3 down, >= +3 up, else none; a story with no GDELT item (a calendar release) is none | news_watch meaning 3; tone is the only stored direction (doc stage 5) |'''
+
+[[decision]]
+what = 'already moving (state)'
+value = 'prior = log move t_c - 900 s to t_c, in the story direction, in cost units: with >= +1, against <= -1, flat between; direction none: moving when abs prior >= 1 cost, else quiet; BTC prior a column only'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 5. Already moving | the coin's own move over the 15 minutes before the clock, in the story's direction, in cost units: with >= +1, against <= -1, flat between; for none, moving when the absolute move >= 1 cost; BTC's prior is kept as a column, not a cell key, in v1 | doc step 3 and "How to test" step 3 ("the same first-15-minute move"); one cost as the cut keeps it in the money unit of the pass line |'''
+
+[[decision]]
+what = 'the move measured'
+value = 'natural-log move t_c to t_c + 60, 240, 1440 min, in bps and in cost units (bps / 17, HYPE / 13), signed by the story direction'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 6. The move measured | natural-log move from the clock to +60, +240, +1440 minutes, in bps and in cost units (bps / 17, HYPE / 13); signed by the story's direction | doc steps 3 and 4 ("+1 h, +4 h and +24 h"); cost line PASS_LINE_20261207T172455Z.txt |'''
+
+[[decision]]
+what = 'a horizon the guard refuses'
+value = 'not measurable: move and cost-unit columns empty, why_not holds the guard reason, counted in COUNTS, never filled, never 0'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 7. A horizon the guard refuses | not measurable: empty with the guard's reason and counted, never filled, never 0 | R12; the owner's no-silent-cuts rule (memory no-silent-cuts) |'''
+
+[[decision]]
+what = 'MARKET stories'
+value = 'one event per asked coin; the bootstrap resamples whole days so the rows of one story stay together'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 8. MARKET stories | one event per coin for each of the five coins (cells pool coins in cost units; the bootstrap resamples whole days, so the five rows of one story stay together) | news_class: MARKET = names no coin but is crypto, political or trade/finance (DATA_DICTIONARY coin) |'''
+
+[[decision]]
+what = 'control 1, no-news moments'
+value = 'minute ends of the same coin and half with no kept story of that coin or MARKET known within 60 minutes either side, same state, signed in the cell direction; excess = cell mean minus this mean'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 9. Control 1, no-news moments | minute ends of the same coin and half with no kept story of that coin or MARKET known within 60 minutes either side, same state, signed in the cell's direction; the cell's excess = its mean minus this mean | doc "How to test" step 3; paper 2 (Jiang, Li, Wang) measures news and no-news moves apart |'''
+
+[[decision]]
+what = 'control 2, neutral news'
+value = 'stories of the same cut, value, checkpoint and coin with direction none, signed in the cell direction and put in the state that direction gives; their mean is the placebo'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 10. Control 2, neutral news | stories of the same cut, value, checkpoint and coin with direction none, signed in the cell's direction and put in the state that direction gives; their mean is the placebo | doc step 3 ("moments with neutral news"); paper 5 (Kargarzadeh and others): a neutral-news placebo removes false drift |'''
+
+[[decision]]
+what = 'the pass line'
+value = 'PAYS: n >= 20 each half, mean signed >= 3 cost units in H1 and H2, pooled excess ci_lo > 0 (day-clustered bootstrap, 2,000 draws, seed 20261208, percentiles 2.5 and 97.5), pooled mean above control 2 mean with control 2 n >= 20; CANNOT TELL when n < 20 in a half or control 2 n < 20; NO otherwise; direction none: SIZE ONLY'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 11. The pass line (fixed now, before any result) | PAYS when all hold: n >= 20 in each half; mean signed move >= 3 cost units in H1 and in H2; the pooled excess over control 1 has ci_lo > 0; the pooled mean is above the control 2 mean (with control 2 n >= 20). CANNOT TELL when n < 20 in a half or control 2 n < 20. NO otherwise. Direction none rows: SIZE ONLY (size_ratio shown, no verdict line) | doc step 4: "beats 3 times the cost in both halves ... fixed before any result", agreed by the owner; the controls are doc step 3; 20 a half is the doc risk "many cells will end as cannot tell" made a number; R8: never moves without the owner |'''
+
+[[decision]]
+what = 'halves'
+value = 'H1 = 2025-10-11 to 2025-12-31, H2 = 2026-01-01 to 2026-03-28, by the day of t_c'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 12. Halves | H1 = 2025-10-11 to 2025-12-31, H2 = 2026-01-01 to 2026-03-28, by the day of the clock | doc step 4 ("Oct to Dec 2025 and Jan to Mar 2026") |'''
+
+[[decision]]
+what = 'the biggest falls check'
+value = 'a description, not a test: per coin the 10 most negative 4-hour moves with both ends on allowed days, no two starts within 240 minutes, stories known in the 6 hours before; printed with the words "the table holds this day"'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 13. The biggest falls check | a description, not a test: the table includes the fall's own day; printed with the words "the table holds this day" | doc step 5; memory autopsy-every-result (say what the result cannot show) |'''
+
+[[decision]]
+what = 'known within 60 minutes after a control minute'
+value = 'the control pool leaves out minutes followed by news within 60 minutes'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+from_ask = '''ask: | 14. Known within 60 minutes after a control minute | the control pool leaves out minutes followed by news within 60 minutes, so news after the minute cannot be inside a no-news move; it is a control choice, not a reading used for a decision | standard event-study clean window, paper 2 |'''
+
+[[decision]]
+what = 'checkpoints'
+value = 't_c = t_first + 0, 15 and 30 minutes; a checkpoint is kept only when level_at is P1, P2 or P3'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'price at a time'
+value = 'the last 3-second guard_v9g bin ending at or before the time; guard day edges (d0, d0+86400]'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'cost per coin'
+value = '17 bps round trip, HYPE 13 bps, read from the cost line file'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'pooled excess interval'
+value = 'day-clustered bootstrap, 2000 draws, numpy default_rng seed 20261208, percentiles 2.5 and 97.5'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'reference coin of btc_prior_bps'
+value = 'a required --ref-coin argument, a guard_v9g.COINS coin, refused with exit 2 before any read otherwise; the saved command passes --ref-coin BTC; no coin name in the code (ruling news_drift_4)'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH'
+
+[[decision]]
+what = 'which inputs and caches'
+value = 'class.csv once per day with the named columns to cache/class/day=D/SHA16.parquet, tone once per day to cache/tone/day=D/SHA16.parquet with at most 3 processes, guard_v9g.prices once per coin-day'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'

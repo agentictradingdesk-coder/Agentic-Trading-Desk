@@ -1,0 +1,54 @@
+[[decision]]
+what = 'which opens the check judges'
+value = 'every logged open of the run, in any mode (read, write or append), and nothing else: the log rows whose run_id is the given run id'
+source = "ask: runs the program under it), which records every file the run opens, with the run's own run id, the time and the mode,"
+
+[[decision]]
+what = 'when an open passes'
+value = 'the open passes when the day pattern finds no day in its path, or when every day the pattern finds in its path (each match, read with --day-format) is in the allowed list; a match that does not read as a day under --day-format counts as a day outside the list'
+source = 'ask: never by a time window) and passes only when every open of the run was of an allowed day or of a file that holds no day.'
+
+[[decision]]
+what = 'the first and last day'
+value = 'both are allowed days: the list is every day from the first to the last, both kept'
+source = "ask: first and last day) and the pattern that reads a day out of a path, it reads that run's log only (selected by its run id,"
+
+[[decision]]
+what = 'which calls in the code are unlogged opens'
+value = 'a call to a file reader or writer the audit hook cannot see or that leaves the run (pyarrow and pyarrow.parquet readers and writers such as read_table, ParquetFile, write_table, pyarrow.dataset; pandas and polars read_ and scan_ functions; subprocess, os.system, os.exec and os.spawn calls; ctypes), unless its path argument is passed through the module logged(path, mode) route; builtin open, io.open, os.open and pathlib opens are seen by the audit hook and are logged'
+source = "ask: It also scans the program's code for file opens that do not go through the logged route and lists them. Output, in"
+
+[[decision]]
+what = 'the verdict when the code has an unlogged open'
+value = 'FAIL: an unlogged open may be missing from the log, so the check cannot say every open of the run was allowed'
+source = 'ask: Build the open log and day check for the test lab. A program must never open a day outside its allowed list (five reads'
+
+[[decision]]
+what = 'how the log sees opens (ARCHITECTURE D1)'
+value = 'a PEP 578 audit hook (sys.addaudithook) on the open event, added by the module the run imports first or by the start command before the program runs'
+source = "ask: runs the program under it), which records every file the run opens, with the run's own run id, the time and the mode,"
+
+[[decision]]
+what = 'when the log is written (ARCHITECTURE D2)'
+value = 'once, at the end of the run, from rows kept in memory; recording stops before the write so the log write is not logged'
+source = 'ask: into one parquet log per run. Part 2, the check: given a run id and the list of allowed days (a parquet table, or a'
+
+[[decision]]
+what = 'which log the check reads (ARCHITECTURE D3)'
+value = 'the file LOG_DIR/RUN_ID.parquet named by the run id, and only its rows whose run_id equals the given run id; no time window'
+source = "ask: first and last day) and the pattern that reads a day out of a path, it reads that run's log only (selected by its run id,"
+
+[[decision]]
+what = 'the logged route for readers the hook cannot see (ARCHITECTURE D4)'
+value = 'logged(path, mode) in the hook module records the open and returns the path unchanged'
+source = "ask: It also scans the program's code for file opens that do not go through the logged route and lists them. Output, in"
+
+[[decision]]
+what = 'how the code is scanned (ARCHITECTURE D5)'
+value = 'each .py file under --code parsed with ast; calls matched by their name as written, with import aliases in the same file followed; a file that does not parse is one unlogged row with call unparsed'
+source = "ask: It also scans the program's code for file opens that do not go through the logged route and lists them. Output, in"
+
+[[decision]]
+what = 'output order (ARCHITECTURE 6.7)'
+value = 'outside rows sorted by opened_utc then path; unlogged rows by code_file then line'
+source = "ask: parquet: one row per open outside the list and one row per unlogged open in the code, and one receipt in the lab's"

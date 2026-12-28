@@ -1,0 +1,12 @@
+producer	readings	status	why
+PRICE	6	CAN BUILD	-
+SPREAD	4	CAN BUILD	-
+DEPTH	5	CAN BUILD	-
+FORCED_SALES	3	NOT YET	needs the whole day; 20260101 is only there until 01:00
+USUAL_VOLUME	2	NOT YET	needs the whole day; 20260101 is only there until 01:00; needs 14 days before it; 0 there
+LOUD_OR_QUIET	2	NOT YET	needs USUAL_VOLUME first
+HOLDING_COST	4	NOT YET	needs 1 day before it; 0 there
+BIG_PICTURE	6	NOT YET	needs the whole day; 20260101 is only there until 01:00; needs 30 days before it; 0 there
+NEWS	3	NOT YET	needs headlines, which nobody records
+ONE_TABLE	30	NOT YET	needs the whole day; 20260101 is only there until 01:00; needs FORCED_SALES first; needs USUAL_VOLUME first; needs LOUD_OR_QUIET first; needs HOLDING_COST first; needs BIG_PICTURE first; needs NEWS first
+OLD_SCRIPT	12	UNKNOWN	nobody has written down what it needs

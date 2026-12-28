@@ -1,0 +1,85 @@
+# The real team.toml's [[inbox.duty]] rows of 8 Dec 2026 10:45Z (name, member, clock; texts left out).
+[[inbox.duty]]
+name = "hourly_live"
+member = "scribe"
+every_hour_at = 2
+
+[[inbox.duty]]
+name = "hourly_disk"
+member = "tidy"
+every_hour_at = 10
+
+[[inbox.duty]]
+name = "morning_build"
+member = "baker"
+daily_at = "05:30"
+
+[[inbox.duty]]
+name = "morning_goals"
+member = "maestro"
+daily_at = "07:30"
+
+[[inbox.duty]]
+name = "evening_goals"
+member = "maestro"
+daily_at = "19:00"
+
+[[inbox.duty]]
+name = "evening_review_scribe"
+member = "scribe"
+daily_at = "17:20"
+
+[[inbox.duty]]
+name = "evening_review_baker"
+member = "baker"
+daily_at = "17:25"
+
+[[inbox.duty]]
+name = "evening_review_tidy"
+member = "tidy"
+daily_at = "17:30"
+
+[[inbox.duty]]
+name = "evening_review_tally"
+member = "tally"
+daily_at = "17:35"
+
+[[inbox.duty]]
+name = "evening_review_nitpick"
+member = "nitpick"
+daily_at = "17:40"
+
+[[inbox.duty]]
+name = "evening_review_doc"
+member = "doc"
+daily_at = "17:45"
+
+[[inbox.duty]]
+name = "evening_review_pixel"
+member = "pixel"
+daily_at = "17:50"
+
+[[inbox.duty]]
+name = "evening_review_scout"
+member = "scout"
+daily_at = "17:55"
+
+[[inbox.duty]]
+name = "evening_review_builder"
+member = "builder"
+daily_at = "18:00"
+
+[[inbox.duty]]
+name = "evening_review_tester"
+member = "tester"
+daily_at = "18:05"
+
+[[inbox.duty]]
+name = "evening_lessons"
+member = "archie"
+daily_at = "18:30"
+
+[[inbox.duty]]
+name = "feed_day_move_tidy"
+member = "tidy"
+daily_at = "03:30"

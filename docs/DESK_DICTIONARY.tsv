@@ -1,0 +1,4 @@
+table	column	kind	name	unit	words
+run_001.csv	name	key	name		
+run_001.csv	value	value	value		net,usd,move,fees,spread,slip,trades,count,price,low,stop,entry,average,change,number,cross,rows,percent,pct,lowest,highest,first,last
+run_001.csv	unit	text	unit		

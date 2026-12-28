@@ -1,0 +1,33 @@
+live file: docs/procedures/RELEASE_PROCEDURES.md
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/docs/procedures/RELEASE_PROCEDURES.md	2026-12-09 13:01:43
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/docs__procedures__RELEASE_PROCEDURES.md	2026-12-09 14:39:01
+@@ -1,8 +1,7 @@
+ # Release procedure: tested tools are released, and called only from the release (V1, 9 Dec 2026)
+ 
+-.
++Why: finished tools live in the released folder and the GitHub lab folder, the permanent places every tool is called from;
++this procedure releases a tool once it is tested.
+ 
+ Why: on 9 Dec six tools had passed every step and were never released (the release failed once, the failure sat in a shared log
+ that did not name the tool, and nobody read it), and Sleuth's 48 scripts, the keeper and 17 released tools called the day guard
+@@ -11,7 +10,7 @@
+ ## The rules
+ 1. **A tool is finished only when it is released.** "All steps passed" is not the end: the release in
+    `~/volat_release/<Area>/<tool>/current` and the copy in the GitHub lab folder (`~/dev/trading_lab/work/_candidates/<tool>`,
+-   committed by the owner) are.
++   committed by the owner) are.
+ 2. **Every tool is called from its release only**: `~/volat_release/<Area>/<tool>/current/src/...`. Never from a dev home
+    (`testlab/tools/<tool>/src`), a work folder or a model folder. The day guard: `~/volat_release/TestLab/day_guard/current/src`.
+ 3. **A release that fails is an open case**, never a log line.
+@@ -21,7 +20,7 @@
+ 1. The keeper ticks the last step: STATUS.md says "All steps passed".
+ 2. The flow guard (every minute) starts `testlab/keeper/release_testlab.py <tool>`, once; its output goes to the tool's own log
+    `ops/flow_guard/release_<tool>.log`. The release stages the edition, runs the tests from a copy, installs read-only, adds the
+-   area row, runs the index check, moves `current`, and makes the GitHub lab copy with the owner's paste line.
++   area row, runs the index check, moves `current`, and makes the GitHub lab copy with the owner's paste line.
+ 3. The release watch (`testlab/keeper/release_watch.py held`, every minute from the flow guard) lists every tested tool that has
+    no `current` in `ops/labowner/RELEASE_HELD.md` with its reason, and writes a lab owner note the first time a tool is held.
+ 4. The lab owner fixes the cause through the keeper (a ruling or a new ask: tests, pages, the document gate). When the tool's

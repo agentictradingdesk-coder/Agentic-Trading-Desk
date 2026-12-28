@@ -1,0 +1,12 @@
+# what tools/building/try_released.py needs, in the versions the lab uses (Python 3.11)
+numpy==2.4.6
+pandas==2.3.3
+pyarrow==25.0.0
+scipy==1.17.1
+zstandard==0.25.0
+hypothesis==6.170.32
+pytest==9.2.0
+python-dateutil==2.8.2
+pytz==2026.2
+tzdata==2026.3
+six==1.16.0

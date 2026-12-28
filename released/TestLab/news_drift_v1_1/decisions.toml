@@ -1,0 +1,59 @@
+[[decision]]
+what = 'which stories are events'
+value = 'a checkpoint whose best level known at t_c is P1 or P2; a P3-only checkpoint is not an event and is counted once per story checkpoint in checkpoints_left_out_p3_only'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'control 1'
+value = 'every minute end of the asked allowed days of the same coin and half, no news filter, in the state the cell direction gives, signed in that direction; minutes whose prior or move is not measurable are left out and counted in n_left_out; excess = cell mean minus this mean'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'control 2, neutral news'
+value = 'as V1.0 meaning 10, from the P1/P2 events of the same cut, value, checkpoint and coin with direction none, signed in the cell direction and put in the state that direction gives'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'stories of one batch'
+value = 'n_batches per half = distinct t_c among the cell events with a measurable move; the bootstrap still resamples whole days'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'the pass line'
+value = 'PAYS: n_batches >= 20 each half, mean signed >= 3 cost units in H1 and H2, pooled excess over control 1 ci_lo > 0 (day-clustered bootstrap, 2000 draws, seed 20261208, percentiles 2.5 and 97.5), pooled mean above control 2 mean with control 2 n >= 20; CANNOT TELL when n_batches < 20 in a half or control 2 n < 20; NO otherwise; direction none: SIZE ONLY'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'BIG_FALLS'
+value = 'only P1/P2 stories known in the 6 hours before the fall start; n_p3_6h counts the P3 stories of that coin or MARKET first known in the same 6 hours; rest as V1.0 meaning 13 (10 most negative 4-hour moves, both ends allowed, starts 240 min apart, the words the table holds this day)'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'memory, day by day'
+value = 'a day class rows are dropped before the next day is read; only P1/P2 event rows, P3 first-known times per coin and the minute price arrays are kept; full run limit 300 s and 4 GB peak, measured on the real run'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'when the clock starts'
+value = 'as V1.0: at known_at_utc; t_c = t_first + 0, 15, 30 min; rows counted at t_c when known_at_utc <= t_c'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'breadth and direction'
+value = 'as V1.0: breadth the largest n_sources known at t_c, small 1-2, large 3-9, very large 10+; direction from mean GDELT tone of distinct items, <= -3 down, >= +3 up, else or none known: none'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'state, moves, cost, horizons, halves'
+value = 'as V1.0: prior log move t_c - 900 s to t_c in cost units, with >= +1, against <= -1, flat between, none: moving or quiet; moves t_c to +60, 240, 1440 min in bps and cost units (17, HYPE 13); a horizon the guard refuses is empty with the guard reason and counted; H1 2025-10-11..2025-12-31, H2 2026-01-01..2026-03-28 by the day of t_c'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'which inputs and caches'
+value = 'the V1.0 class and tone caches read as they are, one day at a time; class.csv and the reader only for a day whose cache is missing; guard_v9g.prices once per coin-day into minute arrays shared by events, control 1 and falls'
+source = 'cmsg_01JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ'
+
+[[decision]]
+what = 'reference coin of btc_prior_bps'
+value = 'as V1.0: a required --ref-coin argument, a guard_v9g.COINS coin, refused with exit 2 before any read otherwise; the saved command passes --ref-coin BTC'
+source = 'cmsg_01HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH'

@@ -1,0 +1,4 @@
+Tokyo                from 6,094.19 to 5,394.36 dollars: -11.5 in 100
+Madrid               from 5,802.70 to 5,601.24 dollars: -3.5 in 100
+London (winter time) from 4,800.00 to 5,578.60 dollars: +16.2 in 100
+New York             from 5,167.26 to 5,573.97 dollars: +7.9 in 100

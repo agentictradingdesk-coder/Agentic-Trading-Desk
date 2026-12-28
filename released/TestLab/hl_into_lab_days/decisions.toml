@@ -1,0 +1,34 @@
+[[decision]]
+what = 'the cap and the free floor'
+value = 'cap 0.5 GB a day = cap_bytes 500000000, the summed bytes of the five parts of one day; over it the day is REFUSED before any write. Free floor 150 GB = floor_bytes 150000000000, the free bytes of the drive holding lab_days after the copy (free now minus the summed bytes); under it the day is REFUSED before any write. Both are caller arguments, the runner job passes these values (ruling 1, decision 3: Cap: 0.5 GB a day; free floor 150 GB on the target drive; GB read as decimal bytes from those words; testlab/rulings/hl_into_lab_days_1.md, made by the lab owner under this owner message)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which days may be copied'
+value = 'the last line of RESULT_D.tsv says rc 0 and BUILT, BUILT_D.ok exists, and live_hl/days/day=D holds every part named in --parts; otherwise the day is WAIT with exit 3, named, nothing written, and no HL re-run is filed (ruling 1, decision 2: a day whose last RESULT line is not BUILT, or whose live_hl folder is missing, gives exit 3, names the day and writes nothing; the tool never files an HL re-run itself; the verdict word WAIT is the own word of ruling 1 for exit 3; testlab/rulings/hl_into_lab_days_1.md, made by the lab owner under this owner message)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = '25 and 26 Oct'
+value = 'copied straight from live_hl like any other BUILT day, with no hl.sh run filed first (ruling 2: 25 and 26 Oct need no HL re-run, live_hl holds them; testlab/rulings/hl_into_lab_days_2.md, made by the lab owner under this owner message)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'a part already in lab_days'
+value = 'equal = the same file names with the same sha256 of every file as the live_hl part; an equal part is not written again, its row says REFUSED: already in lab_days, equal, and it does not raise the exit; a different part is REFUSED with exit 2 and the whole day writes nothing (Design by the lab owner, Meanings decided 1: skipped when equal; refused (exit 2) when different, source lab owner; the lab owner defines under this owner message)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'the exit codes of one day'
+value = '0 done, 2 refused, 3 source missing (Design by the lab owner, Meanings decided 2; the lab owner defines under this owner message)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'the first day'
+value = 'a day before 20261025 is REFUSED with exit 2 and nothing written, so the HL parts of the 26 Oct write (up to 24 Oct) are never touched; its REFUSED reason names the 26 Oct write, write.py 4b7329b4ffebfe0e, as Example 3 asks (Design by the lab owner, Request: back-fill from 25 Oct; the lab owner defines under this owner message)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'a day list: going on, stopping, and the run exit'
+value = 'every day gets its own code (0 written or already equal, 3 input missing, 2 refused); a day with exit 3 does not stop the list, the next days run; a day with exit 2 (a part there and different, the cap, the floor, a day before 20261025) stops the list at once, no later day is written, and each day not run is listed in its receipt as REFUSED: not run, the list stopped at day S; the run exits with the most severe day code in the order 2, then 3, then 0 (2 and 3 days exit 2, only 0 and 3 days exit 3, all 0 exit 0); argument faults exit 2 before any day runs (ruling 4, testlab/rulings/hl_into_lab_days_4.md, decisions 1 to 5, made by the lab owner under this owner message; it replaces the sentence of answers.toml command that says largest code, 3 over 2 over 0, every day tried, which B6 cannot edit)'
+source = 'a rule of the owner'

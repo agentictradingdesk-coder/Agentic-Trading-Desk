@@ -1,0 +1,214 @@
+# Everything here that can be checked without the lab's data, checked by GitHub's own computers: at every change, and every Monday,
+# because a program can also stop working when nobody has touched it. No AI runs here and no key is needed. why: book chapters 11 and 54
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository:
+    name: the repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: every file has its place on the map of the book
+        run: python3 tools/book_map.py check
+      - name: every program has one home and one link
+        run: python3 tools/pointers.py check
+      - name: every link between the pages leads somewhere
+        run: python3 tools/check_links.py
+      - name: no key lies in a file
+        run: python3 tools/key_check.py
+      - name: nothing private lies in a file
+        run: for d in $(git ls-files | cut -d/ -f1 | sort -u); do python3 tools/check_publish_clean.py $d || exit 1; done
+
+  starter_kit:
+    name: starter kit (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.11"}
+          - {os: ubuntu-latest, python: "3.14"}
+          - {os: macos-latest, python: "3.13"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: the locks need these two
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap zsh
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --ro-bind / / true
+      - run: python3 starter/tests/test_kit.py
+
+  strategy_guide:
+    name: strategy guide (${{ matrix.groups }}, Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.14"]
+        groups: ["reading words trades cannot", "folder tampered lock", "markets"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 strategy_guide/tests/test_guide.py ${{ matrix.groups }}
+
+  pages:
+    name: the page is true (${{ matrix.page }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        page:
+          - docs/RUNS_ITSELF.md
+          - docs/TRY_IT.md
+          - starter/examples/egg_farm/README.md
+          - starter/examples/empty_glass/README.md
+          - starter/examples/the_pile/README.md
+          - starter/examples/three_weeks/README.md
+          - starter/examples/two_books/README.md
+          - starter/examples/umbrella_stall/README.md
+          - starter/examples/what_sells/README.md
+          - starter/examples/whose_numbers/README.md
+          - strategy_guide/README.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: the lock a model runs behind
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: run every command of the page and compare
+        run: python3 tools/run_page.py ${{ matrix.page }}
+
+  keepers:
+    name: the keepers and the locked doors
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: the nights of the test lab need this one
+        run: python3 -m pip install -q polars==2.2.0
+      - name: every bad night that the lab has written down, played again
+        run: python3 tools/bad_nights.py
+      - name: the same for the one who files the lessons
+        run: for x in archie pages where; do python3 -B tools/archie/drill_$x.py || exit 1; done
+      - name: a knock at every locked door, once for each agent
+        run: python3 tools/knock.py
+
+  big_test:
+    name: the lab's own test
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: the shell of the lab's start programs, the lock on Linux, and the program that says which files are open
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zsh bubblewrap lsof
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: at every change, the parts that are quick
+        if: github.event_name != 'schedule'
+        run: python3 tools/tests/run_here.py quick
+      - name: every Monday, all of it
+        if: github.event_name == 'schedule'
+        run: python3 tools/tests/run_here.py
+
+  see_it:
+    name: one thing to see for every chapter of the book
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: the shell of the lab's start programs, the lock on Linux, and the program that says which files are open
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zsh bubblewrap lsof
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: the command of every chapter, in a copy of the project
+        run: python3 tools/book_map.py try
+
+  examples:
+    name: the made-up hour and the four markets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python3 -m pip install -q pyarrow pandas numpy
+      - name: four markets, and the referee's answer to each
+        run: python3 examples/four_markets/test_four_markets.py
+      - name: an hour of a made-up exchange through the released programs, whole and with each of its four faults
+        run: python3 examples/data_hour/test_data_hour.py
+      - name: both pages are true
+        run: for p in four_markets data_hour; do python3 tools/run_page.py examples/$p/README.md || exit 1; done
+
+  book_runs:
+    name: the small experiments of the book
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python3 -m pip install -q -r book_runs/requirements.txt
+      - name: the page tells the same as the programs
+        run: python3 book_runs/run.py page
+      - name: every command of the page does what it says
+        run: python3 tools/run_page.py book_runs/README.md
+      - name: the ones that need no prices come out as in the book
+        run: python3 book_runs/run.py nothing
+
+  released_tools:
+    name: released tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python3 -m pip install -q -r released/requirements_tests.txt
+      - run: python3 tools/try_released.py

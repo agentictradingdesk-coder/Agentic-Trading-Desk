@@ -1,0 +1,48 @@
+Bitcoin: 48 readings at 23,308 moments, 24 groups, and 15 directions hold 90 in 100 of everything
+   bought minus sold, 4 hours, imbalance, 4 hours
+   bought minus sold, 1 hour, imbalance, 1 hour
+   bought minus sold, 2 hours, imbalance, 2 hours
+   move, 2 hours
+   move, 4 hours
+   move, 1 hour
+   bought minus sold, 5 minutes, imbalance, 5 minutes
+   move, 5 minutes
+   bought minus sold, 30 minutes, imbalance, 30 minutes
+   bought minus sold, 15 minutes, imbalance, 15 minutes
+   move, 15 minutes
+   move, 30 minutes
+   dollars per trade, 15 minutes, dollars per trade, 30 minutes
+   dollars per trade, 1 hour, dollars per trade, 2 hours, dollars per trade, 4 hours
+   dollars per trade, 5 minutes
+   range, 5 minutes, range, 15 minutes, range, 30 minutes
+   dollars, 5 minutes, dollars, 15 minutes, dollars, 30 minutes, dollars, 1 hour
+   trades, 5 minutes, trades, 15 minutes, trades, 30 minutes, range, 1 hour, trades, 1 hour, range, 2 hours, dollars, 2 hours, trades, 2 hours, range, 4 hours, dollars, 4 hours, trades, 4 hours
+   size of the move, 2 hours
+   size of the move, 4 hours
+   size of the move, 1 hour
+   size of the move, 30 minutes
+   size of the move, 15 minutes
+   size of the move, 5 minutes
+the companies: 36 readings at 24,311 moments, 22 groups, and 12 directions hold 90 in 100 of everything
+   move, 60 days
+   move, 120 days
+   move, 250 days
+   size of the move, 250 days
+   move, 5 days
+   move, 20 days
+   move, 1 days
+   shares traded, 1 days, shares traded, 5 days, shares traded, 20 days, shares traded, 60 days, shares traded, 120 days, shares traded, 250 days
+   dollars, 1 days, dollars, 5 days, dollars, 20 days, dollars, 60 days, dollars, 120 days, dollars, 250 days
+   size of the move, 60 days
+   size of the move, 120 days
+   range, 20 days
+   daily swing, 20 days
+   daily swing, 60 days, daily swing, 120 days, daily swing, 250 days
+   range, 60 days
+   range, 120 days
+   range, 250 days
+   size of the move, 1 days, daily swing, 1 days
+   range, 5 days, daily swing, 5 days
+   range, 1 days
+   size of the move, 5 days
+   size of the move, 20 days

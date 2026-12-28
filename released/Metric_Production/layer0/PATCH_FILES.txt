@@ -1,0 +1,6 @@
+# PATCH_FILES.txt (Metric_Production / layer0 V1.0): the copies bin/make_layer0_patches_v1.py may patch (a machine path in a code literal -> the
+# settings). A copy another file pins by sha16 is never here. A file is added only when a run from this home shows its literal opened the dev tree.
+# run_day: its code root R (every code path it builds) and its scratch root S
+tree/team/LAYERS/scripts/onecmd_v1/run_day_v48.py
+# the day build of the layer-0 home: its CODE and REG (the home's own code and registers), FOR (the old root), MKLINKS, the boards it appends to
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/day_build_v58.py

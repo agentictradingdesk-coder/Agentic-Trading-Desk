@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.tradinglab.paper</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>$LAB/tools/heartbeat.py</string>
+		<string>run</string>
+		<string>paper</string>
+		<string>--ops</string>
+		<string>$LAB/ops</string>
+		<string>--</string>
+		<string>/usr/bin/python3</string>
+		<string>$LAB/tools/paper.py</string>
+		<string>$LAB/ops/night/paper/study</string>
+		<string>run_001</string>
+		<string>--feed</string>
+		<string>$LAB/ops/night/feed</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>$LAB/ops/night/logs/paper.err.log</string>
+	<key>StandardOutPath</key>
+	<string>$LAB/ops/night/logs/paper.out.log</string>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Minute</key>
+		<integer>10</integer>
+	</dict>
+</dict>
+</plist>

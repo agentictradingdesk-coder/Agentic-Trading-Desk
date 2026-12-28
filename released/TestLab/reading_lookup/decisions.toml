@@ -1,0 +1,51 @@
+# B6 meaning decisions: reading_lookup (builder5, 2026-12-10). Rows 1 to 6 of the lab owner's ruling 3, in its words.
+[[decision]]
+what = "under 1 second"
+value = "inside one run of the program, start-up not counted"
+source = "ruling: testlab/rulings/reading_lookup_3.md"
+
+[[decision]]
+what = "a value at a minute"
+value = "the step at or before the minute, as known then; step k = known at 00:00 + k x step"
+source = "ruling: testlab/rulings/reading_lookup_3.md"
+
+[[decision]]
+what = "a reading with no meaning closed"
+value = "read, and marked CANDIDATE in every print"
+source = "ruling: testlab/rulings/reading_lookup_3.md"
+
+[[decision]]
+what = "found by its own name"
+value = "its code is among the rows find prints for its card_name, or short when that is empty"
+source = "ruling: testlab/rulings/reading_lookup_3.md"
+
+[[decision]]
+what = "where a reading lives, in find"
+value = "looked up on the last open day of the reader; a code not in the store that day is printed as candidate or not built, by its build word in the register"
+source = "ruling: testlab/rulings/reading_lookup_3.md"
+
+[[decision]]
+what = "a typed word"
+value = "matches inside a longer word (liquidation finds liquidations); case and punctuation ignored"
+source = "ruling: testlab/rulings/reading_lookup_3.md"
+
+# The four points of the lab owner's ruling 4, in its words.
+[[decision]]
+what = "a BUILT reading the reader answers with EMPTY at every step of the day"
+value = "is read: the reader answered; the census also prints a count named empty and each such code with its reason; empty is a part of read, not a fifth count"
+source = "ruling: testlab/rulings/reading_lookup_4.md"
+
+[[decision]]
+what = "missing and refused in the census"
+value = "missing: a BUILT reading the reader refuses or that is in no store; refused: a reading of any other build word that the reader refuses; the census exits 0 only when missing is 0"
+source = "ruling: testlab/rulings/reading_lookup_4.md"
+
+[[decision]]
+what = "where, in find, for a BUILT code not in the store on the last open day"
+value = "not in the store that day"
+source = "ruling: testlab/rulings/reading_lookup_4.md"
+
+[[decision]]
+what = "where, in find, for a percent table code"
+value = "percent table"
+source = "ruling: testlab/rulings/reading_lookup_4.md"

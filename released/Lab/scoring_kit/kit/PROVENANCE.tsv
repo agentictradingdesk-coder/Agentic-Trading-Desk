@@ -1,0 +1,4 @@
+source	original_sha256	local_use
+fair_score_v0_1.py	26dfb0a1a4226b0c095e5d826ff0f45b24207dfc2db528fbb8c99e0976baf415	fair_score_v0_3.py, settings-driven library
+keep_judge_v0_1.py	99d8ce9196ce57995d884c2896e119cdd8dcfe4d2c03c22c9929fb61356bdb0f	numerics.py, Newton branch only
+sws_lib_v0_1.py	d9bb35350556af0544a881621868b21c9b982b5a3a2793d8b4a4ff78723a7278	numerics.py, skip_share and skips_by_month

@@ -1,0 +1,15 @@
+live file: testlab/keeper/make_real_cut.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/make_real_cut.py	2026-12-09 12:55:48
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/testlab__keeper__make_real_cut.py	2026-12-09 14:38:28
+@@ -14,7 +14,7 @@
+ """
+ import datetime, os, sys
+ import numpy as np, pandas as pd
+-G = "${HOME_DIR}/volat_release/TestLab/day_guard/current/src"  # released day guard (9 Dec 2026)
++G = "${HOME_DIR}/volat_release/TestLab/day_guard/current/src"  # released day guard (9 Dec 2026)
+ N = "${DATA_DRIVE}/LAB_DATA/ONE_PLACE/numbers/"
+ sys.path.insert(0, G)
+ import guard_v9g as g

@@ -1,0 +1,43 @@
+# What tools/search.py looks through, besides the things (docs/things/) and the ledger; and what tools/index.py watches. The owner's page.
+
+# Words that mean the same: whoever looks for one finds the others. FIT: your own
+same = []                                   # [["Bitcoin", "BTC"], ["share", "stock"]]
+
+# Every file in these places needs a line in the index, or the nightly stocktaking says so
+watch = ["data/**"]
+no_line_needed = ["*/README.md", "*/.gitkeep", "data/incoming/*", "data/hidden/*"]      # hidden: held back for the one last test
+
+[[also]]
+kind = "report"
+files = ["work/*/REPORT.md"]
+one_line_is = "a file"
+
+[[also]]
+kind = "try"
+files = ["work/*/TRIES.md"]
+one_line_is = "a line"
+
+[[also]]
+kind = "lesson"
+files = ["lessons/LESSONS.md"]
+one_line_is = "a line"
+
+[[also]]
+kind = "known"
+files = ["ops/known/NOW.md"]
+one_line_is = "a line"
+
+[[also]]
+kind = "change"
+files = ["docs/CHANGES.md"]
+one_line_is = "a line"
+
+[[also]]
+kind = "number"
+files = ["docs/numbers/*.toml"]
+one_line_is = "a file"
+
+[[also]]
+kind = "program"
+files = ["tools/*.py", "tools/*.sh"]
+one_line_is = "a file"

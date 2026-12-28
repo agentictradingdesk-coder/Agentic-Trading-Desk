@@ -1,0 +1,16 @@
+# Is there still room on the disk? Read by tools/space_watch.py (book chapters 24 and 30). Your computer's own clock starts it every ten
+# minutes: python3 tools/space_watch.py look. With --dry behind it, it only says what it would do. It deletes nothing.
+# The three numbers are our own, for a drive of four terabytes. Choose yours: how much can one bad night write?
+stop_scratch_gb = 150                               # at or under this nobody begins new scratch work ...
+resume_scratch_gb = 170                             # ... until every drive is above this
+fall_gb = 20                                        # a drive that lost this much in one hour: one message
+
+state = "ops/tidy/space_watch"                      # its notebook, and one line for each look
+stop_file = "ops/tidy/receipts/STOP_SCRATCH.txt"    # tools/start_agent.sh reads it and tells every agent that it starts
+inbox = "tools/inbox.py"
+alarm_to = ["maestro", "tidy"]
+# hours_log = "ops/tidy/program/hours.log"          # a job that runs every hour and writes a line each time: an hour without one is told
+# hour_lock = "ops/tidy/program/HOUR.lock"          # the folder that stands there while an hour runs
+
+[drives]                                            # a name, and any folder on that drive
+here = "."

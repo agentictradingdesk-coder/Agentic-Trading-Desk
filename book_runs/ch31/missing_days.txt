@@ -1,0 +1,6 @@
+505 companies, 1,259 trading days
+missing inside a company's own time: 51 lines of 6 companies
+the most: DHR 16, O 16, ES 10, ICE 5, BMY 2
+the most on one day: 2013-04-26 4, 2013-09-09 3, 2013-09-10 3, 2013-09-11 3, 2014-06-10 3
+there, but with an empty price: 11 lines (BHF 2017-07-26, DHR 2015-07-17, DHR 2016-01-12, ES 2015-07-17, FTV 2016-07-01, O 2015-07-17, O 2016-01-12, REGN 2015-06-09, UA 2016-04-07, VRTX 2015-05-12, WRK 2015-06-26)
+companies that begin later than the file: 29

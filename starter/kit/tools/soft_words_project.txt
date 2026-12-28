@@ -1,0 +1,1 @@
+# This project's own soft words, one per line, added to tools/soft_words.txt: words that hide a number or a choice here.

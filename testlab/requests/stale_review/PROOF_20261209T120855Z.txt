@@ -1,0 +1,19 @@
+proof for testlab/keeper/keeper.py (20261209T120855Z): stale review_pending dropped on load (labowner note 20261209T120619Z)
+440c440,453
+<         return json.load(fh)
+---
+>         s = json.load(fh)
+>     # 9 Dec 2026 12:1xZ TESTLAB (labowner note ops/labowner/20261209T120619Z_for_testlab.md): a ruling sent openlog_pack back
+>     # from B5 to B3 and its B5 review_pending stayed; the hook then refused every B3 command ("That step is not yours") and
+>     # _review never matched: a deadlock. A pending review of another step than the current one is dropped on load.
+>     rp = s.get("review_pending")
+>     if rp:
+>         try:
+>             st = current(s)
+>         except Exception:                          # no flow to read: keep it (never drop on a doubt)
+>             st = {"id": rp.get("step")}
+>         if st is None or rp.get("step") != st["id"]:
+>             s.pop("review_pending")
+>             s.setdefault("dropped_reviews", []).append(dict(rp, dropped=now()))
+>     return s
+live: FAIL (pending B5 kept while at B3); staged: PASS

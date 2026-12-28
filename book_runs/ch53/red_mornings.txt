@@ -1,0 +1,11 @@
+Bitcoin, 2017-08-18 to 2025-08-31, 2,936 days: minutes are missing on 33 (1.1 of 100), an hour or more on 31. All there, but some without a trade: on 113
+   by year: {'2017': 2, '2018': 10, '2019': 6, '2020': 8, '2021': 6, '2023': 1}. The last ones: 2021-04-20 150 minutes, 2021-04-25 284 minutes, 2021-08-13 270 minutes, 2021-09-29 120 minutes, 2023-03-24 80 minutes
+   97 months: 72 without such a day, 19 with one, 6 with more. Since January 2024: 0 days
+Ether, 2017-08-18 to 2025-08-31, 2,936 days: minutes are missing on 33 (1.1 of 100), an hour or more on 31. All there, but some without a trade: on 145
+   by year: {'2017': 2, '2018': 10, '2019': 6, '2020': 8, '2021': 6, '2023': 1}. The last ones: 2021-04-20 150 minutes, 2021-04-25 284 minutes, 2021-08-13 270 minutes, 2021-09-29 120 minutes, 2023-03-24 80 minutes
+Solana, 2020-08-12 to 2025-08-31, 1,846 days: minutes are missing on 11 (0.6 of 100), an hour or more on 10. All there, but some without a trade: on 245
+   by year: {'2020': 3, '2021': 6, '2023': 2}. The last ones: 2021-04-25 284 minutes, 2021-08-13 270 minutes, 2021-09-29 120 minutes, 2023-02-14 1 minutes, 2023-03-24 80 minutes
+Zcash, 2019-03-22 to 2025-08-31, 2,355 days: minutes are missing on 20 (0.8 of 100), an hour or more on 20. All there, but some without a trade: on 2,084
+   by year: {'2019': 5, '2020': 8, '2021': 6, '2023': 1}. The last ones: 2021-04-20 150 minutes, 2021-04-25 284 minutes, 2021-08-13 270 minutes, 2021-09-29 120 minutes, 2023-03-24 80 minutes
+505 companies, 1,259 days: a company is missing on 20, a price is empty on 8, one of the two on 28
+   the most companies missing: 2013-04-26 4, 2013-09-09 3, 2013-09-10 3, 2013-09-11 3, 2014-06-10 3, 2015-03-09 3

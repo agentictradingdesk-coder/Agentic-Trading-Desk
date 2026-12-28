@@ -1,0 +1,23 @@
+{
+  "core_sha256": "4e1daa345b970af47fff221a1a75a7f265681e7b965a7de859238c49b310ad72",
+  "independent_checks": "22 regression, 9 diagnostic, 14 status cases; 19 mutants; 15 bundle verifier cases; final docs delta",
+  "independent_review": "team/RESEARCH/GPT/receipts/HANDOVER_RELEASE_V15_20261105/independent/final_bundle/REVIEW_FINAL.md",
+  "independent_review_sha256": "850318995336fec2fe8e70bdd07bb78ca2041cb9f7aa1a7ada9ff651419884a9",
+  "installation": "PENDING owner-controlled release paste; no copy or migration performed",
+  "kind": "HANDOVER_RELEASE_ACCEPTANCE_V1",
+  "limits": [
+    "cooperative single Mac host writes",
+    "M7 general behavior and broad M8 deferred",
+    "cross-VM writers unqualified",
+    "not an OS sandbox or semantic-understanding proof",
+    "no market or service authority",
+    "LIVE4 retry outcome separate"
+  ],
+  "payload_sha256": "337f2fa4c914c9a5cf2b26f69ca2963956bc2371193f01949ec9c843d0f75660",
+  "reviewer": "GPT",
+  "scope": "Mac-host cooperative seat handover and metadata takeover; M7, broad M8 and direct cross-VM writers deferred",
+  "supplied_checks": "121 PASS 0 FAIL; final exact test eff6b8c8163156797",
+  "utc": "2026-11-05T11:22:47Z",
+  "verdict": "RELEASE_OK",
+  "version": "1.5"
+}

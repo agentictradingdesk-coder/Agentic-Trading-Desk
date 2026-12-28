@@ -1,0 +1,61 @@
+# Ruling 1 of the lab owner (testlab/rulings/feed_cycle_packed_hours_1.md, 13 Dec 2026) and the meanings decided in ASK.md.
+
+[[decision]]
+what = 'which sealed hour counts as packed'
+value = 'SEALED_H.ok is on the Mac, the hour tar is missing, and the hour receipt, the sealed-day tar and the sealed-day receipt are all there. It is counted in SEALED PACKED, not tried again and not counted as bad'
+source = 'ask: the hour tar is missing, the other three are there: packed + 1, next hour (Steps inside the tool, 2)'
+
+[[decision]]
+what = 'the hour receipt is there, but the sealed-day tar or its receipt is missing'
+value = 'stays bad, as today: tried again, REFUSED EXISTS, counted in bad copies'
+source = 'ask: Receipt there, sealed-day tar missing: stays bad, no copy can be shown (Meanings decided, 2)'
+
+[[decision]]
+what = 'whether the sealed-day tar is read back here'
+value = 'no, only its presence counts. The packing job compared every member of the hour tar with the sealed-day tar before it removed the hour tar, and the purge reads the sealed-day tar back before the day leaves the Mac. A day tar that goes bad in between does not show in bad copies, neither today nor after this edition'
+source = 'ruling: testlab/rulings/feed_cycle_packed_hours_1.md'
+
+[[decision]]
+what = 'the old hour receipt of a packed hour'
+value = 'kept: it is the proof of what the hour tar held'
+source = 'ask: Remove the old receipt instead: no: it is the proof of what the hour tar held (Meanings decided, 4)'
+
+[[decision]]
+what = 'the same rule for the live hour tars'
+value = 'not part of this tool: the live loop stays as it is'
+source = 'ask: The same for the live hour tar (line 70): not part of this (Meanings decided, 5)'
+
+[[decision]]
+what = 'how the program finds the three programs it imports'
+value = 'no change in the program and no copies in src: the command names the DSK scripts folder in PYTHONPATH, the tests set the path themselves'
+source = 'ruling: testlab/rulings/feed_cycle_packed_hours_1.md'
+
+[[decision]]
+what = 'which lab rules do not apply'
+value = 'R3, R4, R5, R15 (read once) and R15b. R7, R13 and R16 hold for every new line; the old lines are copied unchanged'
+source = 'ruling: testlab/rulings/feed_cycle_packed_hours_1.md'
+
+[[decision]]
+what = 'dates in the text at the top of the program'
+value = 'the old text stays, the new date is written in words'
+source = 'ruling: testlab/rulings/feed_cycle_packed_hours_1.md'
+
+[[decision]]
+what = 'the real sample and the real test'
+value = 'real_sample is the sealed folder of the recorder. The real test reads only names, there and in the archive folder, plants them as tiny files in a scratch folder and runs the old and the new edition there with --no-purge. Pass: new bad plus packed equals old bad, and packed equals the hours counted from the names by separate code. With no packed hour left it still passes on the two equalities and prints the count. The program is never run on the real folders'
+source = 'ruling: testlab/rulings/feed_cycle_packed_hours_1.md'
+
+[[decision]]
+what = 'when the packed line is printed'
+value = 'once, after the sealed hours, only when N is above 0: SEALED PACKED N hours: in the sealed-day tar. It never holds the word COPY, because old test 3 looks for it'
+source = 'ask: After the loop: print "SEALED PACKED N hours: in the sealed-day tar" when N is above 0 (The change, 2)'
+
+[[decision]]
+what = 'arguments and the last line'
+value = 'no new argument, and CYCLE END keeps its form; packed hours are no longer in its number'
+source = 'ask: The CYCLE END line keeps its form (The change, 5); No new argument (Input)'
+
+[[decision]]
+what = 'the file name, and who puts it in place'
+value = 'one file, src/feed_v2_cycle_v1.py, the name of today. The TESTLAB seat puts it in place; no builder writes the DSK folder'
+source = 'ruling: testlab/rulings/feed_cycle_packed_hours_1.md'

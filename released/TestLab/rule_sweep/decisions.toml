@@ -1,0 +1,53 @@
+[[decision]]
+what = 'D1 entry signal: one reading at or above a level, or at or below it, each tried as its own rule: a rule enters at a minute where its entry_reading compared with entry_level by entry_op (>= or <=) holds, the reading and level named by the caller in RULES.parquet'
+value = 'entry_reading entry_op entry_level, entry_op in (>=, <=), one row per rule of the grid'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+from_ask = '''owner choice 3 (ASK.md Owner choices): An entry signal is one reading at or above a level, or at or below it, each tried as its own rule.'''
+
+[[decision]]
+what = 'D2 trade side: both sides are always tested: every rule is run long and short, and each trades row and each rules row names its side'
+value = 'side = long and short for every rule; rules.parquet one row per rule_id and side'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+from_ask = '''owner choice 2 (ASK.md Owner choices): Both sides are always tested.'''
+
+[[decision]]
+what = 'D3 trade path window: worst move against, best move for and time to target are read from the one-minute prices of the next minutes after the entry minute, up to and including the exit minute (the move into the entry minute is before the entry and is not counted); time limit ends a trade time_limit_min minutes after entry'
+value = 'minutes entry+1 to exit; time limit = entry + time_limit_min minutes'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: Build the rule sweep. Question: for a grid of entry signals and exit shapes (target, stop, time limit), what is each trade's path (worst move against, best move for, time to target, which came first) and how does each rule do after costs? Uses vectorbt (community edition, internal use only) on the one-minute prices. Output: one row per trade and one row per rule (trades, win rate, net per trade after costs).'''
+
+[[decision]]
+what = 'D4 cost: measured round trip 0.17 percent, HYPE 0.13 percent, reaching the code only through arguments (lab ruling rule_sweep_1): --round-trip FRACTION is the round trip of every coin not named (default 0.0017), --round-trip-coin COIN=FRACTION (given once per coin) sets one coin round trip, and the lab real command passes --round-trip-coin HYPE=0.0013; no coin name is in the code; with --cost-from-table the table own per-minute cost to buy 10k at entry plus cost to sell 10k at exit, over 10k'
+value = '--round-trip default 0.0017; lab command --round-trip-coin HYPE=0.0013; or table cost when the caller asks'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: trip 0.17%, HYPE 0.13%; or the table's own per-minute "cost to buy / sell $10k" when the caller asks). Output in parquet,'''
+
+[[decision]]
+what = 'D5 net after costs: the sum of the next minutes one-minute moves after the entry minute up to the exit minute, signed by side, minus the cost of D4'
+value = 'net_after_cost = sum of one-minute moves of minutes entry+1 to exit, times the side sign, minus cost'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: costs is needed, it is worked out on read: the sum of the next minutes' one-minute moves minus the cost (measured round'''
+
+[[decision]]
+what = 'D6 win: a trade wins when its net_after_cost is above 0, the same as trade_sim; win rate is the share of a rule and side trades that win'
+value = 'net_after_cost > 0'
+source = 'cmsg_01CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC'
+from_ask = '''owner choice 1 (ASK.md Owner choices): A win is net after costs above 0, the same as trade_sim.'''
+
+[[decision]]
+what = 'D7 a disallowed day: any PRICES row on a coin-day not in the allowed list of guard_v9g itself, or on or after 2026-06-01 UTC, stops the run with an error before any vectorbt run; the caller gives no list of days'
+value = 'exit 2, a message naming the coin-day, no trades.parquet and no rules.parquet'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: only the 116 allowed coin-days Oct 2025 - Mar 2026, look-back and look-forward included; nothing from 1 Jun 2026 on; a'''
+
+[[decision]]
+what = 'D8 which days are allowed: the allowed list is the one guard_v9g uses, never a caller list: guard_v9g takes ALLOWED_CD from guard_v8, which loads it only from ALLOWED_DAYS.parquet (coin, day) in the guard folder; the required argument --guard GUARD_V9G.py gives the path of guard_v9g.py, and the tool reads ALLOWED_DAYS.parquet in the folder of that path, read only, with no path typed in the code (lab ruling rule_sweep_1); a missing or unreadable list stops the run (exit 2, no tables)'
+value = 'ALLOWED_DAYS.parquet in the folder of --guard (the lab real command passes the guard_v9g.py path the ask names), the coin-day pairs guard_v9g allows; no --allowed-days argument, never a caller list'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: (${HOME_DIR}/volat_release/TestLab/day_guard/current/src/guard_v9g.py):'''
+
+[[decision]]
+what = 'D9 the day of a minute: the guard day edges, a minute ending at t belongs to the day of t minus 1 second, so the day d0 holds the minutes ending in (d0, d0 + 86400] and a minute ending at 00:00 belongs to the day before, as guard_v9g (guard_v8 open_numbers and prices) cuts days'
+value = 'day = UTC date of (t - 1 s)'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = '''ask: table (the owner: everything stays in one big table; read with ONE_PLACE/code/one_table_v0_1.py) through guard_v9g'''

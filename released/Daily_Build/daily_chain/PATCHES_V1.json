@@ -1,0 +1,4 @@
+{
+ "doc": "Daily_Build / daily_chain V1.0 (LAYERS 31 Oct 2026): the only changes made to copied files. None: every copy in tree/ is exact (the nightly pins them by sha16); their dev paths are read through bin/dc_shim_v1.py (layer 0 method) and the generated job texts are changed by code/rewrite_r1.py and code/daily_day_r1.py, never the copies.",
+ "patches": {}
+}

@@ -1,0 +1,4 @@
+of 400                      does not open   opens, wrong   opens, right   fingerprint differs
+text                                    0            400              0                   400
+Parquet                               100            295              5                   400
+Parquet with check sums               394              0              6                   400

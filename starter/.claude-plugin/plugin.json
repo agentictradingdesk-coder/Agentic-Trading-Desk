@@ -1,0 +1,9 @@
+{
+  "name": "lab-starter",
+  "description": "A crew of AI agents for any project: limits that hold, mail between agents, a keeper that checks and repairs each step, fair tests, lessons. With a guide that fits it to your project.",
+  "author": { "name": "Agentic Trading Desk" },
+  "homepage": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk/tree/main/starter",
+  "repository": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk",
+  "license": "MIT",
+  "keywords": ["agents", "crew", "infrastructure", "testing", "unattended"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "window_share",
+  "version": "1.0.0",
+  "released_utc": "2026-12-01T13:41:12Z",
+  "released_by": "owner",
+  "from": "work/_candidates/window_share",
+  "commit": "a686e9b407b3d43e1776729a9d5810b5d11a266f",
+  "tests": "Ran 10 tests in 0.026s OK",
+  "files": {
+    "CARD.md": "a8ebe6225ce02c52a61a470c13fc30822bab13f263a08c68015f1c4f61999ee4",
+    "test_window_share.py": "a96d63ef13c7517eda70f468347e7e83226f3fb6e6b61ffe5db36f6355cc2bca",
+    "window_share.py": "03164745b929c2be2509528328768193ff0add0ffba356fe103c1f899cf603b8"
+  }
+}

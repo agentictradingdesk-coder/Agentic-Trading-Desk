@@ -1,0 +1,24 @@
+live file: tools/proc/proc_drill.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/proc_drill.py	2026-12-09 07:41:26
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__proc_drill.py	2026-12-09 14:18:49
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """The procedure keeper's drill for Baker (lab owner, TESTLAB seat, 8 Dec 2026).
+ 
+-.
++Every procedure is tested by a drill before it runs on its own.
+ 
+ Each case builds a copy of the daily build's folders in a temp folder, seeded from the REAL files of the build (the 6 Dec
+ day: its go marker, state, built marker, hole list, swap job log; the real tick logs of 7 and 8 Dec cut at the case's
+@@ -600,7 +600,7 @@
+ 
+ 
+ def c27_late_every_hour():
+- """A late day goes to Baker every hour, with what the build waits on, until it is built."""
++    """A late day goes to Baker every hour, with what the build waits on, until it is built ."""
+     w = World("2026-12-07T10:31:00Z", "late").building_day(job=("Q_V2", "RUN"))
+     w.keeper("run", "baker", "P2")
+     w.at("2026-12-07T11:31:00Z").keeper("run", "baker", "P2")

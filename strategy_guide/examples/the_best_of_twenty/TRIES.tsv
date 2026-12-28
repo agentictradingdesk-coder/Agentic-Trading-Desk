@@ -1,0 +1,21 @@
+number	when	rule_id	counts_as	rule	leaves	trades	separate_times	average_percent	why_this_try
+1	2026-12-24 09:07	b445d2081122	1	buy at next open: (change(1) <= -5)	after 5, stop 0, target 0	639	133	-0.218	no reason, just the next one
+2	2026-12-24 09:07	7468b5742b62	1	buy at next open: (change(1) >= 5)	after 5, stop 0, target 0	1021	131	1.214	no reason, just the next one
+3	2026-12-24 09:07	20572bfc502d	1	buy at next open: (change(5) <= -10)	after 5, stop 0, target 0	491	107	-0.522	no reason, just the next one
+4	2026-12-24 09:07	117a79269a24	1	buy at next open: (change(5) >= 10)	after 5, stop 0, target 0	852	114	1.283	no reason, just the next one
+5	2026-12-24 09:07	e1e3bf7ea248	1	buy at next open: (below_high(60) >= 0)	after 5, stop 0, target 0	1478	121	1.048	no reason, just the next one
+6	2026-12-24 09:07	30be4faa06bc	1	buy at next open: (above_low(60) <= 0)	after 5, stop 0, target 0	684	100	-0.605	no reason, just the next one
+7	2026-12-24 09:07	fab10c2e881e	1	buy at next open: (down_steps() >= 5)	after 5, stop 0, target 0	910	111	-0.298	no reason, just the next one
+8	2026-12-24 09:07	50803b7e39a6	1	buy at next open: (up_steps() >= 5)	after 5, stop 0, target 0	1121	118	0.186	no reason, just the next one
+9	2026-12-24 09:07	dfa859cd520a	1	buy at next open: (volume_ratio(20) >= 4)	after 5, stop 0, target 0	259	80	2.342	no reason, just the next one
+10	2026-12-24 09:07	6020c0e46973	1	buy at next open: (gap() <= -3)	after 5, stop 0, target 0	186	91	-0.253	no reason, just the next one
+11	2026-12-24 09:07	76a7c91149fd	1	buy at next open: (gap() >= 3)	after 5, stop 0, target 0	412	103	2.525	no reason, just the next one
+12	2026-12-24 09:07	65f6a410d1d5	1	buy at next open: (close_place() <= 2 and change(1) < -3)	after 5, stop 0, target 0	1617	146	-0.065	no reason, just the next one
+13	2026-12-24 09:07	296b5546c153	1	buy at next open: (above_average(50) <= -15)	after 5, stop 0, target 0	605	102	-1.141	no reason, just the next one
+14	2026-12-24 09:07	5510e4c67a65	1	buy at next open: (above_average(50) >= 15)	after 5, stop 0, target 0	1310	122	0.502	no reason, just the next one
+15	2026-12-24 09:07	fa097ad7de4d	1	buy at next open: (unusual(20) <= -4)	after 5, stop 0, target 0	166	69	0.579	no reason, just the next one
+16	2026-12-24 09:07	7eac652581bc	1	buy at next open: (unusual(20) >= 4)	after 5, stop 0, target 0	478	88	2.535	no reason, just the next one
+17	2026-12-24 09:07	d03c68ada021	1	buy at next open: (change(20) <= -20)	after 5, stop 0, target 0	370	78	-1.471	no reason, just the next one
+18	2026-12-24 09:07	119d517799f6	1	buy at next open: (change(20) >= 20)	after 5, stop 0, target 0	927	110	0.043	no reason, just the next one
+19	2026-12-24 09:07	fc66e521f458	1	buy at next open: (wild(20) >= 4)	after 5, stop 0, target 0	656	138	-0.175	no reason, just the next one
+20	2026-12-24 09:07	8bf7800387f4	1	buy at next open: (weekday() == 1 and change(1) < -2)	after 5, stop 0, target 0	1164	155	0.143	no reason, just the next one

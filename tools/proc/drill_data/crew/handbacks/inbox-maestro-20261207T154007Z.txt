@@ -1,0 +1,6 @@
+start_agent: this run goes on the owner's API credit (113.20 of 200 dollars spent on the key in 2026-12 (stop line 190))
+⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors
+Credit balance is too low
+keep_record: kept work/inbox-maestro-20261207T154007Z/records/20261207T154009Z_maestro_a93d691a-1976-49df-9d76-8262e9c38aeb.jsonl
+start_agent: the run ended with exit 1. If it reached its spend cap (5.0 dollars, team.toml [usage]), it stopped without a word: python3 tools/context_report.py on its record shows how far it got.
+rc=1

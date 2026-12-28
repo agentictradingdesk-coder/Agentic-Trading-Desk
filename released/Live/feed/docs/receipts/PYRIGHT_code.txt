@@ -1,0 +1,48 @@
+# pyright receipt: Live/feed code/ (LIVE4 V1.10.6, 2026-12-04T18:58:36Z; ARCHITECTURE.md 12.3, guard S07 checks it against code/ now)
+# where: the Mac (pyright 1.1.403 of the serena uv cache, --pythonpath the 3.11 interpreter); remade after every change of code/ (S07 fails otherwise)
+# pyright 1.1.403; python 3.11; config: {"pythonVersion": "3.11", "include": ["code"], "extraPaths": ["code", "tree/team/FEED/release_v17_3_2", "tree/team/FEED/code"]}
+# files (sha16 = first 16 hex of sha256):
+#   code/av_l0_base.py 78c261b42dede462
+#   code/av_l1_settings.py b92e47ad3eb41c68
+#   code/av_l2_inputs.py c1dc37549341b2bc
+#   code/av_l3_rules.py 1bcad68da5b3dd07
+#   code/av_l4_store.py e877dfb4d6063979
+#   code/av_l5_process.py 71a9dddc4b905d29
+#   code/fa_l0_base.py 07384943ab0c3d06
+#   code/fa_l0_streams.py 53595b4a97b4c00c
+#   code/fa_l1_settings.py f320acb53fe6deb4
+#   code/fa_l2_inputs.py bb24d67f7326a05e
+#   code/fa_l3_refill.py 29950a9e5c9d4336
+#   code/fa_l3_router.py 97a119c414148b5d
+#   code/fa_l4_store.py 28bc29f29ff909b8
+#   code/fa_l5_recorder.py 78b7e3251a644c85
+#   code/fd_pulse.py 073c6bd8a2804ff3
+#   code/fd_recvp99.py a668ec7e79848c4c
+#   code/feed_gatekeeper.py fabdd7a65e24905e
+#   code/feed_gatekeeper_v4.py 8051044f6171ed74
+#   code/feed_v17_1_health_main.py 8e32afb492f0ef48
+#   code/feed_v17_2_main.py 2739a78cef9b8972
+#   code/feed_v17_3_avail.py 5f7fb1a444d93059
+#   code/feed_v17_hl_main.py 70059c05af56edcd
+#   code/gk_l0_base.py 078e4176c515f04e
+#   code/gk_l1_settings.py 2b11cdfb26b1ce0b
+#   code/gk_l2_inputs.py 3a335ef16790893d
+#   code/gk_l3_rules.py ab597ad6864628c1
+#   code/gk_l4_store.py 0e861a0af2cfb2d3
+#   code/gk_l5_tick.py 12cc0080b5791860
+#   code/hc_l0_base.py b20ae06e0e3083c0
+#   code/hc_l1_settings.py 09a45e0fb467250a
+#   code/hc_l2_inputs.py 94e1b5ceaa68d177
+#   code/hc_l3_rules.py e427bcdd143e6867
+#   code/hc_l3_table.py d480bcd1446c9370
+#   code/hc_l4_store.py e8309ccd6d0decbc
+#   code/hc_l5_process.py 47fceff52f699cfb
+#   code/hl_l0_base.py 160ece8e5d3b3a3a
+#   code/hl_l1_settings.py f6c020b8c5bcc474
+#   code/hl_l2_inputs.py 079ae8e97cb598bc
+#   code/hl_l3_coins.py 16779166b220c61c
+#   code/hl_l3_router.py 46cd0a5af8755310
+#   code/hl_l4_store.py 2dfad871f084022a
+#   code/hl_l5_recorder.py a3ac07d9e09a53bf
+0 errors, 0 warnings, 0 informations
+# pyright exit code: 0

@@ -1,0 +1,18 @@
+# What counts at the umbrella stalls. Written before the first try, by the one who pays for the umbrellas (tools/known.py).
+play = true                                       # these days are made up, so --now may say what day it is
+about = "what makes people buy an umbrella"
+counts = "umbrellas a day"
+practice = "2025-01-01..2026-06-30"               # everybody may look at these days. The six months after them are the locked drawer
+kinds = ["station", "market", "beach"]            # three stalls, and nobody buys at two of them
+
+[bars]
+sure = 2.5                                        # so many times as large as what luck alone moves
+cases = 60                                        # and on so many days
+worth = 2                                         # fewer than two umbrellas a day are not worth carrying to the stall
+separate = 2                                      # confirmed: seen at two stalls ...
+drawer = "the same direction, and at least half as large"      # ... and in the locked drawer
+looked = 2                                        # refuted: looked for at two stalls, and at best it brings less than those two umbrellas
+
+[[yardstick]]
+name = "as many as on any other day with this weather"
+kinds = "all"

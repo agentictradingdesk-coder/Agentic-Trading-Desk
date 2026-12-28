@@ -1,0 +1,105 @@
+{
+ "check": "can",
+ "made": "2026-12-24 09:07",
+ "rule": "069392972468",
+ "prices": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+ "tries": 0,
+ "marks": {},
+ "says": [
+  "What these prices can tell you, if you hold a trade for 5 days:",
+  "1   What happens exactly?                                            yes     price and volume are there",
+  "2   Why does it pay, and who is on the other side?                   no      no price file knows a reason. You give it, and the file can only speak against it",
+  "3   When does it work, and when not?                                 yes     80 names over 3.2 years, the market rose in 57 of 100 steps",
+  "4   Which ones?                                                      yes     80 names with volume",
+  "5   How much can you win, and how far does it go against you first?  yes     high and low show the best and the worst point of every step",
+  "6   When do you get in?                                              yes     the open after the event is there",
+  "7   When do you get out, winning or losing?                          yes     high and low show when a stop loss was touched",
+  "8   What does it cost?                                               partly  a price file has no costs in it. You bring the fee, and the gap between buyers and sellers is roughly 0.20 percent here (a guess from high and low)",
+  "9   How much in each trade, and how many at once?                    yes     the falls in between can be counted",
+  "10  Could it be luck?                                                yes     if it happens 100 separate times, an average of 1.2 percent for each trade can be told from luck (1.9 after wild steps)",
+  "11  Does it hold on prices nobody has seen?                          yes     the closed part has room for 72 separate times",
+  "12  When do you stop using it?                                       yes     the bad stretches of the past give the line",
+  "",
+  "The smallest average win of a trade that can be told from luck:",
+  "separate times it happens  after ordinary steps  after wild steps",
+  "25                                         2.36              3.73",
+  "50                                         1.67              2.63",
+  "100                                        1.18              1.86",
+  "200                                        0.83              1.32",
+  "If you hope for less than that, more names do not help much. More time does, or a shorter holding time."
+ ],
+ "result": {
+  "answers": {
+   "1": [
+    "yes",
+    "price and volume are there"
+   ],
+   "2": [
+    "no",
+    "no price file knows a reason. You give it, and the file can only speak against it"
+   ],
+   "3": [
+    "yes",
+    "80 names over 3.2 years, the market rose in 57 of 100 steps"
+   ],
+   "4": [
+    "yes",
+    "80 names with volume"
+   ],
+   "5": [
+    "yes",
+    "high and low show the best and the worst point of every step"
+   ],
+   "6": [
+    "yes",
+    "the open after the event is there"
+   ],
+   "7": [
+    "yes",
+    "high and low show when a stop loss was touched"
+   ],
+   "8": [
+    "partly",
+    "a price file has no costs in it. You bring the fee, and the gap between buyers and sellers is roughly 0.20 percent here (a guess from high and low)"
+   ],
+   "9": [
+    "yes",
+    "the falls in between can be counted"
+   ],
+   "10": [
+    "yes",
+    "if it happens 100 separate times, an average of 1.2 percent for each trade can be told from luck (1.9 after wild steps)"
+   ],
+   "11": [
+    "yes",
+    "the closed part has room for 72 separate times"
+   ],
+   "12": [
+    "yes",
+    "the bad stretches of the past give the line"
+   ]
+  },
+  "sizes": [
+   [
+    25,
+    2.358987,
+    3.726449
+   ],
+   [
+    50,
+    1.668056,
+    2.634998
+   ],
+   [
+    100,
+    1.179494,
+    1.863225
+   ],
+   [
+    200,
+    0.834028,
+    1.317499
+   ]
+  ]
+ }
+}

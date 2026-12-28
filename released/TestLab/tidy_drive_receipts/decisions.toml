@@ -1,0 +1,76 @@
+# Meaning decisions of tidy_drive_receipts (B5), Builder 5, 2026-12-19, each from a line of ASK.md or ruling 1. Not a real-days tool.
+
+[[decision]]
+what = "How a purge receipt is made small"
+value = "both: the hold_file column goes (one # hold line per drive instead) and the file is gzip, compressed as it is written"
+source = '''ask: | 1. Shorter lines, gzip, or both | both: hold_file goes, and the file is compressed as it is written.'''
+
+[[decision]]
+what = "Which things get a line in the purge receipt"
+value = "every one: each delete, put back, failure and folder made writable; never one line per folder of files"
+source = '''ask: - It drops no line: every delete, put back, failure and folder made writable keeps its own line.'''
+
+[[decision]]
+what = "What counts as purged"
+value = "PURGE_STAMP.tsv.gz or the plain PURGE_STAMP.tsv; one function answers it for free_stamp, cmd_restore and cmd_purge"
+source = '''ask: 1. One function gives the purge receipt of a stamp: the .tsv.gz, or the plain .tsv of older holds, or none. free_stamp, cmd_restore and cmd_purge all ask it; no other place builds that name.'''
+
+[[decision]]
+what = "How many rows a killed purge may lose"
+value = "at most the last 1,000: the stream is flushed so that it can be read at every 1,000th row"
+source = '''ask: 3. A purge killed half-way leaves a receipt that lacks at most the last 1,000 lines of what was done.'''
+
+[[decision]]
+what = "What the .part file of a killed purge means"
+value = "not purged: it is renamed to PURGE_STAMP_KILLED_NOW.tsv.gz before the next purge of that hold opens its own, and the rest of the hold is purged"
+source = '''ask: 4. A .part that an earlier killed purge left is renamed to PURGE_(stamp)_KILLED_(now).tsv.gz before the new one is opened. It never counts as "purged", so the rest of the hold is purged as today.'''
+
+[[decision]]
+what = "When a purge receipt is whole"
+value = "when the number of rows read back equals the number written; if not, the .part stays, the run says so and ends with 1"
+source = '''ask: 3. At the end, in the finally block as today, the stream is closed, the file is read back once (number of rows equal to the number written) and renamed to its final name. If the read back fails, the .part stays, the run says so and ends with 1.'''
+
+[[decision]]
+what = "pack-receipts: a stamp that has both forms"
+value = "equal content: the plain file is removed; other content: REFUSED, both files stay"
+source = '''ask: A stamp that has both forms: equal content = remove the plain one; other content = REFUSED.'''
+
+[[decision]]
+what = "pack-receipts: after a refused stamp"
+value = "it goes on with the other stamps and ends with exit code 1"
+source = "ruling: testlab/rulings/tidy_drive_receipts_1.md"
+
+[[decision]]
+what = "pack-receipts: old files"
+value = "packed without loss: same bytes, old columns, the plain file removed only after the sha256 of the unpacked file is equal"
+source = '''ask: 7. pack-receipts: for each plain PURGE file, the same bytes go through gzip into a .part; that is unpacked and its sha256 compared with the plain file's; then the rename, and only then the plain file is removed. Columns of old files are not changed.'''
+
+[[decision]]
+what = "Which rows of a killed hold count as held"
+value = "the HOLD receipt with HOLDLOG_STAMP.tsv laid over it; and a row still PLANNED with no log line counts as HELD when its hold_path is there and its path is not (killed between the move and the log line), so that restore brings back every moved file"
+source = '''ask: A hold killed half-way: restore brings back every moved file.'''
+
+[[decision]]
+what = "How often the HOLD receipt is written whole"
+value = "twice: with all rows PLANNED before anything moves, and once more at the end; in between one HOLDLOG line per path"
+source = '''ask: 8. hold: the HOLD receipt is written whole once with all rows PLANNED, before anything moves (card R5), and once more at the end. In between each move adds one line to HOLDLOG_(stamp).tsv.'''
+
+[[decision]]
+what = "How the stream is flushed"
+value = "a sync flush at every 1,000th row: it makes all rows so far readable and keeps the compression state"
+source = '''ask: The compressed stream is flushed so that it can be read (a full or sync flush) at every 1,000th row.'''
+
+[[decision]]
+what = "Where the old hold_file column is found again"
+value = "the hold folder of the # line whose drive holds original (the longest drive root that fits, as drive_hold_root chooses), followed by original"
+source = '''ask: The old hold_file column is never stored, it follows from the # line and original.'''
+
+[[decision]]
+what = "pack-receipts --dry"
+value = "prints the list of plain PURGE files with their bytes and whether a .tsv.gz stands beside them; compares and changes nothing"
+source = '''ask: It prints files, bytes before and bytes after. --dry prints the list only.'''
+
+[[decision]]
+what = "Name of the hold log"
+value = "HOLDLOG_STAMP.tsv, never a name that starts with HOLD_"
+source = '''ask: | 4. Name of the hold log | HOLDLOG_, never HOLD_..._LOG: cmd_purge takes every HOLD_ name ending in .tsv as a stamp and would stop on it | read in cmd_purge, 13 Dec |'''

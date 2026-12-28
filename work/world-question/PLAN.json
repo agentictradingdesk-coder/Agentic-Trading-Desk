@@ -1,0 +1,16 @@
+{
+ "versions": [
+  {
+   "sha256": "112cd8c692b3582a838a009771e85228c368a879f9e56c222fe1838e5380c1ee",
+   "time": "2026-12-02T18:28:21Z",
+   "tries": 3,
+   "results_seen": 0
+  },
+  {
+   "sha256": "c66d00912491c57f37a75207c78cdc4c8719b665d16d9b1073c4e1dceb41fdc6",
+   "time": "2026-12-02T18:29:52Z",
+   "tries": 4,
+   "results_seen": 3
+  }
+ ]
+}

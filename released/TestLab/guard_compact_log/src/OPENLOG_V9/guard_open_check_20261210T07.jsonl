@@ -1,0 +1,63 @@
+{"k":"h","t":"2026-12-10T07:03:27Z","p":13848,"r":"gct332e1300n27","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:03:27Z","p":13848,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:03:27Z","p":13848,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:03:27Z","p":13881,"r":"gct332e1300n28","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:03:27Z","p":13881,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:03:27Z","p":13881,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:04:50Z","p":18838,"r":"gct416d94fdn24","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:04:50Z","p":18838,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:04:50Z","p":18838,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:09:51Z","p":36196,"r":"gcte8573375n24","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:09:51Z","p":36196,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:09:51Z","p":36196,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:10:17Z","p":37579,"r":"gct18fc3968n5","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:10:17Z","p":37579,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:10:17Z","p":37579,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:12:04Z","p":42478,"r":"gct3e8d03acn5","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:12:04Z","p":42478,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:12:05Z","p":42478,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:13:02Z","p":45939,"r":"gct2ebc0103n27","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:13:02Z","p":45939,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:13:03Z","p":45939,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:13:04Z","p":46006,"r":"gct2ebc0103n28","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:13:04Z","p":46006,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:13:04Z","p":46006,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:20:01Z","p":71495,"r":"gct3fd508e5n24","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:20:01Z","p":71495,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:20:01Z","p":71495,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:20:24Z","p":72851,"r":"gcte3df1943n5","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:20:24Z","p":72851,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:20:24Z","p":72851,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:20:34Z","p":73529,"r":"gct374296e8n27","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:20:34Z","p":73529,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:20:34Z","p":73529,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:20:34Z","p":73546,"r":"gct374296e8n28","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:20:34Z","p":73546,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:20:34Z","p":73546,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:24:15Z","p":87496,"r":"gct66c5b669n24","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:24:15Z","p":87496,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:24:15Z","p":87496,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:24:38Z","p":88784,"r":"gct74ed197an5","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:24:38Z","p":88784,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:24:38Z","p":88784,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:24:48Z","p":89635,"r":"gct03beb417n27","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:24:48Z","p":89635,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:24:48Z","p":89635,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:24:49Z","p":89721,"r":"gct03beb417n28","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:24:49Z","p":89721,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:24:49Z","p":89721,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:28:18Z","p":3148,"r":"gct0f08b8a8n24","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:28:18Z","p":3148,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:28:18Z","p":3148,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:29:55Z","p":8553,"r":"gct864f596an5","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:29:55Z","p":8553,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:29:56Z","p":8553,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:30:04Z","p":9016,"r":"gct74d7c2bcn27","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"o","t":"2026-12-10T07:30:04Z","p":9016,"s":"TABLE","c":"BTC","d":"2025-10-21","v":"guard"}
+{"k":"f","t":"2026-12-10T07:30:04Z","p":9016,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:30:04Z","p":9025,"r":"gct74d7c2bcn28","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:30:04Z","p":9025,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:30:04Z","p":9025,"n":1,"files":1,"cd":1}
+{"k":"h","t":"2026-12-10T07:31:40Z","p":15259,"r":"gct58639243n24","g":"guard_v9g","prog":"guard_open_check.py","sha":"60be69be144e2344"}
+{"k":"x","t":"2026-12-10T07:31:40Z","p":15259,"s":"","c":"BTC","d":"not allowed","v":"guard","why":"refused by guard_v8: NotAllowedDay"}
+{"k":"f","t":"2026-12-10T07:31:40Z","p":15259,"n":1,"files":1,"cd":1}

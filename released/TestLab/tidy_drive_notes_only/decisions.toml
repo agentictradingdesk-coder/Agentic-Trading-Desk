@@ -1,0 +1,51 @@
+# Meaning decisions of tidy_drive_notes_only (B5), each from the design's "Meanings decided" table in ASK.md.
+
+[[decision]]
+what = "What a note is for keep = notes"
+value = "A file whose name ends in NOTE_EXT (case-insensitive) and is under keep_small_mb, and every link (file or folder). A note of keep_small_mb or more is deleted, as today."
+source = "ask: | 1. What a \"note\" is for keep = notes | A file whose name ends in NOTE_EXT (l.48, case-insensitive) and is under keep_small_mb; and every link (file or folder). A note of keep_small_mb or more is deleted, as today |"
+
+[[decision]]
+what = "A code file inside the path itself"
+value = "Not a reader."
+source = "ask: | 2. A code file inside the path itself | Not a reader |"
+
+[[decision]]
+what = "Names the path or its last two names"
+value = "R4's regex (tidy_drive.py l.215-216): full path or last two names, never a longer name."
+source = "ask: | 3. \"Names the path or its last two names\" | R4's regex l.215-216: full path or last two names, never a longer name |"
+
+[[decision]]
+what = "A code file that cannot be opened"
+value = "Skipped and counted on the search line, not UNKNOWN."
+source = "ask: | 4. A code file that cannot be opened | Skipped and counted on the search line; not UNKNOWN |"
+
+[[decision]]
+what = "Defaults when settings are missing"
+value = "code_roots missing or empty: every keep = notes path UNKNOWN (refused). code_ext, code_skip and code_search_seconds (90) have defaults in the code."
+source = "ask: | 5. Defaults when settings are missing | code_roots none → UNKNOWN (refuse); code_ext, code_skip, code_search_seconds have defaults in the code |"
+
+[[decision]]
+what = "An ask with readers"
+value = "The row is written with its readers shown, and the ask exits 1."
+source = "ask: | 6. An ask with readers | Written, exit 1, readers shown |"
+
+[[decision]]
+what = "The PURGE status of a small data file"
+value = "Plain DELETED, so R14's counts and Example 1's 1 deleted hold."
+source = "ask: | 7. The PURGE status of a small data file | Plain DELETED, so R14's counts and Example 1's \"1 deleted\" hold |"
+
+[[decision]]
+what = "Old yes rows and old receipts"
+value = "No keep means keep empty, today's put-back. The 9 Dec PURGE (36 GB put back) and the MODEL1 caches need a new ask and a new yes."
+source = "ask: | 8. Old yes rows and old receipts | No keep = empty = today's put-back. The 9 Dec PURGE (36 GB put back) and the MODEL1 caches need a new ask and a new yes |"
+
+[[decision]]
+what = "Allowed keep values"
+value = "After strip and lower, empty or notes; anything else is refused at hold with REFUSED PATH: keep = V is not empty or notes (exit 1)."
+source = "ask: 2. Yes rows. yes_rows and cmd_hold read keep apart: the column if the file has it, else empty (E1). Value after strip and lower:"
+
+[[decision]]
+what = "Reader search time limit"
+value = "code_search_seconds, default 90; past it every path not yet given a reader is UNKNOWN and refused."
+source = "ask: - time: past code_search_seconds (default 90) the search stops and every path not yet given a reader is UNKNOWN"

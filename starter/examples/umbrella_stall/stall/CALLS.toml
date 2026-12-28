@@ -1,0 +1,23 @@
+# The calls at the umbrella stall: what is asked every evening, what counts, and which program looks it up. The page is the owner's.
+play = true                     # the days of this example are made up, so its program may say what time it is. A real page has no such line
+
+[[question]]
+name = "rain"
+asks = "Will it rain at the stall on {day}: 0.2 mm or more between 08:00 and 18:00 UTC?"
+if_equal = "exactly 0.2 mm is a yes"
+look_up = ["{python}", "stall/look.py", "rain", "{day}"]
+from = "2027-03-01"
+say_before = "20:00 the day before"
+known_at = "18:10"
+earlier = "stall/rain_before.csv"
+
+[[question]]
+name = "umbrellas"
+asks = "How many umbrellas does the stall sell on {day}?"
+kind = "size"
+sure = 80
+look_up = ["{python}", "stall/look.py", "sold", "{day}"]
+from = "2027-03-01"
+say_before = "20:00 the day before"
+known_at = "18:30"
+earlier = "stall/sold_before.csv"

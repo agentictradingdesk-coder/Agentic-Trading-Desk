@@ -1,0 +1,266 @@
+table	field	unit	meaning
+anchor/cases	case_id	ID	Evaluator-owned unique identifier for the case or event.
+anchor/cases	coin	symbol	Instrument, or ALL in a pooled summary.
+anchor/cases	month	UTC calendar	Decision or event cohort in UTC.
+anchor/cases	decision_ts	UTC second	Time the model decision is made.
+anchor/cases	anchor_t	UTC second	Origin of the qualifying-offer window.
+anchor/cases	known_ts	UTC second	When the evaluator can use the outcome.
+anchor/cases	h	minutes	Forecast horizon.
+anchor/cases	cls	class	1 qualifying offer, -1 grey, 0 nothing.
+anchor/cases	first_hit	minutes after origin	First qualifying full-bar crossing. Missing for a non-offer.
+anchor/cases	visible	minutes after origin	First stable one-third departure toward the subsequently confirmed side.
+anchor/cases	predictable	flag	Independent reference warning at origin. Missing means attribution unknown.
+anchor/cases	warn_at	minutes after origin	First eligible reference warning before the original deadline.
+anchor/cases	history_end	UTC second	End of admitted benchmark or fitted-model history, strictly before the forecast month.
+anchor/cases	deadline_left	flag	At the recheck, an offer-sized move remained to the fresh or original deadline, respectively.
+anchor/cases	fresh_left	flag	At the recheck, an offer-sized move remained to the fresh or original deadline, respectively.
+anchor/cases	path_complete	flag	Evaluator could observe the full required price path.
+anchor/pred	case_id	ID	Evaluator-owned unique identifier for the case or event.
+anchor/pred	asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+anchor/pred	p	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+onset/cases	event_id	ID	Evaluator-owned unique identifier for the case or event.
+onset/cases	coin	symbol	Instrument, or ALL in a pooled summary.
+onset/cases	event_t	UTC second	Origin of the qualifying-offer window.
+onset/cases	event_asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/cases	known_ts	UTC second	When the evaluator can use the outcome.
+onset/cases	need_bp	basis points	Evaluator-owned cost requirement at the origin, before applying the margin and horizon multiplier.
+onset/cases	anchor_p	probability	Frozen 60-minute offer probability at the event origin.
+onset/cases	anchor_asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/tape	event_id	ID	Evaluator-owned unique identifier for the case or event.
+onset/tape	minute	minutes after origin	Observed update index. The tape includes 0 through 60.
+onset/tape	observed_ts	UTC second	Time of the tape close.
+onset/tape	asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/tape	mid	price	Positive observed midpoint at this tape close.
+onset/pred	event_id	ID	Evaluator-owned unique identifier for the case or event.
+onset/pred	minute	minutes after origin	Observed update index. The tape includes 0 through 60.
+onset/pred	decision_ts	UTC second	Time the model decision is made.
+onset/pred	asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/pred	feature_asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/pred	fit_end_ts	UTC second	End of admitted benchmark or fitted-model history, strictly before the forecast month.
+onset/pred	p1	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+onset/pred	p3	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+onset/pred	p5	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+onset/pred	p10	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+anchor/DECISIONS.parquet	case_id	ID	Evaluator-owned unique identifier for the case or event.
+anchor/DECISIONS.parquet	coin	symbol	Instrument, or ALL in a pooled summary.
+anchor/DECISIONS.parquet	month	UTC calendar	Decision or event cohort in UTC.
+anchor/DECISIONS.parquet	decision_ts	UTC second	Time the model decision is made.
+anchor/DECISIONS.parquet	anchor_t	UTC second	Origin of the qualifying-offer window.
+anchor/DECISIONS.parquet	known_ts	UTC second	When the evaluator can use the outcome.
+anchor/DECISIONS.parquet	h	minutes	Forecast horizon.
+anchor/DECISIONS.parquet	cls	class	1 qualifying offer, -1 grey, 0 nothing.
+anchor/DECISIONS.parquet	first_hit	minutes after origin	First qualifying full-bar crossing. Missing for a non-offer.
+anchor/DECISIONS.parquet	visible	minutes after origin	First stable one-third departure toward the subsequently confirmed side.
+anchor/DECISIONS.parquet	predictable	flag	Independent reference warning at origin. Missing means attribution unknown.
+anchor/DECISIONS.parquet	warn_at	minutes after origin	First eligible reference warning before the original deadline.
+anchor/DECISIONS.parquet	history_end	UTC second	End of admitted benchmark or fitted-model history, strictly before the forecast month.
+anchor/DECISIONS.parquet	deadline_left	flag	At the recheck, an offer-sized move remained to the fresh or original deadline, respectively.
+anchor/DECISIONS.parquet	fresh_left	flag	At the recheck, an offer-sized move remained to the fresh or original deadline, respectively.
+anchor/DECISIONS.parquet	path_complete	flag	Evaluator could observe the full required price path.
+anchor/DECISIONS.parquet	asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+anchor/DECISIONS.parquet	p	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+anchor/DECISIONS.parquet	day	UTC calendar	Decision or event cohort in UTC.
+anchor/DECISIONS.parquet	skip	share	Allocated skip share. Band averages 30-50% capacities. Forward uses a prior-month threshold.
+anchor/DECISIONS.parquet	band_skip	share	Allocated skip share. Band averages 30-50% capacities. Forward uses a prior-month threshold.
+anchor/DECISIONS.parquet	forward_skip	share	Allocated skip share. Band averages 30-50% capacities. Forward uses a prior-month threshold.
+anchor/DECISIONS.parquet	forward_band	share	Allocated skip share. Band averages 30-50% capacities. Forward uses a prior-month threshold.
+anchor/DECISIONS.parquet	calibrated_p	probability	Probability calibrated using outcomes already mature before this month.
+anchor/DECISIONS.parquet	real	flag or count	Qualifying offer flag in decisions, number of qualifying windows in summary.
+anchor/DECISIONS.parquet	deferred	flag or count	Real offer eligible for late-move attribution under the independent reference.
+anchor/DECISIONS.parquet	open	flag	Open at halfway, or open with a qualifying reference warning by halfway.
+anchor/DECISIONS.parquet	recheck	flag	Open at halfway, or open with a qualifying reference warning by halfway.
+anchor/SCORES.tsv	month	UTC calendar	Decision or event cohort in UTC.
+anchor/SCORES.tsv	coin	symbol	Instrument, or ALL in a pooled summary.
+anchor/SCORES.tsv	cut	policy	Anchor summary cut mode, or numerical onset alert threshold in its event ledger.
+anchor/SCORES.tsv	hits_1_5	offers	Qualifying windows first crossing in minutes 1 through 5.
+anchor/SCORES.tsv	missed_1_5	allocated offers	Skipped qualifying windows first crossing in minutes 1 through 5.
+anchor/SCORES.tsv	hits_6_15	offers	Qualifying windows first crossing in minutes 6 through 15.
+anchor/SCORES.tsv	missed_6_15	allocated offers	Skipped qualifying windows first crossing in minutes 6 through 15.
+anchor/SCORES.tsv	hits_16_30	offers	Qualifying windows first crossing in minutes 16 through 30.
+anchor/SCORES.tsv	missed_16_30	allocated offers	Skipped qualifying windows first crossing in minutes 16 through 30.
+anchor/SCORES.tsv	hits_31_45	offers	Qualifying windows first crossing in minutes 31 through 45.
+anchor/SCORES.tsv	missed_31_45	allocated offers	Skipped qualifying windows first crossing in minutes 31 through 45.
+anchor/SCORES.tsv	hits_46_60	offers	Qualifying windows first crossing in minutes 46 through 60.
+anchor/SCORES.tsv	missed_46_60	allocated offers	Skipped qualifying windows first crossing in minutes 46 through 60.
+anchor/SCORES.tsv	calibrated_windows	windows	Windows with available historical calibration.
+anchor/SCORES.tsv	calibrated_brier	squared probability	Mean squared probability error for raw anchor, historical calibration or the next k minutes.
+anchor/SCORES.tsv	calibrated_logloss	nats	Mean negative log probability of observed result at the stated forecast horizon.
+anchor/SCORES.tsv	cal_skipped	windows	Allocated skips with a calibrated probability.
+anchor/SCORES.tsv	cal_skip_expected	offers	Sum of calibrated chances or observed qualifying outcomes on calibration-supported skips.
+anchor/SCORES.tsv	cal_skip_actual	offers	Sum of calibrated chances or observed qualifying outcomes on calibration-supported skips.
+anchor/SCORES.tsv	unknown_attribution	windows	Qualifying windows with missing retrospective attribution evidence.
+anchor/SCORES.tsv	stable_after_half	windows	Qualifying windows with stable departure after halfway or an origin reference warning, respectively.
+anchor/SCORES.tsv	prior_signal_real	windows	Qualifying windows with stable departure after halfway or an origin reference warning, respectively.
+anchor/SCORES.tsv	nonreal_reference_available	windows	Non-offers with known origin benchmark result or with a positive result.
+anchor/SCORES.tsv	nonreal_reference_alert	windows	Non-offers with known origin benchmark result or with a positive result.
+anchor/SCORES.tsv	n	windows	Number of evaluated windows, grey windows, nothing windows, or both non-offer classes.
+anchor/SCORES.tsv	real	flag or count	Qualifying offer flag in decisions, number of qualifying windows in summary.
+anchor/SCORES.tsv	grey	windows	Number of evaluated windows, grey windows, nothing windows, or both non-offer classes.
+anchor/SCORES.tsv	nothing	windows	Number of evaluated windows, grey windows, nothing windows, or both non-offer classes.
+anchor/SCORES.tsv	skipped	allocated windows	Skip and attention totals, with false attention restricted to non-offers.
+anchor/SCORES.tsv	attended	allocated windows	Skip and attention totals, with false attention restricted to non-offers.
+anchor/SCORES.tsv	skip_share	fraction	Skipped windows divided by evaluated windows.
+anchor/SCORES.tsv	missed	allocated offers	Skipped qualifying offers over all offers, accountable offers, or deferred offers.
+anchor/SCORES.tsv	money	fraction	All-miss loss, qualifying offers skipped divided by all qualifying offers.
+anchor/SCORES.tsv	accountable	offers	Non-deferred qualifying offers, or deferred offers with no matched non-offer controls.
+anchor/SCORES.tsv	accountable_misses	allocated offers	Skipped qualifying offers over all offers, accountable offers, or deferred offers.
+anchor/SCORES.tsv	accountable_loss	fraction	Skipped share of accountable offers.
+anchor/SCORES.tsv	deferred	flag or count	Real offer eligible for late-move attribution under the independent reference.
+anchor/SCORES.tsv	deferred_misses	allocated offers	Skipped qualifying offers over all offers, accountable offers, or deferred offers.
+anchor/SCORES.tsv	matched_allowance	allocated offers	Sum of the deferred count times the non-offer skip rate in each coin-month.
+anchor/SCORES.tsv	no_control	offers	Non-deferred qualifying offers, or deferred offers with no matched non-offer controls.
+anchor/SCORES.tsv	suppression_excess	fraction	Positive excess deferred skips above the matched allowance divided by deferred offers.
+anchor/SCORES.tsv	fair	fraction	Larger of accountable loss and excess deferred skipping. Missing when accountability has no denominator.
+anchor/SCORES.tsv	hit_only_loss	fraction	Share of real offers first crossing by halfway that were skipped.
+anchor/SCORES.tsv	band	fraction	Mean skip allocation over budgets 30-50% on real offers.
+anchor/SCORES.tsv	brier	squared probability	Mean squared probability error for raw anchor, historical calibration or the next k minutes.
+anchor/SCORES.tsv	prior_forecast_mean	fraction	Mean issued probability or observed offer rate.
+anchor/SCORES.tsv	observed_rate	fraction	Mean issued probability or observed offer rate.
+anchor/SCORES.tsv	false_attention	allocated windows	Skip and attention totals, with false attention restricted to non-offers.
+anchor/SCORES.tsv	warning_nonreal	windows	Non-offers with a warning, or real offers with a warning before the first hit.
+anchor/SCORES.tsv	nonreal	windows	Number of evaluated windows, grey windows, nothing windows, or both non-offer classes.
+anchor/SCORES.tsv	warning_false_rate	fraction	Non-offer warnings divided by non-offers.
+anchor/SCORES.tsv	warning_before_hit	windows	Non-offers with a warning, or real offers with a warning before the first hit.
+anchor/SCORES.tsv	lead_median	minutes	Median time from a reference warning to the real offer hit.
+anchor/SCORES.tsv	open_skipped	allocated windows	Skipped windows still open at halfway, skipped later real offers, or reference-triggered rechecks.
+anchor/SCORES.tsv	later_original_misses	allocated windows	Skipped windows still open at halfway, skipped later real offers, or reference-triggered rechecks.
+anchor/SCORES.tsv	extra_attention	allocated windows	Skipped windows still open at halfway, skipped later real offers, or reference-triggered rechecks.
+anchor/SCORES.tsv	recheck_false_original	allocated windows	Rechecked skips that were non-offers or later original offers.
+anchor/SCORES.tsv	recheck_original_hit	allocated windows	Rechecked skips that were non-offers or later original offers.
+anchor/SCORES.tsv	original_still_large	allocated offers	Later skipped offers with an original-deadline move left, or the rechecked subset thereof.
+anchor/SCORES.tsv	strict_recovered	allocated offers	Later skipped offers with an original-deadline move left, or the rechecked subset thereof.
+anchor/SCORES.tsv	deferred_missed_still_large	allocated offers	Deferred skipped offers with original-deadline opportunity left, or the rechecked subset.
+anchor/SCORES.tsv	deferred_recovered	allocated offers	Deferred skipped offers with original-deadline opportunity left, or the rechecked subset.
+anchor/SCORES.tsv	fresh_positive	allocated windows	Rechecked skips with a fresh offer, or fresh positives without an established original-deadline recovery.
+anchor/SCORES.tsv	fresh_only_or_extension	allocated windows	Rechecked skips with a fresh offer, or fresh positives without an established original-deadline recovery.
+anchor/SCORES.tsv	recheck_fresh_missing	allocated windows	Rechecked windows missing a fresh label, or open skips missing an original-deadline label.
+anchor/SCORES.tsv	deadline_missing	allocated windows	Rechecked windows missing a fresh label, or open skips missing an original-deadline label.
+anchor/SCORES.tsv	net_original_misses	allocated offers	Original misses minus rechecks with an original-deadline move remaining.
+onset/EVENTS.parquet	event_id	ID	Evaluator-owned unique identifier for the case or event.
+onset/EVENTS.parquet	month	UTC calendar	Decision or event cohort in UTC.
+onset/EVENTS.parquet	coin	symbol	Instrument, or ALL in a pooled summary.
+onset/EVENTS.parquet	day	UTC calendar	Decision or event cohort in UTC.
+onset/EVENTS.parquet	start	minutes after origin	First close after the last quiet close preceding the first full-bar hit.
+onset/EVENTS.parquet	hit	minutes after origin	First qualifying full-bar crossing. Missing for a non-offer.
+onset/EVENTS.parquet	stable_third	minutes after origin	First stable one-third departure toward the subsequently confirmed side.
+onset/EVENTS.parquet	offered	event flags or counts	Qualifying and non-offer events under the stated support.
+onset/EVENTS.parquet	negative	event flags or counts	Qualifying and non-offer events under the stated support.
+onset/EVENTS.parquet	any_alert	event flags or counts	At least one alert per event, or number of repeated signals after the first.
+onset/EVENTS.parquet	repeat_signals	event flags or counts	At least one alert per event, or number of repeated signals after the first.
+onset/EVENTS.parquet	false_event	event flags or counts	Non-offer or qualifying events with any issued alert.
+onset/EVENTS.parquet	positive_alert	event flags or counts	Non-offer or qualifying events with any issued alert.
+onset/EVENTS.parquet	never_warned	event flags or counts	Qualifying events with no alert, or with no alert strictly before onset.
+onset/EVENTS.parquet	no_advance	event flags or counts	Qualifying events with no alert, or with no alert strictly before onset.
+onset/EVENTS.parquet	premature	event flags or counts	First alert earlier than k minutes before onset, or at/after onset.
+onset/EVENTS.parquet	at_or_after_start	event flags or counts	First alert earlier than k minutes before onset, or at/after onset.
+onset/EVENTS.parquet	valid	event flags or counts	First alert leads onset by 1..k or 3..k minutes, respectively.
+onset/EVENTS.parquet	useful	event flags or counts	First alert leads onset by 1..k or 3..k minutes, respectively.
+onset/EVENTS.parquet	unavoidable_short	event flags or counts	Qualifying starts before minute 3.
+onset/EVENTS.parquet	lead_credit	minutes	First-alert lead when useful, zero for an unsuccessful supported event.
+onset/EVENTS.parquet	sensitivity_useful	event flags or counts	Useful first alert when the stable-third clock is substituted for onset.
+onset/EVENTS.parquet	strict_first	minutes after origin	First threshold crossing under strict or inclusive treatment of tied scores.
+onset/EVENTS.parquet	inclusive_first	minutes after origin	First threshold crossing under strict or inclusive treatment of tied scores.
+onset/EVENTS.parquet	tie_weight	fraction	Fraction receiving inclusive treatment once per event history.
+onset/EVENTS.parquet	cut	policy	Anchor summary cut mode, or numerical onset alert threshold in its event ledger.
+onset/EVENTS.parquet	policy	method	Forecast or benchmark name, and the burden or historical threshold rule for its first alert.
+onset/EVENTS.parquet	mode	method	Forecast or benchmark name, and the burden or historical threshold rule for its first alert.
+onset/EVENTS.parquet	k	minutes	Forecast horizon.
+onset/EVENTS.parquet	calibration_negatives	events	Negative events available to choose the burden threshold.
+onset/EVENTS.parquet	target_false_rate	fraction	Requested false alerts per negative event.
+onset/MINUTES.parquet	event_id	ID	Evaluator-owned unique identifier for the case or event.
+onset/MINUTES.parquet	minute	minutes after origin	Observed update index. The tape includes 0 through 60.
+onset/MINUTES.parquet	observed_ts	UTC second	Time of the tape close.
+onset/MINUTES.parquet	progress	bar fraction	Absolute observed move from origin in units of the full qualifying bar.
+onset/MINUTES.parquet	coin	symbol	Instrument, or ALL in a pooled summary.
+onset/MINUTES.parquet	event_t	UTC second	Origin of the qualifying-offer window.
+onset/MINUTES.parquet	event_asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/MINUTES.parquet	known_ts	UTC second	When the evaluator can use the outcome.
+onset/MINUTES.parquet	need_bp	basis points	Evaluator-owned cost requirement at the origin, before applying the margin and horizon multiplier.
+onset/MINUTES.parquet	anchor_p	probability	Frozen 60-minute offer probability at the event origin.
+onset/MINUTES.parquet	anchor_asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/MINUTES.parquet	month	UTC calendar	Decision or event cohort in UTC.
+onset/MINUTES.parquet	day	UTC calendar	Decision or event cohort in UTC.
+onset/MINUTES.parquet	start	minutes after origin	First close after the last quiet close preceding the first full-bar hit.
+onset/MINUTES.parquet	hit	minutes after origin	First qualifying full-bar crossing. Missing for a non-offer.
+onset/MINUTES.parquet	stable_third	minutes after origin	First stable one-third departure toward the subsequently confirmed side.
+onset/MINUTES.parquet	decision_ts	UTC second	Time the model decision is made.
+onset/MINUTES.parquet	asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/MINUTES.parquet	feature_asof_ts	UTC second	Availability of the named prediction, feature, origin probability or event facts.
+onset/MINUTES.parquet	fit_end_ts	UTC second	End of admitted benchmark or fitted-model history, strictly before the forecast month.
+onset/MINUTES.parquet	p1	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+onset/MINUTES.parquet	p3	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+onset/MINUTES.parquet	p5	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+onset/MINUTES.parquet	p10	probability	Issued chance. Anchor p covers h. Onset pK covers a start in the next K minutes clipped to the original deadline.
+onset/MINUTES.parquet	at_risk	flag	Before retrospective onset, or currently at least one-third of the bar from origin, respectively.
+onset/MINUTES.parquet	y1	flag	Onset in the next 1 minutes within the original deadline.
+onset/MINUTES.parquet	y3	flag	Onset in the next 3 minutes within the original deadline.
+onset/MINUTES.parquet	y5	flag	Onset in the next 5 minutes within the original deadline.
+onset/MINUTES.parquet	y10	flag	Onset in the next 10 minutes within the original deadline.
+onset/MINUTES.parquet	third	flag	Before retrospective onset, or currently at least one-third of the bar from origin, respectively.
+onset/MINUTES.parquet	anchor1	probability	Fixed-hazard translation of the origin chance to the next 1 minutes.
+onset/MINUTES.parquet	price1	probability	Prior-matured-history benchmark at this price state and age for the next 1 minutes.
+onset/MINUTES.parquet	anchor3	probability	Fixed-hazard translation of the origin chance to the next 3 minutes.
+onset/MINUTES.parquet	price3	probability	Prior-matured-history benchmark at this price state and age for the next 3 minutes.
+onset/MINUTES.parquet	anchor5	probability	Fixed-hazard translation of the origin chance to the next 5 minutes.
+onset/MINUTES.parquet	price5	probability	Prior-matured-history benchmark at this price state and age for the next 5 minutes.
+onset/MINUTES.parquet	anchor10	probability	Fixed-hazard translation of the origin chance to the next 10 minutes.
+onset/MINUTES.parquet	price10	probability	Prior-matured-history benchmark at this price state and age for the next 10 minutes.
+onset/PAIRED_PROBABILITY.tsv	month	UTC calendar	Decision or event cohort in UTC.
+onset/PAIRED_PROBABILITY.tsv	coin	symbol	Instrument, or ALL in a pooled summary.
+onset/PAIRED_PROBABILITY.tsv	k	minutes	Forecast horizon.
+onset/PAIRED_PROBABILITY.tsv	policy	method	Forecast or benchmark name, and the burden or historical threshold rule for its first alert.
+onset/PAIRED_PROBABILITY.tsv	open_minutes	minutes	At-risk decision minutes on the roster or with an available forecast.
+onset/PAIRED_PROBABILITY.tsv	scored_minutes	minutes	At-risk decision minutes on the roster or with an available forecast.
+onset/PAIRED_PROBABILITY.tsv	complete_events	events	Events with predictions on all of their at-risk minutes.
+onset/PAIRED_PROBABILITY.tsv	onsets_next_min	outcomes	Observed count or summed probability for a start in the next minute or within k minutes.
+onset/PAIRED_PROBABILITY.tsv	expected_next_min	outcomes	Observed count or summed probability for a start in the next minute or within k minutes.
+onset/PAIRED_PROBABILITY.tsv	future_k_positives	outcomes	Observed count or summed probability for a start in the next minute or within k minutes.
+onset/PAIRED_PROBABILITY.tsv	expected_k	outcomes	Observed count or summed probability for a start in the next minute or within k minutes.
+onset/PAIRED_PROBABILITY.tsv	brier_k	squared probability	Mean squared probability error for raw anchor, historical calibration or the next k minutes.
+onset/PAIRED_PROBABILITY.tsv	logloss_k	nats	Mean negative log probability of observed result at the stated forecast horizon.
+onset/PAIRED_PROBABILITY.tsv	hazard_logloss	nats	Mean negative log probability of observed result at the stated forecast horizon.
+onset/PAIRED_PROBABILITY.tsv	survival_nll_per_event	nats per event	Sum of one-minute hazard log losses on complete histories divided by complete events.
+onset/PROBABILITY.tsv	month	UTC calendar	Decision or event cohort in UTC.
+onset/PROBABILITY.tsv	coin	symbol	Instrument, or ALL in a pooled summary.
+onset/PROBABILITY.tsv	k	minutes	Forecast horizon.
+onset/PROBABILITY.tsv	policy	method	Forecast or benchmark name, and the burden or historical threshold rule for its first alert.
+onset/PROBABILITY.tsv	open_minutes	minutes	At-risk decision minutes on the roster or with an available forecast.
+onset/PROBABILITY.tsv	scored_minutes	minutes	At-risk decision minutes on the roster or with an available forecast.
+onset/PROBABILITY.tsv	complete_events	events	Events with predictions on all of their at-risk minutes.
+onset/PROBABILITY.tsv	onsets_next_min	outcomes	Observed count or summed probability for a start in the next minute or within k minutes.
+onset/PROBABILITY.tsv	expected_next_min	outcomes	Observed count or summed probability for a start in the next minute or within k minutes.
+onset/PROBABILITY.tsv	future_k_positives	outcomes	Observed count or summed probability for a start in the next minute or within k minutes.
+onset/PROBABILITY.tsv	expected_k	outcomes	Observed count or summed probability for a start in the next minute or within k minutes.
+onset/PROBABILITY.tsv	brier_k	squared probability	Mean squared probability error for raw anchor, historical calibration or the next k minutes.
+onset/PROBABILITY.tsv	logloss_k	nats	Mean negative log probability of observed result at the stated forecast horizon.
+onset/PROBABILITY.tsv	hazard_logloss	nats	Mean negative log probability of observed result at the stated forecast horizon.
+onset/PROBABILITY.tsv	survival_nll_per_event	nats per event	Sum of one-minute hazard log losses on complete histories divided by complete events.
+onset/SCORES.tsv	month	UTC calendar	Decision or event cohort in UTC.
+onset/SCORES.tsv	coin	symbol	Instrument, or ALL in a pooled summary.
+onset/SCORES.tsv	k	minutes	Forecast horizon.
+onset/SCORES.tsv	policy	method	Forecast or benchmark name, and the burden or historical threshold rule for its first alert.
+onset/SCORES.tsv	mode	method	Forecast or benchmark name, and the burden or historical threshold rule for its first alert.
+onset/SCORES.tsv	events	events	Roster size, events with defined policy, and qualifying starts on the full roster.
+onset/SCORES.tsv	supported_events	events	Roster size, events with defined policy, and qualifying starts on the full roster.
+onset/SCORES.tsv	total_starts	events	Roster size, events with defined policy, and qualifying starts on the full roster.
+onset/SCORES.tsv	requested_false_events	events	Target false-event count on the supported negative events.
+onset/SCORES.tsv	offered	event flags or counts	Qualifying and non-offer events under the stated support.
+onset/SCORES.tsv	negative	event flags or counts	Qualifying and non-offer events under the stated support.
+onset/SCORES.tsv	any_alert	event flags or counts	At least one alert per event, or number of repeated signals after the first.
+onset/SCORES.tsv	repeat_signals	event flags or counts	At least one alert per event, or number of repeated signals after the first.
+onset/SCORES.tsv	false_event	event flags or counts	Non-offer or qualifying events with any issued alert.
+onset/SCORES.tsv	never_warned	event flags or counts	Qualifying events with no alert, or with no alert strictly before onset.
+onset/SCORES.tsv	no_advance	event flags or counts	Qualifying events with no alert, or with no alert strictly before onset.
+onset/SCORES.tsv	premature	event flags or counts	First alert earlier than k minutes before onset, or at/after onset.
+onset/SCORES.tsv	at_or_after_start	event flags or counts	First alert earlier than k minutes before onset, or at/after onset.
+onset/SCORES.tsv	valid	event flags or counts	First alert leads onset by 1..k or 3..k minutes, respectively.
+onset/SCORES.tsv	useful	event flags or counts	First alert leads onset by 1..k or 3..k minutes, respectively.
+onset/SCORES.tsv	unavoidable_short	event flags or counts	Qualifying starts before minute 3.
+onset/SCORES.tsv	lead_credit	minutes	First-alert lead when useful, zero for an unsuccessful supported event.
+onset/SCORES.tsv	sensitivity_useful	event flags or counts	Useful first alert when the stable-third clock is substituted for onset.
+onset/SCORES.tsv	positive_alert	event flags or counts	Non-offer or qualifying events with any issued alert.
+onset/SCORES.tsv	false_event_rate	fraction	False events divided by supported non-offers.
+onset/SCORES.tsv	never_warned_rate	fraction	Never warned or usefully warned events divided by supported starts.
+onset/SCORES.tsv	useful_rate	fraction	Never warned or usefully warned events divided by supported starts.
+onset/SCORES.tsv	lead_per_start	minutes per start	Sum of useful lead minutes divided by all supported qualifying starts.
+onset/SCORES.tsv	useful_if_possible	fraction	Useful warnings divided by supported starts occurring at minute 3 or later.

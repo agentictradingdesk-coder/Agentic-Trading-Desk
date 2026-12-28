@@ -1,0 +1,15 @@
+# What a program sees: 25 file(s), 2027-03-01 to 2027-03-31
+# The columns of the first one: time, degrees
+what = "how cold the cellar was"
+also = ["cellar book", "thermometer"]
+one_row_is = "one look at the thermometer, three times a day"
+where = "data/cellar/{day}.csv"
+not_to_be_mistaken_for = "the temperature of the tank, which has a thermometer of its own"
+good_for = "whether a batch was kept as cold as planned"
+made_by = "whoever has the shift reads it off and writes it down"
+written_by = "cellar_hand"
+
+[there_should_be]
+every = "day"
+from = "2027-03-01"
+to = "2027-03-31"

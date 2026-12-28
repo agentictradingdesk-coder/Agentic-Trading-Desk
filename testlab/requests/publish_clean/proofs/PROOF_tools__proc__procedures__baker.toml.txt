@@ -1,0 +1,22 @@
+live file: tools/proc/procedures/baker.toml
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/procedures/baker.toml	2026-12-08 13:20:56
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__procedures__baker.toml	2026-12-09 14:22:07
+@@ -1,5 +1,5 @@
+ # Baker's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/BAKER_PROCEDURES.md.
+-# . Restart of a day by the keeper: the owner's yes 07:46Z.
++# . Restart of a day by the keeper: the owner's yes 07:46Z.
+ seat = "baker"
+ 
+ [[procedure]]
+@@ -81,7 +81,7 @@
+ action = "file_holes"
+ max_per_day = 2
+ 
+-# 8 Dec 2026 11:5xZ (7 Dec not built at noon): a supervisor stopped at its budget is resumed at once, not at :12
++# 8 Dec 2026 11:5xZ (7 Dec not built at noon): a supervisor stopped at its budget is resumed at once, not at :12
+ [[fix]]
+ failure = "RESUME_WAITING"
+ action = "run_tick_once"

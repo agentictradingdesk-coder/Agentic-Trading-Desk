@@ -1,0 +1,30 @@
+{
+ "check": "stop",
+ "made": "2026-12-24 09:07",
+ "rule": "d99722b21fce",
+ "prices": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+ "tries": 1,
+ "marks": {
+  "12": [
+   "holds",
+   "stop when it is under -1.18 percent of your money after 20 trades"
+  ]
+ },
+ "says": [
+  "Even if only half of the past comes back, the result after so many trades is above this line in 95 of 100 cases. Under it, stop and look for the reason:",
+  "after       stop below, percent of your money",
+  "10 trades                               -1.08",
+  "20 trades                               -1.18",
+  "50 trades                               -0.51",
+  "100 trades                              +1.41",
+  "And at any time when 15 percent of your money is gone. That is the line you set yourself."
+ ],
+ "result": {
+  "lines": {
+   "10": -1.080373,
+   "20": -1.179436,
+   "50": -0.505308,
+   "100": 1.408498
+  }
+ }
+}

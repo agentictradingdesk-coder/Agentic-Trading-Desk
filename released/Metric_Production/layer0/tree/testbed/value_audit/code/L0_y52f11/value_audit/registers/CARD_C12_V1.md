@@ -1,0 +1,174 @@
+# C12 impulse_pullback: the card (edition 1)
+
+Producer C12: 13 metrics in 13 settings, 2 of them defined. Stream: book_ticker (Binance's own top of the book, through Tardis), read through code/prod_reader_book_ticker_v2.py; quotes beside, switched off, through code/prod_reader_quotes_v2.py (the JUDGE's ruling on O1 of SOURCE_SPEC_book_ticker_V2.md: book_ticker for C12, quotes beside). Status: defined; build and test next (the JUDGE lane, 5 Oct 2026). Written from registers/BRIEF_C12_V1.md (its section 6 ignored; registry PRODUCER_REGISTRY_V4.tsv@a89929017940c642), registers/SOURCE_SPEC_book_ticker_V2.md and C4's card (registers/CARD_C4_V2.md, its rules cited as "C4 rule n").
+
+**What the record says.** The brief gives the producer's line, "IMPULSE AND PULLBACK of the move into the fire (ticks)", the 13 names, and for every one: group families.py:npq_row (old code), no meaning (no e1 definition, unit or low and high reading) and no reader. The source spec names C12's ticks: "Each change of the top is a row (Q-B1): a producer counting changes or summing flow (C12 ticks, D1 order flow) reads every row; a row that repeats the top (F3) is no change." So:
+- N.tick_rate_5s and N.tick_rate_30s are defined by their names and the spec: the rate of the top's changes over 5 s and 30 s (S01, S02).
+- The other 11 (the P and Q families) are names only. Each needs what no record gives: the window of the move (the registry's blank "window" has no value), the fire's side, and what a leg, a push and a bar are. Old code is never a source of a definition, so they are not built: every value is empty NO_DEFINITION until the owner names them (O3, with the JUDGE's recommended readings).
+
+## 1. Purpose and meaning
+
+**What it is.** How busy a coin's top of the book is just before a fire: the number of changes of the best bid or ask (price or amount) per second over the last 5 and 30 seconds. The impulse and pullback of the move into the fire (P, Q) are named, not defined.
+
+**What it is used for.** Is the book racing (a burst of changes) or still into the fire. Nobody reads any C12 metric today; nothing is built on it.
+
+**How to read it.**
+- S01, S02: changes per second. 0 = the top did not change in the window: a value, not empty. 2 = two changes a second. On the measured days BTC's book_ticker changes 186 to 463 times a second (F2), a thin coin about 3.
+- Empty: TOP_HOLE when the top was not known through the window, NO_FILE when a file is missing, NO_ROSTER without a roster file, NO_DEFINITION for S03 to S13 always. Never read empty as 0.
+- At a fire, the window ends at the fire (all 13 settings are fire-second readings: "the move into the fire").
+- Values are rounded once to 6 decimals and written without trailing zeros (a count over 30 s is a repeating decimal).
+
+**Who reads it.** Left out of this copy: which of our strategies and labels read these settings, and how. (The empty lines keep the line numbers that other documents name.)
+
+
+
+
+
+
+
+**The five decisions.** Left out of this copy: which setting helps with the entry, the side, fade or ride, the exit and the why. Every card has to say it for all five. (The empty lines keep the line numbers.)
+
+
+
+
+
+
+
+
+
+**The settings.** Every metric of the brief is in exactly one setting.
+
+| Setting | Kind | Window | Scope | Read at | Metrics |
+|---|---|---|---|---|---|
+| S01 | tick rate | 5 s | coin | fire second | N.tick_rate_5s |
+| S02 | tick rate | 30 s | coin | fire second | N.tick_rate_30s |
+| S03 | not defined | | coin | fire second | P.impulse_accel |
+| S04 | not defined | | coin | fire second | P.impulse_bps |
+| S05 | not defined | | coin | fire second | P.impulse_dur_s |
+| S06 | not defined | | coin | fire second | P.impulse_legs |
+| S07 | not defined | | coin | fire second | P.impulse_speed_bps_s |
+| S08 | not defined | | coin | fire second | P.last_bar_share |
+| S09 | not defined | | coin | fire second | P.retrace_share |
+| S10 | not defined | | coin | fire second | P.s_since_extreme |
+| S11 | not defined | | coin | fire second | Q.best_failed_push_share |
+| S12 | not defined | | coin | fire second | Q.failed_pushes |
+| S13 | not defined | | coin | fire second | Q.pullback_share |
+
+**The scale and the limits.** Filled by the test run (T6): no measured number is written in step 1.
+
+## 2. Inputs and outputs
+
+**Inputs**, for a day D:
+
+| Input | File | Days read |
+|---|---|---|
+| the top of the book | book_ticker_<SYMBOL>_<YYYY-MM-DD>.csv.gz, the coin's USDT perpetual | D, and D-1 for a window at the start of D (C4 rule 5) |
+| beside: the top Tardis rebuilds from the depth stream | quotes_<SYMBOL>_<YYYY-MM-DD>.csv.gz | the same |
+| roster | knowledge/roster/ROSTER_<monday>.csv | the week of D |
+| the moment e | given by the caller (a fire second) | |
+
+Store: Expansion disk, volat_archive/pulled_20260910_eramap/tardis/binance-futures (paths_v1.STORE). No trades, liquidation or book_snapshot_25 file is read.
+
+**Outputs**, per setting:
+- For each roster coin: a value at each of the 1,440 minute ends of D (00:00 to 23:59) and at any moment the caller names: a decimal rounded once to 6 places and written without trailing zeros, or empty with its reason.
+- With every value, the 8 stamps and the flags:
+
+| Stamp | Content |
+|---|---|
+| producer | C12, its two readers, the stamper and the settings file, each with sha16 |
+| source | every file read, each with sha16 (the day's manifest) |
+| as_of | e |
+| known_at | the latest arrival among the changes counted and the rows in force at the window's samples (rule 6); for an empty value, e |
+| age_at_entry | at a fire: the fire second less as_of |
+| max_staleness | 30 s: the oldest top a known sample allows (C4 rule 3) |
+| stale | true when the value is empty because the top went silent (TOP_HOLE) |
+| empty_reason | none, or the reason |
+
+- Beside, switched off: the same rules on the quotes stream for S01 and S02 (.quotes_off, V-QUOTES).
+- Empty reasons: NO_ROSTER, NO_FILE, TOP_HOLE, NO_DEFINITION.
+- Flags: BAD_ROW.
+- NO_ROSTER and NO_FILE are A1's; TOP_HOLE and BAD_ROW are C4's. New: NO_DEFINITION (the record names the metric and does not define it).
+
+## 3. Where the information comes from, and how it is processed
+
+**Source.** The book_ticker stream as C4's card part 3 says it (SOURCE_SPEC_book_ticker_V2.md: a row is one bookTicker message, pushed on "any update to the best bid or ask's price or quantity" (Q-B1); timestamp = the event time E, local_timestamp = the arrival; a day's file reads as cut by arrival, F4; a silence over 30 s is a feed hole, F7; rows that repeat the top: 0 to 56 a day over all coins, F3). Read only through prod_reader_book_ticker_v2.py (prod_reader_quotes_v2.py beside). Moments are whole microseconds.
+
+**Processing.** Each line is a requirement; its ruling is in brackets.
+1. A change of the top (a tick): a good row whose four numbers (bid price, bid amount, ask price, ask amount) are not all equal to those of the good row before it in file order (the days in order, then each file's rows; the first good row of a day's file is compared with the last good row of the day before's file). A row the reader marks bad is never a change and is passed over: the next good row is compared with the good row before the bad one (the spec: "a row that repeats the top (F3) is no change"; O1).
+2. The changes counted at e for a window of W s: those stamped after e - W and up to e, and received by e (A1 rule 1).
+3. S01 and S02 = the count over W, changes per second (W = 5 s and 30 s), exact, rounded once to 6 decimals, half up (O2).
+4. The window must have the top known: C4 rules 3 to 5 with the samples e, e - 1 s, ..., e - W: empty TOP_HOLE (stale) when the top is not known at a sample, NO_FILE (not stale, checked first) when a needed file is missing; the first row of D is compared with D-1's last row, so a window whose first moment has no row of D in force needs D-1's file (C4 rule 5).
+5. A bad row stamped in the window (after e - W, up to e) and received by e flags the value BAD_ROW:<coin>; an empty value carries no flag (C4 rule 12, A1 O8).
+6. known_at: the latest arrival among the changes counted and the rows in force at the window's samples; for an empty value, e.
+7. S03 to S13: every value empty NO_DEFINITION, not stale, known_at e (O3).
+8. Scope and roster: each coin of the week's roster file, read by its Binance symbol (1000PEPE stays 1000PEPEUSDT); a coin off the roster is ignored; without a roster file every value is empty NO_ROSTER (A1 rules 8, 14): the day call then has no coin to write, the call at a moment writes the coin named.
+9. At a moment e every setting's window ends at e (fire second); the day call gives every setting at the 1,440 minute ends (C4 rule 14).
+10. Every file is checked against its expected sha16; a changed file stops the run, and nothing is written (A1 rule 15).
+11. Beside, switched off: the quotes stream by the same rules (.quotes_off). Rules 4 to 6 hold for it.
+12. The day D runs 00:00 to 24:00 UTC; its minute ends are 00:00 to 23:59 (C4 rule 17).
+
+**OPEN choices** (the recommended one first, applied; the JUDGE ruled each as recommended, 5 Oct 2026, for the owner to confirm).
+- O1 What a tick is. A (applied): any change of the four numbers of the top (Binance pushes a row on any change of price or quantity, Q-B1). B: a change of the best bid or ask price only (not carried: plant_Q3_v1 plants no change of an amount alone, so no case could hold it).
+- O2 The rate. A (applied): changes per second. B: the count in the window.
+- O3 The P and Q families (11 metrics, names only). A (applied): not built, empty NO_DEFINITION, until the owner names them. The JUDGE's recommended reading, for the owner: the impulse = the move of the mid from the last extreme against the fire's side to e, within a window W the owner names (registry blank "window"); impulse_bps its size in basis points, impulse_dur_s its time from that extreme, impulse_speed_bps_s their quotient, impulse_accel the speed of its last half over its first; s_since_extreme the seconds since the mid's last extreme with the fire; retrace_share and pullback_share the share of the impulse given back since that extreme; impulse_legs, failed_pushes, best_failed_push_share and last_bar_share need a leg, a push and a bar (a reversal size and a bar length) the owner names. Each needs the fire's side, an input C12 does not read today. B: define them from the old code (families.py:npq_row): refused by the law (old code is never a source of a definition).
+
+## 4. Edge cases
+
+Each case is a small planted input and its exact answer, written as data in EDGES_C12_V1.tsv (the plant grammar: code/plant_Q3_v1.py's docstring, read by code/oracle_C12_v1.py). The background is C4's (CARD_C4_V2 part 4): rows at second 5 of every 10 s, received at their stamps, the top unchanged (bid 99.99, ask 100.01, amounts 1) until a planted change, so a background row repeats the top and is no tick; a planted change is one tick, the background rows after it repeat the new top. Day D = 2026-08-21, m = 12:00 unless said; roster BTC and ETH unless said; times are seconds from m; a coin answer is BTC's unless a coin is named.
+
+**Shared: A1's stream cases, by A1's ids, planted on the book_ticker stream:**
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| E1 | a changed file | BTC's book_ticker file of D changes after its sha16 is taken | every setting refused |
+| E2 | arrival | a change at -2 s received 1 s after m | S01 0 (known_at -5) |
+| E3 | arrival | the same change received exactly at m | S01 0.2 (known_at 0) |
+| E4 | the feed silent | no BTC row between -45 and +15 s | S01 and S02 empty TOP_HOLE, stale |
+| E7 | midnight | at 00:00, a change at -2 s (in D-1) | S01 0.2 |
+| E8 | end of day | at 23:59, a change at -2 s | S01 0.2 |
+| E9 | stamps | a change at -3 s received at -1 s | S01 0.2, known_at -1; S03 empty NO_DEFINITION, known_at 0, not stale |
+| E16 | a bad row | a crossed row at -2 s | S01 0 and S02 0, flagged BAD_ROW:BTC |
+| E21 | roster | roster 1000PEPE and ETH; 1000PEPE changes at -2 s | 1000PEPE (read as 1000PEPEUSDT): S01 0.2 |
+| E21a | a coin off the roster | SOL changes; SOL is not on the roster | no SOL row |
+| E26 | files | BTC's book_ticker file of D missing | S01 empty NO_FILE, not stale; quotes beside 0 |
+| E28 | quiet | no planted row | S01 and S02 0; S03 to S13 empty NO_DEFINITION |
+| E30 | no roster | no roster file; a fire 30 s after m | S01 and S03 empty NO_ROSTER |
+| E36 | midnight file | at 00:00, BTC's file of D-1 missing | S01 empty NO_FILE |
+| E38 | order of reasons | BTC's file of D missing and the silence of E4 | S01 empty NO_FILE |
+| E40 | flags of an empty value | a crossed row at -2 s and the silence of E4 | S01 empty TOP_HOLE, no flag |
+| E47 | known_at | changes at -3 s (received -2 s) and -1.5 s (received -0.5 s) | S01 0.4, known_at -0.5 |
+| E48 | stale | the silence of E4 | S01 stale; S03 not stale |
+| E49 | late rows | a change stamped 0.5 s after m | S01 0 |
+| E50 | a full day | a whole day | 1,440 rows each for S01, S02, S03 and S13 |
+
+**C12's own cases:**
+
+| Case | Edge | Planted | Expected |
+|---|---|---|---|
+| E60 | one change | to 101 at -2.5 s | S01 0.2; S02 0.033333 |
+| E61 | the 5 s start | a change exactly at -5 s | S01 0 (not after e - 5 s); S02 0.033333 |
+| E62 | just inside | a change at -4.999999 s | S01 0.2 |
+| E63 | at e | a change exactly at m | S01 0.2 |
+| E64 | a repeated top | 101 at -3 s, 101 again at -2 s | S01 0.2 (the second repeats the top) |
+| E65 | there and back | 101 at -3 s, 100 at -2 s | S01 0.4 |
+| E66 | many | 30 changes, one every second from -29.5 to -0.5 s | S01 1; S02 1 |
+| E67 | a bad row between | 101 at -3 s, a crossed row at -2 s, 101 at -1 s | S01 0.2 flagged BAD_ROW:BTC (the row of -1 repeats the good row before the bad one) |
+| E68 | the first row of D | at 00:00, a fire 6 s after m | S01 0: D's first row (+5 s) repeats D-1's last (-5 s) |
+| E68a | the first row of D a change | at 00:00, 101 at +4 s, a fire 6 s after m | S01 0.2 |
+| E69 | the first row of D, D-1 missing | at 00:00, BTC's file of D-1 missing, a fire 6 s after m | S01 empty NO_FILE |
+| E70 | a hole only S02 reads | no BTC row between -65 and -15 s | S01 0; S02 empty TOP_HOLE |
+| E71 | stamped before, received inside | a change at -6 s received at -1 s | S01 0; S02 0.033333 |
+| E72 | a fire | changes at +20.5 s and +27 s; a fire 30 s after m | S01 0.2; S02 0.066667 |
+| E79 | quotes beside | a change at -2.5 s in quotes only | S01 and S02 0; beside 0.2 and 0.033333 |
+
+## 5. Test cases (run in the test step)
+
+| Test | What runs | Passes when |
+|---|---|---|
+| T1 Edge cases | each case planted as real files (plant_Q3_v1.py), run through the producer (prove_C12_v1.py) | every exact answer, flag, stated stamp and variant; the changed file refused |
+| T2 Two readings | each case through oracle_C12_v1.py: edges_check_v14.py --card --selftest | ALL EXPECTATIONS HOLD; EDGES PASS |
+| Breaks | one rule changed in memory (the window start, received by, the repeated top, the bad row passed over) | every break fails a case |
+| T3 Real day | 17 Sep: S01, S02 and the quotes beside, every minute end, for 3 coins, against oracle_C12_v2.real_day on the runner | equal; every difference explained |
+| T4 Stamps and empties | every value through stamp_rows | the 8 stamps filled; empty never 0; known_at never after as_of |
+| T5 Same bytes | day() run twice on 17 Sep | the same hash |
+| T6 Levels | from T3 | the scale written into part 1 (a later edition) |

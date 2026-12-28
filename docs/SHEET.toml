@@ -1,0 +1,145 @@
+# The whole lab on one sheet (book chapter 26; tools/sheet.py). Only the owner draws here. A program sets the two words, "stands" and "planned".
+#
+# FIRST DRAFT of 24 December 2026, written for the public copy. Our Lab owner has not corrected it yet. The proofs below are commands that run on a
+# download, with made-up prices. In the lab itself a room that works day and night gets a proof that looks at last night.
+#   python3 tools/sheet.py                    the sheet as it stands now; about a minute, because every proof is really run
+#   python3 tools/sheet.py check              does everything stand that is said to, and is something connected that nobody has drawn?
+#   python3 tools/sheet.py touches <file>     before you repair something: what hangs on it?
+
+about = "A lab in which AI agents look for a trading strategy, and programs make sure that nobody fools themselves"
+
+goals = ["After all costs we have more than somebody who bought on the first day and then did nothing: the same money, the same coins, the same time",
+         "We never lose more than the amount that is written down before the first order",
+         "For every order we can say why it should work, and who is on the other side",
+         "We get better from month to month, and we can show by what",
+         "When we stop is settled before we begin"]
+odds = "Of the people in Brazil who bought and sold within the same day, and did so on at least 300 days, 97 of 100 lost money. Over ten years 83 of 100 funds with large American companies did worse than the plain list of 500 companies. We may well be one of them. So the most important thing here does not win. It finds out early, cheaply and honestly whether we do."
+not_this = ["the fastest: we do not race anybody", "anything with borrowed money, or with other people's money", "advice for anybody", "a promise. When there is nothing to find, that is what the report says"]
+
+# every program of the lab has to stand in one of the rooms below
+everything = ["tools/*.py", "tools/*.sh"]
+
+[[room]]
+name = "Prices come in"
+does = "Writes down every trade, the order book and the news of the exchanges, in the second in which they arrive"
+hands_on = "what the exchanges said, as they said it"
+thinks = "nobody"
+keeps = ["released/recorder", "released/Live/feed", "released/Live/feed_refill", "released/Live/news_feed", "released/Live/input_health", "released/Daily_Build/downloads",
+         "released/Daily_Build/hl_download"]
+missing = "on a download nobody can see it. In our lab it runs day and night"
+
+[[room]]
+name = "The data"
+does = "Makes one clean table of the day before out of everything that came in, and puts a stamp on it when it is whole"
+hands_on = "a clean table with a stamp, a card for each source and a card for each number"
+takes_from = ["Prices come in"]
+thinks = "nobody"
+programs = ["tools/night.py", "tools/number_card.py", "tools/check_readings.py", "tools/origin.py"]
+keeps = ["data/tables", "docs/ORIGIN.toml", "docs/numbers", "docs/readings", "released/Daily_Build", "released/day_files", "released/Metric_Production"]
+proof = ["python3", "tools/bad_nights.py", "baker"]
+seconds = 400
+
+[[room]]
+name = "The research"
+does = "Puts one question to the table. An agent looks for the answer, a second one looks for what is wrong with it, and a program counts again"
+hands_on = "an answer, and usually it is a no"
+takes_from = ["The data", "The practice ground"]
+thinks = "an AI, between a question that is sealed and a program that counts again"
+programs = ["tools/research/*.py", "tools/models/*.py", "tools/blind.py", "tools/check_leaks.py", "tools/run_gold.sh", "tools/desk.py", "tools/ledger.py", "tools/lessons.py", "tools/new_bench.py"]
+keeps = ["work", "lessons", "reviews", "library"]
+proof = [["python3", "tools/try_market.py", "{folder}/lab"], ["python3", "{folder}/lab/tools/check_report.py", "{folder}/lab/work/world-question"],
+         ["python3", "{folder}/lab/tools/luck.py", "{folder}/lab/work/world-question", "run_004"]]
+
+[[room]]
+name = "The decisions"
+does = "Turns an answer that has held into an order with a size and an end, or, much more often, into no order"
+hands_on = "an order, or nothing"
+takes_from = ["The research", "The data"]
+thinks = "nobody. An AI has worked on the rule before, and you said yes to it"
+programs = ["tools/trading/*.py", "tools/limits.py", "tools/stop_rule.py"]
+keeps = ["ops/LIMITS.toml"]
+missing = "a rule that has passed. The costs, the size, the limits and the account on paper are here and tried"
+
+[[room]]
+name = "The last door"
+does = "Sends an order to an exchange, or refuses it"
+hands_on = "what was really bought and sold, and for how much"
+takes_from = ["The decisions"]
+thinks = "nobody"
+missing = "everything, on purpose. No program here can send an order to an exchange"
+
+[[room]]
+name = "What you see"
+does = "Brings what really happened back on one page, each number with the place that it comes from"
+hands_on = "one page in the morning"
+takes_from = ["The data", "The research", "The decisions", "The last door", "The workshop", "The practice ground"]
+thinks = "an AI, only where something has to be put into words"
+programs = ["tools/screens/*.py", "tools/build_day.py", "tools/report.py", "tools/publish_report.py", "tools/trace_numbers.py", "tools/board.py", "tools/morning.py", "tools/ask.py", "tools/chat.py", "tools/chat_hook.py",
+            "tools/records.py", "tools/journal.py", "tools/decisions.py", "tools/brought.py"]
+keeps = ["reports", "ops/MORNING.toml"]
+proof = [["python3", "tools/night_world.py", "make", "{folder}/ops", "--day", "2026-12-01", "--until", "2026-12-02T07:00"], ["python3", "tools/morning.py", "--ops", "{folder}/ops", "--day", "2026-12-01"]]
+
+[[room]]
+name = "The floor"
+does = "Carries the rest through the night: starts the work, watches it, repairs what it knows, and calls somebody for the rest"
+hands_on = "a night in which everything was done, or a page that says what was not"
+takes_from = ["everybody"]
+thinks = "an AI, only for what no program knows how to repair"
+programs = ["tools/crew/*.py", "tools/disk/*.py", "tools/start_agent.sh", "tools/run_skeptic.sh", "tools/handover.py", "tools/run_watchdog.py"]
+for_all = true
+keeps = ["ops", "docs/BUTTON.toml", "docs/DOORS.toml", "docs/ALONE.toml"]
+proof = ["python3", "tools/bad_nights.py", "tidy", "crew", "maestro"]
+
+[[room]]
+name = "The workshop"
+does = "Builds, tries and releases the tools of all the other rooms"
+hands_on = "tools with a version that nobody changes afterwards"
+takes_from = ["everybody"]
+thinks = "an AI writes them, and another one tries to break them"
+programs = ["tools/building/*.py", "tools/check_drift.py"]
+keeps = ["released", "docs/SHEET.toml"]
+proof = [["python3", "tools/pointers.py", "check"], ["python3", "tools/book_map.py", "check"]]
+
+[[room]]
+name = "The practice ground"
+does = "Made-up markets and made-up nights whose answer the owner knows, to try everything before it touches something real"
+hands_on = "a market or a night with a known answer"
+takes_from = ["everybody"]
+thinks = "nobody"
+programs = ["tools/data/*world*.py", "tools/live_feed.py", "tools/simulator.py", "tools/screen_world.py", "tools/drill.py", "tools/gameday.py", "tools/stale_drill.py", "tools/bad_nights.py", "tools/unattended.py"]
+proof = ["python3", "tools/make_world.py", "{folder}/world", "--seed", "9", "--effect", "20", "--key", "{folder}/key.json"]
+
+[[room]]
+name = "The toolbox"
+does = "Small programs that every room uses: the settings, the way a check prints its lines, the owner's own way of counting"
+thinks = "nobody"
+for_all = true
+programs = ["tools/team.py", "tools/lines.py", "tools/measures.py", "tools/heartbeat.py", "tools/machine_paths.py"]
+keeps = ["team.toml"]
+proof = ["python3", "tools/team.py"]
+
+# The back of the sheet. What stands on the front is what we want, and we may miss it. What stands here is not a matter of luck.
+[[never]]
+what = "A number lies on the table, and nobody knows where it comes from"
+who = "the card of the number (tools/number_card.py)"
+proof = ["python3", "tools/tests/say_no.py", "source"]
+
+[[never]]
+what = "An answer has seen the day that it is about"
+who = "the leak check: it takes the future away and looks whether the answer changes (tools/check_leaks.py)"
+proof = ["python3", "tools/tests/say_no.py", "future"]
+
+[[never]]
+what = "An order goes out, and nothing says when it ends"
+who = "the limits, before each order (tools/limits.py)"
+proof = ["python3", "tools/tests/say_no.py", "order"]
+
+[[never]]
+what = "A number stands on your page that is not in the books"
+who = "the check of the report (tools/check_report.py)"
+proof = ["python3", "tools/tests/say_no.py", "page"]
+
+[[never]]
+what = "Something is changed, and there is no way back"
+who = "the program that makes changes. It tries the way back first (tools/change.py)"
+proof = ["python3", "tools/tests/say_no.py", "change"]

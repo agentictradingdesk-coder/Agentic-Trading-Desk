@@ -1,0 +1,22 @@
+{
+ "area": "Learning_Loop",
+ "edition": "OPS_JOBS_V2_1",
+ "files": {
+  "ARCHITECTURE.md": "b1da41be0d9918b0",
+  "README.md": "b1ffc77dad6bfe0d",
+  "SCOPE.md": "3265f075699e9f5a",
+  "TOOL_CARD.md": "f45017eaac082a0e",
+  "tree/team/SCOUT/pack_kit/ops_jobs_v1/ops_jobs_v1.py": "3410e42838ea9109",
+  "tree/team/SCOUT/pack_kit/ops_jobs_v1/tests/test_ops_jobs_v1.py": "d41907b229f3e3ab",
+  "tree/team/SCOUT/pack_kit/ops_jobs_v2/ops_jobs_v2.py": "f67aee8f46ce45ff",
+  "tree/team/SCOUT/pack_kit/ops_jobs_v2/tests/test_ops_jobs_v2.py": "8db03fa7fb9fa746",
+  "tree/team/SCOUT/pack_kit/ops_jobs_v2_1/ops_jobs_v2_1.py": "588f5fb984529ed7",
+  "tree/team/SCOUT/pack_kit/ops_jobs_v2_1/tests/test_ops_jobs_v2_1.py": "6e30f8f8330a97aa"
+ },
+ "owner": "SCOUT",
+ "released_by": "SCO-A160",
+ "staged_by": "SCO-A160",
+ "tool": "ops_jobs",
+ "utc": "2026-11-06T18:38:53Z",
+ "public_copy": "names and paths were made neutral, so the sums were made again; 1 files of the lab's own copy are not here"
+}

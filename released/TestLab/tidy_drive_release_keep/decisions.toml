@@ -1,0 +1,32 @@
+# Meaning and design decisions of tidy_drive_release_keep (B6), each from a line of ASK.md (request and design by the TESTLAB seat,
+# decided by the lab owner, ops/labowner/20261215T061418Z_for_testlab.md section 1). Not a real-days tool (answers.toml real_days = no).
+
+[[decision]]
+what = "Allowed keep values on a release list row"
+value = "empty or notes only; any other value (none included) refuses the row, nothing held for it"
+source = "ask: | 1. Allowed keep values | empty or notes only | lab owner |"
+
+[[decision]]
+what = "A release list without the keep column"
+value = "every row reads as keep empty, today's behaviour: every file under keep_small_mb goes back"
+source = "ask: | 2. Missing column | empty (today's behaviour) | lab owner |"
+
+[[decision]]
+what = "How cmd_release reads the list"
+value = "read_tsv(lst, [\"path\", \"time_utc\"], (\"keep\",)): keep is an optional column, as yes_rows reads it"
+source = "ask: 1. cmd_release: read the list with read_tsv(lst, [\"path\", \"time_utc\"], (\"keep\",))."
+
+[[decision]]
+what = "Normalising and refusing a keep value"
+value = "keep = value.strip().lower(); a value not in KEEP_VALUES gives the note 'REFUSED <path>: keep = <V> is not empty or notes', counted bad (exit 1), row skipped"
+source = "ask: 2. keep = row[\"keep\"].strip().lower(); a value not in KEEP_VALUES is a REFUSED note (\"keep = V is not empty or notes\"), counted bad, row skipped."
+
+[[decision]]
+what = "What the release row carries"
+value = "\"keep\": keep (the list row's value) instead of the fixed \"\"; hold_core and purge unchanged (R7, R16 apply to keep = notes)"
+source = "ask: 3. The release row gets \"keep\": keep instead of \"\"."
+
+[[decision]]
+what = "Settings"
+value = "no settings change: team.toml [tidy_drive] and [[tidy_drive.release]] read as now"
+source = "ask: No settings change."

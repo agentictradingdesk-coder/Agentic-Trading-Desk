@@ -1,0 +1,16 @@
+# CHANGELOG input_health
+## LIVE_INPUT_HEALTH_V0_3 (6 Nov 2026, LIVE4 lane STRAT) - release candidate
+- Why: GPT REVIEW 05875c8073ae5efc (HOLD) must-fixes M1-M7, closed before the strategy layer uses input_health as S1 (strategy layer plan step 1). the owner 22:00Z: one review per package, then release; this edition answers the one review with tests, no second round.
+- Tests first: tests/test_review_m1_m7.py (28 tests; 24 failed or errored on V0.2, receipts_v0_3/before_vm.txt). tests/oracle_check.py: independent checker (M5).
+- Code: contract.py (contract V2 columns upstream, window_s, publisher with lineage checks; card observed; load_card declared=), health_core.py (rev and known_rev, FUTURE samples refused, derived worst-of-upstream with cause, snapshot and snapshot_usable, observed_states; HEALTH line 8th field cause). The V0.2 behaviour for V1 contracts and cards without observed is unchanged (tests/test_health_core.py unchanged, 24/24).
+- Contract: contracts/INPUT_CONTRACT_V2.tsv (8 rows: the 3 V1 rows unchanged plus MARKET_READING, COIN_READING_1, COIN_READING_2, COIN_READING_3, COIN_READING_4, limits UNMEASURED); strategies/EXAMPLE.json observed = the five readings, gating unchanged.
+- Mutants 10 -> 15 (future sample applied, upstream ignored, revision from a later arrival, snapshot never expires, upstream cause dropped).
+## LIVE_INPUT_HEALTH_V0_2 (6 Nov 2026, LIVE4) - release candidate, staged only (team/LIVE4/wip/RELEASE_INPUT_HEALTH_V0_2), not installed
+- Why: the owner (relayed 6 Nov ~13:52Z): start the strategy layer build now; step 1 = release input_health (strategy layer SCOPE S1, ARCHITECTURE D3). Task folder team/LIVE4/loop/LIVE_CHANGE/trials/T2A_INPUT_HEALTH_RELEASE.
+- Code: contract.py cd256a84b5c9a539 and health_core.py 2e15880eec72db3f are byte-equal to review package V0.2 (REVIEW_PACKAGE_INPUT_HEALTH_V0_2.md, the ASK3 M1/M3 fixes: state at an earlier second from what was known then, holes, first_seen, bounded history); their docstrings still say V0.1. No logic change in this edition.
+- Tests: tests/mutants.py copied the home with its file modes, so from a read-only install every mutant write failed (PermissionError, T2A units_before_readonly.txt): now copyfile; failing before, passing after. New tests/test_register_v1.py (agent files guard). units: 24 tests + 5 guard tests + 10/10 mutants.
+- Pages: README.md, TOOL_CARD.md, TOOL.json, DATA_DICTIONARY.tsv, REGISTER.tsv (IH01 "add a strategy's health card") new; ARCHITECTURE.md made true for this edition (no log writer, no settings loader, no check-log: not included); input_health.sh VERSION and `version`.
+## V0.1 (DRAFT, 5 Nov 2026, LIVE4) - not released
+- Why: the owner 5 Nov ~12:00 Berlin (per-input limits and recovery, the same for every strategy) and 13:3x Berlin ("start with the tool building skill ... write the architecture and start coding"). Plan team/RESEARCH/plans/PLAN_INPUT_HEALTH_20261105.md V2 f23428e0b982b695.
+- code/contract.py, code/health_core.py (states, verdicts per phase, holes, first_seen, HEALTH/VERDICT lines, skip counts), tests (22 unit tests, 9 mutants).
+- Proof jobs: 20269602 (first core), 20269605 (holes), 20269607 (first_seen, wiring into the first strategy wip). First user: the first strategy wip (fd_engine, fd_live_source, live_engine_run).

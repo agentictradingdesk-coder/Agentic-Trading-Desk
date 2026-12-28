@@ -1,0 +1,8 @@
+sealed   0 seconds after the end of the hour: 53.9 of its trades are not in it yet (at most 73)
+sealed   1 seconds after the end of the hour: 18.4 of its trades are not in it yet (at most 29)
+sealed   2 seconds after the end of the hour: 14.5 of its trades are not in it yet (at most 25)
+sealed   5 seconds after the end of the hour: 8.3 of its trades are not in it yet (at most 18)
+sealed  10 seconds after the end of the hour: 2.5 of its trades are not in it yet (at most 8)
+sealed  30 seconds after the end of the hour: 0.5 of its trades are not in it yet (at most 4)
+sealed  60 seconds after the end of the hour: 0.3 of its trades are not in it yet (at most 3)
+sealed 120 seconds after the end of the hour: 0.0 of its trades are not in it yet (at most 0)

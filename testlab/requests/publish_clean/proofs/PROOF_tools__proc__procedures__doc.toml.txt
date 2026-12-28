@@ -1,0 +1,13 @@
+live file: tools/proc/procedures/doc.toml
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/procedures/doc.toml	2026-12-08 13:21:49
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__procedures__doc.toml	2026-12-09 14:22:55
+@@ -1,6 +1,5 @@
+ # Doc's procedures for the procedure keeper (tools/proc/proc_keeper.py). Meaning: docs/procedures/CREW_PROCEDURES.md.
+-# . The member's own work stays its role file and its inbox duties in team.toml; the keeper runs the
++# . The member's own work stays its role file and its inbox duties in team.toml; the keeper runs the
+ # checks below. Checks: tools/proc/seats/doc.py (shared ones in crew_common.py).
+ seat = "doc"
+ 

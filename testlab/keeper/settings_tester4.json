@@ -1,0 +1,35 @@
+{
+ "hooks": {
+  "PreToolUse": [
+   {
+    "matcher": "Bash|Write|Edit|NotebookEdit|Read|Grep|Glob|WebSearch|WebFetch",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "${HOME_DIR}/dev/AI_Trading_Team/testlab/.venv/bin/python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/hook.py tester4 pre"
+     }
+    ]
+   }
+  ],
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "${HOME_DIR}/dev/AI_Trading_Team/testlab/.venv/bin/python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/hook.py tester4 prompt"
+     }
+    ]
+   }
+  ],
+  "Stop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "${HOME_DIR}/dev/AI_Trading_Team/testlab/.venv/bin/python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/hook.py tester4 stop"
+     }
+    ]
+   }
+  ]
+ }
+}

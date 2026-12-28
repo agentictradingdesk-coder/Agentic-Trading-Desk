@@ -1,0 +1,29 @@
+# VENDOR_PLAN.tsv (Daily_Build / feed_day V1.0, LAYERS 31 Oct 2026): every file this home copies from the team's dev tree, exactly (no patch).
+# From the nightly's feed day step (team/LAYERS/jobs/daily_v10/FEEDDAY_V3.job.sh e52baf4f: its tools, their tests) and ONLY the modules the tools load:
+# from the layer-0 home code (the HC of --home-code / L0_HOME_CODE) the six readers and paths_v1 they import; from PRODUCERS the agg reader
+# (feedagg_v2's selftest, AGG_READER_DIR); LAYERS' converter_v2_1 (feedpack_derivative_ticker_v1 loads it by its path). tree/ keeps the dev
+# layout (the tools find their siblings by their own path). The home kit V1.1: the roster home's exact copies (the kit's source is at V1.2 in progress).
+home_path	dev_path	role
+tree/team/LAYERS/tools/feedunion_v1/feedunion_v2.py	team/LAYERS/tools/feedunion_v1/feedunion_v2.py	LAYERS' union: the sealed hours of D as the Seller day files, the book csv, the derivative text, HL; the receipt last
+tree/team/LAYERS/tools/feedunion_v1/test_feedunion_v2.py	team/LAYERS/tools/feedunion_v1/test_feedunion_v2.py	its tests (the home readers parse the files made)
+tree/team/LAYERS/tools/feedpack_v1/feedpack_hl_v1.py	team/LAYERS/tools/feedpack_v1/feedpack_hl_v1.py	LAYERS' HL pack: the day's Hyperliquid derivative text and packs by the home reader
+tree/team/LAYERS/tools/feedpack_v1/test_feedpack_hl_v1.py	team/LAYERS/tools/feedpack_v1/test_feedpack_hl_v1.py	its tests
+tree/team/LAYERS/tools/feedpack_v1/feedpack_derivative_ticker_v1.py	team/LAYERS/tools/feedpack_v1/feedpack_derivative_ticker_v1.py	LAYERS' Binance derivative_ticker day text (the union calls it with --derivative)
+tree/team/LAYERS/tools/feedpack_v1/test_feedpack_derivative_ticker_v1.py	team/LAYERS/tools/feedpack_v1/test_feedpack_derivative_ticker_v1.py	its tests
+tree/team/LAYERS/tools/feedbook_v1/feedbook_v1.py	team/LAYERS/tools/feedbook_v1/feedbook_v1.py	LAYERS' book: book_snapshot_25 and quotes rebuilt from the depth stream, written by the home readers
+tree/team/LAYERS/tools/feedbook_v1/test_feedbook_v1.py	team/LAYERS/tools/feedbook_v1/test_feedbook_v1.py	its tests
+tree/team/LAYERS/tools/feedagg_v1/feedagg_v2.py	team/LAYERS/tools/feedagg_v1/feedagg_v2.py	LAYERS' aggTrades of the day (FLOWX, LIQX) as Binance's zip files; its --selftest
+tree/team/LAYERS/tools/feedmetrics_v1/feedmetrics_v1.py	team/LAYERS/tools/feedmetrics_v1/feedmetrics_v1.py	LAYERS' topLongShort metrics of the day; its --selftest
+tree/team/LAYERS/tools/converter_v2_1/converter_v2_1.py	team/LAYERS/tools/converter_v2_1/converter_v2_1.py	LAYERS' converter: rows_derivative_ticker, oi_rows, num (only these are used; its feed reader is never loaded here)
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py	testbed/value_audit/code/L0_y52f11/value_audit/code/paths_v1.py	the home code's roots module (every reader imports it; feed_day.sh gives each root from this home or the run folder)
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_trades_v1.py	testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_trades_v1.py	the home reader of trades (feedunion_v2's tests)
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_book_ticker_v2.py	testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_book_ticker_v2.py	the home reader of book_ticker (feedunion_v2's tests)
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_derivative_ticker_v2.py	testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_derivative_ticker_v2.py	the home reader of Binance derivative_ticker (feedpack_derivative_ticker_v1)
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_hl_derivative_ticker_v1.py	testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_hl_derivative_ticker_v1.py	the home reader of HL derivative_ticker (feedpack_hl_v1)
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_book_snapshot_25_v1.py	testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_book_snapshot_25_v1.py	the home reader of book_snapshot_25 (feedbook_v1 writes its packs with it)
+tree/testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_quotes_v2.py	testbed/value_audit/code/L0_y52f11/value_audit/code/prod_reader_quotes_v2.py	the home reader of quotes (feedbook_v1 writes its packs with it)
+tree/team/PRODUCERS/code/readers/prod_reader_agg_trades_v3.py	team/PRODUCERS/code/readers/prod_reader_agg_trades_v3.py	PRODUCERS' aggTrades reader (feedagg_v2's selftest A9 reads the file made)
+bin/home_v1.py	team/LAYERS/homes/roster/bin/home_v1.py	the home kit V1.1: vendor, check, release, install, current, github
+bin/path_scan_v1.py	team/LAYERS/homes/roster/bin/path_scan_v1.py	the home kit V1.1: no machine path in the code
+bin/isolation/sitecustomize.py	team/LAYERS/homes/roster/bin/isolation/sitecustomize.py	the home kit V1.1: every Python process logs a file opened under FORBID
+tests/test_home_kit_v1.py	team/LAYERS/homes/roster/tests/test_home_kit_v1.py	the home kit V1.1's tests

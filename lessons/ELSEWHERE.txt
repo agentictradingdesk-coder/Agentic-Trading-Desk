@@ -1,0 +1,6 @@
+# Folders whose files are not part of this public copy: the notebooks and messages of the crew, and the workshops of the test lab.
+# tools/lessons.py check counts the lessons that rest on them, and does not call them gone. A lab of your own has no such file.
+.claude/agent-memory/
+ops/
+work/
+testlab/tools/

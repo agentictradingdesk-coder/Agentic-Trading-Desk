@@ -1,0 +1,66 @@
+{
+  "data_vintage": {
+    "complete": "${HOME_DIR}/dev/TradingPlatform_repo/volat-agent/forensics/team/OUTSIDE/DATA/hl_v2_fixes/CONVERSION_181_COMPLETE.json",
+    "converter_sha16": "78fa56c57aaf2ab9",
+    "days": 181,
+    "first": "20250901",
+    "last": "20260228",
+    "root": "/Volumes/SEAGATE8/volat_archive/hl_cols_rebuild_78fa56c5"
+  },
+  "decoder": {
+    "path": "/opt/homebrew/bin/lz4",
+    "sha16": "4b11f9d10b32aa4e",
+    "version": "1.10.0"
+  },
+  "distributions": {
+    "pyarrow": "25.0.1"
+  },
+  "files": {
+    "team/OUTSIDE/DATA/hl_v2_fixes/CONVERSION_181_COMPLETE.json": {
+      "sha16": "909b2dc5e5732dc0"
+    },
+    "team/RESEARCH/tools/hl_node_read/CATALOG_V1.tsv": {
+      "sha16": "2b610e40d6746682"
+    },
+    "team/RESEARCH/tools/hl_node_read/README.md": {
+      "sha16": "347f5294a6b0ca36"
+    },
+    "team/RESEARCH/tools/hl_node_read/hl_node_read.py": {
+      "sha16": "6952fdfa54a8039a"
+    },
+    "team/RESEARCH/tools/hl_node_read/run_hl_convert_v1.py": {
+      "sha16": "dab42a4640a3ce81"
+    },
+    "team/RESEARCH/tools/hl_node_read/tests/test_hl_node_read_boundaries_v1.py": {
+      "sha16": "bb4f1b5be4292f96"
+    },
+    "team/RESEARCH/tools/hl_node_read/tests/test_hl_node_read_build1_v1.py": {
+      "sha16": "25c67150988c5545"
+    },
+    "team/RESEARCH/tools/hl_node_read/tests/test_hl_node_read_v1.py": {
+      "sha16": "5c9d049bb7fa4207"
+    }
+  },
+  "name": "hl_node_read_A45_CANDIDATE",
+  "releases": {
+    "team/RESEARCH/tools/labcore/RELEASE_labcore_V2_6.json": "1485fb4a4c44e599"
+  },
+  "runtime": {
+    "interpreter": "${HOME_DIR}/dev/venvs/analyst/bin/python3",
+    "numpy": "2.2.6",
+    "python": "3.11.3"
+  },
+  "settings": {
+    "compression": "zstd",
+    "flush_rows": 500000,
+    "row_group_rows": 1048576,
+    "streams": [
+      "fills",
+      "positions",
+      "ledger"
+    ],
+    "workers": 1
+  },
+  "status": "NOT APPROVED",
+  "unpinned_other_tools": {}
+}

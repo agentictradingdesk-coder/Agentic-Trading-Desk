@@ -1,0 +1,5 @@
+world	what it teaches	planted	the analyst's proposal	referee	true uplift of the proposed kind	desk right?
+A	a planted kind, found	book_thin=no & weekend=yes	yes: book_thin=no & weekend=yes	PASS	16.2	yes
+B	nothing to find: luck	nothing	yes: us_session=yes & weekend=yes	FAIL	-0.3	yes
+C	nothing to find, and the trap	nothing	yes: after_news=yes & volume_high=yes	FAIL	0.5	yes
+D	a planted kind, a rarer cousin found	book_thin=no & weekend=yes	yes: after_news=yes & weekend=yes	FAIL	11.1	no

@@ -1,0 +1,18 @@
+# The fifteen questions every agent has, and where this lab answers them (book chapter 14). Only the owner changes this page.
+# python3 tools/agent_needs.py shows it; python3 tools/agent_needs.py check says which question has no answer. <job> is every job's folder.
+n	for	question	answer	where	arrives	kept_by
+1	think	What was I asked, and when am I finished?	The brief of a study, or the request for a tool: the question, what its words mean, what counts as done	work/<job>/QUESTION.md testlab/templates	on the table	the owner, or the member who asks
+2	think	What does this number mean?	The card of the number: what was counted, over what time, what empty means, and what it must never be read as	docs/system/04_AGENTIC_METRIC_CARDS.md docs/DATA_DICTIONARY.tsv	with the answer	the keeper of the data
+3	think	What do we have, and what is missing?	One line for every program, for every column, and for every file of this repository	docs/TOOL_INDEX.tsv docs/DATA_DICTIONARY.tsv docs/BOOK_MAP_FILES.tsv	by name	programs write the lists
+4	think	How is this kind of work done here?	One page for each kind of work, and the steps of every member's day in order	.claude/skills docs/procedures testlab/PROCEDURE_TOOL_V1.md	by name	the owner, after a trial
+5	think	What is not mine to decide?	One settings page, the owner's limits, and fences that say no	team.toml ops/LIMITS.toml .claude/settings.json .claude/hooks/guard_paths.py	on the table, at the door	the owner
+6	think	How can I look, and prove what I saw?	Released tools that never change, each with its card. Every file knows from what it was made	docs/TOOL_INDEX.tsv released tools/keep_record.py	by name, with the answer	the lab owner and programs
+7	think	Who tells me that I am wrong?	The checker, the outside reviewer from another maker, and a referee with months nobody has seen	tools/crew/desk.py crew/skeptic.md tools/research/referee.py	at the door	members who did not do the work
+8	think	Where may I say that I do not know?	The line 'What was not checked' in every report, and BLOCKED on the page	work/<job>/REPORT.md work/<job>/PROGRESS.md	on the table	whoever does the work
+9	further	What has been tried already?	One line for every try, stamped before its result is known	released/TestLab/passline_ledger tools/research/check_seal.py	on the table, at the door	a program
+10	further	What did we learn from it?	Lessons that passed five tests, shown at the step where each one applies	lessons/LESSONS.tsv tools/archie/where.py docs/CODING_LESSONS.md	with the answer, by name	the archivist, after a fresh agent has judged them
+11	further	What has been decided, and why?	One entry for every change to the crew, and every decision of the owner by week	docs/CHANGES.md tools/crew/decisions.py	by name	the owner
+12	further	Where did we stop, and what is next?	One page for each job, and one home page for each member	work/<job>/PROGRESS.md tools/crew/member_home.py	on the table	whoever does the work
+13	further	Are we getting closer?	A program can count what is still missing after every run	tools/crew/job_state.py	on the table, at the door	the owner sets it, a program counts
+14	further	When is it enough?	The night's budget, the tries of a study, and the owner's limits for the paper account	team.toml ops/LIMITS.toml docs/CHARTER.toml	on the table, at the door	the owner
+15	further	Who answers what I cannot?	The lab owner decides what is technical. Money and whatever leaves the lab wait for the owner	docs/system/18_GOVERNANCE.md tools/crew/decisions.py	by name	the owner

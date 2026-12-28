@@ -1,0 +1,35 @@
+a crash of Bitcoin is a fall of 10.0 in 100 or more
+Bitcoin: 28 crashes. At least one sign on the day before in 75 of 100, on the 2,803 other days in 64. Two or more in 39 against 33
+   much trade              before a crash  32   other days  14
+   little trade            before a crash   0   other days  13
+   a wide day              before a crash  14   other days  11
+   a narrow day            before a crash  14   other days  14
+   a big rise              before a crash   7   other days  11
+   a big fall              before a crash  21   other days  10
+   a big rise in a week    before a crash   4   other days  11
+   a big fall in a week    before a crash  46   other days  11
+   closed near the top     before a crash   4   other days  11
+   closed near the bottom  before a crash  14   other days  11
+a crash of Ether is a fall of 12.8 in 100 or more
+Ether: 28 crashes. At least one sign on the day before in 79 of 100, on the 2,803 other days in 63. Two or more in 54 against 33
+   much trade              before a crash  43   other days  15
+   little trade            before a crash   4   other days  13
+   a wide day              before a crash  36   other days  11
+   a narrow day            before a crash   7   other days  13
+   a big rise              before a crash   7   other days  11
+   a big fall              before a crash  14   other days  11
+   a big rise in a week    before a crash   0   other days  12
+   a big fall in a week    before a crash  36   other days  11
+   closed near the top     before a crash  11   other days  11
+   closed near the bottom  before a crash  25   other days  11
+the companies: 406 crashes. At least one sign on the day before in 76 of 100, on the 565,052 other days in 66. Two or more in 45 against 31
+   much trade              before a crash  43   other days  12
+   little trade            before a crash   3   other days  13
+   a wide day              before a crash  25   other days  11
+   a narrow day            before a crash   5   other days  12
+   a big rise              before a crash  20   other days  11
+   a big fall              before a crash  14   other days  11
+   a big rise in a week    before a crash  13   other days  11
+   a big fall in a week    before a crash  15   other days  11
+   closed near the top     before a crash  13   other days  11
+   closed near the bottom  before a crash  12   other days  11

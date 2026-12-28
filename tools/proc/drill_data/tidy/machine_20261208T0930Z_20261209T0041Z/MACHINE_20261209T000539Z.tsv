@@ -1,0 +1,32 @@
+kind	name	value	unit	seat	detail
+memory	free_pct	87	%	-	memory_pressure -Q
+swap	used_gb	2.7	GB	-	sysctl vm.swapusage
+fseventsd	rss_gb	0.01	GB	system	line 5 GB
+load	load1	6.28	-	-	15 cores
+load	load5	5.46	-	-	15 cores
+load	load15	4.8	-	-	15 cores
+drive	mac	229.4	GB free	-	line 250.0 GB
+drive	wdblack	204.1	GB free	-	line 500.0 GB
+seat	live	11.93	GB	live	cpu 337% in 16 processes; HEAVY
+seat	system	9.52	GB	system	cpu 25% in 704 processes
+seat	apps	3.62	GB	apps	cpu 0% in 48 processes
+seat	crew	2.55	GB	crew	cpu 126% in 7 processes
+seat	build	1.9	GB	build	cpu 67% in 76 processes
+seat	sessions	1.45	GB	sessions	cpu 0% in 19 processes
+seat	testlab	0.1	GB	testlab	cpu 0% in 1 processes
+seat	dsk	0.07	GB	dsk	cpu 3% in 2 processes
+process	583	2.43	GB	crew	cpu 118% program8
+process	32429	2.21	GB	live	cpu 19% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	97582	2.2	GB	live	cpu 120% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_12/tree/team/
+process	7830	2.18	GB	live	cpu 98% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_6
+process	683	1.72	GB	apps	cpu 0% /Applications/App1.app/Contents/MacOS/App1
+process	75979	1.52	GB	build	cpu 64% program8
+process	9690	1.5	GB	live	cpu 5% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_6
+process	41013	1.16	GB	live	cpu 0% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	36059	1.06	GB	live	cpu 0% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	31431	0.63	GB	system	cpu 0% program8
+process	46223	0.62	GB	sessions	cpu 0% ${HOME_DIR}/.local/bin/claude
+process	45248	0.62	GB	sessions	cpu 0% ${HOME_DIR}/.local/bin/claude
+process	528	0.44	GB	apps	cpu 0% /Applications/App1.app/Contents/MacOS/App1
+process	83515	0.38	GB	apps	cpu 0% /Applications/App1.app/Contents/MacOS/App1
+process	57325	0.38	GB	live	cpu 3% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_12/code/feed_

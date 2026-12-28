@@ -1,0 +1,33 @@
+kind	name	value	unit	seat	detail
+memory	free_pct	88	%	-	memory_pressure -Q
+swap	used_gb	4.59	GB	-	sysctl vm.swapusage
+fseventsd	rss_gb	0.01	GB	system	line 5 GB
+load	load1	15.41	-	-	15 cores
+load	load5	12.54	-	-	15 cores
+load	load15	11.9	-	-	15 cores
+drive	mac	236.0	GB free	-	line 250.0 GB
+drive	wdblack	208.9	GB free	-	line 500.0 GB
+seat	system	8.59	GB	system	cpu 19% in 668 processes
+seat	live	8.07	GB	live	cpu 237% in 14 processes; HEAVY
+seat	apps	3.21	GB	apps	cpu 7% in 48 processes
+seat	sessions	2.22	GB	sessions	cpu 3% in 18 processes
+seat	crew	1.85	GB	crew	cpu 145% in 12 processes
+seat	testlab	1.5	GB	testlab	cpu 146% in 11 processes
+seat	build	0.34	GB	build	cpu 66% in 74 processes
+seat	dsk	0.22	GB	dsk	cpu 58% in 4 processes
+seat	bakery	0.02	GB	bakery	cpu 0% in 2 processes
+process	39836	2.83	GB	live	cpu 129% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/feed/LIVE_FEED_V1_12/tree/team/
+process	44900	1.63	GB	crew	cpu 121% program8
+process	683	1.5	GB	apps	cpu 4% /Applications/App1.app/Contents/MacOS/App1
+process	9690	1.48	GB	live	cpu 17% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/volat_release/Live/live_layer/LIVE_LIVE_LAYER_V1_6
+process	32429	1.02	GB	live	cpu 32% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	36059	0.97	GB	live	cpu 0% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -W ignore -B ${HOME_DIR}/volat_release/Live/live_inputs/LIVE_LIVE
+process	46223	0.57	GB	sessions	cpu 1% ${HOME_DIR}/.local/bin/claude
+process	33710	0.55	GB	sessions	cpu 1% ${HOME_DIR}/.local/bin/claude
+process	70315	0.54	GB	system	cpu 0% /System/Library/service214
+process	45248	0.53	GB	sessions	cpu 0% ${HOME_DIR}/.local/bin/claude
+process	438	0.46	GB	system	cpu 0% program8
+process	42266	0.45	GB	sessions	cpu 1% ${HOME_DIR}/.local/bin/claude
+process	528	0.4	GB	apps	cpu 1% /Applications/App1.app/Contents/MacOS/App1
+process	41899	0.38	GB	testlab	cpu 1% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py r
+process	46512	0.38	GB	testlab	cpu 0% /Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -B ${HOME_DIR}/dev/AI_Trading_Team/testlab/keeper/mutmut_run.py r

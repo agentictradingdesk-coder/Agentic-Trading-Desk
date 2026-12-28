@@ -1,0 +1,4 @@
+ 10 sentences: 86 of 100 reports without a mistake
+ 30 sentences: 64 of 100 reports without a mistake
+ 54 sentences: 44 of 100 reports without a mistake
+100 sentences: 22 of 100 reports without a mistake

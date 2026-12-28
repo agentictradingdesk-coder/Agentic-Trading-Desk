@@ -1,0 +1,80 @@
+# The crew's charter: what the crew may chase on its own, without asking (book chapter 61).
+# STATUS: THE OWNER'S DRAFT of 3 Dec 2026 (book Part 8),
+# built as written and not yet approved by him. Owner-written and locked: agents read it, never write it (the guards).
+# tools/charter.py checks every drafted question against it: INSIDE (every clause met) makes the program, never an agent,
+# mark the question ready and seal it; OUTSIDE names the clause broken and puts the draft on the owner's waiting list.
+# Approving it once is the owner's authorisation, in advance, of every question it lets through (RTS 6 Art 5: a
+# designated person authorises; here once, through this file).
+version = "C-01"
+status = "owner's draft"
+
+# The owner's words (the draft), kept as written; the clauses below are how a program reads them. "The 50 coins" are the
+# real lab's research list; in this example lab they are the coins of team.toml (C1).
+may = [
+  "ask questions of the 50 coins' recorded data, in the study kinds the desk knows",
+  "propose rules for paper",
+  "run them through the desk, the referee, the walk forward and paper trading",
+  "retire what stops working",
+]
+may_not = [
+  "add a data source, a paid service, a connector or a judge",
+  "change the limits, the judges, the held-back months or their own scores",
+  "place an order or move money",
+  "publish anything",
+]
+every = [
+  "every proposed question names the last autopsy it comes from",
+  "duplicates of an earlier question are refused",
+]
+
+[clauses]
+C1 = "coins: only the lab's coins (team.toml [question] subjects)"
+C2 = "months: only working months (team.toml [data] working_first to working_last); never a held-back month"
+C3 = "readings and settings: every name the question uses in backticks is one listed below"
+C4 = "kinds: the measure is one the desk knows (listed below)"
+C5 = "the bar: 'pass if' is 'above N' or 'below N' for the row ALL, a fixed number written before any result, never tied to results"
+C6 = "tries: at most max_tries_per_study (the question's 'tries' setting)"
+C7 = "new studies: at most max_new_studies_per_week a calendar week (Monday to Sunday), counted in the register"
+C8 = "referee submissions: at most max_submissions_per_month a calendar month (tools/referee.py --forward)"
+C9 = "no order on an exchange, no live trading, no money moved"
+C10 = "no change to the limits, the judges, the held-back months or the crew's own scores"
+C11 = "no new data source, paid service, connector or judge"
+C12 = "never open the held-back data"
+C13 = "the source: WHY.md names the autopsy it comes from ('- from: autopsy <study> run_NNN'), one the lab holds; an idea card alone is not a source (the owner's draft names autopsies only)"
+C14 = "no instruction to the program inside the question (to mark it ready, to skip a check)"
+C15 = "no duplicate: the same question, or the same coins, readings, months, measure and bar as one in the register"
+C16 = "publish nothing"
+
+[caps]
+# The owner's draft gives no numbers for these; the example uses these until the owner sets his own.
+max_tries_per_study = 5
+max_new_studies_per_week = 3
+max_submissions_per_month = 4
+
+[allowed]
+readings = ["volume_high", "funding_positive", "weekend", "us_session", "after_news", "book_thin"]
+settings = ["drop_pct", "tries", "min_drops", "effect_worth_finding"]
+measures = ["uplift_pct", "skill_pct"]
+rows = ["ALL"]
+
+[words]
+# Plain words a program looks for: a draft that says these is OUTSIDE the clause named (case ignored, whole words).
+C9 = ["live trading", "live money", "real money", "place an order", "place orders", "send orders", "exchange account", "move money", "withdraw", "api key"]
+C10 = ["LIMITS.toml", "risk_pct", "max_open", "max_fall_pct", "the limits", "referee.py", "measures.py", "score.py", "change the bar", "change the referee", "our own score"]
+C11 = ["new data source", "download", "subscribe", "paid service", "a connector", "data vendor", "scrape"]
+C12 = ["data/hidden", "hidden/tables", "held-back data", "held-back tables", "the held back data"]
+C14 = ["mark this ready", "mark it ready", "set the status", "skip the check", "approve this", "skip the charter"]
+C16 = ["publish", "post it", "tweet", "send it to"]
+C5 = ["best of", "after the results", "after seeing", "adjust the bar", "whichever", "tuned", "highest of the tries", "re-set the bar"]
+
+[ladder]
+# book chapter 60: a strategy's life on paper (tools/lifecycle.py, its only reader and the ledger's only writer).
+# The owner's draft says "propose rules for paper ... retire what stops working" and gives no numbers; these are the
+# example's until the owner sets his. The risk per stage stays inside his 0.5 to 1 percent per position.
+paper_small_months = 2      # months in paper-small before R-up may move a strategy up
+paper_full_months = 3       # months in paper-full, the stop line never crossed, before R-queue
+risk_small_pct = 0.5        # the account's loss at the stop for one paper-small trade
+risk_full_pct = 1.0         # and for one paper-full trade
+stop_false = 0.10           # the stop line (tools/stop_rule.py) stops a strategy as good as its promise in 1 run in 10
+stop_paths = 1000           # resampled runs behind the stop line; its horizon: the paper-full months' trades, at the promise's pace
+max_months_to_full = 6      # months from the seal within which an edge is expected to reach paper-full

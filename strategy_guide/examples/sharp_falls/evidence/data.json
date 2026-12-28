@@ -1,0 +1,62 @@
+{
+ "check": "data",
+ "made": "2026-12-24 09:07",
+ "rule": "e3b0c44298fc",
+ "prices": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+ "tries": 0,
+ "marks": {},
+ "says": [
+  "87,524 rows: 80 names, one row for each day, from 2021-01-04 to 2025-08-08 (4.6 years).",
+  "Columns that can be used: open, high, low, close, volume.",
+  "7 names end before the last day, so the names that disappeared are in it. That is good.",
+  "Open for the study: 2021-01-04 to 2024-03-22, 840 days.",
+  "Closed until the final test: 2024-03-25 to 2025-08-08, 360 days. Nobody reads them before, and no result of mine will show them."
+ ],
+ "result": {
+  "rows": 87524,
+  "names": 80,
+  "steps": 1200,
+  "step": "day",
+  "first": "2021-01-04",
+  "last": "2025-08-08",
+  "years": 4.59,
+  "columns": [
+   "open",
+   "high",
+   "low",
+   "close",
+   "volume"
+  ],
+  "unread": 0,
+  "unread_examples": [],
+  "twice": 0,
+  "adjusted": false,
+  "ended_early": [
+   "GUCU41",
+   "LEBA24",
+   "MAGE29",
+   "MEXE33",
+   "TISI0",
+   "XUHU37",
+   "ZECA30"
+  ],
+  "came_later": 19,
+  "holes": 0,
+  "short": [],
+  "weekend": false,
+  "wrong": 0,
+  "still": 0,
+  "no_trade": 0,
+  "splits": [],
+  "source": "prices.csv",
+  "left_out": [],
+  "open_steps": 840,
+  "closed_steps": 360,
+  "open_last": "2024-03-22",
+  "closed_first": "2024-03-25",
+  "closed_last": "2025-08-08",
+  "open_file": "prices.csv",
+  "open_hash": "4efe85828780f9605d104fe1e491fbc923aca3d3d0a62bd47780040997bc9434",
+  "closed_hash": "63a91571096de55deada8950cbcde9b66492e8d9e31272da42899a87d039fb6a"
+ }
+}

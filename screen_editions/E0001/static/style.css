@@ -1,0 +1,15 @@
+/* The screen's one style sheet. Colours by role, never green or red; every coloured status also has a symbol and a word. */
+body { background: #fffdf7; color: #1a1a1a; font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 1.5em; }
+nav a { color: #1f4e79; margin-right: 1em; }
+nav a[aria-current] { font-weight: bold; }
+table { border-collapse: collapse; margin: 0.5em 0; }
+th, td { border-bottom: 1px solid #d8d2c4; padding: 0.3em 0.8em; text-align: right; }
+th[scope=row] { text-align: left; }
+caption { text-align: left; color: #4a4a4a; padding-bottom: 0.3em; }
+.health { color: #4a4a4a; }
+.empty { color: #4a4a4a; }
+.st-ontime { color: #1f4e79; }
+.st-late { color: #8a4b00; font-weight: bold; }
+.st-notyet { color: #555555; }
+.st-break { color: #6b2c91; font-weight: bold; }
+footer { color: #4a4a4a; margin-top: 2em; font-size: 0.9em; }

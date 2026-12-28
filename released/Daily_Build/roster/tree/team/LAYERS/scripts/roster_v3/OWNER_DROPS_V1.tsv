@@ -1,0 +1,4 @@
+# OWNER_DROPS_V1 (LAYERS, 29 Oct 2026): coins the owner took out of the year build; read by roster_rule_v3 and roster_week_v3 (pinned). From from_monday on a coin here is neither kept nor added by the rule; only the owner takes a row out.
+coin	from_monday	ruling
+BONK	20261102	taken out by the owner, 29 Oct: in the build roster, never recorded by our feed (1000BONKUSDT)
+OP	20261102	taken out by the owner, 29 Oct: in the build roster, never recorded by our feed (OPUSDT)

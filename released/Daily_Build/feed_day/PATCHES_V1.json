@@ -1,0 +1,172 @@
+{
+ "doc": "Daily_Build / feed_day V1.0 (LAYERS 31 Oct 2026): the only changes made to copied files. None: every tool takes its feed, its outputs and the home code as arguments; the defaults that name a dev tree (the tests' L0_HOME_CODE, the converter's CONV2_READER_DIR, paths_v1's roots) are set by feed_day.sh from this home or the run folder, so none is reached (PATH_ALLOW.tsv; the run checks no default root was used). V1.1 (LAYERS 27 Nov 2026): the part-day cut in the six feed tools below (each \"old\" once in the V1.0 copy).",
+ "patches": {
+  "tree/team/LAYERS/tools/feedunion_v1/feedunion_v2.py": [
+   {
+    "old": "def coins_of(feed, D):\n    import pyarrow.parquet as pq\n    s = set()\n    for H in range(24):",
+    "new": "NH = 24   # part day (--upto HH): only the hours 00..HH-1 (rows received before D + HH h); 24 = the whole day (the nightly)\n\n\ndef coins_of(feed, D):\n    import pyarrow.parquet as pq\n    s = set()\n    for H in range(NH):",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "[sealed(feed, D, 'forceOrder', H) for H in range(24)]",
+    "new": "[sealed(feed, D, 'forceOrder', H) for H in range(NH)]",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "ap.add_argument('--roster'); a = ap.parse_args(argv)\n",
+    "new": "ap.add_argument('--roster'); ap.add_argument('--upto', type=int); a = ap.parse_args(argv)\n    global NH\n    if a.upto is not None:                                                             # part day: hours 00..upto-1, its own receipt\n        if not 1 <= a.upto <= 23 or a.hours != '00-23':\n            raise SystemExit('REFUSED: --upto must be 1..23 and is not used with --hours')\n        NH = a.upto; a.hours = '00-%02d' % (NH - 1)\n        if os.path.exists(os.path.join(a.out, 'PART_UNION_%s_H%02d.tsv' % (a.D, NH))):\n            raise SystemExit('REFUSED: the part day %s H%02d is already in %s' % (a.D, NH, a.out))\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    if hours != list(range(24)):\n",
+    "new": "    if hours != list(range(NH)):\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "CV = FD.converter(); text, _ml, _un",
+    "new": "FD.NH = NH; CV = FD.converter(); text, _ml, _un",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    with open(os.path.join(a.out, 'UNION_%s_%s.tsv' % (D, D)), 'x') as f:\n",
+    "new": "    with open(os.path.join(a.out, ('UNION_%s_%s.tsv' % (D, D)) if NH == 24 else ('PART_UNION_%s_H%02d.tsv' % (D, NH))), 'x') as f:\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   }
+  ],
+  "tree/team/LAYERS/tools/feedpack_v1/feedpack_derivative_ticker_v1.py": [
+   {
+    "old": "def hour_files(feed, D, streams):",
+    "new": "NH = 24   # part day: the union sets it (--upto): hours 00..NH-1 only\n\n\ndef hour_files(feed, D, streams):",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    out = {}\n    for H in range(24):\n        for s in streams:",
+    "new": "    out = {}\n    for H in range(NH):\n        for s in streams:",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    for H in range(24):                                                            # the day's open interest",
+    "new": "    for H in range(NH):                                                            # the day's open interest",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    text = {}; carry = {}\n    for H in range(24):",
+    "new": "    text = {}; carry = {}\n    for H in range(NH):",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "[files[(s, H)][1] for H in range(24) for s in STREAMS]",
+    "new": "[files[(s, H)][1] for H in range(NH) for s in STREAMS]",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   }
+  ],
+  "tree/team/LAYERS/tools/feedpack_v1/feedpack_hl_v1.py": [
+   {
+    "old": "def arrival_hours(feed, D, stream='hl_ctx'):",
+    "new": "NH = 24   # part day (--upto HH): hours 00..HH-1, rows received before D + HH h\n\n\ndef arrival_hours(feed, D, stream='hl_ctx'):",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    for H in range(24):\n        p = sealed(D, H)",
+    "new": "    if NH != 24:\n        d1 = d0 + NH * 3600 * 10 ** 9\n    for H in range(NH):\n        p = sealed(D, H)",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "out.append((p, None, d1 if H == 23 else None))",
+    "new": "out.append((p, None, d1 if H == NH - 1 else None))",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "ap.add_argument('--coins', default=None); a = ap.parse_args(argv)\n",
+    "new": "ap.add_argument('--coins', default=None); ap.add_argument('--upto', type=int); a = ap.parse_args(argv)\n    global NH\n    if a.upto is not None:\n        if not 1 <= a.upto <= 23:\n            raise SystemExit('REFUSED: --upto must be 1..23')\n        NH = a.upto\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   }
+  ],
+  "tree/team/LAYERS/tools/feedbook_v1/feedbook_v1.py": [
+   {
+    "old": "def main(argv):\n    ap = argparse.ArgumentParser()",
+    "new": "NH = 24   # part day (--upto HH): hours 00..HH-1 only\n\n\ndef main(argv):\n    ap = argparse.ArgumentParser()",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    ap.add_argument('--side', action='store_true'); a = ap.parse_args(argv)\n",
+    "new": "    ap.add_argument('--side', action='store_true'); ap.add_argument('--upto', type=int); a = ap.parse_args(argv)\n    global NH\n    if a.upto is not None:\n        if not 1 <= a.upto <= 23:\n            raise SystemExit('REFUSED: --upto must be 1..23')\n        NH = a.upto\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    for H in range(24):\n        w = (sealed(a.feed, D, 'depth', H)",
+    "new": "    for H in range(NH):\n        w = (sealed(a.feed, D, 'depth', H)",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "EXCHANGE = 'binance-futures'; DEPTH = 25; US = 1_000_000; HOUR = 3600 * US; DAY = 24 * HOUR\n",
+    "new": "EXCHANGE = 'binance-futures'; DEPTH = 25; US = 1_000_000; HOUR = 3600 * US; DAY = 24 * HOUR\n\n\ndef day_len():\n    \"\"\"the day's length in us: DAY, or the part day's NH hours (--upto): rows received at or after D + NH h are not D's yet\"\"\"\n    return DAY if NH == 24 else NH * HOUR\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only); the book emits rows received before the cut only"
+   },
+   {
+    "old": "to = min(to_us, self.d0 + DAY)",
+    "new": "to = min(to_us, self.d0 + day_len())",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only); the book emits rows received before the cut only"
+   },
+   {
+    "old": "hi = (self.d0 + DAY) * 1000             # LAYERS 27 Oct",
+    "new": "hi = (self.d0 + day_len()) * 1000             # LAYERS 27 Oct",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only); the book emits rows received before the cut only"
+   },
+   {
+    "old": "if t < self.d0 or t >= self.d0 + DAY:",
+    "new": "if t < self.d0 or t >= self.d0 + day_len():",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only); the book emits rows received before the cut only"
+   },
+   {
+    "old": "            self._gap_close(self.d0 + DAY)",
+    "new": "            self._gap_close(self.d0 + day_len())",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only); the book emits rows received before the cut only"
+   }
+  ],
+  "tree/team/LAYERS/tools/feedagg_v1/feedagg_v2.py": [
+   {
+    "old": "def read_day(feed, D, coins=None):",
+    "new": "NH = 24   # part day (--upto HH): hours 00..HH-1 (their files and late parts; T before D + HH h)\n\n\ndef read_day(feed, D, coins=None):",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    miss = [h for h in range(24) if not os.path.exists(os.path.join(base, 'SEALED_%s%02d.ok' % (D, h)))]\n    if miss:\n        raise SystemExit('REFUSED: the feed sealed %d of 24 hours of %s (missing %s)' % (24 - len(miss), D, ','.join('%02d' % h for h in miss[:6])))\n    names = {}; parts = []; files = manifest_files(feed, D, 'aggTrade')                       # v2: main + late, as the MANIFEST lists them\n",
+    "new": "    miss = [h for h in range(NH) if not os.path.exists(os.path.join(base, 'SEALED_%s%02d.ok' % (D, h)))]\n    if miss:\n        raise SystemExit('REFUSED: the feed sealed %d of %d hours of %s (missing %s)' % (NH - len(miss), NH, D, ','.join('%02d' % h for h in miss[:6])))\n    names = {}; parts = []; files = manifest_files(feed, D, 'aggTrade')                       # v2: main + late, as the MANIFEST lists them\n    if NH != 24:\n        files = [(k, p) for k, p in files if int(os.path.basename(p)[5:7]) < NH]\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    t0 = time.time(); X, names = read_day(feed, D, coins); lo = day_ms(D); hi = lo + DAYMS\n",
+    "new": "    t0 = time.time(); X, names = read_day(feed, D, coins); lo = day_ms(D); hi = lo + DAYMS if NH == 24 else lo + NH * 3600000\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "ap.add_argument('--coins')\n    a = ap.parse_args(argv)\n",
+    "new": "ap.add_argument('--coins')\n    ap.add_argument('--upto', type=int); a = ap.parse_args(argv)\n    global NH\n    if a.upto is not None:\n        if not 1 <= a.upto <= 23:\n            raise SystemExit('REFUSED: --upto must be 1..23')\n        NH = a.upto\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   }
+  ],
+  "tree/team/LAYERS/tools/feedmetrics_v1/feedmetrics_v1.py": [
+   {
+    "old": "def run(D, feed, out, log=print):",
+    "new": "NH = 24   # part day (--upto HH): hours 00..HH-1 (their files and late parts; timestamps before D + HH h)\n\n\ndef run(D, feed, out, log=print):",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "    miss = [h for h in range(24) if not os.path.exists(os.path.join(base, 'SEALED_%s%02d.ok' % (D, h)))]\n    if miss:\n        raise SystemExit('REFUSED: the feed sealed %d of 24 hours of %s (missing %s)' % (24 - len(miss), D, ','.join('%02d' % h for h in miss[:6])))\n    rows = []; files = manifest_files(feed, D, 'topLongShort')       # every file the MANIFEST lists: hour files AND late parts; an hour with none = no rows\n",
+    "new": "    miss = [h for h in range(NH) if not os.path.exists(os.path.join(base, 'SEALED_%s%02d.ok' % (D, h)))]\n    if miss:\n        raise SystemExit('REFUSED: the feed sealed %d of %d hours of %s (missing %s)' % (NH - len(miss), NH, D, ','.join('%02d' % h for h in miss[:6])))\n    rows = []; files = manifest_files(feed, D, 'topLongShort')       # every file the MANIFEST lists: hour files AND late parts; an hour with none = no rows\n    if NH != 24:\n        files = [(k, p) for k, p in files if int(os.path.basename(p)[5:7]) < NH]\n",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "hi = lo + DAYMS\n    rows = [r for r in rows if lo <= r['timestamp'] < hi]",
+    "new": "hi = lo + DAYMS if NH == 24 else lo + NH * 3600000\n    rows = [r for r in rows if lo <= r['timestamp'] < hi]",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   },
+   {
+    "old": "ap.add_argument('--out', required=True); a = ap.parse_args(argv)\n    return run(a.D, a.feed, a.out)",
+    "new": "ap.add_argument('--out', required=True); ap.add_argument('--upto', type=int); a = ap.parse_args(argv)\n    global NH\n    if a.upto is not None:\n        if not 1 <= a.upto <= 23:\n            raise SystemExit('REFUSED: --upto must be 1..23')\n        NH = a.upto\n    return run(a.D, a.feed, a.out)",
+    "why": "part-day cut (--upto HH: hours 00..HH-1 only; default NH = 24 = the dev source, byte-identical): LAYERS 27 Nov 2026, coordinator brief (the owner via LIVE4: nightly becomes gap fill only)"
+   }
+  ]
+ }
+}

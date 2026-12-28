@@ -1,0 +1,67 @@
+# Soft words: words that always need a meaning in a QUESTION.md, because two careful readers can read them two ways.
+# One word or phrase per line. Shared by every project; a project adds its own words in the file team.toml names
+# (question.soft_words_extra). Only the owner changes these lists (tools/ is owner-only).
+# Groups follow the requirement-language criteria of ISO/IEC/IEEE 29148 as detected by Femmer et al. 2017
+# (doi:10.1016/j.jss.2016.02.047): a list like this catches most soft words, misses some, and raises false alarms,
+# so it is a first pass before a reader's cold read, never the only check.
+# why: book chapter 5
+
+# size and speed (ambiguous adjectives and adverbs)
+sharp
+big
+large
+small
+huge
+tiny
+fast
+quick
+slow
+soon
+sudden
+strong
+weak
+high
+low
+early
+late
+
+# everyday words that hide a number or a choice in most projects
+normal
+ordinary
+typical
+average
+regular
+recent
+on time
+
+# how often (open-ended, non-verifiable terms)
+often
+usually
+typically
+rarely
+sometimes
+frequent
+always
+never
+
+# comparisons and superlatives
+more
+less
+better
+worse
+best
+worst
+most
+least
+higher
+lower
+bigger
+smaller
+
+# loopholes
+as far as possible
+if possible
+mostly
+roughly
+about
+around

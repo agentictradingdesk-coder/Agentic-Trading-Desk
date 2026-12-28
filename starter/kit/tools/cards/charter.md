@@ -1,0 +1,1 @@
+../../../../tools/cards/charter.md

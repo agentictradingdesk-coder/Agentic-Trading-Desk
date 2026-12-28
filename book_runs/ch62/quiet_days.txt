@@ -1,0 +1,18 @@
+  7 quiet days: trouble may still come on 34.82 of 100 days, once in 2.9
+ 14 quiet days: trouble may still come on 19.26 of 100 days, once in 5.2
+ 20 quiet days: trouble may still come on 13.91 of 100 days, once in 7.2
+ 21 quiet days: trouble may still come on 13.29 of 100 days, once in 7.5
+ 28 quiet days: trouble may still come on 10.15 of 100 days, once in 9.9
+ 90 quiet days: trouble may still come on 3.27 of 100 days, once in 30.5
+365 quiet days: trouble may still come on 0.82 of 100 days, once in 122.3
+
+95 in 100 sure that it is rarer than once a week: 20 quiet days, 0.1 years
+95 in 100 sure that it is rarer than once a month: 89 quiet days, 0.2 years
+95 in 100 sure that it is rarer than once a year: 1,092 quiet days, 3.0 years
+95 in 100 sure that it is rarer than once in ten years: 10,933 quiet days, 30.0 years
+
+trouble once in 7 days on average: three quiet weeks happen in 3.9 of 100 such houses
+trouble once in 8 days on average: three quiet weeks happen in 6.1 of 100 such houses
+trouble once in 10 days on average: three quiet weeks happen in 10.9 of 100 such houses
+trouble once in 14 days on average: three quiet weeks happen in 21.1 of 100 such houses
+trouble once in 30 days on average: three quiet weeks happen in 49.1 of 100 such houses

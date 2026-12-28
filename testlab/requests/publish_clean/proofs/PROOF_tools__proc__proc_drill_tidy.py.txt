@@ -1,0 +1,24 @@
+live file: tools/proc/proc_drill_tidy.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/proc/proc_drill_tidy.py	2026-12-09 02:34:44
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__proc__proc_drill_tidy.py	2026-12-09 14:21:18
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """The procedure keeper's drill for Tidy (lab owner, TESTLAB seat, 8 Dec 2026).
+ 
+-.
++.
+ 
+ Each case builds a temp world seeded from REAL files of 7-8 Dec 2026 (tools/proc/drill_data/tidy/): the Mac's process
+ list of 8 Dec 09:15Z, its swap, memory and load lines, the DSK tree log's START/END marks, Tidy's ledger lines of the
+@@ -202,7 +202,7 @@
+ 
+ 
+ def c04_heavy():
+-    """One heavy job at a time (the owner): two seats heavy twice in a row is HEAVY_TWO; the sessions never count."""
++    """One heavy job at a time (the owner): two seats heavy twice in a row is HEAVY_TWO; the sessions never count."""
+     w = World("2026-12-08T09:05:30Z", "heavy").machine(ps_extra=build_children(1.0, 6))
+     w.keeper("run", "tidy", "P2")
+     snap = open(glob.glob(f"{w.P['MACHINE']}/MACHINE_*.tsv")[0]).read()

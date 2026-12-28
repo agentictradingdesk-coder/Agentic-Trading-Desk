@@ -1,0 +1,39 @@
+[[decision]]
+what = 'which store now'
+value = 'the tool reads the stored big table ROOT/coin=COIN/day=D/LAYER.parquet (--kind table); the words_parts store (--kind wparts) is read only once its reader is added after words_parts is released, until then --kind wparts is refused with exit 2. Cited: lab owner ruling 2 point 1 (testlab/rulings/metrics_complete_check_2.md)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'list row to store key'
+value = 'a table line (kind table line) is present at a minute when LAYER.parquet, LAYER being the list layer value, has a row with column == name and window == window at that minute_t; a model input / form / word item is not looked up in the table store and is written NOT_IN_STORE with minutes_present 0, which is not a failure (exit unaffected). Cited: ruling 2 point 3 (testlab/rulings/metrics_complete_check_2.md)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'reasoned EMPTY'
+value = 'a row whose text is empty (null or empty string) or EMPTY is an EMPTY; it has a reason when its label is non-empty and starts with EMPTY: or its class is empty; an EMPTY with a reason counts as a present minute; an EMPTY without a reason makes the item EMPTY_NO_REASON. Cited: ruling 2 point 4 (testlab/rulings/metrics_complete_check_2.md) and ASK.md Meanings decided 1'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'states'
+value = 'per coin, day and list_id: EMPTY_NO_REASON when any minute of the day has an EMPTY without a reason (it wins over the others); else PRESENT when minutes_present is 1,440, PARTIAL when it is 1 to 1,439, MISSING when it is 0 (an absent day folder or layer file gives MISSING for every table line it would hold). Cited: ruling 1 points 1 and 4 (testlab/rulings/metrics_complete_check_1.md)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'minutes_present and the day'
+value = 'the count of distinct minute_t of day D with the item row present with a value or a reasoned EMPTY, where a minute belongs to D when d0 is before minute_t and minute_t is at most d0 + 86400 (guard day edges, minute end UTC, minute_t kept in its stored type and unit); 1,440 when complete. Cited: ruling 1 point 3 (testlab/rulings/metrics_complete_check_1.md) and ASK.md Data it reads (minute end UTC)'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'rows and exit'
+value = 'one row per list_id of the list file per coin-day (1,312); exit 0 when every row is PRESENT or NOT_IN_STORE, 1 when any row is PARTIAL, MISSING or EMPTY_NO_REASON, with the table written; exit 2 only for refused input (unknown coin, bad day range, root missing, list unreadable) with no table. Cited: ruling 1 points 1, 2 and 4, ruling 2 point 3'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'which inputs are read'
+value = 'from each layer file only the columns minute_t, column, window, text, label and class, one layer file at a time, each opened once per coin-day; from the list only list_id, kind, layer, name, window; names and counts only, read once. Cited: ASK.md Accepted when 2 and design Steps inside the tool 2, ruling 2 point 2'
+source = 'a rule of the owner'
+
+[[decision]]
+what = 'sort'
+value = 'output rows sorted by day ascending, then in the list file row order within a day; one file per coin named COMPLETE_COIN_FIRST_LAST.parquet from the arguments; no wall clock in the output, so a re-run is byte-identical. Cited: ASK.md Output (COMPLETE_coin_first_last.parquet)'
+source = 'a rule of the owner'

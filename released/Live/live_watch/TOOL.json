@@ -1,0 +1,131 @@
+{
+ "tool": "live_watch",
+ "area": "Live",
+ "version": "V1.2.5",
+ "owner": "LIVE4",
+ "answers": "every hour: is every live service, running or not, independent (each path of its launchd arguments, working directory, log paths, plist environment and, when it runs, its command line, process environment and open files, and of the settings files its arguments name, judged as written and as real, stays inside its own release folder, its own output folder (OWN_OUTPUTS), a live store or the system; a tool's deny-list key (DENY_KEYS) is said, not judged as reads), is each tool's newest output fresh, are the band values the only stale values, is the live layer's band table day on time, and did a service restart",
+ "command": "live_watch.sh",
+ "subcommands": {
+  "check": {
+   "args": [
+    "<settings>"
+   ],
+   "writes": [],
+   "exit": [
+    0,
+    2,
+    3
+   ]
+  },
+  "units": {
+   "args": [
+    "<settings>"
+   ],
+   "writes": [
+    "OUT/live_watch_units_<stamp>/"
+   ],
+   "exit": [
+    0,
+    2,
+    3
+   ]
+  },
+  "run": {
+   "args": [
+    "<settings>",
+    "[--from-dir <RAW.txt or folder> --out <folder> --state <file>]"
+   ],
+   "writes": [
+    "OUT/latest/",
+    "OUT/HISTORY_<YYYYMM>.tsv",
+    "OUT/changes/live_watch_<stamp>/",
+    "STATE"
+   ],
+   "exit": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "read": {
+   "args": [
+    "<settings>",
+    "<run folder>"
+   ],
+   "writes": [],
+   "exit": [
+    0,
+    2
+   ]
+  },
+  "submit": {
+   "args": [
+    "<settings>",
+    "run",
+    "<claim: 8 digits>"
+   ],
+   "writes": [
+    "OUT/job_<claim>_live_watch_run.job.sh",
+    "QUEUE/IN/<claim>_judge_LIVE4_live_watch_run.job.sh"
+   ],
+   "exit": [
+    0,
+    2
+   ]
+  },
+  "release": {
+   "args": [
+    "<settings>",
+    "<NAME: [A-Z0-9_]+>"
+   ],
+   "writes": [
+    "OUT/live_watch_units_<stamp>/",
+    "RELEASE_<NAME>.json"
+   ],
+   "exit": [
+    0,
+    2,
+    3
+   ]
+  },
+  "fast": {
+   "args": [
+    "<settings>",
+    "<run folder>"
+   ],
+   "writes": [],
+   "exit": [
+    0,
+    2,
+    3
+   ],
+   "usage": "bash live_watch.sh fast <settings>",
+   "does": "V1.2.4 (code/lw_fast_v3.py: also the typed binary sidecars; V1.2.1 lw_fast_v2; V1.2 lw_fast_v1): the once-a-minute lag check (code/lw_fast_v1.py): per export of FAST, lag = known_at - as_of and the newest as_of age; OUT/FAST_<D>.tsv; two RED minutes = ALERT to OUT/ALERTS.tsv and BOARD; RECOVERED when clear; NOTIFY=macos: every ALERT/RECOVERED also a macOS notification; RESTART_AFTER: OUT/RESTART_REQUEST_<name>.json after that many RED minutes"
+  }
+ },
+ "runners": {
+  "code/lw_l5_main.py": "--settings <settings> [--from-dir <RAW.txt> --out <folder> --state <file>] [--now <YYYY-MM-DDTHH:MM:SSZ>]"
+ },
+ "outputs": {
+  "report": "OUT/latest/REPORT.txt",
+  "findings": "OUT/latest/FINDINGS.tsv",
+  "raw": "OUT/latest/RAW.txt",
+  "history": "OUT/HISTORY_<YYYYMM>.tsv",
+  "changes": "OUT/changes/live_watch_<stamp>/",
+  "state": "the STATE file (settings key STATE)"
+ },
+ "exit_codes": {
+  "0": "GREEN",
+  "1": "AMBER",
+  "2": "RED, or the settings refused (the line says REFUSED)",
+  "3": "the watch itself failed"
+ },
+ "data_dictionary": "DATA_DICTIONARY.tsv; the levels: code/lw_l3_rules.py LEVELS (4); the findings columns: code/lw_l4_report.py FIELDS (7)",
+ "dictionaries": {
+  "files_and_fields": "DATA_DICTIONARY.tsv",
+  "extend": "REGISTER.tsv",
+  "card": "TOOL_CARD.md",
+  "guard": "tests/test_register_v1.py"
+ }
+}

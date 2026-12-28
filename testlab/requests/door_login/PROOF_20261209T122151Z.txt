@@ -1,0 +1,6 @@
+proof for testlab/keeper/door.py (20261209T122151Z): reviewer login ~/.claude-b (out of usage until 13 Dec, openlog_pack J1 blocked) -> ~/.claude-c (crew login, answers OK)
+75c75
+<             "CLAUDE_CONFIG_DIR": os.path.expanduser("~/.claude-b")}
+---
+>             "CLAUDE_CONFIG_DIR": os.path.expanduser("~/.claude-c")}   # 9 Dec 12:2xZ TESTLAB: ~/.claude-b out of usage until 13 Dec
+PASS door uses the crew login ~/.claude-c

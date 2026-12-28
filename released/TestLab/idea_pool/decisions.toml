@@ -1,0 +1,55 @@
+# B5 meaning decisions: idea_pool (builder, 2026-12-10). Each source is the ASK.md line word for word, or a lab owner ruling.
+[[decision]]
+what = "how the pool knows a card repeats an idea"
+value = "same_as named on the card, plus a guard: Jaccard of the mechanism word sets 0.6 or more with a pool idea and no same_as is refused, 'looks like idea ID: name same_as'"
+source = 'ask: | 1. How the pool knows a card repeats an idea | same_as named on the card, plus a word-overlap guard (Jaccard 0.6) that refuses a look-alike with no same_as | request Example 3; Jaccard similarity, the standard set-overlap measure; a pure same_as rule lets a repeat in through by silence |'
+
+[[decision]]
+what = "latest state"
+value = "the newest row per idea_id; old rows are never rewritten"
+source = 'ask: | 2. "latest state" | newest row per idea_id; old rows never rewritten | request Output "the latest state"; R4 receipts written once |'
+
+[[decision]]
+what = "one writer"
+value = "only idea_pool writes the pool folder, proven by its stamps"
+source = 'ask: | 3. One writer | only idea_pool writes IDEA_POOL/, proven by stamps | request Accepted when |'
+
+[[decision]]
+what = "a repeat with what is new"
+value = "a new idea_id, same_as kept as the link, status NEW"
+source = 'ask: | 4. A repeat with what is new | new id, same_as kept as the link, status NEW | request Example 2 |'
+
+[[decision]]
+what = "what a result_link may be"
+value = "an existing path, a plan entry number found in the plans file, or a decision id found in the decisions file"
+source = "ask:    step outside 1 to 14; a result_link that is neither an existing path nor a plan entry number found in the plans file nor a"
+
+[[decision]]
+what = "what counts as a plan entry numbered N"
+value = "a line of the plans file that is a heading (one or more #, spaces, N, a space) or a dated line (N at the start, then ' (20'); N matches whole (21.10 does not find 21.100); any other line that starts with a number is not an entry"
+source = 'ruling: testlab/rulings/idea_pool_3.md'
+
+[[decision]]
+what = "which statuses are a result"
+value = "SHOWN, NOT SHOWN, CANNOT TELL; same_as naming such an idea with no what_is_new is refused, 'idea ID already has a result STATUS: say what is new'"
+source = "ask:    text; a source with no verified mark; same_as naming an id with a result (status SHOWN, NOT SHOWN, CANNOT TELL) and no"
+
+[[decision]]
+what = "who decides status, step and link"
+value = "whoever types the status command; the pool never judges. Example 1: (a) IN WALK 12 the cards file, (b) NOT SHOWN 1 21.100, (c) NOT SHOWN 1 D152"
+source = 'ruling: testlab/rulings/idea_pool_1.md'
+
+[[decision]]
+what = "what check passes"
+value = "every part has a stamp from idea_pool with its fingerprint now, every stamped part is there, no other file in the pool folder, part numbers and idea ids from 1 with no gap"
+source = 'ask: 5. check: every part has a stamp from idea_pool and its fingerprint now; no other file in the folder ("one writer"); ids 1..N'
+
+[[decision]]
+what = "idea ids and parts"
+value = "idea_id is I and four digits, 1 + the highest; every add and status change is one new part by exclusive create"
+source = 'ask: 4. Write: idea_id = "I" and four digits, next free. Every add and every status change is one new row (append only):'
+
+[[decision]]
+what = "fields steps 1 and 2 need"
+value = "table 'idea row' and number 'ideas in pool'"
+source = 'ask: | 7. Fields steps 1 and 2 need (into steps.parquet) | table "idea row"; number "ideas in pool" | this design |'

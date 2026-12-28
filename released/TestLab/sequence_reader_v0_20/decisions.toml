@@ -1,0 +1,29 @@
+[[decision]]
+what = "LEVELS source"
+value = "TODAY_HIGH, TODAY_LOW, YDAY_HIGH, YDAY_LOW from numbers/REGFIX_C11_V0_1/COIN.parquet columns C11.S01, C11.S02, C11.S06, C11.S07 instead of REG_UNIT. NAUTILUS.S09, D3.S09 and D3.S10 still come from REG_UNIT (ask Job 1)"
+source = "ruling: testlab/rulings/sequence_reader_v0_20_3.md"
+
+[[decision]]
+what = "sign of the REGFIX levels"
+value = "all four use sign +1: (level - close)/close*100, so a low below the close is negative. v0_14's negation of S02 and S07 is dropped for REGFIX. Example 1 gives YDAY_HIGH +0.024% (above the price), YDAY_LOW -5.41%, TODAY_HIGH +0.48%, TODAY_LOW -0.54% (ask Job 1, ruling 1)"
+source = "ruling: testlab/rulings/sequence_reader_v0_20_1.md"
+
+[[decision]]
+what = "a level not known"
+value = "NaN in REGFIX (for example, the previous day is not allowed) means not known: the level gets no line, as v0_18 skips a NaN register value. It is never filled and never taken from the old REG (ask Job 1, Example 3)"
+source = "ruling: testlab/rulings/sequence_reader_v0_20_3.md"
+
+[[decision]]
+what = "day of a 00:00 row"
+value = "t is a minute END: the row t = d0 + 86400 belongs to day d0 (the guard's edge (d0, d0+86400]). BTC t = 1761091200 is the 21 Oct minute, with TODAY_HIGH +5.24% (ask Example 2, ruling 1)"
+source = "ruling: testlab/rulings/sequence_reader_v0_20_1.md"
+
+[[decision]]
+what = "CONTEXT source"
+value = "numbers/CONTEXT_V0_2/COIN/price_picture.parquet instead of CONTEXT_V0_1, the same columns, the place at minute t. BTC 2026-01-02 12:04, 12:05, 12:06 coin_1h_place 17.655321, 30.890745, 26.592630 prints now at 18% / 31% / 27% of the range (ask Job 3, Example 4, ruling 1)"
+source = "ruling: testlab/rulings/sequence_reader_v0_20_1.md"
+
+[[decision]]
+what = "nothing else changes"
+value = "SWINGS stays SWINGS_V0_1. Words, sizes, chains and every rule of the reader are v0_18's and v0_19's. Every line not made from LEVELS or CONTEXT is byte for byte the same as v0_19's for the same call, and only tool and def_hash are v0_20's (ask Job, Not its job, Output, Accepted when)"
+source = "ruling: testlab/rulings/sequence_reader_v0_20_3.md"

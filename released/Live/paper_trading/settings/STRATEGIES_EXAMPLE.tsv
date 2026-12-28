@@ -1,0 +1,5 @@
+strategy_id	strategy_type	metric	coins	cross	threshold	side	exits	size_usd	fee_bps	slippage_bps
+# examples of the format only: no strategy here is a finding or a recommendation; fee and slippage bps are settings (ARCHITECTURE.md A1)
+EX_A1	A1.threshold_cross	A1.S01	ALL	up	20000	long	opposite_cross;time_limit:hold_s=300	1000	5	2
+EX_PX	PRICE.threshold_cross	PRICE.px	X	up	100	long	opposite_cross;time_limit:hold_s=600	1000	5	2
+EX_A01	A01.threshold_cross	A01.S.side+1	ALL	up	50000	short	time_limit:hold_s=120	1000	5	2

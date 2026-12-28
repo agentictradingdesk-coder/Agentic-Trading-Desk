@@ -1,0 +1,56 @@
+# passline_ledger: the meaning decisions of the contract (B5), each with its source in ASK.md.
+# A test-lab check tool on no real day names 'ask: <the line of ASK.md>'.
+
+[[decision]]
+what = 'which pass line a try is held against'
+value = 'the newest stamp row (largest at_utc) with the same check and question; older stamps for that check and question stay in the ledger and are not used for the refusal'
+source = 'ask: and refuses it, with a non-zero exit, when the run started before the newest stamp of its pass line, or when no stamp'
+
+[[decision]]
+what = 'a pass line is one check and question'
+value = 'stamps are grouped by check and question; a second stamp for the same check and question is a new row of the same pass line'
+source = 'ask: the row) before any run; a second stamp for the same check and question is a new row and never replaces the first.'
+
+[[decision]]
+what = 'when a try is refused (the window)'
+value = 'refused when started_utc is strictly before the newest stamp at_utc (the ask word before), or when no stamp exists for its check and question; a start equal to that stamp time is not before and is accepted. A refused try writes no ledger row and exits non-zero'
+source = 'ask: and refuses it, with a non-zero exit, when the run started before the newest stamp of its pass line, or when no stamp'
+
+[[decision]]
+what = 'which rows count as tries (N)'
+value = 'n_tries per check and question = the number of try rows in the ledger for that check and question, across all its stamps; stamp rows are not tries, and a refused try is not in the ledger so it is not counted'
+source = 'ask: Command 3, count: the number of tries per check and question, read from the ledger, never typed by hand (other'
+
+[[decision]]
+what = 'which rows the fingerprint read checks'
+value = 'every row of the ledger on every read by every command; one mismatch stops the command with a non-zero exit and nothing is written to the ledger'
+source = "ask: tools read this count as N). No command deletes or rewrites a row; the ledger checks its own rows' fingerprints on every"
+
+# B6: design decisions (ARCHITECTURE.md section 17, D3-D6)
+
+[[decision]]
+what = 'which file holds stamps and tries'
+value = 'one ledger file holds both; a kind column (stamp or try) tells them apart'
+source = 'ask: until it passes must say how many tries it took. The ledger is one append-only parquet file. Command 1, stamp: writes one'
+
+[[decision]]
+what = 'how a row is appended'
+value = 'the old rows, copied as read, plus the new row are written to a new file beside the ledger, which then replaces the old one with os.replace; no row is changed or dropped'
+source = 'ask: until it passes must say how many tries it took. The ledger is one append-only parquet file. Command 1, stamp: writes one'
+
+[[decision]]
+what = 'which inputs the row fingerprint covers'
+value = 'sha256 hex over every other field of the row, in column order'
+source = 'ask: row (check name, tool, question, the pass line as text and as numbers, who, the time from the clock, the fingerprint of'
+
+[[decision]]
+what = 'who writes the receipt'
+value = 'the receipt tool, run as its own command with a one-row draft; no receipt code of its own'
+source = "ask: read and stops when one was changed. Output of each command: parquet, and one receipt in the lab's receipt shape"
+
+# B7: the keeper's ruling on the T2 dispute
+
+[[decision]]
+what = 'the receipt pass_line and pass_line_utc of every command'
+value = 'an accepted try names its newest stamp line and that stamp at_utc (to the second); a stamp, a count, a refused try and a stopped read name the contract line the command applied (C1/C2, C6, C3/C4, C8) with pass_line_utc 2026-12-07T16:04:45Z, when B5 passed its review'
+source = 'ruling: testlab/rulings/passline_ledger_1.md'

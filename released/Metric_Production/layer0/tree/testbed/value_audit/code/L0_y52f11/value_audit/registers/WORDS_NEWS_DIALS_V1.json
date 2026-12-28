@@ -1,0 +1,9 @@
+{
+ "_what": "WORDS_NEWS_DIALS_V1.json (WRD for the JUDGE lane, 5 Oct 2026, PAPER F258): the floor of the family NEWS (WORDS_NEWS_LABELS_V1.tsv), the owner's number, ruled 5 Oct 2026 11:53Z (OWNER_RULINGS_20261005_WORDS_V1.md 8f355683a386ff06: \"Do you accept 3 standard deviations for a news burst?\" \"I accept\"). Beside, switched off: the top fifth of Z2 S04 among the 14 days before (LEVELS' fifths; CARD_Z2_V2 de62806dbe2b3696 OPEN-5).",
+ "news_burst_z": {
+  "value": 3,
+  "target": "RULED 3",
+  "unit": "population standard deviations of the latest GDELT batch's rows against the 96 batches before it (Z2 S04)",
+  "used_by": "NEWS/NEWS-BURST-15M"
+ }
+}

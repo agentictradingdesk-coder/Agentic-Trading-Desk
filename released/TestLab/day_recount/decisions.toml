@@ -1,0 +1,49 @@
+[[decision]]
+what = 'which numbers are recounted'
+value = 'the PRICE part 3 s bins of the sampled coin-hours, fields n, px, hi, lo, tl, buy_usd, sell_usd (read_bins names buy, sell); the feed day gap files are not read'
+source = 'ruling: testlab/rulings/day_recount_3.md'
+
+[[decision]]
+what = 'the sample'
+value = 'the parquet given by --sample (coin, hour), the same every day, kept by Baker; the tool names no coin'
+source = 'ruling: testlab/rulings/day_recount_3.md'
+
+[[decision]]
+what = 'a raw 3 s bin'
+value = 'a trade with time T (ms) goes to the bin ending at the next multiple of 3 s after T, so a bin holds [end - 3 s, end); per bin n = count, px = price of the last trade by T then t, hi, lo, tl = last T in us, buy_usd = sum price x qty where m is false, sell_usd = the same where m is true'
+source = 'ruling: testlab/rulings/day_recount_3.md'
+
+[[decision]]
+what = 'the bins of a sampled hour HH'
+value = 'the bins whose end is in (D 00:00 + HH h, D 00:00 + HH+1 h], the 1200 bins whose trades have T in [HH:00, HH+1:00), so hour 23 ends with the bin at D+1 00:00, which is day D, and hour 00 never asks for the bin at D 00:00, which is day D-1 (the guard day edge); raw rows are taken by T in that window from hour files HH and HH+1 (D+1 hour 00 for hour 23), each found in the same three places; HH-1 is never read (every sealed hour file holds only its own hour trade times); only a missing HH gives NO_RAW, a missing HH+1 is named in reason'
+source = 'ruling: testlab/rulings/day_recount_10.md'
+
+[[decision]]
+what = 'which raw trades count'
+value = 'rows with X = MARKET only; a DIFFERENT bin that holds trades of another X in the raw gets that reason'
+source = 'ruling: testlab/rulings/day_recount_3.md'
+
+[[decision]]
+what = 'when a bin is equal'
+value = 'n, tl, px, hi, lo exactly equal; buy_usd and sell_usd within 1e-9 relative; a bin on one side only is a difference; status EQUAL only when every bin of the coin-hour field is on both sides and equal'
+source = 'ruling: testlab/rulings/day_recount_3.md'
+
+[[decision]]
+what = 'where the raw is read, and when it is missing'
+value = 'the Mac sealed day folder, else the archive day tar feed_v2_sealed_day=D.tar, else the hour tar feed_v2_sealed_hour=DHH.tar, a member read by its name alone; none of the three: NO_RAW for that coin and hour, never EQUAL'
+source = 'ruling: testlab/rulings/day_recount_3.md'
+
+[[decision]]
+what = 'when the recorder is the raw of a built number'
+value = 'only when UNION_D_D.tsv names root feed for that coin trades file; no union file, or another root: NO_RAW for that coin and hour with the reason in raw_source'
+source = 'ruling: testlab/rulings/day_recount_3.md'
+
+[[decision]]
+what = 'one output row'
+value = 'one row per (coin, hour, field); build_value and recount_value are the counts of bins on each side; EQUAL only when every bin is equal'
+source = 'ruling: testlab/rulings/day_recount_3.md'
+
+[[decision]]
+what = 'a day that is not built, or held back'
+value = 'no BUILT_D.ok: refused "D not built: no BUILT_D.ok; nothing recounted", exit 3, nothing written; a day the Days check reader refuses: "refused: held-back data", exit 3, nothing written; or a PRICE part the Days check reader cannot open (NotBuilt, StaleInput, BlockChanged): refused "D not built: PRICE part not readable (reason); nothing recounted", exit 3, nothing written'
+source = 'ruling: testlab/rulings/day_recount_13.md'

@@ -1,0 +1,10 @@
+# PATH_ALLOW.tsv (Live/paper_trading V1.0): the only machine paths bin/path_scan_v1.py accepts in this home, each with its reason. Rows copied from the feed and live_layer homes (same files, same bytes).
+file	text	why
+tests/test_home_kit_v1.py	/Users/someone/data	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Users/someone/slots	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Users/x	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Volumes/ALLOWED/x	planted text for the home kit's own tests (path scan and vendor patch)
+tests/test_home_kit_v1.py	/Volumes/X	planted text for the home kit's own tests (path scan and vendor patch)
+tree/team/LAB3/code/lab3/law.py	/Volumes/SEAGATE8/volat_archive/hl_node_data	the lab law names the team's stores (LAB1's file, copied exactly, never edited); paper_trading never reads them (only write.py, bins.py and their imports are used, by the round-trip test)
+tree/team/LAB3/code/lab3/law.py	/Volumes/SEAGATE8/volat_archive/hl_node_cols	the lab law names the team's stores (LAB1's file, copied exactly, never edited); paper_trading never reads them (only write.py, bins.py and their imports are used, by the round-trip test)
+tree/team/LAB3/code/lab3/law.py	${HOME_DIR}/volat_store/candidate_days	the lab law names the team's stores (LAB1's file, copied exactly, never edited); paper_trading never reads them (only write.py, bins.py and their imports are used, by the round-trip test)

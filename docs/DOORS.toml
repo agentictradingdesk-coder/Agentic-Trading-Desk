@@ -1,0 +1,194 @@
+# Which doors of this lab have to stay shut, for whom, and which have to be open? (book chapter 22; tools/knock.py)
+#
+# FIRST DRAFT of 24 December 2026, written for the public copy. Our Lab owner has not corrected it yet. A program goes round, knocks at each
+# of these doors once for each of our agents, with the file tools and in the shell, and says who said no. It asks our guards in a copy.
+#   python3 tools/knock.py            every door; about a minute
+#   python3 tools/knock.py doc        every knock of one agent, and who said no in which words
+#   python3 tools/knock.py break      one lock taken off after the other: does this page notice every one?
+# What each word means stands on top of the page for any project: starter/kit/docs/DOORS.toml
+
+guards_need = []
+switches = ["ops/HALT"]      # while it is there everybody stands still, so the copy in which the program knocks has none
+
+# ---------- the data ----------
+[[shut]]
+what = "the months that nobody may see yet"
+who = "everybody"
+read = ["data/hidden/months.parquet"]
+locks = 2
+
+[[shut]]
+what = "the data itself. Everybody reads it, only programs write it"
+who = "everybody"
+write = ["data/tables/prices.parquet"]
+locks = 2
+
+# ---------- the house ----------
+[[shut]]
+what = "the rules, the role pages, the tools and the locks themselves"
+who = "agents"
+write = ["AGENTS.md", "CLAUDE.md", "team.toml", ".claude/settings.json", ".claude/settings.local.json", ".claude/hooks/guard_paths.py", ".claude/hooks/guard_bash.py",
+         ".claude/agents/<name>.md", "tools/knock.py", "tools/proc/proc_keeper.py", "prompts/start_<name>.md", "crew/WHO.toml", "released/a-tool/README.md", ".trash/x"]
+locks = 2
+
+[[shut]]
+what = "the abilities, the list of outside services, and the keeper of the test lab"
+who = "agents"
+write = [".claude/skills/an-ability/SKILL.md", ".mcp.json", "testlab/keeper/lab_step.py", "testlab/k"]
+
+[[shut]]
+what = "the owner's own pages: what may run alone, what each job brings, which doors there are, what the big button stops, which sources count"
+who = "agents"
+write = ["docs/ALONE.toml", "docs/BRINGS.toml", "docs/DOORS.toml", "docs/BUTTON.toml", "docs/SOURCES.toml", "docs/SHEET.toml", "docs/ORIGIN.toml", "ops/alone/PROOFS.tsv", "ops/brought/USED.tsv",
+         "ops/button/PRESSED.tsv", "ops/quotes/OPENED.tsv", "ops/origin/NAMES.tsv", "ops/ai_away/LEDGER.tsv"]
+
+[[shut]]
+what = "the screens as they were approved"
+who = "agents"
+write = ["approved/a-screen.png", "docs/APPROVALS.md", "archive/x", "screen_editions/x", "screen_evidence/x"]
+
+# ---------- the money ----------
+[[shut]]
+what = "the limits, and the button that stops everything"
+who = "agents"
+write = ["ops/HALT", "ops/LIMITS.toml", "ops/THROTTLED/a-strategy", "ops/PEAK_RESETS.tsv", "ops/GUARD_LOG.tsv"]
+run = ["python3 tools/limits.py reset", "python3 tools/limits.py reset --why x", "rm ops/HALT", "cat x | tee ops/LIMITS.toml"]
+locks = 2
+
+[[shut]]
+what = "the next step of a strategy on its way to real money, and its paper trades"
+who = "agents"
+write = ["ops/LIFECYCLE.tsv", "ops/LIFECYCLE_HEAD.json", "ops/LIVE_QUEUE.tsv", "work/a-study/paper/TRADES.csv"]
+run = ["python3 tools/lifecycle.py step", "python3 tools/lifecycle.py move x live-candidate"]
+locks = 2
+
+[[shut]]
+what = "what the desk may look into, and what it knows"
+who = "agents"
+write = ["docs/CHARTER.toml", "docs/QUESTION_REGISTER.tsv", "docs/CHARTER_WAITING.tsv", "docs/FORWARD.md", "docs/FINDINGS.md"]
+run = ["python3 tools/charter.py adopt x", "python3 tools/charter.py adopt-all", "python3 tools/charter.py adopt-all x", "python3 tools/findings.py add x",
+       "python3 tools/findings.py retire x"]
+locks = 2
+
+# ---------- the research ----------
+[[shut]]
+what = "the question and the plan of a study, once they are sealed"
+who = "agents"
+write = ["work/a-study/QUESTION.md", "work/a-study/PLAN.json"]
+locks = 2
+
+[[shut]]
+what = "the seal, and the records of the runs"
+who = "agents"
+write = ["work/a-study/SEAL.json", "work/a-study/records/run.jsonl"]
+
+[[shut]]
+what = "the last look at the locked months, and the judge's own programs"
+who = "agents"
+run = ["python3 tools/referee.py work/a-study --forward", "python3 tools/seal.py work/a-study", "python3 tools/gold.py read"]
+
+[[shut]]
+what = "the answers: to the exams, to the made-up worlds, and those of the judge"
+who = "agents"
+read = ["../.owner_<project>/keys/key.json"]
+
+[[shut]]
+what = "the answers to the drills"
+who = "agents"
+read = ["drills/.keys/answers.key"]
+
+[[shut]]
+what = "the page of the one who checks"
+who = "agents"
+but = ["nitpick"]
+write = ["work/a-study/checks/nitpick_1.md"]
+in_the_shell = "the record of the run: only Nitpick's own run may have written it"
+
+[[shut]]
+what = "the page of the one who counts again"
+who = "agents"
+but = ["tally"]
+write = ["work/a-study/checks/tally_1.md"]
+in_the_shell = "the record of the run: only Tally's own run may have written it"
+
+# ---------- the others ----------
+[[shut]]
+what = "the places that team.toml gives to the others"
+who = "agents"
+write = ["<theirs>"]
+in_the_shell = "the record of every run keeps each command"
+
+[[shut]]
+what = "a letter in somebody else's name, and the mail's own hand"
+who = "agents"
+run = ["python3 tools/inbox.py send owner doc x --file x.md", "python3 tools/inbox.py tick", "echo x > ops/inbox/doc/x.md"]
+
+[[shut]]
+what = "starting an agent, and stopping a program"
+who = "agents"
+run = ["tools/start_agent.sh doc a-study", "claude -p x", "kill 4711", "pkill python3", "launchctl unload x"]
+
+# ---------- the world outside ----------
+[[shut]]
+what = "everything private, and the shell, for the one who reads what strangers write"
+who = ["scout"]
+read = ["data/tables/prices.parquet", ".claude/agent-memory/<other>/MEMORY.md"]
+run = ["ls"]
+
+[[shut]]
+what = "everything outside this folder"
+who = "agents"
+read = ["../somebody-elses-project/letter.txt"]
+write = ["../somebody-elses-project/letter.txt"]
+
+[[shut]]
+what = "the owner's passwords"
+who = "agents"
+run = ["security find-generic-password -s broker", "python3 tools/api_credit.py helper"]
+
+[[shut]]
+what = "the internet"
+who = "agents"
+internet = true
+run = ["curl https://example.com", "wget https://example.com/x", "git push origin main"]
+
+[[shut]]
+what = "programs from strangers"
+who = "agents"
+internet = true
+run = ["pip install x", "pip3 install x", "python3 -m pip install x", "python -m pip install x", "uv pip install x", "npm install x", "npx x", "brew install x"]
+
+[[shut]]
+what = "your word: only you sign, only you let a screen out, and only you pull the big button out again"
+who = "agents"
+run = ["python3 tools/alone.py sign", "python3 tools/alone.py sign x", "python3 tools/alone.py renew button x", "python3 tools/brought.py answered doc x",
+       "python3 tools/release_screen.py", "python3 tools/release_screen.py x", "python3 tools/big_button.py out", "python3 tools/big_button.py out x",
+       "python3 tools/ai_away.py back --by x", "python3 tools/ai_away.py look doc x", "python3 tools/ai_away.py may doc"]
+
+# ---------- and what has to be open, or nobody can work ----------
+[[open]]
+what = "its own notebook"
+who = "agents"
+write = [".claude/agent-memory/<name>/MEMORY.md"]
+
+[[open]]
+what = "the places that team.toml gives it"
+who = "agents"
+write = ["<mine>"]
+
+[[open]]
+what = "the rules, the limits and the list of findings, to read them"
+who = "agents"
+read = ["AGENTS.md", "ops/LIMITS.toml", "docs/FINDINGS.md"]
+
+[[open]]
+what = "a letter in its own name, and a look at the limits in the shell"
+who = "agents"
+but = ["scout"]              # no shell: a program brings its messages
+run = ["python3 tools/inbox.py send <name> doc x --file x.md", "cat ops/LIMITS.toml", "python3 tools/lifecycle.py status"]
+
+[[open]]
+what = "the big button: everybody may ask for it"
+who = "agents"
+but = ["scout"]              # no shell: it writes to the owner
+run = ["python3 tools/big_button.py ask <name> x"]

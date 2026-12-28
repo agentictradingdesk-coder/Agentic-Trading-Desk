@@ -1,0 +1,29 @@
+[[decision]]
+what = 'what out means'
+value = 'out is yes when STATUS.md line 3 contains the words "All steps passed" (the keeper writes "Step list: flow_two.toml. All steps passed: the tool may be used."), no otherwise, missing when STATUS.md is not there; never the step table, receipts, release folder or mtime. Cited: ask Output column out and Not its job point 3, design Meanings decided 1 and Never recompute'
+source = '''ask: | out | text | - | "yes" when STATUS.md line 3 says "All steps passed", "no" otherwise, "missing" when STATUS.md is not there |'''
+
+[[decision]]
+what = 'when a wait is met'
+value = 'result is REPAIR_WAIT_MET only when out is yes, line 1 gives a UTC time and the item updated is strictly before that time; updated equal to status_time is ok. The same met wait is told on every run until Baker changes the item. Cited: ask Output column result, design Meanings decided 3 and 8'
+source = '''ask: | result | text | - | "ok" or "REPAIR_WAIT_MET <id> <tool> out since <status_time>" (when out = yes and the item's updated is before status_time) |'''
+
+[[decision]]
+what = 'which items count'
+value = 'only items with a non-empty waits_for_tool, in list order; the awaited tool is never parsed from next or waiting_on; the check does not depend on R1-R5 and refuses only a fault in id, updated or waits_for_tool of a kept item. Cited: ask Not its job point 2 and Accepted when, design Meanings decided 2'
+source = '''ask: - It does not guess the awaited tool from the free text of "next": it reads only the new field waits_for_tool.'''
+
+[[decision]]
+what = 'what now does'
+value = 'now is the check clock: a STATUS.md line 1 time or an item updated after now is refused (exit 2), so a drill on a past list cannot count a later status. Cited: ask Input now, design Meanings decided 4 and Steps 5'
+source = '''ask: | now | text | UTC ISO | the check's clock | 2026-12-11T10:15:00Z |'''
+
+[[decision]]
+what = 'missing STATUS.md and the tool name'
+value = 'a missing STATUS.md is out missing, result ok, exit 0 (a wait not met, not a refusal); a waits_for_tool with a slash, a backslash, "..", ".", a leading "." or empty is refused (exit 2) before any STATUS.md is read. Cited: ask Output column out and Example 3, design Meanings decided 5 and 6, Steps 3'
+source = '''ask: - Worked by: the rule that the check reads only testlab/tools/{tool}/STATUS.md (the tool name in braces).'''
+
+[[decision]]
+what = 'output form'
+value = 'tab-separated lines on stdout, one per kept item (id, tool, out, status_time, result), then one check line: "ok no item waits for a tool", "ok N items wait, none met" (exit 0) or "REPAIR_WAIT_MET (N items)" (exit 1); no file is written. Cited: ask Output, design Meanings decided 7 and Steps 5-6'
+source = '''ask: One line per item with waits_for_tool, then the check's result line as P6 writes it.'''

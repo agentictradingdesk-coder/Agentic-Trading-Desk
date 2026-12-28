@@ -1,0 +1,41 @@
+[[decision]]
+what = 'what the cut the caller names is'
+value = 'a height on the 1 - |rho| distance scale, given as is to scipy.cluster.hierarchy.fcluster with criterion distance, as the research row outside found'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: Build the redundancy check. Question: which readings say the same thing? Spearman correlation on the readings the caller names, distance 1 - |rho|, hierarchical clustering (scipy.cluster.hierarchy), a cut the caller names, and one representative per cluster (the reading with the highest mean |rho| to its cluster). Output: one row per reading with its cluster and whether it is the representative; one row per cluster.'
+
+[[decision]]
+what = 'the linkage method'
+value = 'the --method the caller gives, passed as is to scipy.cluster.hierarchy.linkage; when the caller gives none, the package own default (single), so the wrapper sets nothing scipy does not'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: PROBLEM_SOLVER_20261207/reports/analysis_lab.md, section 2 job J4 and section 5). Wrap the package thinly: never'
+
+[[decision]]
+what = 'which rows count for the Spearman rho'
+value = 'every row of the input, all coins and minutes the caller gives pooled into one rho matrix, keeping only the rows where every named reading is present (not null), so scipy.stats.spearmanr gets one complete table'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: disallowed day stops the run with an error. Generic: any coins, any readings named by the caller. Where a return after'
+
+[[decision]]
+what = 'the representative of a cluster'
+value = 'the reading with the highest mean |rho| to the other readings of its cluster; a cluster of one reading has that reading; a tie goes to the reading named first by the caller'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: Build the redundancy check. Question: which readings say the same thing? Spearman correlation on the readings the caller names, distance 1 - |rho|, hierarchical clustering (scipy.cluster.hierarchy), a cut the caller names, and one representative per cluster (the reading with the highest mean |rho| to its cluster). Output: one row per reading with its cluster and whether it is the representative; one row per cluster.'
+
+[[decision]]
+what = 'a disallowed day'
+value = 'any coin-day of the input the guard does not allow, or any time on or after 2026-06-01 UTC, stops the run with an error before any reading is used: no readings or clusters file, receipt FAIL'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: only the 116 allowed coin-days Oct 2025 - Mar 2026, look-back and look-forward included; nothing from 1 Jun 2026 on; a'
+
+[[decision]]
+what = 'return after costs'
+value = 'not worked out: the readings are clustered as the caller names them, as stored in the table; this check needs no return after costs'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = 'ask: disallowed day stops the run with an error. Generic: any coins, any readings named by the caller. Where a return after'
+
+[[decision]]
+what = 'receipt counts and result'
+value = 'n_cases = readings named, n_pass = readings given a cluster, n_fail = n_cases - n_pass; PASS when every coin-day was allowed and both files were written, else FAIL; pass_line = every named reading clustered and every coin-day allowed by the guard, pass_line_utc = started_utc'
+source = 'cmsg_01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+from_ask = "ask: plus one receipt in the lab's shape (testlab/tools/receipt). Keep it small."

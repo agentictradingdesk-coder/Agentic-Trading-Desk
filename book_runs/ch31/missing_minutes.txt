@@ -1,0 +1,5 @@
+the first trade: 2017-08-17 04:00. Since then there should be 4,229,040 minutes
+missing: 8,562 minutes in 34 holes, on 33 days
+there twice: 1. There, but without a single trade: 24,003
+the longest: 2018-02-08 00:29, 2,010 minutes; 2018-06-26 02:00, 600 minutes; 2019-05-15 03:00, 600 minutes; 2019-08-15 02:00, 480 minutes; 2018-07-04 00:23, 457 minutes; 2017-09-06 16:00, 420 minutes; 2018-11-14 02:00, 420 minutes; 2019-03-12 02:00, 360 minutes; 2020-02-19 11:36, 354 minutes; 2021-04-25 04:01, 284 minutes; 2021-08-13 02:00, 270 minutes; 2020-12-21 14:10, 230 minutes
+by year: 2017 497, 2018 3,976, 2019 1,764, 2020 1,252, 2021 993, 2023 80

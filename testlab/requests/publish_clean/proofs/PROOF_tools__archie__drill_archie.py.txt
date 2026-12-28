@@ -1,0 +1,24 @@
+live file: tools/archie/drill_archie.py
+change: comments, docstrings and page text only (owner name, quotes, message ids out; message-id stand-ins in fixtures)
+check: SEATS/SCRIBE/github/check_publish_clean.py PASS on the staged file
+
+--- ${HOME_DIR}/dev/AI_Trading_Team/tools/archie/drill_archie.py	2026-12-09 08:47:07
++++ /private/tmp/claude-501/s/775112401653/scratchpad/wstage/tools__archie__drill_archie.py	2026-12-09 14:37:55
+@@ -166,7 +166,7 @@
+         c4 = tsv(f"{out}/20261212/CANDIDATES.tsv")
+         say(any(c["kind"] == "message" and c["member"] == "tester" for c in c4), "S9 a member's learnings message is a candidate too", c4)
+ 
+-        # other sources: incident files, keeper cases, guard refusals
++        # other sources: incident files, keeper cases, guard refusals
+         tm = f"{T}/team"
+         put(f"{tm}/ops/incidents/20261209_x.md", "# x broke (written 2026-12-09T02:10Z by Baker)\nthe detail\n")
+         put(f"{tm}/ops/tidy/cases/HEAVY_20261209T010602Z.md", "two heavy jobs at once\n")
+@@ -179,7 +179,7 @@
+         kinds = sorted((c["kind"], c["member"]) for c in cx)
+         say(kinds == [("case", "tidy"), ("incident", "baker"), ("refusal", "tidy")] and any(c["text"].startswith("2 refusals of tidy") for c in cx),
+             "S10 incident files (by their writer), keeper cases (by folder) and each distinct guard refusal (with its count) are candidates", kinds)
+-        # repeats: caught at the check, counted, the second one goes to the step's owner
++        # repeats: caught at the check, counted, the second one goes to the step's owner
+         ev2 = f"{T}/evidence/again.log"
+         put(ev2, "start\nREFUSED again: pq.read_table loaded every column of the day file\nend\n")
+         with open(f"{pages}/CODING_LESSONS.md", "a") as fh:

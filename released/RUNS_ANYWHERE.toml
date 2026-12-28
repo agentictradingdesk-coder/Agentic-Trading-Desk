@@ -1,0 +1,125 @@
+# The released tools whose own tests need nothing from the lab. python3 tools/building/try_released.py runs them all, in about two minutes.
+# {python} is the Python that runs it, {new} a folder that does not exist yet. counts: how the number of tests is found in what they say.
+# needs: a place that the test looks into. Where it is missing, the tool waits, and the last line says so.
+# why: book chapter 8
+
+# add_row plants faults in itself, one after the other, and each fault must make a test fail. The number is the number of faults it caught.
+[[tool]]
+home = "Learning_Loop/add_row"
+in = "tree/team/RESEARCH/PLAYGROUND/tools/PG20261105_add_row_vm_fix/code"
+commands = [["{python}", "-B", "test_knowledge.py"], ["{python}", "-B", "test_scripts.py"]]
+counts = 'MUTANTS(?: killed)? (\d+) of'
+
+[[tool]]
+home = "Learning_Loop/learning_loop"
+in = "generic/tools"
+commands = [["{python}", "-B", "registers/test_reg_audit.py"], ["{python}", "-B", "registers/test_reg_report.py"], ["{python}", "-B", "registers/test_reg_baseline.py"],
+            ["{python}", "-B", "registers/test_messy_triage_v1.py"], ["{python}", "-B", "drills/test_blind_kit_v1.py"], ["{python}", "-B", "drills/test_agreement_v1.py"],
+            ["{python}", "-B", "drills/test_leak_scan_v1.py"], ["{python}", "-B", "drills/agreement_v1.py", "--self-test"]]
+counts = '(?:Ran|PASS) (\d+) (?:tests|planted lines)'
+
+[[tool]]
+home = "Learning_Loop/ops_jobs"
+in = "tree/team/SCOUT/pack_kit"
+commands = [["{python}", "-B", "ops_jobs_v2_1/tests/test_ops_jobs_v2_1.py", "ops_jobs_v2_1/ops_jobs_v2_1.py", "{new}/a"], ["{python}", "-B", "ops_jobs_v1/tests/test_ops_jobs_v1.py", "ops_jobs_v2_1/ops_jobs_v2_1.py", "{new}/b"]]
+counts = 'TESTS (\d+) of'
+
+[[tool]]
+home = "Learning_Loop/receipt_num"
+in = "tree/team/SCOUT/pack_kit"
+commands = [["{python}", "-B", "receipt_num_v3/tests/test_receipt_num_v3.py", "receipt_num_v3/receipt_num_v3.py", "{new}/a"], ["{python}", "-B", "receipt_num_v2/tests/test_receipt_num_v2.py", "receipt_num_v3/receipt_num_v3.py", "{new}/b"]]
+counts = 'TESTS (\d+) of'
+
+# read_once runs on a Mac too. Its test does not: it looks into /proc to see when both programs have the same file open, and a Mac has no such place.
+[[tool]]
+home = "Learning_Loop/read_once"
+needs = "/proc/self/fd"
+in = "tree/team/SCOUT/pack_kit/read_once_v2"
+commands = [["{python}", "-B", "tests/test_read_once_v2.py", "read_once_v2.py", "{new}/a"]]
+counts = 'TESTS (\d+) of'
+
+[[tool]]
+home = "Learning_Loop/classify_line"
+in = "tree/team/SCOUT/pack_kit/classify_line_v2"
+commands = [["{python}", "-B", "tests/test_classify_line_v2.py", "classify_line_v2.py", "{new}/a"]]
+counts = 'TESTS (\d+) of'
+
+# speed_check was made for a Mac. On Linux it never reports less memory than it uses itself, because Linux hands the peak of the program
+# that starts another one on to it. For a small program the number is too high there.
+[[tool]]
+home = "TestLab/speed_check"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/row_count"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/receipt"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/ledger"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/reading_lookup"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/hl_book_merge"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/openlog_pack_v1_2"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/data_layouts"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/hl_into_lab_days"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/old_day_part_swap"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/build_fill_step"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/public_gate_leak_check"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/openlog_pack"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/yday_high_fix"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "TestLab/job_slow_check"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "Live/input_health"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+
+[[tool]]
+home = "Live/paper_trading"
+commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_cases_adapter_v2.py", "tests/test_null_lookahead_v1.py", "tests/test_planted_path_v1.py",
+             "tests/test_registry_roundtrip_v1.py", "tests/test_rule_a_v1.py", "tests/test_structure_v1.py", "tests/test_tables_v2.py", "tests/test_track_v1.py",
+             "tests/test_referee_fill_v2.py", "tests/test_referee_hand_v2.py", "tests/test_referee_null_v2.py", "tests/test_referee_plants_v2.py", "tests/test_referee_rpv2a_v2.py"],
+            ["{python}", "example/try_referee.py"]]
+
+[[tool]]
+home = "Lab/scoring_kit"
+in = "kit"
+commands = [["{python}", "-I", "-B", "scoring_kit_v0_3.py", "--settings", "SETTINGS_EXAMPLE.env", "check"],
+            ["{python}", "-I", "-B", "scoring_kit_v0_3.py", "--settings", "SETTINGS_EXAMPLE.env", "selftest", "--out", "{new}/plants"]]
+counts = '(\d+) planted checks passed'
