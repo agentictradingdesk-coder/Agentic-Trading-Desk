@@ -1,0 +1,25 @@
+nr,keep,quote
+164,yes,
+167,yes,
+173,yes,
+178,no,"The price in the list is from before the split, I saw it later."
+2,yes,
+220,yes,
+252,no,"Decided price is yesterday's close, the feed was down."
+280,yes,
+286,yes,
+301,yes,
+334,yes,
+341,yes,
+384,no,"The price in the list is from before the split, I saw it later."
+413,no,"Trading was halted for two hours, we got the rest at the reopening."
+442,yes,
+444,yes,
+470,no,"Client changed the size at noon, so we started again from there."
+557,no,"The price in the list is from before the split, I saw it later."
+591,yes,
+6,yes,
+61,yes,
+616,yes,
+697,no,"Client changed the size at noon, so we started again from there."
+86,no,"Decided price is yesterday's close, the feed was down."

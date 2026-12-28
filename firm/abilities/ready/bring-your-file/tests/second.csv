@@ -1,0 +1,13 @@
+column,theirs,how
+nr,Order No,as it is
+date,Trade Date,day month year
+name,Instrument,first word
+side,B/S,"b = buy, s = sell"
+wanted,Ordered,"1.234,56"
+got,Executed,"1.234,56"
+decided,Arrival,"1.234,56"
+paid,Avg Px,"1.234,56"
+fee,Commission EUR / Avg Px / Executed,"times 100, 1.234,56"
+note,Remark,as it is
+after,,not there
+(leave out),Trade Date,empty

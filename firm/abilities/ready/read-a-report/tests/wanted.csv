@@ -1,0 +1,9 @@
+item,what,unit,must_be
+revenue,everything the company sold in the year,EUR million,
+operating costs,what it cost to run the ships,EUR million,
+operating profit,what is left,EUR million,revenue - operating costs
+net debt,loans minus cash at the end of the year,EUR million,
+people,who work there at the end of the year,people,
+sale of old ships,profit or loss from selling ships,EUR million,
+dividend,for each share,EUR,
+investments,what they want to spend next year,EUR million,

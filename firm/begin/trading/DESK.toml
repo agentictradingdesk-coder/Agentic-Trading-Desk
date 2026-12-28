@@ -1,0 +1,103 @@
+# What your desk may do, on one page. The programs hold everybody to it, people and agents.
+# Change what you like. A change only counts after it is signed:   python3 desk.py page
+firm  = "Your firm"
+money = 1000000                  # what the desk works with. Every percent on this page is a percent of this, plus or minus what was made since
+
+# ---------------------------------------------------------------- people answer for it, and they sign
+[[person]]
+name  = "Ann"
+job   = "portfolio manager"
+signs = ["ideas", "orders"]
+
+[[person]]
+name  = "Ben"
+job   = "risk"
+signs = ["ideas", "start", "page"]
+
+[[person]]
+name  = "Cleo"
+job   = "managing director"
+signs = ["ideas", "start", "page"]
+
+# ---------------------------------------------------------------- agents do the work, and never sign. What each one does stands in agents/<name>.md
+# model = "claude-opus-5-6" can stand at each of them. Then nobody changes the AI behind an agent without a signature
+[[agent]]
+name      = "watcher"
+does      = "Checks the prices of the day and writes the morning page."
+boss      = "Ann"
+abilities = ["check-prices", "morning-page"]
+may       = ["web"]              # it finds out why a price moved. Whoever gives orders never gets this: a stranger could have written something for them
+
+[[agent]]
+name      = "scout"
+does      = "Looks for ideas, tries them on the past, and writes down the ones that are worth it."
+boss      = "Ann"
+abilities = ["try-a-rule", "read-the-market", "read-a-report"]
+may       = ["ideas"]
+
+[[agent]]
+name      = "tester"
+does      = "Counts every test again from the prices, and later looks whether the idea keeps what its test promised."
+boss      = "Ben"
+abilities = ["check-the-trades", "keeps-its-promise", "argue-against"]
+
+[[agent]]
+name      = "skeptic"
+does      = "Looks for the reasons why an idea is wrong, and is the second pair of eyes for the others."
+boss      = "Ben"
+abilities = ["argue-against", "read-the-market", "read-a-report", "morning-page"]
+
+[[agent]]
+name      = "trader"
+does      = "Writes the orders of the ideas that may trade, exactly as their rule says."
+boss      = "Ann"
+may       = ["orders"]
+
+# ---------------------------------------------------------------- the road of an idea. Up only with proof and a signature. Down is always free
+[[stage]]
+name  = "idea"
+means = "Somebody thinks that it could work."
+
+[[stage]]
+name   = "paper"
+means  = "It trades every day at real prices, without money."
+needs  = ["check-the-trades says yes, with prices from the desk", "argue-against is done"]
+signs  = 1
+trades = "on paper"
+
+[[stage]]
+name   = "small"
+means  = "It trades with a little money."
+days   = 60                      # so many trading days on the stage before
+needs  = ["keeps-its-promise says yes, with trades, promise, prices and idea from the desk"]
+signs  = 2
+trades = "with money"
+money  = 2                       # at most so many percent of the money
+
+[[stage]]
+name   = "full"
+means  = "It trades with the money it was made for."
+days   = 60
+needs  = ["keeps-its-promise says yes, with trades, promise, prices and idea from the desk"]
+signs  = 2
+trades = "with money"
+money  = 15
+again  = 60                      # so many trading days later it has to be proven again, or it goes back down
+
+# ---------------------------------------------------------------- what holds for every order
+[orders]
+sign_over = 0.5                  # an order bigger than so many percent needs a signature of its own. 0 means every order
+biggest   = 2                    # percent. Nobody may give a bigger one
+a_day     = 60
+price_off = 5                    # percent. A price so far from the last one is a mistake
+cost      = 0.1                  # percent. What one order costs, for the account on paper
+prices    = "check-prices"       # only prices that went through this ability. Or the name of a file, like "data/prices.csv"
+
+[limits]                         # percent. A bigger order is refused. After a bigger loss everything stops by itself
+one_name        = 5
+all_together    = 100
+lose_in_a_day   = 1.5
+lose_in_a_month = 4
+
+[stop]
+drill_every = 60                 # so many trading days. A stop button that nobody has tried may not work

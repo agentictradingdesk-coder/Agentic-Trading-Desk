@@ -8,6 +8,16 @@
   },
   "plugins": [
     {
+      "name": "trading-firm",
+      "source": "./firm",
+      "description": "A desk for a trading or investing firm that works with AI agents: agents think, programs enforce, people sign"
+    },
+    {
+      "name": "ability-builder",
+      "source": "./firm/abilities",
+      "description": "Abilities your AI agent can be trusted with: a program, a page of settings and a keeper. Fourteen are ready, and a guide builds yours"
+    },
+    {
       "name": "lab-starter",
       "source": "./starter",
       "description": "A crew of AI agents for any project, and a guide that fits it to yours"

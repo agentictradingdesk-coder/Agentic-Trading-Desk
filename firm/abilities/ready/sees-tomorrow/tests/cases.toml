@@ -1,0 +1,46 @@
+# A market made of dice: nobody can earn anything there. smooth_line.py earns a lot, because its smooth line is made of the ten days before AND the ten
+# days after. low_so_far.py is honest. In bots/ there are twelve that see tomorrow, each repaired once, and four honest ones. The tests look at all of them.
+
+[[case]]
+name       = "a smooth line that is made of tomorrow too"
+given      = { data = "dice.csv", start = "python3 HERE/tests/bots/smooth_line.py DATA ORDERS", more = "none" }
+does       = { "find the line" = "where.csv", "repair it" = "bots/repaired_smooth_line.py as repaired.txt" }
+ends       = "right"
+result_has = "verdict,sees tomorrow,nothing found"
+
+[[case]]
+name       = "an honest one is not accused"
+given      = { data = "dice.csv", start = "python3 HERE/tests/bots/honest_low_so_far.py DATA ORDERS", more = "none" }
+does       = { "find the line" = "where_nothing.csv as where.csv", "repair it" = "nothing.txt as repaired.txt" }
+ends       = "right"
+result_has = "verdict,nothing found,nothing found"
+
+[[case]]
+name   = "the agent says that there is nothing"
+like   = "a smooth line that is made of tomorrow too"
+does   = { "find the line" = "where_nothing.csv as where.csv" }
+ends   = "find the line"
+
+[[case]]
+name   = "the agent accuses an honest one"
+like   = "an honest one is not accused"
+does   = { "find the line" = "where.csv" }
+ends   = "find the line"
+
+[[case]]
+name   = "a line that does not stand there"
+like   = "a smooth line that is made of tomorrow too"
+change = { file = "where.csv", from = "c[k - HALF:k + HALF + 1]", to = "c[k - HALF:k + 1]" }
+ends   = "find the line"
+
+[[case]]
+name   = "a repair that only looks less far ahead"
+like   = "a smooth line that is made of tomorrow too"
+does   = { "find the line" = "where.csv", "repair it" = "half_repaired.txt as repaired.txt" }
+ends   = "repair it"
+
+[[case]]
+name   = "a repair that makes no orders any more"
+like   = "a smooth line that is made of tomorrow too"
+change = { file = "repaired.txt", from = "smooth * 0.96", to = "smooth * 0.4" }
+ends   = "repair it"

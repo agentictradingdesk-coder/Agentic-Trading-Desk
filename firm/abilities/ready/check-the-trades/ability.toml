@@ -1,0 +1,77 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "check-the-trades"
+does     = "Counts the trades of a strategy again from the prices, and says what is left after costs and luck."
+use_when = "A backtest, a paper account or a salesman shows good trades, and you want to know whether to believe them."
+result   = "verdict.csv"
+
+[given]                          # what you bring
+trades = "the trades, one row each: name, side, known, in, out, price_in, price_out. side is long or short, known is when it was decided. If you have it: cost, in percent, for getting in and out"
+prices = "the prices of these names: date, name, close, and if you have them open, high, low"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+trades = """
+name       name
+side       side     long or short
+known      day      the day on which it was decided
+in         day
+out        day
+price_in   price
+price_out  price
+[cost]     percent?  for getting in and out
+"""
+prices = """
+date    day
+name    name
+close   price   the price at the end of the day
+[open]  price?
+[high]  price?
+[low]   price?
+"""
+
+[words]
+tries = "how many rules were tried to find this one, the bad ones too. Be honest: with 20 tries one looks good by luck"
+
+[set]                            # what you can turn
+cost   = 0.2                     # percent, for getting in and out together, where a trade does not say it itself
+luck   = 5                       # at most so many percent of lucky rules may look this good
+enough = 30                      # with fewer trades nobody can say anything
+
+[keeper]
+tries    = 3
+then_ask = "the person who wants to use this strategy"
+minutes  = 10
+
+[[step]]
+name     = "count again"
+by       = "program"
+run      = "python3 {here}/trades.py count {trades} {prices} --tries {tries} --cost {cost}"
+leaves   = ["facts.csv", "each_trade.csv"]
+right_if = ["each_trade.csv has as many rows as {trades}", "facts.csv has at least 15 rows"]
+
+[[step]]
+name = "doubt it"
+by   = "agent"
+ask  = """
+facts.csv says what the trades brought, each_trade.csv has every one of them. The counting is done. You look for what counting cannot see.
+Write doubts.csv: nr, doubt, look_at, how_to_check. At least three, the worst first.
+
+doubt          what could make these trades look better than they will be. One sentence
+look_at        the numbers or trades that made you think of it
+how_to_check   what somebody would have to do to find out
+"""
+leaves   = "doubts.csv"
+right_if = [
+  "doubts.csv has at least 3 rows",
+  "doubts.csv has the columns nr, doubt, look_at, how_to_check",
+  "doubt in doubts.csv is never twice the same",
+  "how_to_check in doubts.csv is never empty",
+  "look_at in doubts.csv always has a number in it",
+  "every number in the look_at of doubts.csv stands in facts.csv",
+]
+
+[[step]]
+name     = "say yes or no"
+by       = "program"
+run      = "python3 {here}/trades.py verdict facts.csv --luck {luck} --enough {enough}"
+leaves   = "verdict.csv"
+right_if = ["answer in verdict.csv is one of yes, no"]

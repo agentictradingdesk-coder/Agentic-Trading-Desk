@@ -1,0 +1,43 @@
+# A day we made up: OAK falls 6 percent alone, and five times as many shares change hands as usual.
+
+[[case]]
+name  = "one name falls alone, and the two readers do not agree on one question"
+given = { prices = "prices.csv", name = "OAK" }
+does  = { "answer the questions" = "answers.csv", "answer them once more, without looking" = "second.csv" }
+ends  = "right"
+
+[[case]]
+name   = "a reading that says something else"
+like   = "one name falls alone, and the two readers do not agree on one question"
+change = { file = "answers.csv", from = "others today: usual", to = "others today: very low" }
+ends   = "answer the questions"
+
+[[case]]
+name   = "a reading that nobody measured"
+like   = "one name falls alone, and the two readers do not agree on one question"
+change = { file = "answers.csv", from = "3,more,traded: very high", to = "3,more,the mood: nervous" }
+ends   = "answer the questions"
+
+[[case]]
+name   = "an answer that the question does not allow"
+like   = "one name falls alone, and the two readers do not agree on one question"
+change = { file = "answers.csv", from = "2,alone", to = "2,probably alone" }
+ends   = "answer the questions"
+
+[[case]]
+name   = "a question left out"
+like   = "one name falls alone, and the two readers do not agree on one question"
+change = { file = "answers.csv", from = "3,more,traded: very high\n", to = "" }
+ends   = "answer the questions"
+
+[[case]]
+name   = "the second reader gives no reason"
+like   = "one name falls alone, and the two readers do not agree on one question"
+change = { file = "second.csv", from = "3,more,traded: very high", to = "3,more," }
+ends   = "answer them once more, without looking"
+
+[[case]]
+name   = "a name that is not in the prices"
+like   = "one name falls alone, and the two readers do not agree on one question"
+given  = { prices = "prices.csv", name = "ROWAN" }
+ends   = "put the numbers into words"

@@ -1,0 +1,51 @@
+# The export of an order system, as unfriendly as real ones are. make_export.py made it, so we know every number in it.
+
+[[case]]
+name       = "an order system with semicolons, 1.234,56 and days like 05.01.2026"
+given      = { file = "export.csv", need = "what-orders-cost.orders" }
+does       = { "say which column is which" = "map.csv", "say it again with fresh eyes" = "second.csv" }
+says       = { "is this your file?" = "yes" }
+ends       = "right"
+result_has = "A-7001,2026-01-05,"
+
+[[case]]
+name   = "day and month the wrong way round"
+like   = "an order system with semicolons, 1.234,56 and days like 05.01.2026"
+change = { file = "map.csv", from = "day month year", to = "month day year" }
+ends   = "say which column is which"
+
+[[case]]
+name   = "1.200 shares read as 1.2. Nobody would see it in this column alone"
+like   = "an order system with semicolons, 1.234,56 and days like 05.01.2026"
+change = { file = "map.csv", from = "wanted,Ordered,\"1.234,56\"", to = "wanted,Ordered,\"1,234.56\"" }
+ends   = "say which column is which"
+
+[[case]]
+name   = "the total at the end counted as an order"
+like   = "an order system with semicolons, 1.234,56 and days like 05.01.2026"
+change = { file = "map.csv", from = "(leave out),Order No,is Total\n", to = "" }
+ends   = "say which column is which"
+
+[[case]]
+name   = "a column that is not in the file"
+like   = "an order system with semicolons, 1.234,56 and days like 05.01.2026"
+change = { file = "map.csv", from = "Arrival", to = "Decision Price" }
+ends   = "say which column is which"
+
+[[case]]
+name   = "the limit taken for the price at which somebody wanted it. Both look right"
+like   = "an order system with semicolons, 1.234,56 and days like 05.01.2026"
+change = { file = "map.csv", from = "Arrival", to = "Limit" }
+ends   = "say it again with fresh eyes"
+
+[[case]]
+name   = "the second reader takes the limit"
+like   = "an order system with semicolons, 1.234,56 and days like 05.01.2026"
+change = { file = "second.csv", from = "Arrival", to = "Limit" }
+ends   = "say it again with fresh eyes"
+
+[[case]]
+name   = "the person sees that it is another file"
+like   = "an order system with semicolons, 1.234,56 and days like 05.01.2026"
+says   = { "is this your file?" = "no" }
+ends   = "is this your file?"

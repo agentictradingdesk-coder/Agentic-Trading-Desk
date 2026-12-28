@@ -1,0 +1,89 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "morning-page"
+does     = "Writes one page about your positions every morning: what moved, what it brought, and why."
+use_when = "Prices and news are in, and people want to know what happened before the market opens."
+result   = "morning.md"
+
+[given]                          # what you bring
+book   = "your positions: name, weight. The weights are percent of all your money"
+prices = "the prices up to yesterday: date, name, close"
+news   = "the news: nr, date, name, headline, source. A name that is not in your book, like market, is news for all"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+book   = """
+name    name
+weight  percent  of all your money
+"""
+prices = """
+date   day
+name   name
+close  price   the price at the end of the day
+"""
+news   = """
+nr        name     its own number, never twice
+date      day
+name      name     or a word like market, for news about all
+headline  text
+source    text?    where it stands
+"""
+
+[set]                            # what you can turn
+top     = 3                      # so many moves have to be in the text
+history = 60                     # so many days back is "usual" for a name
+words   = 160                    # longer than this nobody reads it
+
+[keeper]
+tries    = 3
+then_ask = "the portfolio manager"
+minutes  = 5
+
+[[step]]
+name     = "count"
+by       = "program"
+run      = "python3 {here}/morning.py count {book} {prices} --top {top} --history {history}"
+leaves   = ["facts.csv", "moves.csv"]
+right_if = ["moves.csv has the columns name, direction, percent, usual, brought", "facts.csv has at least 5 rows"]
+
+[[step]]
+name = "write the page"
+by   = "agent"
+ask  = """
+moves.csv has the moves that matter, facts.csv all the numbers, {news} what was in the news. Write two files.
+
+why.csv    name, nr. For each name in moves.csv the number of the news that explains it, or: none
+page.md    the text for somebody who has one minute. First what happened to the whole book, then each move and why, last what comes next.
+           If no news explains a move, say so. Say what happened, not what will happen, and not what anybody should buy or sell.
+"""
+leaves   = ["why.csv", "page.md"]
+right_if = [
+  "every name of moves.csv is in why.csv",
+  "every nr in why.csv is a nr in {news} unless nr is none",
+  "page.md speaks of every name in moves.csv",
+  "every number in page.md stands in facts.csv",
+  "page.md has at most {words} words",
+  "page.md never says guaranteed, risk-free, certainly, will rise, will fall, should buy, should sell",
+]
+check    = "python3 {here}/morning.py fits why.csv {news} facts.csv"
+
+[[step]]
+name = "read it like somebody who knows nothing"
+by   = "another agent"
+sees = "page.md"
+ask  = """
+Read page.md. You are here to notice what a reader would understand, so the numbers behind it are not for you.
+Write understood.csv: name, direction. For each name in the text: up or down, as the text says it.
+"""
+leaves   = "understood.csv"
+right_if = ["direction in understood.csv is one of up, down", "moves.csv says the same as understood.csv in direction"]
+
+[[step]]
+name     = "put it together"
+by       = "program"
+run      = "python3 {here}/morning.py page page.md moves.csv facts.csv why.csv {news}"
+leaves   = "morning.md"
+right_if = ["morning.md is there"]
+
+[[step]]
+name = "sign it"
+by   = "person"
+ask  = "Read morning.md. May it go out?"

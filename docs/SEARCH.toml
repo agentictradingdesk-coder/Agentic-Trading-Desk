@@ -14,7 +14,7 @@ one_line_is = "a line"
 
 [[also]]
 kind = "tool"
-files = ["released/*/*/README.md", "strategy_guide/README.md", "starter/README.md"]
+files = ["released/*/*/README.md", "firm/README.md", "firm/abilities/README.md", "firm/problems/README.md", "strategy_guide/README.md", "starter/README.md"]
 one_line_is = "a file"
 
 [[also]]
@@ -25,7 +25,7 @@ one_line_is = "a file"
 [[also]]
 kind = "page"
 files = ["docs/*.md", "docs/system/*.md", "docs/procedures/*.md", "ops/runbooks/*.md", "starter/GUIDE.md", "starter/examples/*/README.md",
-         "strategy_guide/QUESTIONS.md"]
+         "strategy_guide/QUESTIONS.md", "firm/docs/*.md"]
 one_line_is = "a file"
 
 [[also]]
@@ -40,7 +40,8 @@ one_line_is = "a file"
 
 [[also]]
 kind = "ability"
-files = [".claude/skills/*/SKILL.md", "released/Skills/*/SKILL.md", "starter/skills/*/SKILL.md", "strategy_guide/skills/*/SKILL.md"]
+files = [".claude/skills/*/SKILL.md", "released/Skills/*/SKILL.md", "starter/skills/*/SKILL.md", "strategy_guide/skills/*/SKILL.md",
+         "firm/skills/*/SKILL.md", "firm/abilities/skills/*/SKILL.md"]
 one_line_is = "a file"
 
 [[also]]

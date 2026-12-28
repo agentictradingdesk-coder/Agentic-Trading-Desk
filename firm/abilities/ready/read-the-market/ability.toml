@@ -1,0 +1,68 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "read-the-market"
+does     = "Answers your questions about one share or coin, in words that are measured by its own past."
+use_when = "Something moves and you want to know what is going on, before anybody has an opinion."
+result   = "picture.csv"
+
+[given]                          # what you bring
+prices = "the prices up to today for this name and others like it: date, name, close, and if you have it volume"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+prices = """
+date      day
+name      name
+close     price    the price at the end of the day
+[volume]  number?
+"""
+
+[words]
+name = "the name you ask about, like OAK"
+
+[set]                            # what you can turn
+history = 250                    # the words are measured by so many days before today. Tomorrow they are measured again, so they grow with the market
+
+[keeper]
+tries    = 3
+then_ask = "the person who wrote the questions"
+minutes  = 5
+
+[[step]]
+name     = "put the numbers into words"
+by       = "program"
+run      = "python3 {here}/words.py look {prices} {name} --history {history}"
+leaves   = ["readings.csv", "questions.csv"]
+right_if = ["readings.csv has at least 3 rows", "word in readings.csv is one of very low, low, usual, high, very high"]
+
+[[step]]
+name = "answer the questions"
+by   = "agent"
+ask  = """
+readings.csv says how {name} is today. Every word is measured by its own past: "high" means higher than on most of its days.
+Answer each question of questions.csv in answers.csv: nr, answer, because
+
+answer    one of those that the question allows
+because   the readings you go by, copied: traded: very high; others today: usual
+Look at all readings before you answer the first question. One reading alone explains nothing. If the readings do not say it, take: not clear
+"""
+leaves   = "answers.csv"
+right_if = ["every nr of questions.csv is in answers.csv", "nr in answers.csv is never twice the same"]
+check    = "python3 {here}/words.py fits questions.csv readings.csv answers.csv"
+
+[[step]]
+name = "answer them once more, without looking"
+by   = "another agent"
+sees = ["readings.csv", "questions.csv"]
+ask  = """
+Somebody answered these questions before you. Two people who read the same and say the same are worth something, two who copy are not.
+Answer each question of questions.csv from readings.csv, in second.csv: nr, answer, because. The same rules: because copies the readings you go by, like traded: very high
+"""
+leaves   = "second.csv"
+right_if = ["every nr of questions.csv is in second.csv", "nr in second.csv is never twice the same"]
+check    = "python3 {here}/words.py fits questions.csv readings.csv second.csv"
+
+[[step]]
+name     = "put the two together"
+by       = "program"
+run      = "python3 {here}/words.py picture questions.csv answers.csv second.csv"
+leaves   = "picture.csv"
+right_if = ["picture.csv has as many rows as questions.csv", "agree in picture.csv is one of yes, no"]

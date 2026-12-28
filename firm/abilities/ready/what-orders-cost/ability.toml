@@ -1,0 +1,86 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "what-orders-cost"
+does     = "Measures what your orders really cost, and how big an idea can get before the costs eat it."
+use_when = "An idea earns money in the test, and you want to know what is left when the orders are real, and when they get bigger."
+result   = "facts.csv"
+
+[given]                          # what you bring
+orders = "your orders of the last months, a few hundred at least"
+prices = "(can be missing) a table with date, name, close, volume that begins three months before the first order. For orders that do not say after, volume and move"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+orders = """
+nr        name      its own number, never twice
+date      day
+name      name
+side      side      buy or sell
+wanted    number    how many you wanted, without a minus
+got       number    how many you got, without a minus
+decided   price     the price when you wanted it
+paid      price?    the average you got. Empty when you got nothing
+fee       percent   the bill of the broker, in percent of the money, without a minus
+[note]    text?     what the trader wrote
+[after]   price?    the price when the order was over. Without it: the close of that day, from prices
+[volume]  number    all that was traded in this name that day. Without it: from prices
+[move]    percent   how much it usually moves in a day. Without it: from prices
+[market]  percent   what the whole market did while the order ran. Without it that counts as your cost too
+"""
+prices = """
+date    day
+name    name
+close   price   the price at the end of the day
+volume  number
+"""
+
+[words]
+earns = "what one trade of the idea earns in the test, before any cost, in percent, like 0.9"
+
+[keeper]
+tries    = 3
+then_ask = "the head of trading"
+minutes  = 5
+
+[[step]]
+name     = "measure every order"
+by       = "program"
+run      = "python3 {here}/orders.py measure {orders} {prices}"
+leaves   = ["costs.csv", "strange.csv"]
+right_if = ["strange.csv has the columns nr, note"]
+
+[[step]]
+name = "which ones cannot be compared"
+by   = "agent"
+sees = ["strange.csv"]
+ask  = """
+These orders in strange.csv were far from what is usual, some much dearer and some much cheaper. Which is which, nobody tells you, so that nobody can throw out only what hurts.
+Read the note of each one and write answers.csv: nr, keep, quote, one row for every nr
+
+keep    no    the note says that a number in the list is wrong, or that this was not one normal order: halted, changed on the way, turned into something else
+        yes   everything else. A bad day, a thin market or good luck is part of what orders cost. No note is no reason
+quote   for a no: the words of the note that say so
+"""
+leaves   = "answers.csv"
+right_if = ["answers.csv has the columns nr, keep, quote", "every nr of strange.csv is in answers.csv", "keep in answers.csv is one of yes, no"]
+check    = "python3 {here}/orders.py notes strange.csv answers.csv"
+
+[[step]]
+name = "read the notes again"
+by   = "another agent"
+sees = ["strange.csv"]
+ask  = """
+Read the note of each order in strange.csv and write second.csv: nr, keep, one row for every nr
+
+keep   no    the note says that a number in the list is wrong, or that this was not one normal order: halted, changed on the way, turned into something else
+       yes   everything else. A bad day, a thin market or good luck is part of what orders cost. No note is no reason
+"""
+leaves   = "second.csv"
+right_if = ["second.csv has the columns nr, keep", "every nr of strange.csv is in second.csv", "keep in second.csv is one of yes, no"]
+check    = "python3 {here}/orders.py same answers.csv second.csv"
+if_not   = "which ones cannot be compared"      # they do not agree: each of them looks again. Then a person decides
+
+[[step]]
+name     = "what is left, and how big can it get"
+by       = "program"
+run      = "python3 {here}/orders.py big {orders} answers.csv {earns} {prices}"
+leaves   = ["facts.csv", "price_list.csv", "how_big.csv"]
+right_if = ["facts.csv has at least 15 rows", "how_big.csv has at least 10 rows"]

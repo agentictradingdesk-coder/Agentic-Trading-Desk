@@ -1,0 +1,88 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "match-the-broker"
+does     = "Finds out why your book and the statement of your broker differ, and proves every reason to the cent."
+use_when = "Two lists of the same trades do not agree: yours and that of the broker, the bank or the administrator of the fund."
+result   = "to_do.csv"
+
+[given]                          # what you bring
+ours   = "your book: nr, date, name, side, units, price, fee, money. side is buy or sell, money is what it did to the account, with a minus for a buy"
+theirs = "the statement of the broker, with the same columns. Its numbers have to be other ones than yours, like T17 and O17"
+events = "what happened to the names: date, name, what, value. what is split (value 4: four for one) or new name (value: the new one). If nothing happened, only its first line"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+ours   = """
+nr     name     its own number, never twice
+date   day
+name   name
+side   side     buy or sell
+units  number   how many. A minus only in a line that takes another one back
+price  price
+fee    number   a minus only when you got it back
+money  number   what it did to the account, with a minus for a buy
+"""
+theirs = """
+nr     name     its own number, never twice, and another one than yours
+date   day
+name   name
+side   side     buy or sell
+units  number   how many. A minus only in a line that takes another one back
+price  price
+fee    number   a minus only when you got it back
+money  number   what it did to the account, with a minus for a buy
+"""
+events = """
+date   day
+name   name
+what   text     split, or: new name
+value  text     4 for four for one, or the new name
+"""
+
+[keeper]
+tries    = 3
+then_ask = "the person who keeps the book"
+minutes  = 10
+
+[[step]]
+name     = "put together what fits"
+by       = "program"
+run      = "python3 {here}/broker.py match {ours} {theirs}"
+leaves   = ["open.csv", "matched.csv"]
+right_if = ["open.csv has the columns nr, date, name, side, units, price, fee, money, book"]
+
+[[step]]
+name = "find the reason"
+by   = "agent"
+ask  = """
+{ours} is our book, {theirs} is what the broker says. What fits is gone already: open.csv has the lines that are left. {events} has the splits and the new names.
+Put the lines together that belong together, and say why they differ. Write reasons.csv: case, ours, theirs, reason, say
+
+ours, theirs   the numbers of the lines, with a space in between. One of the two can be empty
+reason         one of these, or several with a + in between, like: in parts + another day
+      both are right:  in parts (one order, several lines), another day (at most 4 days later), new name, split, fee in the price,
+                       taken back (a line, and the one that cancels it)
+      a mistake:       booked twice (only the line that is too much), typing mistake (the same digits in another order), wrong side,
+                       only the broker has it, only we have it, not explained
+say            one sentence for the person who will call the broker
+
+Every open line belongs into exactly one case. A program does the sum for each reason, and one that leaves money over is not the reason.
+"not explained" is an honest answer. "another day" for a trade that nobody else has is not.
+"""
+leaves   = "reasons.csv"
+right_if = [
+  "reasons.csv has the columns case, ours, theirs, reason, say",
+  "case in reasons.csv is never twice the same",
+  "say in reasons.csv is never empty",
+]
+check    = "python3 {here}/broker.py fits reasons.csv open.csv {events} {ours} {theirs}"
+
+[[step]]
+name     = "what is left"
+by       = "program"
+run      = "python3 {here}/broker.py table reasons.csv open.csv {events} {ours} {theirs}"
+leaves   = ["to_do.csv", "facts.csv"]
+right_if = ["facts.csv has at least 10 rows"]
+
+[[step]]
+name = "look at the mistakes"
+by   = "person"
+ask  = "to_do.csv has the mistakes, the biggest first. facts.csv says how far the two books are apart, and how much of that the mistakes explain. Say yes when they may go to the broker and into the book."

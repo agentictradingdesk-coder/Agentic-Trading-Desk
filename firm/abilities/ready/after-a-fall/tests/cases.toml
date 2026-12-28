@@ -1,0 +1,38 @@
+# A market of 32 names that do not exist. We decided why each of them fell before we made the prices, so we know every right answer. make_falls.py makes others.
+
+[[case]]
+name       = "66 falls, each with its reason, and only then what came next"
+given      = { prices = "prices.csv", news = "news.csv", names = "names.csv" }
+does       = { "why did it fall" = "reasons.csv", "somebody else says why" = "second.csv" }
+ends       = "right"
+result_has = "nothing known,8,"
+
+[[case]]
+name   = "a reason that nobody could read that evening"
+like   = "66 falls, each with its reason, and only then what came next"
+change = { file = "reasons.csv", from = "28,nothing known,", to = "28,own numbers,BIGI lowers its forecast for the year." }
+ends   = "why did it fall"
+
+[[case]]
+name   = "the whole industry, says the agent, but the others did not fall"
+like   = "66 falls, each with its reason, and only then what came next"
+change = { file = "reasons.csv", from = "50,nothing known,", to = "50,whole industry,A trade fair for banks opens in Milan." }
+ends   = "why did it fall"
+
+[[case]]
+name   = "a reason without its words"
+like   = "66 falls, each with its reason, and only then what came next"
+change = { file = "reasons.csv", from = "46,nothing known,", to = "46,other own news," }
+ends   = "why did it fall"
+
+[[case]]
+name   = "one fall is forgotten"
+like   = "66 falls, each with its reason, and only then what came next"
+change = { file = "reasons.csv", from = "2,nothing known,\n", to = "" }
+ends   = "why did it fall"
+
+[[case]]
+name   = "bad numbers are called nothing known: only a second reader sees it"
+like   = "66 falls, each with its reason, and only then what came next"
+change = { file = "reasons.csv", from = "4,own numbers,LECA takes back its forecast for the year after a weak quarter.", to = "4,nothing known," }
+ends   = "somebody else says why"

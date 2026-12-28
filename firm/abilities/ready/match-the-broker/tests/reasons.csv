@@ -1,0 +1,13 @@
+case,ours,theirs,reason,say
+1,O0015,,only we have it,The broker does not know this trade. It was perhaps never done.
+2,,T0032 T0041,taken back,The broker booked it at a wrong price and took that back.
+3,O0037,T0057 T0058 T0063 T0056,another day + in parts,"One order of ours, done in pieces and booked on the next day."
+4,O0045,T0053,split,"We wrote it before the split, the broker after it."
+5,O0077,T0099,typing mistake,Two digits have changed places. Ask for the order slip.
+6,O0099,T0128,another day,The broker booked it on the next day.
+7,,T0120,booked twice,The broker booked this one twice. Ask for the second one back.
+8,O0130,T0164 T0159 T0155 T0161,new name + in parts,"Done in pieces, under the new name."
+9,O0138,T0170,fee in the price,"The broker has no fee of its own, it is in the price."
+10,O0145,T0174,new name,The broker uses the new name already.
+11,O0148,T0179,wrong side,"We say one side, the broker the other. Ask for the order slip."
+12,,T0133,only the broker has it,Nobody here knows this trade. Ask who ordered it.

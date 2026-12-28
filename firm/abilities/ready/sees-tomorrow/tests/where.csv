@@ -1,0 +1,2 @@
+file,line,code,why,repair
+HERE/tests/bots/smooth_line.py,9,smooth = sum(c[k - HALF:k + HALF + 1]) / (2 * HALF + 1),"Half of the days in this average come after today, and with another future the past changed on 24 of 24 days.",Only days up to today: c[k - 2 * HALF:k + 1]

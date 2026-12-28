@@ -1,0 +1,13 @@
+{
+  "description": "Keeps agents from signing for a person, and from writing where only the desk writes: the record, the prices, the orders",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/people_sign.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

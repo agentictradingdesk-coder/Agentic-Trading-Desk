@@ -1,0 +1,41 @@
+# The settings of this ability. It works as it is. Change it, piece by piece, into yours.
+# The keeper reads this page and lets nobody jump over a step.
+name     = "blank"
+does     = "Finds the biggest moves of the day and says why they happened."
+use_when = "The prices of the day are in."
+result   = "why.csv"
+
+[given]                          # the files you bring. {prices} is this file, everywhere below
+prices = "a table with name, before, now"
+
+[set]                            # the numbers you can turn, without touching the program
+top = 3                          # so many moves
+
+[keeper]
+tries    = 3                     # so often may one step go wrong
+then_ask = "you"                 # who is asked after that
+minutes  = 5                     # longer than this no program runs
+
+# ---------------------------------------------------------------- what can be counted, a program does
+[[step]]
+name     = "find the biggest moves"
+by       = "program"
+run      = "python3 {here}/moves.py {prices} --top {top}"
+leaves   = "moves.csv"
+right_if = ["moves.csv has {top} rows"]
+
+# ---------------------------------------------------------------- what has to be read and judged, the agent does
+[[step]]
+name = "say why"
+by   = "agent"
+ask  = """
+moves.csv has the biggest moves of the day. Find out why each one happened, and write why.csv: name, why, source
+why      one sentence
+source   the link where it stands. If you find nothing, why is: not found. Do not guess.
+"""
+leaves   = "why.csv"
+right_if = [                     # all sentences you can use here: python3 ability.py sentences
+  "every name of moves.csv is in why.csv",
+  "why in why.csv is never empty",
+  "source in why.csv is always a link unless why is not found",
+]

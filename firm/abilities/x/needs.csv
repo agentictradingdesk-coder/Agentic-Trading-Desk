@@ -1,0 +1,4 @@
+column,kind,must be there,what
+date,day,yes,
+name,name,yes,
+close,price,yes,the price at the end of the day

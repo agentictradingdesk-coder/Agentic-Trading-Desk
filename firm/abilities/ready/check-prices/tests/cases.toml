@@ -1,0 +1,37 @@
+# Seven strange things are hidden in prices.csv (made by make_prices.py), and we know what each one is.
+
+[[case]]
+name  = "all seven explained"
+given = { prices = "prices.csv" }
+does  = { "find out why" = "reasons.csv" }
+ends  = "right"
+
+[[case]]
+name   = "one of them forgotten"
+like   = "all seven explained"
+change = { file = "reasons.csv", from = "6,no,No price came for this name. The exchange lists it as traded.,\n", to = "" }
+ends   = "find out why"
+
+[[case]]
+name   = "a jump called real, without a source"
+like   = "all seven explained"
+change = { file = "reasons.csv", from = "https://news.example/maple-offer", to = "" }
+ends   = "find out why"
+
+[[case]]
+name   = "maybe is not an answer"
+like   = "all seven explained"
+change = { file = "reasons.csv", from = "3,no,", to = "3,maybe," }
+ends   = "find out why"
+
+[[case]]
+name   = "no reason given"
+like   = "all seven explained"
+change = { file = "reasons.csv", from = "The close is above the highest price of the day. That cannot be.", to = "" }
+ends   = "find out why"
+
+[[case]]
+name   = "a file without a column for the price"
+like   = "all seven explained"
+change = { file = "prices.csv", from = "low,close,volume", to = "low,foo,volume" }
+ends   = "look for what is strange"

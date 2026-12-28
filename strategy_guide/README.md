@@ -131,7 +131,7 @@ Open `../my_study/MAP.html`. Then do it again with `--effect 0`, where nothing i
 - It knows what stands in your table and nothing else: no news, no taxes, no order book, unless you bring them as a column.
 - One rule at a time: one event, one way in, one way out. Up to about 3 million rows, minutes to weeks.
 - The lock is a fence, not a wall. Somebody who wants to look into the closed part can. Then the last test proves nothing, and only they know.
-- A yes is a yes for one stretch of time. Trade it on paper first, then small.
+- A yes is a yes for one stretch of time. Trade it on paper first, then small. [The desk](../firm/README.md) leads an idea along that road, with limits and signatures.
 
 This guide is one part of a lab in which AI agents study a market every day: [the whole project](../README.md). The lab's own answers to these
 questions, and its final rules, are not in here.

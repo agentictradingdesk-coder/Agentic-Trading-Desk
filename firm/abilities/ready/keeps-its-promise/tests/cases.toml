@@ -1,0 +1,39 @@
+# We made these prices, so we know what is in them: shares that fall hard come back a little within three days.
+# promise.csv is the test of this rule on 280 days, kept.csv what it did on the 140 days after that. dream.csv is a test that knew the next days.
+
+[[case]]
+name       = "it does what its test promised"
+given      = { trades = "kept.csv", promise = "promise.csv", prices = "prices.csv", idea = "idea.md" }
+does       = { "look at single trades" = "looked.csv" }
+ends       = "right"
+result_has = "verdict,yes"
+
+[[case]]
+name       = "the test knew the next days, so nobody can keep its promise"
+like       = "it does what its test promised"
+given      = { trades = "kept.csv", promise = "dream.csv", prices = "prices.csv", idea = "idea.md" }
+result_has = "verdict,no"
+
+[[case]]
+name       = "one trade is not what the rule says"
+like       = "it does what its test promised"
+change     = { file = "looked.csv", from = "9,yes,", to = "9,no," }
+result_has = "verdict,no"
+
+[[case]]
+name   = "a price that was never there"
+like   = "it does what its test promised"
+change = { file = "kept.csv", from = "BIRCH,long,2026-04-07,2026-04-08,2026-04-13,", to = "BIRCH,long,2026-04-07,2026-04-08,2026-04-13,9" }
+ends   = "compare"
+
+[[case]]
+name   = "a trade nobody looked at"
+like   = "it does what its test promised"
+change = { file = "looked.csv", from = "10,yes,\"It fell 2.0%\"\n", to = "" }
+ends   = "look at single trades"
+
+[[case]]
+name   = "a number that stands nowhere"
+like   = "it does what its test promised"
+change = { file = "looked.csv", from = "It fell 3.8%", to = "It fell 8.3%" }
+ends   = "look at single trades"

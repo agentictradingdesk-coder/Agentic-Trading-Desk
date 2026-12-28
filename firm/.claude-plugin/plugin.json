@@ -1,0 +1,10 @@
+{
+  "name": "trading-firm",
+  "description": "A desk for a trading or investing firm that works with AI agents. Agents think, programs enforce, people sign: one page says who may do what, an idea earns its money step by step, every order meets its limits, and everything is on record.",
+  "version": "1.0.0",
+  "author": { "name": "Agentic Trading Desk" },
+  "homepage": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk/tree/main/firm",
+  "repository": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk",
+  "license": "MIT",
+  "keywords": ["trading", "investing", "agents", "risk", "limits", "audit", "finance", "governance"]
+}

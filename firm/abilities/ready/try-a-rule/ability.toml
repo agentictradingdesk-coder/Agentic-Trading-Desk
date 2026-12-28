@@ -1,0 +1,65 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "try-a-rule"
+does     = "Tries a rule on the past with every setting you name, shows all of them, and counts every try."
+use_when = "Somebody has an idea for a rule and wants to know what it would have brought, before anybody believes in it."
+result   = "trades.csv"
+
+[given]                          # what you bring
+rule   = "the rule in a few sentences: Buy when it fell at least 2.2 / 2.6 / 3 times its usual day. Hold it for 2 / 3 / 5 days. At most 12 at the same time."
+prices = "the prices of all names it may choose from: date, name, open, close, volume"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+prices = """
+date      day
+name      name
+open      price
+close     price    the price at the end of the day
+[volume]  number   only for a rule that speaks of it
+"""
+
+[set]                            # what you can turn
+cost = 0.2                       # percent, for getting in and out together
+most = 30                        # so many settings at once. With more of them one always looks good
+
+[keeper]
+tries    = 3
+then_ask = "the person who wants to know whether the rule is worth more work"
+minutes  = 10
+
+[[step]]
+name     = "try all of them"
+by       = "program"
+run      = "python3 {here}/rule.py try {rule} {prices} --cost {cost} --most-tries {most}"
+leaves   = ["tries.csv", "all_trades.csv"]
+right_if = ["tries.csv has at least 1 row", "nr in tries.csv is never twice the same"]
+
+[[step]]
+name = "choose one"
+by   = "agent"
+ask  = """
+tries.csv has one row for each setting. Take one, and write choice.csv with one row: nr, because
+
+nr        the setting you take
+because   why this one, with the numbers of the settings beside it
+
+better_than_any_day is what a trade brought more than the same names held just as long on any other day, in the first and in the second half of the time too.
+Look at that one: when everything rises, everything looks good.
+
+The best number is not the best setting. If the ones beside it bring nothing, it was luck. Look for a place where the neighbours are good too, and take the middle of it.
+Is there none? Take the one you would have taken before you saw the numbers, and say so.
+"""
+sees     = ["{rule}", "tries.csv"]
+leaves   = "choice.csv"
+right_if = [
+  "choice.csv has 1 row",
+  "every nr of choice.csv is in tries.csv",
+  "because in choice.csv always has a number in it",
+  "every number in the because of choice.csv stands in tries.csv",
+]
+
+[[step]]
+name     = "take it out"
+by       = "program"
+run      = "python3 {here}/rule.py take {rule} choice.csv all_trades.csv"
+leaves   = ["trades.csv", "the_rule.txt"]
+right_if = ["trades.csv has at least 1 row"]

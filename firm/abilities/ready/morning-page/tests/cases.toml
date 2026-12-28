@@ -1,0 +1,56 @@
+# A day we made up, so we know what happened: OAK warned, MAPLE got an offer, and FIR fell without any news.
+
+[[case]]
+name  = "a day with four moves, two of them without news"
+given = { book = "book.csv", prices = "prices.csv", news = "news.csv" }
+does  = { "write the page" = ["why.csv", "page.md"], "read it like somebody who knows nothing" = "understood.csv" }
+says  = { "sign it" = "yes" }
+ends  = "right"
+
+[[case]]
+name   = "two digits of a number swapped"
+like   = "a day with four moves, two of them without news"
+change = { file = "page.md", from = "5.9%", to = "9.5%" }
+ends   = "write the page"
+
+[[case]]
+name   = "a number that nobody counted, written as a word"
+like   = "a day with four moves, two of them without news"
+change = { file = "page.md", from = "No news explains it.", to = "That is the best day in seventeen weeks." }
+ends   = "write the page"
+
+[[case]]
+name   = "a move that did not get a word"
+like   = "a day with four moves, two of them without news"
+change = { file = "page.md", from = "FIR is small in the book, but it fell", to = "One small name fell" }
+ends   = "write the page"
+
+[[case]]
+name   = "a move explained with the news of another company"
+like   = "a day with four moves, two of them without news"
+change = { file = "why.csv", from = "FIR,none", to = "FIR,4" }
+ends   = "write the page"
+
+[[case]]
+name   = "a promise about tomorrow"
+like   = "a day with four moves, two of them without news"
+change = { file = "page.md", from = "What comes next: BIRCH reports", to = "BIRCH will rise further. It reports" }
+ends   = "write the page"
+
+[[case]]
+name   = "up instead of down: only a reader notices"
+like   = "a day with four moves, two of them without news"
+change = [{ file = "page.md", from = "OAK fell 5.9%", to = "OAK rose 5.9%" }, { file = "understood.csv", from = "OAK,down", to = "OAK,up" }]
+ends   = "read it like somebody who knows nothing"
+
+[[case]]
+name   = "the person does not sign"
+like   = "a day with four moves, two of them without news"
+says   = { "sign it" = "no" }
+ends   = "sign it"
+
+[[case]]
+name   = "a position without a price"
+like   = "a day with four moves, two of them without news"
+change = { file = "book.csv", from = "FIR,3", to = "ROWAN,3" }
+ends   = "count"

@@ -257,6 +257,42 @@ into files and prices. If you like, something breaks in the middle, and you find
 
 [Everything else that runs on your own computer](../examples/README.md) is on one list.
 
+## 9. An investing firm, and a profit that is too good
+
+One of its agents has found a company that looks cheap. Another one takes the numbers out of the annual report, and they do not add up:
+
+```sh
+python3 firm/example/first_case.py ../first_case
+```
+
+```text
+the keeper: NOT YET. Step 1 of 3: find the numbers, try 1 of 3.
+revenue - operating costs is 684 - 612 = 72, and you say 110
+says no: A third of this profit came from selling a factory
+says yes. pearl-has-orders is on case now
+The record has 669 lines, and 13 of them are signatures
+```
+
+That takes half a minute. A program plays the agents and the people here, so that everybody sees the same case. [The desk](../firm/README.md) is made for your own
+agents, and it needs you: nothing gets money there until people have signed.
+
+## 10. Forty shares, but how many bets?
+
+A fund holds forty companies from twelve industries, and none of them is bigger than four percent. How many bets are that?
+
+```sh
+python3 firm/problems/demo.py bets ../bets
+```
+
+```text
+try 1. The keeper: NOT YET.
+every name of groups.csv is in reasons.csv:  Basil is missing in reasons.csv
+It looks like 37.0 bets. It is 3.9.
+16 names hang on one customer: 46.9% of the money, and 75.7% of what was lost on the ten worst days.
+```
+
+That takes five seconds. There are [five more of these problems](../firm/problems/README.md), and the page says how you do each one with your own files.
+
 ## What you have not seen here
 
 These commands show the programs around the agents, not the agents at work: that needs Claude Code and an account. The live services

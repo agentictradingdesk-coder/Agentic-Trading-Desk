@@ -1,0 +1,50 @@
+# A month of a small made-up firm, 149 trades. We put twelve differences in, one of each kind, so we know what is behind every one. make_books.py makes others.
+
+[[case]]
+name       = "seven are only written another way, five are mistakes"
+given      = { ours = "ours.csv", theirs = "theirs.csv", events = "events.csv" }
+does       = { "find the reason" = "reasons.csv" }
+ends       = "right"
+result_has = "booked twice"
+
+[[case]]
+name   = "a trade that the broker does not know is called another day"
+like   = "seven are only written another way, five are mistakes"
+change = { file = "reasons.csv", from = "O0015,,only we have it", to = "O0015,,another day" }
+ends   = "find the reason"
+
+[[case]]
+name   = "a trade that was booked twice, and the agent thinks that it is a new one"
+like   = "seven are only written another way, five are mistakes"
+change = { file = "reasons.csv", from = "T0120,booked twice", to = "T0120,only the broker has it" }
+ends   = "find the reason"
+
+[[case]]
+name   = "a mistake is talked away"
+like   = "seven are only written another way, five are mistakes"
+change = { file = "reasons.csv", from = "O0077,T0099,typing mistake", to = "O0077,T0099,in parts" }
+ends   = "find the reason"
+
+[[case]]
+name   = "one reason of two"
+like   = "seven are only written another way, five are mistakes"
+change = { file = "reasons.csv", from = "another day + in parts", to = "in parts" }
+ends   = "find the reason"
+
+[[case]]
+name   = "one piece of an order is missing, and money is left over"
+like   = "seven are only written another way, five are mistakes"
+change = { file = "reasons.csv", from = "T0164 T0159 T0155 T0161,", to = "T0164 T0159 T0155," }
+ends   = "find the reason"
+
+[[case]]
+name   = "one line is left out"
+like   = "seven are only written another way, five are mistakes"
+change = { file = "reasons.csv", from = "12,,T0133,only the broker has it,Nobody here knows this trade. Ask who ordered it.\n", to = "" }
+ends   = "find the reason"
+
+[[case]]
+name = "the person does not agree"
+like = "seven are only written another way, five are mistakes"
+says = { "look at the mistakes" = "no" }
+ends = "look at the mistakes"

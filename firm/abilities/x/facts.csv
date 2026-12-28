@@ -1,0 +1,8 @@
+what,value
+rows in your file,90
+rows in ready.csv,80
+left out,10
+"left out, cells without a number",10
+"date: from, to",2026-01-05  2026-02-03
+name: different ones,3
+"close: smallest, middle, largest",19.09  51.99  102.4

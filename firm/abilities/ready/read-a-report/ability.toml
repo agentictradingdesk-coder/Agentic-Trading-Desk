@@ -1,0 +1,66 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "read-a-report"
+does     = "Takes the numbers you want out of a company report, each with the sentence it stands in."
+use_when = "A report is out and you need its numbers, without reading two hundred pages and without believing an AI."
+result   = "report_numbers.csv"
+
+[given]                          # what you bring
+report = "the report as a text file. A PDF becomes one with: pdftotext -layout report.pdf"
+wanted = "the numbers you want, a table with item, what, unit, must_be. must_be says how the numbers hang together, like: sales - costs"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+wanted = """
+item     name      what you call it
+what     text?     what it means, for the reader
+unit     text?     like EUR million
+must_be  text?     how it hangs together with the others, like: sales - costs
+"""
+
+[words]
+year = "the year you want the numbers of, like 2026"
+
+[keeper]
+tries    = 3
+then_ask = "the analyst who follows this company"
+minutes  = 5
+
+[[step]]
+name = "find the numbers"
+by   = "agent"
+ask  = """
+Read {report}. For each item in {wanted} write one row into numbers.csv: item, value, unit, quote
+
+value   the number for {year}, as the report writes it. A loss has a minus.
+unit    how the report counts it: EUR million, EUR thousand. A program turns it into the unit that {wanted} asks for.
+quote   the whole sentence it stands in, word for word. For a table: the whole line.
+If the report does not say it, value is: not found. An honest "not found" is right. A number from memory is not.
+Careful: last year's number often stands in the same sentence.
+"""
+leaves   = "numbers.csv"
+right_if = [
+  "every item of {wanted} is in numbers.csv",
+  "item in numbers.csv is never twice the same",
+  "every quote in numbers.csv stands in {report} unless value is not found",
+  "every value in numbers.csv stands in its quote unless value is not found",
+]
+check    = "python3 {here}/report.py fits {wanted} numbers.csv {report}"
+
+[[step]]
+name = "read it again with fresh eyes"
+by   = "another agent"
+sees = ["{report}", "{wanted}"]
+ask  = """
+Somebody read {report} before you. You are here to notice what they got wrong, and that only works if you have not seen their numbers.
+For each item in {wanted} find the number for {year} yourself and write second.csv: item, value, unit. As the report writes it, or: not found
+"""
+leaves   = "second.csv"
+right_if = ["second.csv has the columns item, value, unit", "every item of {wanted} is in second.csv"]
+check    = "python3 {here}/report.py same {wanted} numbers.csv second.csv"
+if_not   = "find the numbers"        # they do not agree: each of them looks again, without hearing what the other one says. Then a person decides
+
+[[step]]
+name     = "make the table"
+by       = "program"
+run      = "python3 {here}/report.py table {report} {wanted} numbers.csv"
+leaves   = "report_numbers.csv"
+right_if = ["report_numbers.csv has as many rows as {wanted}", "report_numbers.csv has the columns item, value, unit, quote, line"]

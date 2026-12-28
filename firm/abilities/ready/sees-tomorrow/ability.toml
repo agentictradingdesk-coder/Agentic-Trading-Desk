@@ -1,0 +1,80 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "sees-tomorrow"
+does     = "Finds out whether a backtest uses something that nobody could know yet, shows the line that does it, and repairs it."
+use_when = "A backtest looks good, above all one that an AI wrote, and nobody has checked yet whether it looks into the future."
+result   = "before_after.csv"
+
+[given]                          # what you bring
+data = "the prices your backtest reads: date, name, open, high, low, close, and whatever else it uses"
+
+[words]
+start = "how your backtest is started, with DATA where it gets the prices and ORDERS where it writes its orders, like: python3 /home/me/backtest.py DATA ORDERS. Its orders need name, side, in, out, price_in, price_out, or: date, name, side, price"
+more  = "other tables it reads, each with the column that says when a row became known, like: /home/me/numbers.csv:published. In start they are MORE1, MORE2. Or: none"
+
+[set]                            # what you can turn
+day     = "date"                 # the column with the day. For minutes: the one with the time
+name    = "name"
+opening = "open"                 # the one price that is known when the day begins
+slip    = 0                      # percent. Did you add costs to the prices in your orders? Then an order at the opening is up to so far away from it
+looks   = 24                     # on so many days it gets another future, two for each
+at_once = 4                      # so many runs at the same time
+
+[keeper]
+tries    = 3
+then_ask = "the person who wants to believe this backtest"
+minutes  = 60
+
+[[step]]
+name     = "give it another future"
+by       = "program"
+run      = "python3 {here}/tomorrow.py look {data} --start {start} --more {more} --day {day} --name {name} --opening {opening} --slip {slip} --looks {looks} --at-once {at_once}"
+leaves   = ["facts.csv", "changed.csv"]
+right_if = ["facts.csv has at least 10 rows"]
+
+[[step]]
+name = "find the line"
+by   = "agent"
+ask  = """
+The backtest is started like this: {start}
+It got another future on some days, and facts.csv says whether its past changed then. Whose past changes has seen tomorrow. changed.csv has the orders.
+
+Read its program. Which line knows too early? Write where.csv: file, line, code, why, repair
+
+file     the program, with its whole path
+line     the number of that line
+code     the line itself, word for word
+why      what it knows too early, in one sentence, with a number from facts.csv
+repair   what has to stand there instead
+
+Look at "it looks ahead in" and "how far ahead" first: they say which column it is, and how many days.
+Does facts.csv say "nothing found"? Then write one row: nothing, 0, nothing, nothing, nothing
+"""
+leaves   = "where.csv"
+right_if = [
+  "where.csv has at least 1 row",
+  "where.csv has the columns file, line, code, why, repair",
+  "why in where.csv always has a number in it unless file is nothing",
+  "every number in the why of where.csv stands in facts.csv",
+]
+check    = "python3 {here}/tomorrow.py fits where.csv facts.csv"
+
+[[step]]
+name = "repair it"
+by   = "agent"
+ask  = """
+Write repaired.txt: the whole file from the first row of where.csv, as it has to be. Change only what knows too early. The rule itself stays what it was.
+The original is not touched. Yours runs in a copy, and it gets other futures too: its past has to stay as it is.
+Does facts.csv say "nothing found"? Then write: nothing to repair
+
+It will earn less than before. That is right: what is gone was never there.
+"""
+leaves   = "repaired.txt"
+right_if = ["repaired.txt is there"]
+check    = "python3 {here}/tomorrow.py mended {data} repaired.txt facts.csv where.csv --start {start} --more {more} --day {day} --name {name} --opening {opening} --slip {slip} --looks {looks} --at-once {at_once}"
+
+[[step]]
+name     = "before and after"
+by       = "program"
+run      = "python3 {here}/tomorrow.py beside {data} repaired.txt facts.csv where.csv --start {start} --more {more} --day {day} --name {name} --opening {opening} --slip {slip} --looks {looks} --at-once {at_once}"
+leaves   = "before_after.csv"
+right_if = ["before_after.csv has the columns what, before, after"]

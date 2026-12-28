@@ -1,0 +1,48 @@
+# The book of a small fund that does not exist: twenty names, a year of prices. We hid three things in it, so we know what hangs together and on what.
+# make_book.py makes others, bigger ones too.
+
+[[case]]
+name       = "seven names from many industries hang on one customer, and an eighth will soon"
+given      = { book = "book.csv", prices = "prices.csv", about = "about.csv" }
+does       = { "find what they have in common" = "reasons.csv", "who else hangs on it" = "who.csv" }
+ends       = "right"
+result_has = "A,Norvik,Alder,3.2,only the text"
+
+[[case]]
+name = "a reason that everybody has"
+like = "seven names from many industries hang on one customer, and an eighth will soon"
+does = { "find what they have in common" = "reasons_everybody.csv as reasons.csv", "who else hangs on it" = "who.csv" }
+ends = "find what they have in common"
+
+[[case]]
+name   = "a sentence that the text does not say"
+like   = "seven names from many industries hang on one customer, and an eighth will soon"
+change = { file = "reasons.csv", from = "Norvik took 32 percent of everything we sold this year.", to = "Norvik is our most important partner." }
+ends   = "find what they have in common"
+
+[[case]]
+name   = "one name of the group is left out"
+like   = "seven names from many industries hang on one customer, and an eighth will soon"
+change = { file = "reasons.csv", from = "B,Larch,bank rate,\"What we owe is due within two years, and its price moves with the bank rate.\"\n", to = "" }
+ends   = "find what they have in common"
+
+[[case]]
+name   = "two of seven do not fit, and the agent says so. Then it is not what they have in common"
+like   = "seven names from many industries hang on one customer, and an eighth will soon"
+change = [
+  { file = "reasons.csv", from = "Norvik took 32 percent of everything we sold this year.", to = "not found" },
+  { file = "reasons.csv", from = "Norvik took 37 percent of everything we sold this year.", to = "not found" },
+]
+ends   = "find what they have in common"
+
+[[case]]
+name   = "the one that nobody sees in the prices yet is forgotten"
+like   = "seven names from many industries hang on one customer, and an eighth will soon"
+change = { file = "who.csv", from = "Norvik,Alder,much,In October we signed with Norvik.\n", to = "" }
+ends   = "who else hangs on it"
+
+[[case]]
+name   = "how much hangs on it? Hard to say, says the agent"
+like   = "seven names from many industries hang on one customer, and an eighth will soon"
+change = { file = "who.csv", from = "Norvik,Tansy,little", to = "Norvik,Tansy,hard to say" }
+ends   = "who else hangs on it"

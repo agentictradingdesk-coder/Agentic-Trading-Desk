@@ -1,0 +1,38 @@
+# The ferry company from read-a-report. It does not exist. Two of the four reasons are strong, and we know why.
+
+[[case]]
+name       = "four reasons, two of them strong"
+given      = { idea = "idea.txt", facts = "report.txt" }
+does       = { "argue against it" = "reasons.csv", "weigh the reasons" = "weights.csv" }
+ends       = "right"
+result_has = "1,strong,The whole year"
+
+[[case]]
+name   = "a quote that nobody wrote"
+like   = "four reasons, two of them strong"
+change = { file = "reasons.csv", from = "Fuel was cheaper than in the year before", to = "Fuel was much cheaper than expected this year" }
+ends   = "argue against it"
+
+[[case]]
+name   = "a doubt without an end"
+like   = "four reasons, two of them strong"
+change = { file = "reasons.csv", from = "2027-06-30", to = "some day" }
+ends   = "argue against it"
+
+[[case]]
+name   = "nothing that anybody could look up"
+like   = "four reasons, two of them strong"
+change = { file = "reasons.csv", from = "Large owners sell in the next months", to = "" }
+ends   = "argue against it"
+
+[[case]]
+name   = "a reason that nobody weighed"
+like   = "four reasons, two of them strong"
+change = { file = "weights.csv", from = "4,some,It is true for every share. It only says that we should not be in a hurry.\n", to = "" }
+ends   = "weigh the reasons"
+
+[[case]]
+name   = "strong or weak? perhaps is not an answer"
+like   = "four reasons, two of them strong"
+change = { file = "weights.csv", from = "3,some", to = "3,perhaps" }
+ends   = "weigh the reasons"

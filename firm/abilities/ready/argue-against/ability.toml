@@ -1,0 +1,65 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "argue-against"
+does     = "Looks for the strongest reasons why an idea is wrong, and says what would have to happen for you to give it up."
+use_when = "An idea sounds good to everybody. Before money goes in."
+result   = "against.csv"
+
+[given]                          # what you bring
+idea  = "the idea as a text: what you want to do, and why it should work"
+facts = "what you know about it: numbers, a report, the result of a test. A text or a table"
+
+[set]                            # what you can turn
+reasons = 4                      # at least so many
+
+[keeper]
+tries    = 3
+then_ask = "the person whose idea it is"
+minutes  = 5
+
+[[step]]
+name = "argue against it"
+by   = "agent"
+ask  = """
+Read {idea} and {facts}. You are the one who does not hope. Write reasons.csv: nr, reason, quote, would_show, until
+
+reason       why the idea could be wrong, or right and still lose money. One sentence, and never the same thought twice
+quote        the sentence or the line in {facts} that made you think of it, word for word. If there is none: none
+would_show   what somebody would see if you are right. Something that can be looked up or counted, not a feeling
+until        the day until which one would see it, like 2027-03-31
+At least {reasons}, the most dangerous first. At least one is about who is on the other side of the trade, and what they know.
+"""
+leaves   = "reasons.csv"
+right_if = [
+  "reasons.csv has at least {reasons} rows",
+  "nr in reasons.csv is never twice the same",
+  "reason in reasons.csv is never twice the same",
+  "every quote in reasons.csv stands in {facts} unless quote is none",
+  "would_show in reasons.csv is never empty",
+]
+check    = "python3 {here}/against.py days reasons.csv"
+
+[[step]]
+name = "weigh the reasons"
+by   = "another agent"
+ask  = """
+Somebody argued against {idea}. For each reason in reasons.csv write into weights.csv: nr, weight, because
+
+weight    strong   if it is true, nobody should do this
+          some     it costs something, or somebody has to keep an eye on it
+          weak     it is not true, or it does not matter here
+because   one sentence. Look into {facts} before you say weak
+"""
+leaves   = "weights.csv"
+right_if = [
+  "every nr of reasons.csv is in weights.csv",
+  "every nr of weights.csv is in reasons.csv",
+  "weight in weights.csv is one of strong, some, weak",
+  "because in weights.csv is never empty",
+]
+
+[[step]]
+name     = "put them in order"
+by       = "program"
+run      = "python3 {here}/against.py order reasons.csv weights.csv"
+leaves   = "against.csv"
+right_if = ["against.csv has as many rows as reasons.csv"]

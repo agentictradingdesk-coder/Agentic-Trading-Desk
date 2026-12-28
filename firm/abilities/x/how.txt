@@ -1,0 +1,21 @@
+map.csv has three columns: column, theirs, how. One row for every column in needs.csv.
+
+theirs   the title in the file, or a small sum of titles, worked out from left to right: Commission / Qty / Price
+
+how      one of these, or several with a comma in between
+  as it is                             words, names and numbers of an order
+  day month year                       the order in which the days are written. Also: month day year, or: year month day
+  1,234.56                             how the numbers are written. Or: 1.234,56
+  times 100                            the unit is another one. Also: divided by 100
+  percent of all                       each number as a share of the whole column
+  without minus                        the sign goes away
+  minus for a buy                      the sign comes from the side
+  B = buy, S = sell                    what the words of the file mean
+  minus is sell                        for the side: the sign of a number says it
+  first word                           ABC US Equity becomes ABC
+  row number                           the file has no numbers of its own
+  always 0.01                          the same in every row. theirs stays empty
+  not there                            the file does not have it. Only for a column that does not have to be there
+
+Rows that do not count, like a line with the total: one more row with the column (leave out). theirs is a title, and how is: empty, or: is Total
+One column for each name, with the prices below? Then theirs is (the titles) for the name, and (the cells) for the price. Days without a price: (leave out), (the cells), empty

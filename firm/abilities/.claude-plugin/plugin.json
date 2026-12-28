@@ -1,0 +1,10 @@
+{
+  "name": "ability-builder",
+  "description": "Gives your AI agent abilities you can rely on: a program that counts, a page of settings that says when each step is right, and a keeper that lets nobody jump over one. With fourteen ready ones for trading and investing. One of them brings in the export of any other system.",
+  "version": "1.0.0",
+  "author": { "name": "Agentic Trading Desk" },
+  "homepage": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk/tree/main/firm/abilities",
+  "repository": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk",
+  "license": "MIT",
+  "keywords": ["agents", "skills", "checks", "trading", "investing", "finance"]
+}

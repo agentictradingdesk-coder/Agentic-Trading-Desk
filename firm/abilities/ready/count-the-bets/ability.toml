@@ -1,0 +1,83 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "count-the-bets"
+does     = "Finds out how many different bets your names really are, and what each of them hangs on."
+use_when = "You hold many names from many industries, and want to know what could take half of them down on the same day."
+result   = "bets.csv"
+
+[given]                          # what you bring
+book   = "what you hold: name, share. The share is the percent of your money"
+prices = "a year of closing prices or more: date, name, close"
+about  = "a text for each name: name, text. What it does, who its largest customers are, what it owes. From its last report, for example"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+book   = """
+name    name
+share   percent  of all your money
+"""
+prices = """
+date   day
+name   name
+close  price   the price at the end of the day
+"""
+about  = """
+name   name
+text   text   what it does, who its largest customers are, what it owes
+"""
+
+[keeper]
+tries    = 3
+then_ask = "whoever is responsible for the risk"
+minutes  = 5
+
+[[step]]
+name     = "find what falls together"
+by       = "program"
+run      = "python3 {here}/bets.py together {book} {prices}"
+leaves   = ["groups.csv", "days.csv"]
+right_if = ["groups.csv has the columns group, name, share"]
+
+[[step]]
+name = "find what they have in common"
+by   = "agent"
+sees = ["groups.csv", "{about}"]
+ask  = """
+The names of a group in groups.csv fall on the same days, much more often than luck would do it. Nobody knows why yet. It stands in {about}.
+Write reasons.csv: group, name, word, quote, one row for every name in groups.csv
+
+word    what the whole group hangs on, in one word or two that stand in the texts: a customer, a supplier, a law, a price. The same for all rows of the group
+quote   the sentence in the text of this name that has the word, word for word. If its text says nothing of the kind: not found
+
+Look for what is behind it, not for what everybody has. A program counts how often the word stands in the texts of all the others too.
+"""
+leaves   = "reasons.csv"
+right_if = ["reasons.csv has the columns group, name, word, quote", "every name of groups.csv is in reasons.csv"]
+check    = "python3 {here}/bets.py reasons groups.csv {about} reasons.csv"
+
+[[step]]
+name     = "leave only the words"
+by       = "program"
+run      = "python3 {here}/bets.py ask reasons.csv"
+leaves   = "questions.csv"
+right_if = ["questions.csv has the columns nr, word"]
+
+[[step]]
+name = "who else hangs on it"
+by   = "another agent"
+sees = ["questions.csv", "{about}"]
+ask  = """
+Imagine that something goes wrong with each word in questions.csv: the customer stops buying, the price doubles, the law changes. Whom would it hit?
+Read {about} and write who.csv: word, name, how much, quote, one row for every name whose text speaks of the word
+
+how much   much, if a good part of its money hangs on it. little, if the text says that it is small
+quote      the sentence that says so, word for word
+"""
+leaves   = "who.csv"
+right_if = ["who.csv has the columns word, name, how much, quote"]
+check    = "python3 {here}/bets.py complete questions.csv {about} who.csv"
+
+[[step]]
+name     = "count the bets"
+by       = "program"
+run      = "python3 {here}/bets.py table {book} groups.csv days.csv reasons.csv who.csv"
+leaves   = ["bets.csv", "facts.csv"]
+right_if = ["every name of {book} is in bets.csv", "facts.csv has at least 4 rows"]

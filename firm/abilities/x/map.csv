@@ -1,0 +1,5 @@
+column,theirs,how
+date,Date,year month day
+name,(the titles),as it is
+close,(the cells),"1,234.56"
+(leave out),(the cells),empty

@@ -14,3 +14,6 @@ work/_template/REPORT.md	-	the empty bullet of a form
 CARD_WORDS_V*.md	"SKIP when none is positive"	the name of the best plan when no plan pays; hindsight, no rule for a trade
 .serena/project.yml	- .	a list with one folder in it: this one
 tools/crew/PUBLISH_ALLOW.tsv	"SKIP when none is positive"	this list quotes the lines that it allows
+firm/abilities/ready/try-a-rule/ability.toml	Buy when it fell at least 2.2	the example of how a rule is written; a textbook idea on made-up prices, no rule of this lab
+firm/abilities/ready/try-a-rule/tests/rule.txt	Buy when it fell at least 1.5	the same textbook idea, for the exam of the ability on made-up prices
+tools/crew/PUBLISH_ALLOW.tsv	Buy when it fell at least	this list quotes the lines that it allows

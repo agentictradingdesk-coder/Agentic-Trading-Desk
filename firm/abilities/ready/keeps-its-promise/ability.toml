@@ -1,0 +1,91 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "keeps-its-promise"
+does     = "Compares the trades a strategy really made with what its test had promised, and says whether it is still the same thing."
+use_when = "A strategy has been trading for some weeks, on paper or with money, and somebody wants to give it more."
+result   = "verdict.csv"
+
+[given]                          # what you bring
+trades  = "the trades it really made, one row each: name, side, known, in, out, price_in, price_out, and if you have it cost (percent, for getting in and out)"
+promise = "the trades of the test that convinced you, in the same form"
+prices  = "the prices of these names, for both times: date, name, close, and if you have them open, high, low, volume"
+idea    = "the rule as a text: when in, when out"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+trades  = """
+name       name
+side       side     long or short
+known      day      the day on which it was decided
+in         day
+out        day
+price_in   price
+price_out  price
+[cost]     percent?  for getting in and out
+"""
+promise = """
+name       name
+side       side     long or short
+known      day      the day on which it was decided
+in         day
+out        day
+price_in   price
+price_out  price
+[cost]     percent?  for getting in and out
+"""
+prices  = """
+date      day
+name      name
+close     price   the price at the end of the day
+[open]    price?
+[high]    price?
+[low]     price?
+[volume]  number?
+"""
+
+[set]                            # what you can turn
+cost   = 0.2                     # percent, for getting in and out together, where a trade does not say it itself
+off    = 0.5                     # percent. So far a real trade may lie outside of the prices of its day: another exchange, another second
+look   = 10                      # so many trades are looked at one by one
+enough = 20                      # with fewer trades nobody can say anything
+rare   = 10                      # percent. If the test was so bad only this seldom, it is not the same thing any more
+
+[keeper]
+tries    = 3
+then_ask = "the person who wants to give it more money"
+minutes  = 10
+
+[[step]]
+name     = "compare"
+by       = "program"
+run      = "python3 {here}/promise.py compare {trades} {promise} {prices} --cost {cost} --look {look} --off {off}"
+leaves   = ["facts.csv", "looks.csv"]
+right_if = ["facts.csv has at least 10 rows", "looks.csv has at least 1 row"]
+
+[[step]]
+name = "look at single trades"
+by   = "agent"
+ask  = """
+The counting is done. You look for what counting cannot see: does it really do what its rule says?
+Read the rule in {idea}. looks.csv has some of the trades, and what the market did on the evening when each one was decided. Write looked.csv: nr, follows, because
+
+follows   yes          the rule would have done exactly this, on this day
+          no           the rule would not have done it, or held it longer or shorter
+          cannot see   looks.csv does not tell you
+because   one sentence with the numbers that made you say so
+"""
+sees     = ["{idea}", "looks.csv"]
+leaves   = "looked.csv"
+right_if = [
+  "every nr of looks.csv is in looked.csv",
+  "every nr of looked.csv is in looks.csv",
+  "nr in looked.csv is never twice the same",
+  "follows in looked.csv is one of yes, no, cannot see",
+  "because in looked.csv is never empty",
+  "every number in the because of looked.csv stands in looks.csv or {idea}",
+]
+
+[[step]]
+name     = "say yes or no"
+by       = "program"
+run      = "python3 {here}/promise.py verdict facts.csv looked.csv --enough {enough} --rare {rare}"
+leaves   = "verdict.csv"
+right_if = ["answer in verdict.csv is one of yes, no"]

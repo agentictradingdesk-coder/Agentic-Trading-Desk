@@ -1,0 +1,68 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "check-prices"
+does     = "Looks for mistakes in the newest prices before anybody works with them."
+use_when = "The new prices are in, and nobody has used them yet."
+result   = "clean_prices.csv"
+
+[given]                          # what you bring
+prices = "the price file up to today: date, name, close, and if you have them open, high, low, volume, split (2 when one share became two that day), dividend"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+prices = """
+date        day
+name        name
+close       price    the price at the end of the day
+[open]      price?
+[high]      price?
+[low]       price?
+[volume]    number?  how many were traded
+[split]     number?  2 when one share became two that day
+[dividend]  number?
+"""
+
+[set]                            # what you can turn. Every name is measured by its own past, so these fit shares, coins and currencies alike
+jump    = 6                      # a move is strange when it is so many times the usual move of this name
+same    = 5                      # the same closing price so many days in a row is strange
+history = 60                     # so many days back is "usual"
+days    = 1                      # so many of the newest days are looked at. 0 means all of them
+
+[keeper]
+tries    = 3                     # so often may one step go wrong
+then_ask = "the person who looks after the data"
+minutes  = 10                    # longer than this no program runs
+
+[[step]]
+name     = "look for what is strange"
+by       = "program"
+run      = "python3 {here}/prices.py look {prices} --jump {jump} --same {same} --history {history} --days {days}"
+leaves   = ["strange.csv", "summary.csv"]
+right_if = ["strange.csv has the columns nr, date, name, what, seen, usual", "nr in strange.csv is never twice the same"]
+
+[[step]]
+name = "find out why"
+by   = "agent"
+ask  = """
+strange.csv has one row for each strange thing. Find out what happened, and write one row for each into reasons.csv:
+nr, use, why, source
+
+use = yes   the price is real, however strange it looks. Then source is the link to the news, the filing or the notice of the exchange.
+use = no    it is a mistake, or you found nothing that explains it. Then this price is left out. Leave source empty.
+why         one sentence that somebody can check.
+Do not guess. "Probably news" is a no.
+"""
+leaves   = "reasons.csv"
+right_if = [
+  "every nr of strange.csv is in reasons.csv",
+  "every nr of reasons.csv is in strange.csv",
+  "nr in reasons.csv is never twice the same",
+  "use in reasons.csv is one of yes, no",
+  "why in reasons.csv is never empty",
+  "source in reasons.csv is always a link unless use is no",
+]
+
+[[step]]
+name     = "make the clean file"
+by       = "program"
+run      = "python3 {here}/prices.py clean {prices} strange.csv reasons.csv"
+leaves   = ["clean_prices.csv", "note.md"]
+right_if = ["clean_prices.csv has at least 1 row", "note.md is there"]

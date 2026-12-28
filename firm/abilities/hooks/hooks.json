@@ -1,0 +1,13 @@
+{
+  "description": "Keeps the agent on the steps of an ability: no saying yes for a person, no change to what the keeper wrote, no look at what a second reader must not see",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/keep_to_it.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

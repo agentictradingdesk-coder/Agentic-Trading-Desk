@@ -1,0 +1,32 @@
+# Seven hundred orders of a firm that does not exist. We decided what an order costs before we made them, so we know what has to come out. make_orders.py makes others.
+
+[[case]]
+name       = "eight orders cannot be compared, and their notes say why"
+given      = { orders = "orders.csv", earns = "0.9" }
+does       = { "which ones cannot be compared" = "answers.csv", "read the notes again" = "second.csv" }
+ends       = "right"
+result_has = "left out,8"
+
+[[case]]
+name   = "a bad day is thrown out. The words stand in the note, but a second reader says no"
+like   = "eight orders cannot be compared, and their notes say why"
+change = { file = "answers.csv", from = "\n2,yes,", to = "\n2,no,Bad day." }
+ends   = "read the notes again"
+
+[[case]]
+name   = "an order without a note is thrown out"
+like   = "eight orders cannot be compared, and their notes say why"
+change = { file = "answers.csv", from = "286,yes,", to = "286,no," }
+ends   = "which ones cannot be compared"
+
+[[case]]
+name   = "words that the note does not have"
+like   = "eight orders cannot be compared, and their notes say why"
+change = { file = "answers.csv", from = "616,yes,", to = "616,no,Trading was halted." }
+ends   = "which ones cannot be compared"
+
+[[case]]
+name   = "one order is forgotten"
+like   = "eight orders cannot be compared, and their notes say why"
+change = { file = "answers.csv", from = "591,yes,\n", to = "" }
+ends   = "which ones cannot be compared"

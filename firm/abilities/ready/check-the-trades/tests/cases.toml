@@ -1,0 +1,46 @@
+# We made these prices, so we know what is in them: shares that fall hard come back a little within three days. good.csv buys after such falls.
+# lucky.csv buys on days a coin has chosen. It is the luckiest of forty coins, and there is nothing in it.
+
+[[case]]
+name       = "a rule with something in it"
+given      = { trades = "good.csv", prices = "prices.csv", tries = "6" }
+does       = { "doubt it" = "doubts.csv" }
+ends       = "right"
+result_has = "verdict,yes"
+
+[[case]]
+name       = "the luckiest of forty coins looks good, and gets a no"
+given      = { trades = "lucky.csv", prices = "prices.csv", tries = "40" }
+does       = { "doubt it" = "doubts_lucky.csv as doubts.csv" }
+ends       = "right"
+result_has = "verdict,no"
+
+[[case]]
+name   = "a price that was never there"
+like   = "a rule with something in it"
+change = { file = "good.csv", from = "2026-01-16,2026-01-20,28.9,", to = "2026-01-16,2026-01-20,26.9," }
+ends   = "count again"
+
+[[case]]
+name   = "bought on the day before anybody could know"
+like   = "a rule with something in it"
+change = { file = "good.csv", from = "OAK,long,2026-01-15,2026-01-16", to = "OAK,long,2026-01-16,2026-01-16" }
+ends   = "count again"
+
+[[case]]
+name   = "only two doubts"
+like   = "a rule with something in it"
+change = { file = "doubts.csv", from = "3,Only six names are in it. Names that disappeared may be missing.,6 names,Ask where the list of names comes from and from which day it is\n", to = "" }
+ends   = "doubt it"
+
+[[case]]
+name   = "a doubt with a number that nobody counted"
+like   = "a rule with something in it"
+change = { file = "doubts.csv", from = "99 trades", to = "117 trades" }
+ends   = "doubt it"
+
+[[case]]
+name   = "a doubt that is only a feeling"
+like   = "a rule with something in it"
+change = { file = "doubts.csv", from = "99 trades that all begin at the opening", to = "It looks a little too good" }
+ends   = "doubt it"

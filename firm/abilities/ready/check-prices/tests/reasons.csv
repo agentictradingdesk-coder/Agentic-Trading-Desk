@@ -1,0 +1,8 @@
+nr,use,why,source
+1,yes,"The company split its shares one to two on 18 December, so each is worth half.",https://exchange.example/notices/birch-split
+2,no,"The same price to the cent for seven days, while volume goes on: the source is stuck.",
+3,no,Ten times the price before and no news: the point is in the wrong place.,
+4,no,Two rows for the same day. The second price is one percent higher and nobody published it.,
+5,yes,A buyer offered to take over the company in the morning.,https://news.example/maple-offer
+6,no,No price came for this name. The exchange lists it as traded.,
+7,no,The close is above the highest price of the day. That cannot be.,

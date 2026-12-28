@@ -1,0 +1,49 @@
+# The report of a ferry company that does not exist. We wrote it, so we know every number in it.
+
+[[case]]
+name  = "eight numbers, one of them not in the report"
+given = { report = "report.txt", wanted = "wanted.csv", year = "2026" }
+does  = { "find the numbers" = "numbers.csv", "read it again with fresh eyes" = "second.csv" }
+ends  = "right"
+
+[[case]]
+name   = "last year's costs, taken from the same sentence"
+like   = "eight numbers, one of them not in the report"
+change = { file = "numbers.csv", from = "operating costs,371", to = "operating costs,359" }
+ends   = "find the numbers"
+
+[[case]]
+name   = "a number that the report does not say"
+like   = "eight numbers, one of them not in the report"
+change = { file = "numbers.csv", from = "net debt,198", to = "net debt,189" }
+ends   = "find the numbers"
+
+[[case]]
+name   = "a sentence that sounds right and was made up"
+like   = "eight numbers, one of them not in the report"
+change = { file = "numbers.csv", from = "investments,not found,,", to = "investments,60,EUR million,We plan to invest EUR 60 million in the coming year." }
+ends   = "find the numbers"
+
+[[case]]
+name   = "one item forgotten"
+like   = "eight numbers, one of them not in the report"
+change = { file = "numbers.csv", from = "investments,not found,,\n", to = "" }
+ends   = "find the numbers"
+
+[[case]]
+name   = "thousands instead of millions"
+like   = "eight numbers, one of them not in the report"
+change = { file = "numbers.csv", from = "net debt,198,EUR million", to = "net debt,198,EUR thousand" }
+ends   = "find the numbers"
+
+[[case]]
+name   = "a loss without its minus: only the second pair of eyes sees it"
+like   = "eight numbers, one of them not in the report"
+change = { file = "numbers.csv", from = "sale of old ships,-7", to = "sale of old ships,7" }
+ends   = "read it again with fresh eyes"
+
+[[case]]
+name   = "last year's debt: only the second pair of eyes sees it"
+like   = "eight numbers, one of them not in the report"
+change = { file = "numbers.csv", from = "net debt,198", to = "net debt,236" }
+ends   = "read it again with fresh eyes"

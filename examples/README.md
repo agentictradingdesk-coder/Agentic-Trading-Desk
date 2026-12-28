@@ -7,6 +7,9 @@ compares.
 
 | | What you see | How long |
 |---|---|---|
+| [The first company of an investing firm](../docs/TRY_IT.md#9-an-investing-firm-and-a-profit-that-is-too-good) | A profit that does not add up, a person who says no, a better case, and the day on which it is sold. | half a minute |
+| [Four months of a trading firm](../firm/README.md#see-it-first) | Everybody there tries to cheat, 53 times. You see what the desk says to each of them. | a minute and a half |
+| [Six hard problems](../firm/problems/README.md) | A backtest that is too good, a broker who says something else, 300 reports, forty shares that are four bets, what an order costs, a share that fell. | a few seconds each, the reports a minute |
 | [One hour of data](data_hour/README.md) | A made-up exchange plays an hour. The lab's real recorder, its refill, its program for the day and its price program make files of it, and you look for the fault. | a minute and a half |
 | [Four markets](four_markets/README.md) | In two of them something is hidden, in two there is nothing, and you know which. The lab's referee does not. | half a minute |
 | [An agent looks for a pattern](../docs/TRY_IT.md#2-an-agent-looks-for-a-pattern-and-you-hold-the-answer) | One night in such a market, step by step, with the agent's own files. | two minutes |

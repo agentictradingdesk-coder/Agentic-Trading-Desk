@@ -1,0 +1,109 @@
+# What your desk may do, on one page. The programs hold everybody to it, people and agents.
+# This one is for a firm that owns a few companies for months or years. For ideas that trade every week there is another one: start without --investing
+# Change what you like. A change only counts after it is signed:   python3 desk.py page
+firm  = "Your firm"
+money = 1000000                  # what the desk works with. Every percent on this page is a percent of this, plus or minus what was made since
+
+# ---------------------------------------------------------------- people answer for it, and they sign
+[[person]]
+name  = "Ann"
+job   = "portfolio manager"
+signs = ["ideas", "orders"]
+
+[[person]]
+name  = "Ben"
+job   = "risk"
+signs = ["ideas", "start", "page"]
+
+[[person]]
+name  = "Cleo"
+job   = "managing director"
+signs = ["ideas", "orders", "start", "page"]
+
+# ---------------------------------------------------------------- agents do the work, and never sign. What each one does stands in agents/<name>.md
+# model = "claude-opus-5-6" can stand at each of them. Then nobody changes the AI behind an agent without a signature
+[[agent]]
+name      = "watcher"
+does      = "Checks the prices of the day and writes the morning page."
+boss      = "Ann"
+abilities = ["check-prices", "morning-page"]
+may       = ["web"]              # it finds out why a price moved. Whoever gives orders never gets this: a stranger could have written something for them
+
+[[agent]]
+name      = "reader"
+does      = "Reads the reports of the companies. Every number it gives has a page behind it."
+boss      = "Ann"
+abilities = ["read-a-report"]
+
+[[agent]]
+name      = "analyst"
+does      = "Writes the case for a company: why it is worth more than it costs, and what would prove it wrong."
+boss      = "Ann"
+abilities = ["read-the-market"]
+may       = ["ideas"]
+
+[[agent]]
+name      = "skeptic"
+does      = "Looks for the reasons why a case is wrong."
+boss      = "Ben"
+abilities = ["argue-against"]
+
+[[agent]]
+name      = "judge"
+does      = "The second pair of eyes: reads each report again, and says how strong each reason against a case is."
+boss      = "Ben"
+abilities = ["argue-against", "read-a-report", "read-the-market", "morning-page"]
+
+[[agent]]
+name      = "trader"
+does      = "Writes the orders of the cases that have money, as their text says."
+boss      = "Ann"
+may       = ["orders"]
+
+# ---------------------------------------------------------------- the road of a case. Up only with proof and a signature. Down is always free
+[[stage]]
+name  = "thought"
+means = "Somebody thinks that this company is worth more than it costs."
+
+[[stage]]
+name  = "case"
+means = "The report was read, every number was checked, and somebody has argued against it."
+needs = ["read-a-report is done", "argue-against is done, with idea from the desk"]
+signs = 1
+
+[[stage]]
+name   = "small"
+means  = "We own a little of it, and watch whether what we wrote comes true."
+needs  = ["argue-against is done, with idea from the desk"]
+signs  = 2
+trades = "with money"
+money  = 2                       # at most so many percent of the money
+again  = 130                     # so many trading days later, after two new reports, somebody has to argue against it again, or it goes back down
+
+[[stage]]
+name   = "full"
+means  = "We own as much of it as we want."
+days   = 60                      # so many trading days on the stage before, so that at least one new report has come out
+needs  = ["read-a-report is done", "argue-against is done, with idea from the desk"]
+signs  = 2
+trades = "with money"
+money  = 8
+again  = 130
+
+# ---------------------------------------------------------------- what holds for every order
+[orders]
+sign_over = 0                    # an order bigger than so many percent needs a signature of its own. 0 means every order
+biggest   = 4                    # percent. Nobody may give a bigger one
+a_day     = 10
+price_off = 3                    # percent. A price so far from the last one is a mistake
+cost      = 0.1                  # percent. What one order costs, where the broker does not say it
+prices    = "check-prices"       # only prices that went through this ability. Or the name of a file, like "data/prices.csv"
+
+[limits]                         # percent. A bigger order is refused. After a bigger loss everything stops by itself
+one_name        = 8
+all_together    = 100
+lose_in_a_day   = 4
+lose_in_a_month = 10
+
+[stop]
+drill_every = 60                 # so many trading days. A stop button that nobody has tried may not work

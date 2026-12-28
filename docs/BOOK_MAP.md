@@ -53,6 +53,7 @@ python3 tools/knock.py doc
 - [`.claude/settings.json`](../.claude/settings.json): What an agent may do without asking, and what is always refused
 - [`AGENTS.md`](../AGENTS.md): The rules every agent reads first
 - [`docs/RULES_INVENTORY.tsv`](RULES_INVENTORY.tsv): Every rule, and whether a program or only words hold it
+- [`firm/hooks/people_sign.py`](../firm/hooks/people_sign.py): Keeps an agent from typing the command with which people sign
 - [`tools/crew/knock.py`](../tools/crew/knock.py): Knocks at every locked door of a project, once for each agent, and says who refused. Then it takes each lock off on paper: does anybody notice?
 - [`.claude/hooks/halt.sh`](../.claude/hooks/halt.sh): The big button inside every agent: while it is pressed, its next step is refused and its turn ends
 
@@ -95,7 +96,11 @@ python3 tools/check_report.py work/world-question
 - [`released/TestLab/receipt`](../released/TestLab/receipt): One short stamp for each check, always in the same shape
 - [`tools/research/lines.py`](../tools/research/lines.py): Short results: a failure always, a pass only when asked
 - [`tools/research/check_results.py`](../tools/research/check_results.py): Has a table of results the shape the next program expects?
+- [`firm/problems/reports`](../firm/problems/reports): Three hundred made-up company reports, and an AI that makes as many mistakes as the best ones do
+- [`firm/abilities/ready/read-a-report`](../firm/abilities/ready/read-a-report): The ability to take numbers out of a company report, each with its sentence, while another agent reads it again
 - [`tools/research/check_report.py`](../tools/research/check_report.py): Every number in a report has a source, a unit and the command that made it
+- [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
+- [`firm/abilities/ready/read-the-market`](../firm/abilities/ready/read-the-market): The ability to turn numbers into words, measured by each share's own past, and to answer questions with them
 
 <a id="chapter-5"></a>
 
@@ -138,6 +143,7 @@ python3 tools/run_page.py starter/examples/two_books/README.md
 - [`released/Learning_Loop/add_row`](../released/Learning_Loop/add_row): Writes a lesson, a result or a try as one checked line, finds what was tried before, and proves that a lesson's check really fires
 - [`released/TestLab/passline_ledger`](../released/TestLab/passline_ledger): Stamps the pass line before the first run, and counts every try
 - [`released/TestLab/provenance`](../released/TestLab/provenance): From which files and by which program every file was made
+- [`firm/parts/record.py`](../firm/parts/record.py): A record in which each line carries the fingerprint of the line before it, so that every change shows
 - [`released/TestLab/ledger`](../released/TestLab/ledger): Writes in any of the lab's lists, and refuses a line that breaks the list's own rules
 - [`starter/examples/two_books`](../starter/examples/two_books): The ledger and the index in a brewery, command by command
 - [`tools/crew/ledger.py`](../tools/crew/ledger.py): One line for every try, fact and decision. An old line is never changed, only answered by a new one
@@ -211,6 +217,7 @@ python3 -m unittest discover -s work/_candidates/bake_plan
 - [`testlab/keeper`](../testlab/keeper): The program that holds the steps of building a tool
 - [`testlab/templates`](../testlab/templates): The empty forms to ask for a tool, a review or a change
 - [`tools/tests/run_here.py`](../tools/tests/run_here.py): The same test part by part, as far as it runs on your computer. What a part waits for, it names
+- [`firm/abilities/skills/build-an-ability`](../firm/abilities/skills/build-an-ability): The guide that builds an ability with you: eight questions, and an exam with mistakes made on purpose
 - [`book_runs/run.py`](../book_runs/run.py): Runs one experiment, or all of them, and holds what comes out against what the book says
 
 <a id="chapter-9"></a>
@@ -233,8 +240,10 @@ python3 tools/bad_nights.py tidy C18
 - [`tools/crew/crew_lists.py`](../tools/crew/crew_lists.py): What each planned job has to do tonight
 - [`tools/crew/team.py`](../tools/crew/team.py): Reads the settings page for every other program
 - [`tools/proc/proc_keeper.py`](../tools/proc/proc_keeper.py): Checks that each member did every step of its work, on time
+- [`firm/abilities/keeper`](../firm/abilities/keeper): That keeper: it leads an agent through the steps, and looks at everything the agent leaves behind
 - [`ops/LIMITS.toml`](../ops/LIMITS.toml): The owner's limits, which no agent can change
 - [`ops/running`](../ops/running): What the example lab runs every night, as files: the times, the settings, the versions, and who may write where
+- [`firm/abilities`](../firm/abilities): The ability builder: a program that counts, a page that says when a step is right, and a keeper that lets nobody jump over one
 
 <a id="chapter-10"></a>
 
@@ -254,6 +263,10 @@ python3 tools/try_market.py ../count_again && cd ../count_again && python3 tools
 - [`tools/research/referee.py`](../tools/research/referee.py): Judges a proposal on months the study never saw
 - [`tools/research/check_thread.py`](../tools/research/check_thread.py): The talk between writer and checker, and what is still open
 - [`tools/research/recount.py`](../tools/research/recount.py): Runs every saved command of a study again and compares each number
+- [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
+- [`firm/problems/demo.py`](../firm/problems/demo.py): Shows each of the six, with a mistake on purpose, and the broker's month once more as two real systems would write it
+- [`firm/abilities/ready/argue-against`](../firm/abilities/ready/argue-against): The ability to look for the strongest reasons why an idea is wrong
+- [`firm/abilities/agents/second-reader.md`](../firm/abilities/agents/second-reader.md): The agent that looks a second time, and does not know what the first one found
 - [`strategy_guide/agents`](../strategy_guide/agents): One agent counts again with its own code, another looks only for what could be wrong
 - [`book_runs`](../book_runs): The small experiments behind the numbers of the book: 78 programs that anybody can run again, on prices that cost nothing
 - [`book_runs/run.py`](../book_runs/run.py): Runs one experiment, or all of them, and holds what comes out against what the book says
@@ -267,6 +280,8 @@ python3 tools/try_market.py ../count_again && cd ../count_again && python3 tools
 - [`crew`](../crew): How the crew fits together, and the page of the outside reviewer
 - [`prompts/start_nitpick_question.md`](../prompts/start_nitpick_question.md): The first message to the one who reads a new question cold and looks for words with two meanings
 - [`tools/tests/skeptic_lock_tests.sh`](../tools/tests/skeptic_lock_tests.sh): Does the lock around the outside reviewer hold?
+- [`firm/problems/reports`](../firm/problems/reports): Three hundred made-up company reports, and an AI that makes as many mistakes as the best ones do
+- [`firm/abilities/ready/read-a-report`](../firm/abilities/ready/read-a-report): The ability to take numbers out of a company report, each with its sentence, while another agent reads it again
 - [`docs/BUILDING_TOOLS.md`](BUILDING_TOOLS.md): How a tool is built here: what it must do, what could go wrong, tests before code, and a check by somebody who did not build it
 
 <a id="chapter-11"></a>
@@ -294,6 +309,7 @@ python3 tools/tests/run_here.py KG1 IB1
 - [`tools/proc/proc_drill_tidy.py`](../tools/proc/proc_drill_tidy.py): Planted mistakes for the keeper of the disks
 - [`tools/tests/run_here.py`](../tools/tests/run_here.py): The same test part by part, as far as it runs on your computer. What a part waits for, it names
 - [`tools/tests/HERE.tsv`](../tools/tests/HERE.tsv): What has to come out on a fresh download, part by part
+- [`firm/tests`](../firm/tests): Plays the made-up firm with all 53 ways to cheat, and types a whole first evening into a real terminal
 - [`starter/tests/test_kit.py`](../starter/tests/test_kit.py): Tries the whole kit on your computer, with no AI and no cost
 - [`.github/workflows/checks.yml`](../.github/workflows/checks.yml): What GitHub's own computers check at every change, and once a week even if nothing has changed
 - [`tools/crew/bad_nights.py`](../tools/crew/bad_nights.py): Plays every bad night that a keeper has to pass, 92 of them, on any computer and with no AI
@@ -347,7 +363,11 @@ The agent gets one box for each kind of work.
 **See it.** Three abilities had to show in an exam that an agent works better with them than without them. None of them did, so none was taken in. Read [`tools/evals/RESULTS.md`](../tools/evals/RESULTS.md).
 
 - [`.claude/skills/find-ideas`](../.claude/skills/find-ideas): The ability to find ideas and write each one as a card before any result
-- [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json): The same kit as a plugin for Claude Code, with three abilities
+- [`firm/skills/run-the-desk`](../firm/skills/run-the-desk): The ability to work at the desk for an evening
+- [`firm/abilities`](../firm/abilities): The ability builder: a program that counts, a page that says when a step is right, and a keeper that lets nobody jump over one
+- [`firm/abilities/keeper/many.py`](../firm/abilities/keeper/many.py): Does one ability for a whole pile of files in one night: an agent of its own for each, one table in the morning, and a list of questions for a person
+- [`firm/abilities/skills/build-an-ability`](../firm/abilities/skills/build-an-ability): The guide that builds an ability with you: eight questions, and an exam with mistakes made on purpose
+- [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json): Four plugins for Claude Code: the desk for a firm, the ability builder, the starter kit and the strategy guide
 - [`docs/ANSWERS.md`](ANSWERS.md): The 89 questions at the end of the parts of the book, each with its answer
 - [`released/Skills`](../released/Skills): Eleven abilities the lab works with, each with the sign that tells an agent to open it
 - [`tools/evals`](../tools/evals): The exam of an ability: the same small job with it and without it, three times each. Seven exams so far: three abilities were written, and none of them was better than the run without it
@@ -372,6 +392,7 @@ python3 tools/agent_needs.py
 - [`book_runs/ch14`](../book_runs/ch14): Two small runs to repeat. The first: "On how many days did Bitcoin fall by more than five in a hundred?" Why did two good answers to this question differ?
 - [`prompts/start_doc.md`](../prompts/start_doc.md): The first message to the one who does a study: read, say back where you are, count the last result again, do one thing
 - [`docs/system/00_WHAT_IT_IS.md`](system/00_WHAT_IT_IS.md): What the system is, on a few pages
+- [`firm/begin/trading/agents`](../firm/begin/trading/agents): One page for each of the five agents of the desk: its job, what it may touch, and when it stops
 - [`starter/GUIDE.md`](../starter/GUIDE.md): For your agent: how to fit the kit to your project, step by step
 - [`docs/RUNS_ITSELF.md`](RUNS_ITSELF.md): Does it run by itself? Six questions, the answers of our own lab, a program that checks each answer, and what is still missing
 - [`prompts/start_doc_desk.md`](../prompts/start_doc_desk.md): The first message to the one who does a study while the checker sits at the same desk and answers in a thread
@@ -392,6 +413,7 @@ python3 tools/search.py funding --in reading
 - [`docs/system/05_MARKET_ANALYSIS_TOOLS.md`](system/05_MARKET_ANALYSIS_TOOLS.md): How the market around a moment is described, in numbers and in words
 - [`released/Learning_Loop/receipt_num`](../released/Learning_Loop/receipt_num): Seals a number together with the file it came from, so that anybody can check it later
 - [`tools/data/number_card.py`](../tools/data/number_card.py): A number and its card, always together, and whether it is a lot
+- [`firm/abilities/ready/read-the-market`](../firm/abilities/ready/read-the-market): The ability to turn numbers into words, measured by each share's own past, and to answer questions with them
 - [`docs/readings`](readings): Every number the lab measures: 691 readings, five whole cards, and the empty form
 - [`book_runs/ch15`](../book_runs/ch15): Two small runs to repeat. The first: Forty-eight numbers about the last hours. How many different things do they say?
 - [`docs/system/03_METRIC_PRODUCTION.md`](system/03_METRIC_PRODUCTION.md): How about 90 small programs make about 4,000 readings a day
@@ -488,8 +510,8 @@ python3 tools/new_team.py ../bakery --name "Corner Bakery" --goal "Throw away le
 - [`tools/crew/team_design.py`](../tools/crew/team_design.py): Designs the crew from ten answers of the owner
 - [`tools/crew/fence.py`](../tools/crew/fence.py): Runs one command with no internet, one folder to write in, and none of the owner's passwords
 - [`starter/GUIDE.md`](../starter/GUIDE.md): For your agent: how to fit the kit to your project, step by step
-- [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json): The same kit as a plugin for Claude Code, with three abilities
-- [`docs/TRY_IT.md`](TRY_IT.md): Eight things to try on your own computer, with no AI, no market data and no cost
+- [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json): Four plugins for Claude Code: the desk for a firm, the ability builder, the starter kit and the strategy guide
+- [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 
 <a id="chapter-20"></a>
 
@@ -511,6 +533,7 @@ python3 tools/who.py smallest
 - [`tools/crew/member_home.py`](../tools/crew/member_home.py): One page for each member: who it is, its tasks, its abilities
 - [`tools/crew/team_design.py`](../tools/crew/team_design.py): Designs the crew from ten answers of the owner
 - [`crew`](../crew): How the crew fits together, and the page of the outside reviewer
+- [`firm/begin/trading/agents`](../firm/begin/trading/agents): One page for each of the five agents of the desk: its job, what it may touch, and when it stops
 - [`book_runs/ch20`](../book_runs/ch20): A small run to repeat: Nine jobs. How few agents could do them, when some jobs must never be in one hand?
 - [`prompts/start_labowner.md`](../prompts/start_labowner.md): The first message to the one who builds and tests the tools of all the others
 - [`starter`](../starter): The starter kit: every part of this lab that has nothing to do with trading, for any project
@@ -531,9 +554,14 @@ echo "Which of the two tables should I take?" | python3 tools/owner_ask_check.py
 - [`tools/crew/owner_ask_check.py`](../tools/crew/owner_ask_check.py): The owner's door: of all the questions that the agents have, only those about money, live trading or safety go through
 - [`tools/crew/board.py`](../tools/crew/board.py): The board: who works on what, and what needs the owner
 - [`tools/crew/inbox.py`](../tools/crew/inbox.py): Messages between members, and the tick that wakes the right one
+- [`firm/parts/keys.py`](../firm/parts/keys.py): The signatures of people: a key for each of them, and a passphrase that no agent ever sees
 - [`tools/tests/test_owner_ask_check.py`](../tools/tests/test_owner_ask_check.py): Fifteen questions that must not reach the owner, and eight sentences that may
 - [`.claude/agents`](../.claude/agents): One page for each role: what it owns, what it may write, when it stops
 - [`AGENTS.md`](../AGENTS.md): The rules every agent reads first
+- [`firm`](../firm): A desk for a trading or investing firm that works with agents: who may do what, how an idea earns its money, which limits hold, and who signs
+- [`firm/begin/trading/DESK.toml`](../firm/begin/trading/DESK.toml): The page of rules to begin with, for a firm that trades: the limits of every order, and what each agent may do
+- [`firm/begin/investing/DESK.toml`](../firm/begin/investing/DESK.toml): The same page for a firm that owns a few companies for months or years
+- [`firm/hooks/people_sign.py`](../firm/hooks/people_sign.py): Keeps an agent from typing the command with which people sign
 - [`docs/ANSWERS.md`](ANSWERS.md): The 89 questions at the end of the parts of the book, each with its answer
 
 ## Part 3 When it must not fail
@@ -578,6 +606,7 @@ python3 tools/knock.py
 - [`.claude/hooks/guard_bash.py`](../.claude/hooks/guard_bash.py): Blocks a command that would change or read the owner's files
 - [`.claude/hooks/guard_paths.py`](../.claude/hooks/guard_paths.py): Blocks every file an agent may not touch
 - [`released/UI/UI_CHAT`](../released/UI/UI_CHAT): A chat over the lab's data that can only read, with a guard at the door and one on every step
+- [`firm/parts/keys.py`](../firm/parts/keys.py): The signatures of people: a key for each of them, and a passphrase that no agent ever sees
 - [`docs/WATCH_LIST.md`](WATCH_LIST.md): Forty rules, and what holds each of them: a lock, a program, or only words. Where only words hold a rule, you look yourself
 
 <a id="chapter-23"></a>
@@ -603,6 +632,7 @@ python3 starter/examples/big_button/play.py
 - [`tools/crew/limits.py`](../tools/crew/limits.py): Refuses an order that passes the owner's limits
 - [`docs/KNOWN_RISKS.md`](KNOWN_RISKS.md): What our own checks do not catch: about 70 lines, each with an example, what stands behind it, and what would make it urgent
 - [`tools/building/check_trace.py`](../tools/building/check_trace.py): Every requirement of a tool is proved by a passing test
+- [`firm/example/cheats.py`](../firm/example/cheats.py): 53 ways to get around the rules of the desk, and what it says to each of them
 - [`docs/RUNS_ITSELF.md`](RUNS_ITSELF.md): Does it run by itself? Six questions, the answers of our own lab, a program that checks each answer, and what is still missing
 
 <a id="chapter-24"></a>
@@ -626,6 +656,7 @@ python3 starter/examples/empty_glass/play.py
 - [`tools/run_watchdog.py`](../tools/run_watchdog.py): Stops a job that gets no work done
 - [`tools/disk/space_watch.py`](../tools/disk/space_watch.py): Is there still room on the disk? A plain program looks every ten minutes, because an agent can be away
 - [`released/TestLab/feed_fill_per_coin`](../released/TestLab/feed_fill_per_coin): The same filling coin by coin, so that it needs far less memory
+- [`firm/abilities/keeper/many.py`](../firm/abilities/keeper/many.py): Does one ability for a whole pile of files in one night: an agent of its own for each, one table in the morning, and a list of questions for a person
 - [`docs/SPACE.toml`](SPACE.toml): How much room must be left, and who is told
 
 <a id="chapter-25"></a>
@@ -639,6 +670,9 @@ The agent gets what only you can say yes to.
 - [`docs/system/18_GOVERNANCE.md`](system/18_GOVERNANCE.md): What only the owner decides
 - [`tools/crew/decisions.py`](../tools/crew/decisions.py): Every decision of the owner, and what waits for one
 - [`tools/research/publish_report.py`](../tools/research/publish_report.py): Nothing leaves without the owner's yes to exactly this version
+- [`firm/docs/FIRST_WEEKS.md`](../firm/docs/FIRST_WEEKS.md): The first weeks with such a desk, day by day, until the first money goes in
+- [`firm/docs/THEY_WILL_ASK.md`](../firm/docs/THEY_WILL_ASK.md): The 22 questions that investors and regulators ask a firm about AI today, and where the desk has the answer
+- [`firm/skills/set-up-a-desk`](../firm/skills/set-up-a-desk): The guide that sets up a desk with you: eight questions, one page, and the first evening
 - [`starter/GUIDE.md`](../starter/GUIDE.md): For your agent: how to fit the kit to your project, step by step
 - [`docs/WATCH_LIST.md`](WATCH_LIST.md): Forty rules, and what holds each of them: a lock, a program, or only words. Where only words hold a rule, you look yourself
 - [`prompts/start_practice.md`](../prompts/start_practice.md): A message for you to copy: your own agent sets the lab up and lets you practise, with two exercises
@@ -689,6 +723,7 @@ python3 starter/examples/whose_numbers/play.py
 - [`starter/kit/docs/ORIGIN.toml`](../starter/kit/docs/ORIGIN.toml): The page of the cards to begin with
 - [`starter/examples/whose_numbers`](../starter/examples/whose_numbers): A bakery, and what came in from outside: a file that nobody can explain, a mixed day, and a sack of flour that used to be a kilo
 - [`docs/system/02_INFORMATION_RECORDING.md`](system/02_INFORMATION_RECORDING.md): Where the data comes from and how it is recorded
+- [`firm/abilities/ready/bring-your-file`](../firm/abilities/ready/bring-your-file): The ability to turn the export of any system into the table that an ability needs, without a guess
 - [`book_runs/prices.py`](../book_runs/prices.py): Fetches the free prices, says beforehand how much it will be, and never fetches a file twice
 - [`book_runs/ch27`](../book_runs/ch27): Three small runs to repeat. The first: Your list has the coins that are there today. Which ones are missing from it?
 - [`docs/readings`](readings): Every number the lab measures: 691 readings, five whole cards, and the empty form
@@ -808,6 +843,8 @@ python3 tools/run_page.py starter/examples/egg_farm/README.md
 - [`released/TestLab/hl_book_merge`](../released/TestLab/hl_book_merge): Puts sixteen missing days into the stored order book of the second exchange
 - [`released/TestLab/metrics_complete_check`](../released/TestLab/metrics_complete_check): Is every reading there for every minute, and does every empty cell say why?
 - [`released/TestLab/row_count_print`](../released/TestLab/row_count_print): The same counts, printed on the screen
+- [`firm/abilities/ready/match-the-broker`](../firm/abilities/ready/match-the-broker): The ability to put your book and the broker's statement together, and to prove the reason of every difference
+- [`firm/abilities/ready/check-prices`](../firm/abilities/ready/check-prices): The ability to find what is strange in new prices, measured by each share's own past
 - [`book_runs/ch31`](../book_runs/ch31): Three small runs to repeat. The first: A free file with 505 American companies, one line a day. Which lines are not there?
 - [`released/Daily_Build/downloads`](../released/Daily_Build/downloads): Which raw files of the day are missing on the drives, then their download
 - [`tools/data/night.py`](../tools/data/night.py): The work of every night: each piece whole or not there, a stamp on each finished day, a cord that stops the line
@@ -935,7 +972,8 @@ python3 examples/four_markets/example.py ../four_markets
 - [`tools/data/make_world.py`](../tools/data/make_world.py): Makes a practice market whose answer only the owner knows
 - [`tools/models/simulator.py`](../tools/models/simulator.py): Lets the crew work in practice markets and counts its wrong yes and its missed finds
 - [`docs/simulator`](simulator): The questions that the crew is given in a practice market, and its first message there
-- [`docs/TRY_IT.md`](TRY_IT.md): Eight things to try on your own computer, with no AI, no market data and no cost
+- [`firm/example/year.py`](../firm/example/year.py): A whole year at a made-up fund: 25 ideas, and how far each of them gets
+- [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 - [`tools/building/try_market.py`](../tools/building/try_market.py): Makes the market of the finished study again on your own computer, so that you can count everything again
 - [`strategy_guide/examples/make_prices.py`](../strategy_guide/examples/make_prices.py): Made-up shares with something hidden in them, or with nothing
 - [`strategy_guide/tests/RESULTS.md`](../strategy_guide/tests/RESULTS.md): How often the guide is wrong, counted on 360 made-up markets
@@ -987,10 +1025,13 @@ python3 tools/tests/say_no.py future
 - [`tools/data/check_readings.py`](../tools/data/check_readings.py): Finds readings that are too good to be true
 - [`tools/data/check_leaks.py`](../tools/data/check_leaks.py): Cuts the data, or changes what came after: an earlier answer may not change
 - [`tools/data/blind.py`](../tools/data/blind.py): Hides names, dates and price levels before an agent studies a table, so that it cannot remember the answer
+- [`firm/abilities/ready/sees-tomorrow`](../firm/abilities/ready/sees-tomorrow): The ability to find out whether a backtest has seen tomorrow: it is run again on a changed future
 - [`strategy_guide/hooks/closed_part.py`](../strategy_guide/hooks/closed_part.py): Keeps the last part of the prices closed until the final test
 - [`book_runs/ch38`](../book_runs/ch38): Three small runs to repeat. The first: There is hardly anything to find. How good does a learner look when tomorrow leaks into its table?
 - [`docs/system/10_TRUTHFULNESS.md`](system/10_TRUTHFULNESS.md): How a wrong number is kept out of a report
 - [`released/TestLab/cutoff`](../released/TestLab/cutoff): Cuts the data at many moments: an answer from before the cut may not change
+- [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
+- [`firm/abilities/ready/check-the-trades`](../firm/abilities/ready/check-the-trades): The ability to count the trades of a test again, and to say what is left after costs and luck
 - [`released/Live/paper_trading`](../released/Live/paper_trading): The paper-trade referee: works out what each decision would have earned after costs, and refuses whatever needed the future
 - [`released/Lab/scoring_kit`](../released/Lab/scoring_kit): Is this forecast good? Scored by a form that was fixed before the forecast, with 67 planted mistakes of its own
 - [`examples/four_markets`](../examples/four_markets): Four made-up markets whose answer you know: a pattern that is found, one that is only luck, a reading that knew too much, and a pattern that is missed
@@ -1011,11 +1052,15 @@ python3 tools/try_market.py ../shuffled && cd ../shuffled && python3 tools/luck.
 - [`released/TestLab/luck_fdr`](../released/TestLab/luck_fdr): Corrects every result for the number of things that were tried
 - [`released/TestLab/rule_sweep`](../released/TestLab/rule_sweep): Tries many settings of a rule and shows all of them, not only the best
 - [`tools/research/luck.py`](../tools/research/luck.py): The best of many tries against the best that luck alone gives
+- [`firm/example/without.py`](../firm/example/without.py): The same year without the desk, and with nothing but the honest test
+- [`firm/abilities/ready/check-the-trades`](../firm/abilities/ready/check-the-trades): The ability to count the trades of a test again, and to say what is left after costs and luck
 - [`strategy_guide/parts/chance.py`](../strategy_guide/parts/chance.py): Could it be luck? Counted in two ways, with every try
 - [`strategy_guide/examples/the_best_of_twenty`](../strategy_guide/examples/the_best_of_twenty): Twenty rules tried where nothing is hidden, and what is left of the best one
 - [`book_runs/ch39`](../book_runs/ch39): Three small runs to repeat. The first: Every rule here is a list of coin tosses. How good is the best of ten thousand, and what does it do a year later?
+- [`firm/abilities/ready/after-a-fall`](../firm/abilities/ready/after-a-fall): The ability to write down why a share fell, and only then to look at what came next
+- [`firm/abilities/ready/try-a-rule`](../firm/abilities/ready/try-a-rule): The ability to try a rule from one plain sentence, with every setting you name, and to show all of them
 - [`work/world-question`](../work/world-question): A finished study on a made-up market: the question, the plan, four tries, a look into every miss, the report and the proposal
-- [`docs/TRY_IT.md`](TRY_IT.md): Eight things to try on your own computer, with no AI, no market data and no cost
+- [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 - [`strategy_guide/tests/RESULTS.md`](../strategy_guide/tests/RESULTS.md): How often the guide is wrong, counted on 360 made-up markets
 - [`examples/four_markets`](../examples/four_markets): Four made-up markets whose answer you know: a pattern that is found, one that is only luck, a reading that knew too much, and a pattern that is missed
 
@@ -1040,10 +1085,12 @@ The agent gets a card for each case.
 - [`released/TestLab/what_matters`](../released/TestLab/what_matters): Which readings matter, once the copies are counted as one
 - [`released/TestLab/sequence_reader_v0_20`](../released/TestLab/sequence_reader_v0_20): The same row of steps, with yesterday's levels taken from the repaired table
 - [`tools/research/autopsy.py`](../tools/research/autopsy.py): Takes a forecast apart: case by case, then in groups, then only what is beyond luck
+- [`firm/abilities/ready/after-a-fall`](../firm/abilities/ready/after-a-fall): The ability to write down why a share fell, and only then to look at what came next
 - [`work/world-question`](../work/world-question): A finished study on a made-up market: the question, the plan, four tries, a look into every miss, the report and the proposal
 - [`book_runs/ch40`](../book_runs/ch40): Two small runs to repeat. The first: Why did some falls come back and others not? Twelve explanations that were found in two years. Do they hold in the third?
+- [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
 - [`work/world-question/QUESTION.md`](../work/world-question/QUESTION.md): The question of that study, so narrow that it can be read in one way only
-- [`docs/TRY_IT.md`](TRY_IT.md): Eight things to try on your own computer, with no AI, no market data and no cost
+- [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 
 <a id="chapter-41"></a>
 
@@ -1086,6 +1133,7 @@ The agent gets the page written before, and all verdicts.
 - [`tools/research/final_test.py`](../tools/research/final_test.py): The one run on the months nobody has seen
 - [`tools/research/findings.py`](../tools/research/findings.py): What we know: only what the referee has passed
 - [`tools/research/check_report.py`](../tools/research/check_report.py): Every number in a report has a source, a unit and the command that made it
+- [`firm/example/first_case.py`](../firm/example/first_case.py): An investing firm and its first company: a number that does not add up, a no, a better case, and the day it is sold
 - [`strategy_guide/parts/checks.py`](../strategy_guide/parts/checks.py): The answers from your prices: how much in each trade, when to stop, and the final test
 - [`strategy_guide/examples/sharp_falls`](../strategy_guide/examples/sharp_falls): A finished study, from the first question to the final test
 - [`book_runs/ch42`](../book_runs/ch42): Two small runs to repeat. The first: The question is on paper, the line is drawn, the drawer is opened once. What is the answer?
@@ -1093,6 +1141,7 @@ The agent gets the page written before, and all verdicts.
 - [`tools/research/known.py`](../tools/research/known.py): What many tries together tell: a guess, supported, confirmed or refuted. A program counts it by bars written beforehand, and makes the page that is read before the next try
 - [`tools/research/referee.py`](../tools/research/referee.py): Judges a proposal on months the study never saw
 - [`work/world-question`](../work/world-question): A finished study on a made-up market: the question, the plan, four tries, a look into every miss, the report and the proposal
+- [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 - [`docs/ANSWERS.md`](ANSWERS.md): The 89 questions at the end of the parts of the book, each with its answer
 - [`starter/examples/what_sells`](../starter/examples/what_sells): Six ideas about what sells umbrellas, command by command: which one is confirmed, which only looked true, and the same in 50 made-up towns where the truth is known
 - [`strategy_guide`](../strategy_guide): From an idea to a strategy, or to an honest no: twelve questions, asked by your agent and answered with your own prices
@@ -1115,8 +1164,11 @@ python3 book_runs/run.py show gap
 
 - [`docs/system/19_COSTS.md`](system/19_COSTS.md): What a trade really costs
 - [`released/TestLab/cost_model`](../released/TestLab/cost_model): Fee, spread and price impact of every trade
+- [`firm/abilities/ready/what-orders-cost`](../firm/abilities/ready/what-orders-cost): The ability to measure what your orders really cost, and how big an idea can get
 - [`book_runs/ch43`](../book_runs/ch43): Two small runs to repeat. The first: You sell in the middle of a sharp fall. What does the gap between the two prices cost, and what do five seconds of waiting cost?
 - [`tools/trading/trade.py`](../tools/trading/trade.py): Turns forecasts into trades with an emergency exit and every cost
+- [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
+- [`firm/abilities/ready/check-the-trades`](../firm/abilities/ready/check-the-trades): The ability to count the trades of a test again, and to say what is left after costs and luck
 - [`strategy_guide/parts/trades.py`](../strategy_guide/parts/trades.py): A rule as trades that could really have been made, with the costs already taken off
 
 <a id="chapter-44"></a>
@@ -1132,6 +1184,7 @@ python3 book_runs/run.py show break_even
 ```
 
 - [`tools/trading/trade.py`](../tools/trading/trade.py): Turns forecasts into trades with an emergency exit and every cost
+- [`firm/abilities/ready/try-a-rule`](../firm/abilities/ready/try-a-rule): The ability to try a rule from one plain sentence, with every setting you name, and to show all of them
 - [`strategy_guide/QUESTIONS.md`](../strategy_guide/QUESTIONS.md): What each question decides, how to ask it, and where people fool themselves
 - [`strategy_guide/parts/trades.py`](../strategy_guide/parts/trades.py): A rule as trades that could really have been made, with the costs already taken off
 - [`book_runs/ch44`](../book_runs/ch44): Two small runs to repeat. The first: How often must a trade win, so that it pays?
@@ -1155,6 +1208,8 @@ python3 book_runs/run.py show best_of_twenty
 - [`tools/trading/paper.py`](../tools/trading/paper.py): Runs the rule on new hours, each decision written before its result
 - [`released/Live/paper_trading`](../released/Live/paper_trading): The paper-trade referee: works out what each decision would have earned after costs, and refuses whatever needed the future
 - [`book_runs/ch45`](../book_runs/ch45): A small run to repeat: Twenty settings of one rule are tried on the old years. Does the best one still work afterwards?
+- [`firm`](../firm): A desk for a trading or investing firm that works with agents: who may do what, how an idea earns its money, which limits hold, and who signs
+- [`firm/abilities/ready/keeps-its-promise`](../firm/abilities/ready/keeps-its-promise): The ability to hold what a strategy really traded against what its test had promised
 
 <a id="chapter-46"></a>
 
@@ -1169,9 +1224,17 @@ python3 book_runs/run.py show stakes
 ```
 
 - [`tools/trading/size.py`](../tools/trading/size.py): How big each trade may be, so that the worst loss stays the same
+- [`firm`](../firm): A desk for a trading or investing firm that works with agents: who may do what, how an idea earns its money, which limits hold, and who signs
+- [`firm/desk.py`](../firm/desk.py): Every command of that desk, from the first page of rules to the orders of tonight
+- [`firm/begin/trading/DESK.toml`](../firm/begin/trading/DESK.toml): The page of rules to begin with, for a firm that trades: the limits of every order, and what each agent may do
+- [`firm/begin/investing/DESK.toml`](../firm/begin/investing/DESK.toml): The same page for a firm that owns a few companies for months or years
+- [`firm/parts/money.py`](../firm/parts/money.py): Counts the day, holds every order against its limits, and stops everything after a loss that is too big
+- [`firm/abilities/ready/count-the-bets`](../firm/abilities/ready/count-the-bets): The ability to find out what falls together in your book, and what these companies have in common
 - [`book_runs/ch46`](../book_runs/ch46): Two small runs to repeat. The first: A coin that is right 54 times in 100, and a thousand bets in a row. How much of your money do you put on each?
 - [`ops/LIMITS.toml`](../ops/LIMITS.toml): The owner's limits, which no agent can change
 - [`tools/crew/limits.py`](../tools/crew/limits.py): Refuses an order that passes the owner's limits
+- [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
+- [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 - [`strategy_guide/parts/checks.py`](../strategy_guide/parts/checks.py): The answers from your prices: how much in each trade, when to stop, and the final test
 
 <a id="chapter-47"></a>
@@ -1187,8 +1250,10 @@ python3 book_runs/run.py show jar
 ```
 
 - [`tools/crew/stop_rule.py`](../tools/crew/stop_rule.py): The line that ends a strategy, written before its first trade
+- [`firm/abilities/ready/keeps-its-promise`](../firm/abilities/ready/keeps-its-promise): The ability to hold what a strategy really traded against what its test had promised
 - [`book_runs/ch47`](../book_runs/ch47): Three small runs to repeat. The first: "I will stop when I am back at zero." How often does a dead rule come back?
 - [`tools/trading/lifecycle.py`](../tools/trading/lifecycle.py): The life of a strategy: in, up, down and out, one line for each move
+- [`firm/parts/money.py`](../firm/parts/money.py): Counts the day, holds every order against its limits, and stops everything after a loss that is too big
 - [`docs/ANSWERS.md`](ANSWERS.md): The 89 questions at the end of the parts of the book, each with its answer
 - [`strategy_guide/parts/checks.py`](../strategy_guide/parts/checks.py): The answers from your prices: how much in each trade, when to stop, and the final test
 
@@ -1286,6 +1351,7 @@ python3 book_runs/ch51/one_false.py 99 50
 - [`tools/crew/api_credit.py`](../tools/crew/api_credit.py): Counts the runs that are paid from the credit
 - [`tools/crew/cost.py`](../tools/crew/cost.py): What each agent, each study and each week costs
 - [`tools/research/report.py`](../tools/research/report.py): The trading report of a day or a week, every number traced to its line
+- [`firm/abilities/ready/morning-page`](../firm/abilities/ready/morning-page): The ability to write one page about what you hold: what moved, what it brought, and why
 - [`book_runs/ch51`](../book_runs/ch51): Two small runs to repeat. The first: Every sentence of a report is right in 98.5 of 100 cases. How often is the whole report right?
 - [`tools/research/publish_report.py`](../tools/research/publish_report.py): Nothing leaves without the owner's yes to exactly this version
 - [`tools/tests/desk_part7.py`](../tools/tests/desk_part7.py): The planted mistakes for the trading report, the journal and the questions in plain words
@@ -1329,7 +1395,7 @@ python3 tools/night_world.py make ../a_red_night --day 2026-12-01 --until 2026-1
 - [`tools/data/night_world.py`](../tools/data/night_world.py): A made-up night with a planted fault, to test the morning page
 - [`book_runs/ch53`](../book_runs/ch53): A small run to repeat: Every morning you ask whether yesterday's prices are complete. How often is the answer no?
 - [`ops/running`](../ops/running): What the example lab runs every night, as files: the times, the settings, the versions, and who may write where
-- [`docs/TRY_IT.md`](TRY_IT.md): Eight things to try on your own computer, with no AI, no market data and no cost
+- [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 - [`tools/crew/brought.py`](../tools/crew/brought.py): When did each job last bring something that somebody has used? And one page for the owner's first hour back
 
 <a id="chapter-54"></a>
@@ -1438,6 +1504,7 @@ python3 book_runs/run.py show pack_of_cards
 
 - [`drills/20261224-01`](../drills/20261224-01): A finished report for you to read: is one line wrong? The answer is sealed until you have given yours
 - [`tools/crew/drill.py`](../tools/crew/drill.py): A finished report with one planted mistake for the owner to find
+- [`firm/example/cheats.py`](../firm/example/cheats.py): 53 ways to get around the rules of the desk, and what it says to each of them
 - [`book_runs/ch58`](../book_runs/ch58): A small run to repeat: Six pages for six troubles, one drill a month. Do you throw a die for the page, or do you draw from a pack of cards?
 - [`tools/crew/gameday.py`](../tools/crew/gameday.py): The owner practises a breakdown on a copy, against the clock
 - [`tools/data/night_world.py`](../tools/data/night_world.py): A made-up night with a planted fault, to test the morning page
@@ -1458,6 +1525,7 @@ The agent gets the report, and a repair with a test.
 - [`testlab/LABOWNER_CASES.md`](../testlab/LABOWNER_CASES.md): The cases the programs could not solve, one after the other
 - [`tools/crew/incident.py`](../tools/crew/incident.py): A fault, written down as it happens and closed with a repair
 - [`book_runs/ch59`](../book_runs/ch59): A small run to repeat: After a crash, everybody finds a sign that somebody should have seen. How often is the sign there on any other day?
+- [`firm/abilities/ready/match-the-broker`](../firm/abilities/ready/match-the-broker): The ability to put your book and the broker's statement together, and to prove the reason of every difference
 
 <a id="chapter-60"></a>
 
@@ -1475,6 +1543,8 @@ python3 book_runs/run.py show stairs
 - [`strategy_guide`](../strategy_guide): From an idea to a strategy, or to an honest no: twelve questions, asked by your agent and answered with your own prices
 - [`strategy_guide/parts/map.py`](../strategy_guide/parts/map.py): Where each question stands, written from the evidence and never by hand
 - [`book_runs/ch60`](../book_runs/ch60): A small run to repeat: A rule is finished. Does it get all the money at once, or does it climb a staircase? The lives of 13 simple rules.
+- [`firm`](../firm): A desk for a trading or investing firm that works with agents: who may do what, how an idea earns its money, which limits hold, and who signs
+- [`firm/example/year.py`](../firm/example/year.py): A whole year at a made-up fund: 25 ideas, and how far each of them gets
 - [`strategy_guide/examples/sharp_falls`](../strategy_guide/examples/sharp_falls): A finished study, from the first question to the final test
 
 *Still to come: a first strategy in it.*
@@ -1518,6 +1588,7 @@ python3 tools/alone.py
 - [`tools/crew/big_button.py`](../tools/crew/big_button.py): The big button: stops everything at the same moment, from outside, and then looks whether it really stands still. What stands on no list, it names
 - [`docs/BUTTON.toml`](BUTTON.toml): What stands still in our own lab when somebody presses the big button, what goes on, and why: a first draft
 - [`starter/kit/docs/BUTTON.toml`](../starter/kit/docs/BUTTON.toml): The page of the big button to begin with, and where you go with your own hand when it is broken too
+- [`firm/docs/THEY_WILL_ASK.md`](../firm/docs/THEY_WILL_ASK.md): The 22 questions that investors and regulators ask a firm about AI today, and where the desk has the answer
 - [`starter/examples/three_weeks`](../starter/examples/three_weeks): A flower stall runs three weeks without its owner, played in a few seconds, with everything that goes wrong
 
 *Still to come: the owner's name under the page of our own lab.*
@@ -1542,7 +1613,7 @@ python3 starter/examples/three_weeks/play.py
 - [`starter/examples/three_weeks`](../starter/examples/three_weeks): A flower stall runs three weeks without its owner, played in a few seconds, with everything that goes wrong
 - [`book_runs/ch63`](../book_runs/ch63): A small run to repeat: Of everything that was due, 98.8 in 100 has started. Is that good?
 - [`tools/crew/owner_ask_check.py`](../tools/crew/owner_ask_check.py): The owner's door: of all the questions that the agents have, only those about money, live trading or safety go through
-- [`docs/TRY_IT.md`](TRY_IT.md): Eight things to try on your own computer, with no AI, no market data and no cost
+- [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 - [`docs/ANSWERS.md`](ANSWERS.md): The 89 questions at the end of the parts of the book, each with its answer
 - [`docs/RUNS_ITSELF.md`](RUNS_ITSELF.md): Does it run by itself? Six questions, the answers of our own lab, a program that checks each answer, and what is still missing
 

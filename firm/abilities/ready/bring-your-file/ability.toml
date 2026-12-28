@@ -1,0 +1,65 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "bring-your-file"
+does     = "Turns the export of your own system into the table that another ability needs. No number is typed by hand, and no row gets lost."
+use_when = "An ability says that your file has no column of a certain name: your broker, your order system or your spreadsheet calls it something else."
+result   = "ready.csv"
+
+[given]                          # what you bring
+file = "the export of your own system, as it is: a CSV or an Excel file"
+
+[words]
+need = "the ability and its table, like what-orders-cost.orders"
+
+[keeper]
+tries    = 3
+then_ask = "the person who knows the system that this file comes from"
+minutes  = 10
+
+[[step]]
+name   = "look at the file"
+by     = "program"
+run    = "python3 {here}/bring.py look {file} {need}"
+leaves = ["needs.csv", "first_rows.csv", "your_file.txt", "how.txt"]
+
+[[step]]
+name = "say which column is which"
+by   = "agent"
+sees = ["needs.csv", "first_rows.csv", "your_file.txt", "how.txt"]
+ask  = """
+Somebody brings the export of their own system, and {need} needs other columns. You say which one is which, and a program does the work.
+needs.csv says what is needed. first_rows.csv shows rows from the beginning, the middle and the end of the file. your_file.txt says what else is known about it.
+Write map.csv: column, theirs, how. What can stand in how is in how.txt.
+
+Read what each column in needs.csv means, not only its name. Two columns of the file can look alike: the price somebody wanted, and the price somebody got.
+The file does not have one that must be there? Then how is: not there. A person is asked. Do not take another one that looks like it.
+"""
+leaves   = "map.csv"
+right_if = ["map.csv has the columns column, theirs, how"]
+check    = "python3 {here}/bring.py check {file} {need} map.csv"
+
+[[step]]
+name = "say it again with fresh eyes"
+by   = "another agent"
+sees = ["needs.csv", "first_rows.csv", "your_file.txt", "how.txt"]
+ask  = """
+Somebody brings the export of their own system, and {need} needs other columns. Say which one is which. Somebody else did it before you, and you help most by not knowing what they said.
+needs.csv says what is needed. first_rows.csv shows rows from the beginning, the middle and the end of the file. your_file.txt says what else is known about it.
+Write second.csv: column, theirs, how. What can stand in how is in how.txt.
+Read what each column in needs.csv means, not only its name. The file does not have one? Then how is: not there. Do not take another one that looks like it.
+"""
+leaves   = "second.csv"
+right_if = ["second.csv has the columns column, theirs, how"]
+check    = "python3 {here}/bring.py same {file} {need} map.csv second.csv"
+if_not   = "say which column is which"     # they do not agree: each of them looks again. Then a person decides
+
+[[step]]
+name     = "make the table"
+by       = "program"
+run      = "python3 {here}/bring.py write {file} {need} map.csv"
+leaves   = ["ready.csv", "facts.csv"]
+right_if = ["facts.csv has at least 3 rows"]
+
+[[step]]
+name = "is this your file?"
+by   = "person"
+ask  = "facts.csv says what is in the new table: how many rows, from when to when, the smallest and the largest number. Is that your file? Compare it with your own system."

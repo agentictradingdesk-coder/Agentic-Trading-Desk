@@ -4,9 +4,11 @@
 
 A crypto trading lab run by a crew of AI agents. They record the futures market, turn the records into trusted readings, study single events in full, and build strategies from what they learn. A person sets the goal and decides on money and live trading; the crew does the rest, inside rules that programs enforce.
 
-**Seven ways in**
+**Nine ways in**
 
 - **See it at work.** [The lab's website](https://kurokolab.com) shows who of the crew is at work right now, the market as our own programs see it, and how far the lab's decisions have come.
+- **Run a trading or investing firm with AI agents.** [The desk](firm/README.md) is a folder on your computer in which agents think, programs enforce and people sign. An idea earns its money step by step, every order meets its limits, and a record shows who decided what. We tried 53 ways to cheat there, and it noticed every one. Each thing that an agent does at the desk is [an ability](firm/abilities/README.md): a program, a page of settings and a keeper. Fourteen are ready, and a guide builds yours with you. Both are plugins for Claude Code, and both work with any other AI.
+- **Solve a hard problem on one computer.** [Six of them](firm/problems/README.md) that keep trading and investing firms busy for days: a backtest that is too good, a broker who says something else, 300 reports by tomorrow, forty shares that are four bets, what an order really costs, and a share that fell 15% today. Each from the beginning to the end, and then with your own files.
 - **Does it run by itself?** [Six questions](docs/RUNS_ITSELF.md) to a lab that wants to work without its owner, and beside each answer a program that does not believe it. [The whole lab on one sheet](docs/SHEET.md) shows its rooms and what each one hands on. The words "stands" and "planned" on it do not come from us. A program has tried every room.
 - **Try it.** [Ten minutes](docs/TRY_IT.md) with no AI, no market data and no cost: a night that went wrong, a made-up market in which an agent found the hidden pattern, and a house that runs three weeks without its owner. You count it again yourself.
 - **Take it into your own project.** [The starter kit](starter/README.md) holds the parts of this lab that have nothing to do with trading: the limits, the mail, the keeper, the clock, the questions, the checks. One command starts a project, another takes one piece into a project you have. Your own agent can do it: the kit is also a plugin for Claude Code.
@@ -18,6 +20,9 @@ A crypto trading lab run by a crew of AI agents. They record the futures market,
 
 | Folder | What it holds |
 |---|---|
+| `firm/` | [a desk for a trading or investing firm that works with AI agents](firm/README.md): one page of rules, a road for every idea, limits for every order, a record that shows every change, and a made-up firm in which everybody tries to cheat |
+| `firm/abilities/` | [the ability builder](firm/abilities/README.md): a program, a page of settings and a keeper for any job of an agent, with fourteen that are ready |
+| `firm/problems/` | [six hard problems, one computer](firm/problems/README.md): each solved from the beginning to the end on made-up data whose answer we know, and how to do it with your own files |
 | `starter/` | the starter kit: the parts of the lab that fit any project, a guide for your agent, and a plugin with three skills |
 | `strategy_guide/` | the strategy guide: twelve questions between an idea and a strategy, the programs that answer them from a price file, two finished studies, and how often it is wrong |
 | `docs/RUNS_ITSELF.md`, `docs/SHEET.md` | does it run by itself, and what really stands? Behind them are the owner's own pages, all first drafts: [the sheet](docs/SHEET.toml), [the crew](crew/WHO.toml), [the locked doors](docs/DOORS.toml), [the big button](docs/BUTTON.toml), [why it may run alone](docs/ALONE.toml), [what each job brings](docs/BRINGS.toml) and [where a source may come from](docs/SOURCES.toml) |
@@ -32,7 +37,7 @@ A crypto trading lab run by a crew of AI agents. They record the futures market,
 | `AGENTS.md`, `CLAUDE.md`, `team.toml`, `crew/`, `prompts/`, `.claude/` | the rules, the crew's settings, members, roles, start pages, guards and skills |
 | `docs/`, `docs/procedures/`, `lessons/` | how the lab works, each member's procedures, the lessons routing |
 
-**Does it work?** GitHub's own computers try it at every change, and once a week: the starter kit on Linux and on a Mac, the strategy guide on made-up markets whose answer is known, every command on the pages that say "try it", [one thing to see for each chapter of the book](docs/BOOK_MAP.md), those experiments of the book that need no prices, an hour of a made-up exchange through the lab's real recorder, [the lab's own big test](docs/TRY_IT.md#7-the-test-that-the-lab-runs-on-itself) as far as it runs outside the lab, and the 1,618 tests of the tools that need nothing from it ([what is checked](.github/workflows/checks.yml)). No AI runs there, and no key is needed.
+**Does it work?** GitHub's own computers try it at every change, and once a week: the starter kit on Linux and on a Mac, the desk of a made-up firm with 53 ways to cheat, each ready ability with mistakes made on purpose, the strategy guide on made-up markets whose answer is known, every command on the pages that say "try it", [one thing to see for each chapter of the book](docs/BOOK_MAP.md), those experiments of the book that need no prices, an hour of a made-up exchange through the lab's real recorder, [the lab's own big test](docs/TRY_IT.md#7-the-test-that-the-lab-runs-on-itself) as far as it runs outside the lab, and the 1,618 tests of the tools that need nothing from it ([what is checked](.github/workflows/checks.yml)). No AI runs there, and no key is needed.
 
 No market data ships with the repository. The programs are under the [MIT licence](LICENSE); numbers that were made from somebody else's prices carry their owner's conditions with them ([whose prices these are](book_runs/README.md#whose-prices-these-are)), and [every source has its card](docs/ORIGIN.toml). Machine folders are tokens: copy `team.local.example.toml` to `team.local.toml`, fill in its paths, and run `python3 tools/crew/machine_paths.py apply <file>` on each file that holds `${...}` tokens.
 

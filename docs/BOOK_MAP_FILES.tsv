@@ -2,6 +2,7 @@
 # docs/BOOK_MAP.md is made from this table and docs/BOOK_MAP.tsv: python3 tools/building/book_map.py build
 # Everything the next lines name must have a chapter; the check fails when something new has none.
 # every: tools/*.py tools/*.sh tools/*/*.py tools/*/*.sh .claude/hooks/*.py .claude/skills/*/SKILL.md
+# every: firm/abilities/ready/*
 # every: released/*/*/README.md docs/*.md docs/*.toml docs/*.tsv docs/system/*.md docs/procedures/*.md ops/*.toml book_runs/*.py book_runs/ch*
 path	chapters	what it does
 tools/building/sheet.py	26	The whole house on one sheet. It runs the proof of every room and writes "stands" or "planned" beside it, and it finds every connection that nobody has drawn
@@ -381,15 +382,55 @@ tools/crew/with_answer.py	16	A rule or a lesson that comes with the answer of th
 tools/crew/agent_needs.py	14 16	Checks that every one of the fifteen questions has an answer, and that the answer is there
 tools/data/number_card.py	15	A number and its card, always together, and whether it is a lot
 docs/AGENT_NEEDS.tsv	14	The fifteen questions every agent has, and where this lab answers each one
+firm	46 21 45 60	A desk for a trading or investing firm that works with agents: who may do what, how an idea earns its money, which limits hold, and who signs
+firm/desk.py	46	Every command of that desk, from the first page of rules to the orders of tonight
+firm/begin/trading/DESK.toml	46 21	The page of rules to begin with, for a firm that trades: the limits of every order, and what each agent may do
+firm/begin/investing/DESK.toml	46 21	The same page for a firm that owns a few companies for months or years
+firm/begin/trading/agents	20 14	One page for each of the five agents of the desk: its job, what it may touch, and when it stops
+firm/parts/record.py	6	A record in which each line carries the fingerprint of the line before it, so that every change shows
+firm/parts/keys.py	21 22	The signatures of people: a key for each of them, and a passphrase that no agent ever sees
+firm/parts/money.py	46 47	Counts the day, holds every order against its limits, and stops everything after a loss that is too big
+firm/hooks/people_sign.py	2 21	Keeps an agent from typing the command with which people sign
+firm/docs/FIRST_WEEKS.md	25	The first weeks with such a desk, day by day, until the first money goes in
+firm/docs/THEY_WILL_ASK.md	25 62	The 22 questions that investors and regulators ask a firm about AI today, and where the desk has the answer
+firm/example/first_case.py	42	An investing firm and its first company: a number that does not add up, a no, a better case, and the day it is sold
+firm/example/year.py	36 60	A whole year at a made-up fund: 25 ideas, and how far each of them gets
+firm/example/without.py	39	The same year without the desk, and with nothing but the honest test
+firm/example/cheats.py	58 23	53 ways to get around the rules of the desk, and what it says to each of them
+firm/problems	10 4 38 43 46 40	Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
+firm/problems/demo.py	10	Shows each of the six, with a mistake on purpose, and the broker's month once more as two real systems would write it
+firm/problems/reports	4 10	Three hundred made-up company reports, and an AI that makes as many mistakes as the best ones do
+firm/skills/set-up-a-desk	25	The guide that sets up a desk with you: eight questions, one page, and the first evening
+firm/skills/run-the-desk	13	The ability to work at the desk for an evening
+firm/tests	11	Plays the made-up firm with all 53 ways to cheat, and types a whole first evening into a real terminal
+firm/abilities	13 9	The ability builder: a program that counts, a page that says when a step is right, and a keeper that lets nobody jump over one
+firm/abilities/keeper	9	That keeper: it leads an agent through the steps, and looks at everything the agent leaves behind
+firm/abilities/keeper/many.py	13 24	Does one ability for a whole pile of files in one night: an agent of its own for each, one table in the morning, and a list of questions for a person
+firm/abilities/ready/sees-tomorrow	38	The ability to find out whether a backtest has seen tomorrow: it is run again on a changed future
+firm/abilities/ready/match-the-broker	31 59	The ability to put your book and the broker's statement together, and to prove the reason of every difference
+firm/abilities/ready/count-the-bets	46	The ability to find out what falls together in your book, and what these companies have in common
+firm/abilities/ready/what-orders-cost	43	The ability to measure what your orders really cost, and how big an idea can get
+firm/abilities/ready/after-a-fall	40 39	The ability to write down why a share fell, and only then to look at what came next
+firm/abilities/ready/bring-your-file	27	The ability to turn the export of any system into the table that an ability needs, without a guess
+firm/abilities/ready/check-prices	31	The ability to find what is strange in new prices, measured by each share's own past
+firm/abilities/ready/read-a-report	4 10	The ability to take numbers out of a company report, each with its sentence, while another agent reads it again
+firm/abilities/ready/morning-page	51	The ability to write one page about what you hold: what moved, what it brought, and why
+firm/abilities/ready/read-the-market	15 4	The ability to turn numbers into words, measured by each share's own past, and to answer questions with them
+firm/abilities/ready/try-a-rule	44 39	The ability to try a rule from one plain sentence, with every setting you name, and to show all of them
+firm/abilities/ready/check-the-trades	39 38 43	The ability to count the trades of a test again, and to say what is left after costs and luck
+firm/abilities/ready/argue-against	10	The ability to look for the strongest reasons why an idea is wrong
+firm/abilities/ready/keeps-its-promise	47 45	The ability to hold what a strategy really traded against what its test had promised
+firm/abilities/skills/build-an-ability	13 8	The guide that builds an ability with you: eight questions, and an exam with mistakes made on purpose
+firm/abilities/agents/second-reader.md	10	The agent that looks a second time, and does not know what the first one found
 starter	19 20	The starter kit: every part of this lab that has nothing to do with trading, for any project
 starter/GUIDE.md	25 14 19	For your agent: how to fit the kit to your project, step by step
 starter/import_piece.py	19	Takes one piece of the kit into a project that is there already, and changes nothing in it
 starter/tests/test_kit.py	11	Tries the whole kit on your computer, with no AI and no cost
-.claude-plugin/marketplace.json	13 19	The same kit as a plugin for Claude Code, with three abilities
+.claude-plugin/marketplace.json	13 19	Four plugins for Claude Code: the desk for a firm, the ability builder, the starter kit and the strategy guide
 work/world-question	40 35 37 39 41 42	A finished study on a made-up market: the question, the plan, four tries, a look into every miss, the report and the proposal
 work/world-question/QUESTION.md	5 40	The question of that study, so narrow that it can be read in one way only
 work/world-question/PROGRESS.md	17	The page from which the next one goes on when the agent has gone home
-docs/TRY_IT.md	36 39 40 19 53 63	Eight things to try on your own computer, with no AI, no market data and no cost
+docs/TRY_IT.md	36 39 40 19 53 63 42 46	Ten things to try on your own computer, with no AI, no market data and no cost
 docs/ANSWERS.md	13 21 25 34 42 47 52 63	The 89 questions at the end of the parts of the book, each with its answer
 tools/building/try_market.py	36	Makes the market of the finished study again on your own computer, so that you can count everything again
 tools/building/run_page.py	54	Runs every command of a page and compares what comes out with what the page says

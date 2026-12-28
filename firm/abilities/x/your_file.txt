@@ -1,0 +1,3 @@
+An Excel file. This is its sheet 'Sheet'.
+30 rows below the titles, 4 columns.
+Above the titles stands: nothing

@@ -1,0 +1,94 @@
+# The settings of this ability. The keeper reads this page and lets nobody jump over a step.
+name     = "after-a-fall"
+does     = "Finds out why each big fall happened, and only then looks at what came next, reason by reason."
+use_when = "Something fell a lot in one day, and you want to know when that is a chance and when it is a warning."
+result   = "what_next.csv"
+
+[given]                          # what you bring
+prices = "closing prices, two years or more and a hundred names or more: date, name, close. Also of those that are not traded any more, or every fall looks better than it was"
+news   = "what was in the news: date, name, text. The date is the day on which people could read it. For news about a whole industry, name is the industry"
+names  = "who belongs to which industry: name, industry"
+
+[columns]                        # what has to stand in the tables. A ? means that a cell can be empty, and [open] that the column can be missing
+prices = """
+date   day
+name   name
+close  price   the price at the end of the day
+"""
+news   = """
+date   day     the day on which people could read it
+name   name    or the industry, for news about all of them
+text   text
+"""
+names  = """
+name      name
+industry  name
+"""
+
+[set]
+fall  = 10                       # so many percent in one day, against all the others, is a big fall
+later = 10                       # so many trading days afterwards count
+cost  = 0.3                      # what buying and selling costs, in percent
+
+[keeper]
+tries    = 3
+then_ask = "the head of research"
+minutes  = 10
+
+[[step]]
+name     = "find every fall"
+by       = "program"
+run      = "python3 {here}/falls.py find {prices} {news} {names} {fall}"
+leaves   = "falls.csv"
+right_if = ["falls.csv has the columns nr, date, name, industry, fell, news"]
+
+[[step]]
+name = "why did it fall"
+by   = "agent"
+sees = ["falls.csv"]
+ask  = """
+Each row of falls.csv is a fall, with what people could read that evening. What came afterwards nobody tells you, because whoever knows the end finds a reason for it.
+Write reasons.csv: nr, why, quote, one row for every nr
+
+why     own numbers      the company earned less, sold less or expects less
+        other own news   something else that hurts it: the head leaves, a court, a call-back, a lost customer, new shares
+        whole industry   news about all of them, and the others in it fell too. That stands in "others in it"
+        nothing known    no news, or only news that cannot be the reason: a new office, a fair, "we know of no reason"
+quote   the words of the news that say so. For nothing known: empty
+"""
+leaves   = "reasons.csv"
+right_if = [
+  "reasons.csv has the columns nr, why, quote",
+  "every nr of falls.csv is in reasons.csv",
+  "nr in reasons.csv is never twice the same",
+  "why in reasons.csv is one of own numbers, other own news, whole industry, nothing known",
+]
+check    = "python3 {here}/falls.py fits falls.csv reasons.csv"
+
+[[step]]
+name = "somebody else says why"
+by   = "another agent"
+sees = ["falls.csv"]
+ask  = """
+Each row of falls.csv is a fall, with what people could read that evening. Write second.csv: nr, why, one row for every nr
+
+why     own numbers      the company earned less, sold less or expects less
+        other own news   something else that hurts it: the head leaves, a court, a call-back, a lost customer, new shares
+        whole industry   news about all of them, and the others in it fell too. That stands in "others in it"
+        nothing known    no news, or only news that cannot be the reason: a new office, a fair, "we know of no reason"
+"""
+leaves   = "second.csv"
+right_if = [
+  "second.csv has the columns nr, why",
+  "every nr of falls.csv is in second.csv",
+  "why in second.csv is one of own numbers, other own news, whole industry, nothing known",
+]
+check    = "python3 {here}/falls.py same reasons.csv second.csv"
+if_not   = "why did it fall"     # they do not agree: each of them looks again. Then a person decides
+
+[[step]]
+name     = "what came next"
+by       = "program"
+run      = "python3 {here}/falls.py after {prices} falls.csv reasons.csv {later} {cost}"
+leaves   = ["what_next.csv", "path.csv", "facts.csv"]
+right_if = ["what_next.csv has 5 rows"]

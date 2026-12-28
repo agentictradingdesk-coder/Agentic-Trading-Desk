@@ -1,0 +1,20 @@
+# Cases whose answer you know. The keeper plays them: python3 ability.py try <name>
+# At least one that is right, and a fault on purpose for every step an agent does. A check that never said no may be blind.
+
+[[case]]
+name  = "a day with three big moves"
+given = { prices = "prices.csv" }
+does  = { "say why" = "why.csv" }          # what a good agent would have left behind
+ends  = "right"
+
+[[case]]
+name   = "one move forgotten"
+like   = "a day with three big moves"
+change = { file = "why.csv", from = "OAK,not found,\n", to = "" }
+ends   = "say why"                         # the step that has to say no
+
+[[case]]
+name   = "a reason without a source"
+like   = "a day with three big moves"
+change = { file = "why.csv", from = "https://news.example/elm-bank", to = "" }
+ends   = "say why"
