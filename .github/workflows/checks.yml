@@ -38,6 +38,27 @@ jobs:
       - name: nothing private lies in a file
         run: for d in $(git ls-files | cut -d/ -f1 | sort -u); do python3 tools/check_publish_clean.py $d || exit 1; done
 
+  kuroko:
+    name: the add-on for your own data (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    continue-on-error: ${{ matrix.os == 'windows-latest' }}   # nobody of us has a Windows computer: here we see whether it runs there
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, python: "3.9"}
+          - {os: ubuntu-latest, python: "3.14"}
+          - {os: macos-latest, python: "3.13"}
+          - {os: windows-latest, python: "3.13"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: sixteen ways of writing the same trades, seven files whose answer is known, and files with nothing to find
+        run: python kuroko/tests/check.py
+
   starter_kit:
     name: starter kit (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}

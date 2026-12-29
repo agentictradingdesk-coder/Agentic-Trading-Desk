@@ -382,6 +382,8 @@ tools/crew/with_answer.py	16	A rule or a lesson that comes with the answer of th
 tools/crew/agent_needs.py	14 16	Checks that every one of the fifteen questions has an answer, and that the answer is there
 tools/data/number_card.py	15	A number and its card, always together, and whether it is a lot
 docs/AGENT_NEEDS.tsv	14	The fifteen questions every agent has, and where this lab answers each one
+kuroko	39 40 43 38 46	An add-on for Claude: it reads any trading file and answers "Where am I losing money, and why?" on one page
+kuroko/skills/get-results/parts/chance.py	39	How that add-on counts luck: who asks sixty questions finds something by luck alone
 firm	46 21 45 60	A desk for a trading or investing firm that works with agents: who may do what, how an idea earns its money, which limits hold, and who signs
 firm/desk.py	46	Every command of that desk, from the first page of rules to the orders of tonight
 firm/begin/trading/DESK.toml	46 21	The page of rules to begin with, for a firm that trades: the limits of every order, and what each agent may do

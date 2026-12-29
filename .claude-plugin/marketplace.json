@@ -8,6 +8,11 @@
   },
   "plugins": [
     {
+      "name": "kuroko",
+      "source": "./kuroko",
+      "description": "Plug in your trading data, get results. Give it any file from your broker or exchange and ask: Where am I losing money, and why?"
+    },
+    {
       "name": "trading-firm",
       "source": "./firm",
       "description": "A desk for a trading or investing firm that works with AI agents: agents think, programs enforce, people sign"

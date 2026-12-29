@@ -1,0 +1,10 @@
+{
+  "name": "kuroko",
+  "version": "1.0.0",
+  "description": "Plug in your trading data, get results. Give it any file from your broker, exchange or own list and ask: Where am I losing money, and why? You get one page, in plain words and pictures.",
+  "author": {"name": "Agentic Trading Desk"},
+  "homepage": "https://kurokolab.com",
+  "repository": "https://github.com/agentictradingdesk-coder/Agentic-Trading-Desk",
+  "license": "MIT",
+  "keywords": ["trading", "broker", "exchange", "trades", "orders", "positions", "backtest", "prices", "finance"]
+}

@@ -1030,6 +1030,7 @@ python3 tools/tests/say_no.py future
 - [`book_runs/ch38`](../book_runs/ch38): Three small runs to repeat. The first: There is hardly anything to find. How good does a learner look when tomorrow leaks into its table?
 - [`docs/system/10_TRUTHFULNESS.md`](system/10_TRUTHFULNESS.md): How a wrong number is kept out of a report
 - [`released/TestLab/cutoff`](../released/TestLab/cutoff): Cuts the data at many moments: an answer from before the cut may not change
+- [`kuroko`](../kuroko): An add-on for Claude: it reads any trading file and answers "Where am I losing money, and why?" on one page
 - [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
 - [`firm/abilities/ready/check-the-trades`](../firm/abilities/ready/check-the-trades): The ability to count the trades of a test again, and to say what is left after costs and luck
 - [`released/Live/paper_trading`](../released/Live/paper_trading): The paper-trade referee: works out what each decision would have earned after costs, and refuses whatever needed the future
@@ -1052,6 +1053,8 @@ python3 tools/try_market.py ../shuffled && cd ../shuffled && python3 tools/luck.
 - [`released/TestLab/luck_fdr`](../released/TestLab/luck_fdr): Corrects every result for the number of things that were tried
 - [`released/TestLab/rule_sweep`](../released/TestLab/rule_sweep): Tries many settings of a rule and shows all of them, not only the best
 - [`tools/research/luck.py`](../tools/research/luck.py): The best of many tries against the best that luck alone gives
+- [`kuroko`](../kuroko): An add-on for Claude: it reads any trading file and answers "Where am I losing money, and why?" on one page
+- [`kuroko/skills/get-results/parts/chance.py`](../kuroko/skills/get-results/parts/chance.py): How that add-on counts luck: who asks sixty questions finds something by luck alone
 - [`firm/example/without.py`](../firm/example/without.py): The same year without the desk, and with nothing but the honest test
 - [`firm/abilities/ready/check-the-trades`](../firm/abilities/ready/check-the-trades): The ability to count the trades of a test again, and to say what is left after costs and luck
 - [`strategy_guide/parts/chance.py`](../strategy_guide/parts/chance.py): Could it be luck? Counted in two ways, with every try
@@ -1088,6 +1091,7 @@ The agent gets a card for each case.
 - [`firm/abilities/ready/after-a-fall`](../firm/abilities/ready/after-a-fall): The ability to write down why a share fell, and only then to look at what came next
 - [`work/world-question`](../work/world-question): A finished study on a made-up market: the question, the plan, four tries, a look into every miss, the report and the proposal
 - [`book_runs/ch40`](../book_runs/ch40): Two small runs to repeat. The first: Why did some falls come back and others not? Twelve explanations that were found in two years. Do they hold in the third?
+- [`kuroko`](../kuroko): An add-on for Claude: it reads any trading file and answers "Where am I losing money, and why?" on one page
 - [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
 - [`work/world-question/QUESTION.md`](../work/world-question/QUESTION.md): The question of that study, so narrow that it can be read in one way only
 - [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
@@ -1167,6 +1171,7 @@ python3 book_runs/run.py show gap
 - [`firm/abilities/ready/what-orders-cost`](../firm/abilities/ready/what-orders-cost): The ability to measure what your orders really cost, and how big an idea can get
 - [`book_runs/ch43`](../book_runs/ch43): Two small runs to repeat. The first: You sell in the middle of a sharp fall. What does the gap between the two prices cost, and what do five seconds of waiting cost?
 - [`tools/trading/trade.py`](../tools/trading/trade.py): Turns forecasts into trades with an emergency exit and every cost
+- [`kuroko`](../kuroko): An add-on for Claude: it reads any trading file and answers "Where am I losing money, and why?" on one page
 - [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
 - [`firm/abilities/ready/check-the-trades`](../firm/abilities/ready/check-the-trades): The ability to count the trades of a test again, and to say what is left after costs and luck
 - [`strategy_guide/parts/trades.py`](../strategy_guide/parts/trades.py): A rule as trades that could really have been made, with the costs already taken off
@@ -1233,6 +1238,7 @@ python3 book_runs/run.py show stakes
 - [`book_runs/ch46`](../book_runs/ch46): Two small runs to repeat. The first: A coin that is right 54 times in 100, and a thousand bets in a row. How much of your money do you put on each?
 - [`ops/LIMITS.toml`](../ops/LIMITS.toml): The owner's limits, which no agent can change
 - [`tools/crew/limits.py`](../tools/crew/limits.py): Refuses an order that passes the owner's limits
+- [`kuroko`](../kuroko): An add-on for Claude: it reads any trading file and answers "Where am I losing money, and why?" on one page
 - [`firm/problems`](../firm/problems): Six problems that keep trading and investing firms busy for days, each solved from the beginning to the end, and how to do it with your own files
 - [`docs/TRY_IT.md`](TRY_IT.md): Ten things to try on your own computer, with no AI, no market data and no cost
 - [`strategy_guide/parts/checks.py`](../strategy_guide/parts/checks.py): The answers from your prices: how much in each trade, when to stop, and the final test
