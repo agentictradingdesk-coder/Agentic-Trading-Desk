@@ -11,7 +11,8 @@ Each one is tested in a copy that is removed afterwards, with its neighbours bes
 ask for the lab's real data are left out, and the line says how many. Plugins of pytest that lie in your Python stay out: an old one would
 stop every test before it begins. Some tests measure the time, and a computer that does four things at once is slow. So a tool that falls is
 tried once more by itself at the end, and both answers are printed. exit 1 when a tool falls that second time too. A test that needs a
-place that your computer does not have (a Mac has no /proc) is not run: that tool waits, and it is not counted as right.
+place that your computer does not have (a Mac has no /proc) is not run: that tool waits, and it is not counted as right. A test that can only
+be right on a Mac is left out on every other computer, and the line says so.
 """
 import concurrent.futures
 import os
@@ -63,9 +64,11 @@ def try_one(tool):
     begin = time.monotonic()
     d, home = room(tool["home"])
     said, good = "", True
+    only_mac = [] if sys.platform == "darwin" else tool.get("only_on_a_mac", [])
     try:
         for command in tool["commands"]:
             words = [w.replace("{python}", sys.executable).replace("{new}", os.path.join(d, "new")) for w in command]
+            words += [w for t in only_mac for w in ("--deselect", t)]
             try:
                 r = subprocess.run(words, cwd=os.path.join(home, tool.get("in", "")), capture_output=True, text=True, errors="replace", timeout=MINUTES * 60, check=False,
                                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1"))
@@ -77,8 +80,9 @@ def try_one(tool):
         shutil.rmtree(d, ignore_errors=True)
     found = re.findall(tool.get("counts", r"(\d+) passed"), said)
     n = sum(map(int, found))
-    left_out = sum(map(int, re.findall(r"(\d+) deselected", said)))
-    line = f"{tool['home'].split('/')[1]:<24} {n:>4} tests" + (f", {left_out} left out: {'it reads' if left_out == 1 else 'they read'} the lab's data" if left_out else "")
+    left_out = max(0, sum(map(int, re.findall(r"(\d+) deselected", said))) - len(only_mac))
+    line = f"{tool['home'].split('/')[1]:<24} {n:>4} tests" + (f", {left_out} left out: {'it reads' if left_out == 1 else 'they read'} the lab's data" if left_out else "") + (
+        f", {len(only_mac)} left out: only a Mac can answer {'it' if len(only_mac) == 1 else 'them'}" if only_mac else "")
     return good and n > 0, n, f"{line} ({time.monotonic() - begin:.0f} s)", said
 
 

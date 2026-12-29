@@ -1,6 +1,7 @@
 # The released tools whose own tests need nothing from the lab. python3 tools/building/try_released.py runs them all, in about two minutes.
 # {python} is the Python that runs it, {new} a folder that does not exist yet. counts: how the number of tests is found in what they say.
 # needs: a place that the test looks into. Where it is missing, the tool waits, and the last line says so.
+# only_on_a_mac: tests that are left out on every other computer, and the line of the tool says so.
 # why: book chapter 8
 
 # add_row plants faults in itself, one after the other, and each fault must make a test fail. The number is the number of faults it caught.
@@ -45,10 +46,11 @@ commands = [["{python}", "-B", "tests/test_classify_line_v2.py", "classify_line_
 counts = 'TESTS (\d+) of'
 
 # speed_check was made for a Mac. On Linux it never reports less memory than it uses itself, because Linux hands the peak of the program
-# that starts another one on to it. For a small program the number is too high there.
+# that starts another one on to it. For a small program the number is too high there. So the two tests of small programs' memory run only on a Mac.
 [[tool]]
 home = "TestLab/speed_check"
 commands = [["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests", "-k", "not real"]]
+only_on_a_mac = ["tests/test_speed_check.py::test_known_memory_grows_with_input_C2", "tests/test_speed_check.py::test_recount_exponents_and_estimates_C4"]
 
 [[tool]]
 home = "TestLab/row_count"
