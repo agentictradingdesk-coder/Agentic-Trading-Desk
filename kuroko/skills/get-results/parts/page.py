@@ -6,12 +6,10 @@ STYLE = """
 body{margin:0;background:#f8f5ed;color:#111214;font:17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
 main{max-width:1080px;margin:0 auto;padding:36px 28px 60px}
 .top{display:flex;justify-content:space-between;gap:20px;font-size:14px;color:#5b5e64}
-.eyes{display:inline-block;width:22px;height:22px;border-radius:50%;background:#1d56e0;position:relative;vertical-align:-6px;margin-right:8px}
-.eyes:before,.eyes:after{content:"";position:absolute;top:7px;width:4px;height:7px;border-radius:2px;background:#fff}.eyes:before{left:6px}.eyes:after{right:6px}
 h1{font-size:clamp(31px,5.4vw,58px);line-height:1.06;letter-spacing:-.03em;margin:34px 0 10px;font-weight:650;text-wrap:balance}
 .lead{font-size:clamp(18px,2.2vw,23px);line-height:1.4;margin:0 0 6px;color:#33363b;text-wrap:pretty}
 .when{font-size:14.5px;color:#5b5e64;margin:14px 0 0}
-svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
+svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}svg.me{display:inline-block;width:26px;height:26px;vertical-align:-8px;margin:0 6px 0 -4px}
 .money{margin:26px 0 10px}.narrow{display:none}
 h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.02em;line-height:1.15;margin:52px 0 16px;font-weight:650}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:16px 48px;align-items:center;background:#fff;border:1px solid #e6e1d4;border-radius:16px;padding:28px 30px;margin:0 0 14px}
@@ -36,6 +34,9 @@ ul{margin:0;padding:0;list-style:none}li{padding:9px 0;border-top:1px solid #e6e
 @media(max-width:700px){main{padding:22px 18px 48px}.card{grid-template-columns:minmax(0,1fr);padding:22px 18px 18px;border-radius:14px}.wide{display:none}.narrow{display:block}h1{margin-top:26px}td,th{padding-left:8px}}
 @media print{.card{break-inside:avoid}#tip{display:none!important}.fly circle{opacity:1!important;transform:none!important}}
 """
+# Kuroko: a candle whose eyes are a blue line
+ME = ('<svg class="me" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1.5V30.5" stroke="#111214" stroke-width="1.8" stroke-linecap="round"/>'
+      '<path d="M9 12Q9 6 16 6Q23 6 23 12V23.5Q23 26 20.5 26H11.5Q9 26 9 23.5Z" fill="#fff" stroke="#111214" stroke-width="1.8"/><rect x="11.4" y="12.6" width="9.2" height="2.6" rx="1.3" fill="#1d56e0"/></svg>')
 SCRIPT = """
 (function(){var t=document.getElementById("tip");function on(e){var c=e.target.closest&&e.target.closest("[data-t]");if(!c){t.style.display="none";return}
 t.textContent=c.getAttribute("data-t");t.style.display="block";var x=Math.min(Math.max(8,e.clientX+12),innerWidth-t.offsetWidth-8),y=e.clientY-t.offsetHeight-12;t.style.left=x+"px";t.style.top=(y<8?e.clientY+18:y)+"px"}
@@ -71,7 +72,7 @@ def parts_of(parts):
 
 def page(blocks, foot, end):
     """blocks: one for each subject {head, lead, when, picture, parts [(heading, html)]}. foot: the parts that stand once, at the end of all of them"""
-    body = '<main><div class="top"><span><i class="eyes"></i>Your results</span></div>'
+    body = '<main><div class="top"><span>' + ME + 'Your results</span></div>'
     for k, b in enumerate(blocks):
         body += '<div class="again"><p class="big">' + esc(b["head"]) + "</p>" if k else "<h1>" + esc(b["head"]) + "</h1>"
         body += '<p class="lead">' + esc(b["lead"]) + "</p>" if b.get("lead") else ""
